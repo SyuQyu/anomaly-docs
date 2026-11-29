@@ -7,8 +7,9 @@ Status on 2026-11-27 (Aizu + Claude), Gameplay place, not published:
 - **Bay drive is physical too (2026-11-29):** it backs into its bay and parks nose out (see "Bay leg" below).
 - **Still on the old mover:** inspection/repair (car frozen), the drive out of the bay and departure. The physics
   car is "frozen" into one rigid anchored body for those.
-- **Other customers are unchanged:** Estate, Roadster and every flat-tyre customer use the old cars and the old
-  mover.
+- **Estate and Roadster are physics too (2026-11-29):** `EstatePhysics` / `RoadsterPhysics` built with
+  `assets/vehicles/physics_convert.lua` (SaloonPhysics as reference). Only flat-tyre customers still use the old
+  cars and the old mover.
 
 ## Live arrival (2026-11-27)
 

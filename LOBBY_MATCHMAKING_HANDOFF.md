@@ -91,6 +91,7 @@ Door hinge data is stored as attributes on each door model; the client door / li
 
 1. ~~Gameplay shift is broken (Office missing).~~ Fixed 2026-11-20: see `GAMEPLAY_SHOP_HANDOFF.md` §3.
 3. Van doors / lights animation (client), seat positions check, replace the test van.
+   (Car panel VIP text fixed 2026-11-29: 4 free spots, 5-6 with the pass.)
 4. Create the VIP car gamepass and set `BIG_CAR_PASS_ID`.
 5. Untested: real disconnect + rejoin with 2 players on live servers; cross-server FIND A CAR on live.
 6. Save the Gameplay place (UI pass not saved yet as of this file).

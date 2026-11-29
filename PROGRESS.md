@@ -2,6 +2,52 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-11-29 (Syu + Claude): backlog sweep: doors, shopper reach, supplier van, host hand-over, CCTV Film, Estate + Roadster physics (Lobby + Gameplay, not published)
+
+- **Lobby VIP text:** `LobbyCopy.Hud.VipHint` "4 spots are free. Spots 5-6 open when the host owns the VIP Car pass.",
+  `SeatsLocked` no longer says "back row".
+- **Car doors + trunk:** every door and the trunk/tailgate of Estate, Roadster, Saloon and SaloonPhysics has a
+  preplaced `Body.<Panel>.Hinge.PanelPrompt` (attachment + ProximityPrompt, 18 in all). `CarBodyService` enables
+  them only while the car is `InBay` and not `Leaving`, toggles Open/Close with the door sounds, and closes every
+  panel when the car leaves. Hood stays automatic. Words in `ShiftShared.COPY.Panels`. Tested: tailgate opened to
+  -75 deg, prompt text flipped, Leaving closed it and disabled the prompts.
+- **Shopper pick-up:** new per-character `Reach` animation (right arm reaches forward at chest height; Action priority,
+  only RightArm/RightForeArm weighted so Idle keeps the rest). Built from IK (`assets/characters_extras/reach_pose.lua`,
+  `ReachPose` folders), uploaded with `upload_reach.py` (28 ids in `reach_manifest.json`, all approved), `Animations.Reach`
+  on all 28 human templates. `RetailCustomerService.takeItem` faces the shelf, plays it, puts the item in the basket,
+  stops it (`RetailCustomerConfig.REACH_*`). Tested: Reach played during SelectingProduct -> AddingToBasket.
+- **Supplier van:** orders no longer drop from the sky. `DeliveryService` gathers orders for 3 s, a white Estate
+  ("SupplierVan", `DeliveryConfig.TRUCK`) drives `Markers.SupplierRoute.In` (lane x -58, clear of the customer stop),
+  stops at `Stop` (-66, 30) beside the delivery spots, unloads each box from its side, lingers 2 s and leaves by
+  `Out`. Box data is still saved at order time; a server restart before the van arrives just shows the boxes.
+  Tested: 2 orders, one van, arrived ~12 s, both boxes on spots, van left and was removed.
+- **Host hand-over (owner chose "save to the old host"):** `EconomyService` remembers the workshop owner. After they
+  leave, changes are sent to their profile with `PlayerDataService.SendWorkshop` (ProfileStore `MessageAsync`,
+  only when changed, at most every `TycoonConfig.WORKSHOP_SEND_SECONDS` 15 s, and at once when the last player leaves).
+  `PlayerDataService` applies the newest `Workshop` message on load (`WorkshopAt`). Nobody else can take the
+  workshop over mid-shift (before, a late joiner could replace it); the owner rejoining gets the live workshop back.
+  **Contract:** `PlayerDataService` changed in both places, code-identical (hash 2094789789). Tested: ProfileStore
+  mock: 3 queued messages -> newest applied, older ignored, live message delivered to an active session; normal host
+  economy unchanged. Not testable in Studio: a real host leaving with others staying.
+- **CCTV Film:** item is back in the supply shop (`ItemConfig` in both places, code-identical, hash 1560097601).
+  Every client keeps a rolling 12 s record of tracked figures (players + Customers folder). Using the film (item key
+  or [R]/[X] on the monitor) makes the server spend it and the client replays the last 10 s on the camera: live
+  figures hidden, ghost copies (walk/idle animated) follow the recording, feed shows PLAYBACK, then back to live; if the
+  monitor was not open it opens for the replay and closes after. Tested: film spent, monitor opened, 3 ghosts moved,
+  closed after 10 s.
+- **Estate + Roadster physics:** `assets/vehicles/physics_convert.lua` rebuilds a physics car from any template
+  using SaloonPhysics as the reference (validated: Saloon -> identical colliders, knuckles, attachments, 716.9 mass,
+  16 constraints). Built `EstatePhysics` (FWD) and `RoadsterPhysics` (RWD), profiles in `PhysicsVehicleConfig.PROFILES`,
+  mapped in `VehicleConfig.PHYSICS_TEMPLATES`. Fix found on the way: the base templates' wheel parts are anchored
+  until mounted, the converter now unanchors everything. Tested: arrival 11.9 s (0.15-0.16 off), bay 1 reverse-in
+  ~21 s (0.17 off, <0.4 deg), exit 16-21 s, no contact, no fallback; one 7.4 deg tilt seen once on Estate, not
+  reproduced leg by leg.
+- Read the Roblox physics docs the owner linked (Spring, Cylindrical, Hinge, mechanical constraints, network
+  ownership); the build follows them (Cylindrical X slide + 90 inclination, ownership reclaimed after every unanchor).
+- Backups: `ServerStorage.ScriptBackups.2026-11-29_BeforeCarPanels`, `_BeforeShopperReach`, `_BeforeSupplierTruck`,
+  `_BeforeHostHandover` (both places), `_BeforeCctvFilm`.
+- Still open: flat-tyre customers stay on non-physics cars; engine audio from `PhysicsSpeed`; multiplayer for all of the above.
+
 ## 2026-11-29 (Syu + Claude): rejoin button in the lobby, gameplay sends stray players to their shift (Lobby + Gameplay, not published)
 
 - **Lobby:** the rejoin panel's "NO THANKS" is now **LATER** (closes the panel, keeps the rejoin pass). A preplaced

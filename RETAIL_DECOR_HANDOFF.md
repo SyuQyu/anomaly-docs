@@ -253,9 +253,9 @@ To add a level: add a row to `SHELF_LEVELS` and a `<Item>_L4` template for each 
 - Not every retail anomaly was seen in play (RepeatedShopper, EmptyBasket, EndlessShelf, UnknownProduct, WrongShopperName,
   ImpossibleCurrency, UnregisteredTransaction, FuturePurchase, EmptyShelfRecording, UnregisteredCustomer,
   ReturningProduct, WrongLabel were not run).
-- Shopper animation: only the existing Walk/Idle (no reach/pick-up animation); products jump into the basket.
+- Shopper animation: reach animation added 2026-11-29 (arm to the shelf, then the item goes in the basket).
 - Decor templates are simple part builds (no meshes). Lamps add real lights (shadows off).
-- Supplier delivery is instant into the backroom (no truck/crates yet).
+- Supplier delivery: boxes are brought by the supplier's van since 2026-11-29 (see PROGRESS.md).
 - Known: pressing 1–4 for a dialogue option right after the work-order clipboard pops open can select a tool instead.
 - Studio-only test hook `ServerStorage.RetailDebug` (BindableFunction, not reachable by players): Spawn, ForceNext,
   Force (anomaly with a shopper context), SetSlot, HybridChance, Decor (Roundtrip / FakeLock / Unlock / Snapshot).

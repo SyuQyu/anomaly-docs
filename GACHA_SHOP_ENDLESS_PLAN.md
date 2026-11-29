@@ -63,8 +63,7 @@ Endless Night ends on **3 strikes**.
 1. Data contract (both places, hash-checked). **Done 2026-11-24.**
 2. Gacha: server pull, Robux products (Open Cloud), gacha screen in the lobby. **Done 2026-11-24** (products
    3735713171 x1 39 R$, 3735713219 x10 349 R$). Role perks in gameplay still to do.
-3. Item shop screen + loadout; gameplay effects one item at a time. **Done 2026-11-24**, except CCTV Film (hidden
-   until a camera recording system exists). Inspector's extra hint line **done 2026-11-29** (scanner ORDER CHECK
+3. Item shop screen + loadout; gameplay effects one item at a time. **Done 2026-11-24**, CCTV Film **done 2026-11-29** (camera replay, see PROGRESS.md). Inspector's extra hint line **done 2026-11-29** (scanner ORDER CHECK
    row + gauge LOWEST line, see PROGRESS.md).
 4. Endless Night: van mode pick, teleport data, endless loop and strikes in `ShiftService`, leaderboard. **Done
    2026-11-24** (mode travels in the match record, not teleport data); still open: a full teleported run. Lobby best-nights board and the Endless

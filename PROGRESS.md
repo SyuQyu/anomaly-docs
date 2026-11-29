@@ -2,6 +2,44 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-11-29 (Syu + Claude): new NPC characters (in-house pack) + 3 monster anomalies (Gameplay, not published)
+
+**Characters.** The team's own Mixamo pack (`assets/characters_extras`, see its README for the pipeline) is now in
+the game: 34 models and 142 animations (Idle / Walk / Run, Jumpscare / Hit for monsters, a generated Sit pose for
+civilians and sheriffs), all uploaded to the game's group 225192202 through Open Cloud and approved.
+- `ServerStorage.NpcCharacters.<Character>`: one rig per character (skinned `Body` mesh, HumanoidRootPart with
+  HipHeight 2 so it stands like R15, Humanoid + Animator, `Animations` folder, invisible proxy parts `Head` /
+  `UpperTorso` / `LeftHand` welded to the root so old code that looks for them still works, `TalkPrompt` on civilians).
+- Customers and shoppers: `CustomerConfig.CHARACTERS` (26 civilians). `CustomerLooks.Pick` now returns
+  `{ Character = name }`, `CustomerLooks.Template(look, fallback)` picks the template (falls back to the old StandIn),
+  and `Apply` swaps the whole `Body` when a look changes (the "different person comes back" and window-reflection
+  anomalies). Wired in `CustomerService.Arrive`, `RetailCustomerService.Spawn`, `RetailAnomalyCatalog.shopperFigure`.
+- Staff: Mechanic = Male_42, Security = Sheriff_N (StaffRole kept). Lurker = Monster_06 (Vulnerable + Breath kept),
+  new `AnomalyTemplates.BackLotMonster` = Monster_08 (8 studs), `AnomalyCctv.Monsters` = the 6 monsters for CCTV.
+  Old templates backed up in `ServerStorage.TemplateBackups.NpcBefore_2026-11-29`.
+- `AnomalyDirector`: `Kit.Spawn` now plays a spawned model's Idle and switches to Run/Walk while it moves
+  (`Kit.Animate`), `Kit.Play(model, clip)`, `Kit.Force(id)`. The Lurker plays Jumpscare when it grabs and holds
+  still 1.6 s before vanishing.
+
+**New anomalies** (`AnomalyCatalog`, client drawing in `CctvAnomalyController`):
+- **BehindYou** (CCTV only): on a camera that sees a crew member, a monster stands right behind them and follows them.
+- **GlitchCustomer** (CCTV only, the shift's anomalous customer): on every camera the real customer is hidden and a
+  copy jitters, snaps and flickers (Frozen variant lags behind); in person they look normal.
+- **BackLotWatcher** (major threat): a monster at the fence across the road (`Markers.BackLot` 1-3, seen on Cam01 and
+  through the open bays) + notice "Shut the bays". Bays shut within 22 s and kept shut 8 s -> it leaves ("has gone").
+  Otherwise "Something got in" and the Lurker starts. Never fires while a customer is passing (bays are locked then).
+- `ShopFrontService`: `IsClosed(id)`, `IsPassing()`, `OnChanged(cb)`; Studio-only `ServerStorage.ShopFrontDebug`
+  (BindableFunction, like AnomalyDebug) to open/close shutters in tests.
+
+**Checked in Play:** walker rig walks with MoveTo; BackLotWatcher both paths (shut -> left after 10.6 s, no Lurker;
+open -> Lurker after 22 s); Lurker chases and grabs; BehindYou monster drawn behind the player on the CCTV client;
+Glitch copy jitters while the real customer is hidden; a real shift customer arrived as Character_44_Female, walked
+in and waited at AwaitingInteraction.
+**Not checked:** a full customer visit through seat / bay / cashier on the new rigs, shoppers in a retail shift,
+staff walking, GlitchCustomer fired naturally by the Director on an anomalous customer, multiplayer, phones.
+**Watch:** right after upload one Idle clip failed with HTTP 502 from asset delivery (new assets still processing);
+that track stays empty for that NPC. Should go away once Roblox finishes processing; re-check after publishing.
+
 ## 2026-11-29 (Syu + Claude): Endless Night best-nights board in the lobby + Endless title on the shift report (Lobby + Gameplay, not published)
 
 Closes two open items from the gacha / item shop / Endless Night plan.

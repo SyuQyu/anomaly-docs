@@ -4,8 +4,9 @@ Status on 2026-11-27 (Aizu + Claude), Gameplay place, not published:
 
 - **Saloon customers now physically drive in.** A Saloon customer without a flat tyre arrives in `SaloonPhysics` and
   drives the arrival leg itself (see "Live arrival" below).
-- **Everything after the stop uses the old mover:** bay drive, inspection, repair, release and departure. The
-  physics car is "frozen" into one rigid anchored body for those legs.
+- **Bay drive is physical too (2026-11-29):** it backs into its bay and parks nose out (see "Bay leg" below).
+- **Still on the old mover:** inspection/repair (car frozen), the drive out of the bay and departure. The physics
+  car is "frozen" into one rigid anchored body for those.
 - **Other customers are unchanged:** Estate, Roadster and every flat-tyre customer use the old cars and the old
   mover.
 
@@ -83,7 +84,6 @@ The test temporarily forced every template to `SaloonPhysics` and the fault to D
 
 - A natural random Saloon customer with the normal settings. Only the forced mapping was run; the code path is the
   same.
-- Bays 2 and 3.
 - Quarantine fade-out on a physics car.
 - Declined customers' departure.
 - Multiplayer and phones.
@@ -91,6 +91,71 @@ The test temporarily forced every template to `SaloonPhysics` and the fault to D
   client wheel spinner only knows the Motor6D wheels.
 - **Next phases:** add `VehicleMovingToBay` / `VehicleReleased` to `PHYSICS_DRIVE_STATES` once the bay and
   departure paths are made drivable (reverse-out, the turn into bays facing −X). Then convert Estate and Roadster.
+  Bay leg done 2026-11-29 (reverse-in, see below); departure still on the old mover.
+
+## Bay leg: reverse-in, nose out (2026-11-29, Syu + Claude)
+
+The physics Saloon now drives itself from `CustomerVehicleStop` into its bay and **backs in**, parking nose out.
+
+### Why reverse in
+
+A forward turn into the bays does not fit (measured):
+
+- The rolling-door rails (`Garage.Rolling.RollingGate.Part`, x −84.3) leave 15.7 studs per bay (bay 1 z 54.2–69.9,
+  bay 2 z 78.2–93.9, bay 3 z 102.2–117.9). Body (`MainCollision`) 7.4 × 20.6, 9.3 × 21.9 with mirrors, so the car must
+  be straight and centred before it reaches x −84.5.
+- The Saloon turns at ~27 studs (driver plan; 23 measured at full lock). From the stop lane (x −70) any forward
+  left turn is still angled when it reaches the rails; a 22-stud arc ran wide and hit bay 1's rail.
+- The apron is the stop lane x −70, the facade x −84 and a chain-link fence at x −38.2 (and across the lane at
+  z ≈ 152).
+
+### The manoeuvre (`PhysicsCarService.BayLegs`)
+
+1. Along the lane (reverse) to the start point if needed: bay 1 none, bay 2 back 24, bay 3 back 48.
+2. Forward, turning **right** 68° on a 27-stud arc toward the fence.
+3. Reverse on a 27-stud arc that straightens the car to face +X, then straight back into the bay. The car is straight
+   10.4 studs before the rails.
+
+Planned offline against every collidable part in the apron and bays (car footprint swept along the path): body gap
+3.65 to the rails (2.7 with mirrors), ~2 to the fence, nothing else close. Settings: `VehicleConfig.PHYSICS_BAY_RADIUS`
+27, `PHYSICS_BAY_TURN` 68, `PHYSICS_BAY_ARC_STEPS` 8, `PHYSICS_BAY_MIN_MOVE` 0.5.
+
+- `ShiftService.moveToBay`: if `PhysicsCarService.ShouldDrive(car)` (state `VehicleMovingToBay` is now in
+  `PHYSICS_DRIVE_STATES`), it drives the legs, snaps to the exact parked pose (spot rotated 180°), sets
+  `BayNoseOut`, rebases the repair pose and watches the car as before. Other cars keep the old route.
+- `ShiftService.departFrom`: a `BayNoseOut` car drives **forward** out of the bay (old mover, `BAY_SPEED`) instead of
+  reversing; then `DeparturePath` as before.
+- Everything car-relative (doors, prompts, scan port, jack points, customer exit) needed no change; nothing in the
+  bay code assumes the car faces −X.
+
+### Driver fixes this needed (`PhysicsDriver`, `PhysicsVehicleConfig.DRIVER`)
+
+- **Reverse tracking:** reversing used to weave (30 studs: up to 37° off line). Two causes: the steering sign was
+  flipped for reverse (pure pursuit about the rear axle needs the same sign both ways), and the lookahead was too
+  short for reversing. Removed the flip; new `REVERSE_LOOKAHEAD` 18 (≥ 1.4 × wheelbase). Now a 45-stud reverse ends
+  0.00 sideways, 0.0° at 4 and 7 studs/s.
+- **Obstacle scan:** aims from the nose toward the path point `noseOffset + LOOKAHEAD_MAX` ahead, and stops looking
+  past the end of a stopping route (`reach`). The straight-ahead cast saw the wall beside a turn and the bay's back
+  wall and stopped the car `Blocked`.
+
+### Tested (solo Studio Play)
+
+- Each bay, same code path (`BayLegs` + `DriveAlong`): bay 1 24 s, bay 2 28 s, bay 3 32 s; stopped 0.17–0.18 from the
+  parked pose, 0.32–0.37° off; the body touched nothing; no fallback.
+- Full customer flow (templates temporarily forced to Saloon, fault DeadBattery; restored, ShiftConfig hash-equal to
+  the backup): arrival, talk, accept, ride, drive into bay 1 in 24 s nose out, customer climbed out and walked
+  away, state `WaitingForInspection`. Screenshot: centred between the bay lines, facing out.
+- Departure on that car: forward out of the bay in 10 s, heading unchanged, then `DeparturePath`.
+- Arrival re-run after the scan change: 12.0 s, 0.15 short, 0.07 sideways, 0.55°, no fallback.
+
+### Not tested
+
+- Repair, verify, pay and release on a nose-out car in the real flow (the drive out was tested on its own);
+  quarantine fade; the car lift upgrade on a nose-out car.
+- A player or another customer standing in the apron during the manoeuvre (the scan should yield).
+- Multiplayer, phones.
+- Backups: `ServerStorage.ScriptBackups.2026-11-29_BeforePhysicsBay` (ShiftService, ShiftConfig, VehicleConfig,
+  PhysicsDriver, PhysicsVehicleConfig, PhysicsCarService).
 
 ## Earlier status
 

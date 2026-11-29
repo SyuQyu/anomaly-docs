@@ -2,6 +2,19 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-11-29 (Syu + Claude): physics Saloon backs into its bay by itself (Gameplay, not published)
+
+- The physics Saloon now drives from the customer stop into its bay: forward-right 68° toward the fence, then reverses
+  on an arc straight into the bay and parks **nose out**. A forward turn-in does not fit (rails leave 15.7 studs,
+  the car turns at ~27); the route was planned against every collidable part (3.65 studs to the rails, ~2 to the fence).
+  Leaving the bay is now forward. Detail: [PHYSICS_VEHICLE_HANDOFF.md](PHYSICS_VEHICLE_HANDOFF.md) "Bay leg".
+- Driver fixes: reversing was unstable (wrong steering sign + short lookahead; now a 45-stud reverse ends 0.00 off);
+  obstacle scan looks along the path and not past the end of the route.
+- Changed: `PhysicsCarService.BayLegs`, `ShiftService.moveToBay` / `departFrom`, `VehicleConfig.PHYSICS_*`,
+  `PhysicsDriver`, `PhysicsVehicleConfig.DRIVER.REVERSE_LOOKAHEAD`. Backups `2026-11-29_BeforePhysicsBay`.
+- Tested in Play: all 3 bays (0.17 off, ≤0.37°, no contact), full customer flow into bay 1, drive out + departure,
+  arrival unchanged. Not tested: repair/pay/release on a nose-out car in one go, quarantine, car lift, multiplayer.
+
 ## 2026-11-29 (Syu + Claude): Inspector's extra hint line, customers walk around the car (Gameplay, not published)
 
 - **Inspector hint (gacha role, `ClassConfig.CLASSES.Inspector.Hint`):** the server works the hint out only for a

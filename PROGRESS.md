@@ -2,6 +2,34 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-11-29 (Syu + Claude): Inspector's extra hint line, customers walk around the car (Gameplay, not published)
+
+- **Inspector hint (gacha role, `ClassConfig.CLASSES.Inspector.Hint`):** the server works the hint out only for a
+  player whose role has `Hint`, and sends it with the normal reading. Nobody else's client receives it.
+  - Scanner: a sixth row on the Summary page, `ORDER CHECK`, reads `MATCHES ORDER` / `PLATE OFF` / `MILEAGE OFF` /
+    `PLATE + MILES OFF`. Plate = every plate label on the car against the order's plate (catches WrongPlate and
+    WrongLicensePlate, rear-only variant too). Mileage = odometer reading against the order (LowMileage). It says
+    nothing about customer, CCTV or workshop anomalies, so `MATCHES ORDER` is not a clean bill.
+  - Gauge: a new line under the verdict, `LOWEST: REAR LEFT` when a tyre is under `PRESSURE_GOOD_MIN`, else
+    `ALL FOUR IN RANGE`. Shown when the reading finishes.
+  - Code: `VehicleService.LowestWheel` / `PlateMatches`, `WorkshopService` (`recordHint`, scan + checkPressure),
+    `ScannerController.rowsFor`, `GaugeController.show`. Copy in `ShiftShared.COPY.Scanner.Record` /
+    `Labels.Record` and `COPY.Gauge.HintLowest` / `HintAllGood`.
+  - Studio: `StarterGui.DiagnosticUI.Gauge.Lcd.Hint` (new label, a copy of `Verdict`), Gauge height 176 → 194;
+    Scanner `LineTemplate` 28 → 26 px and list padding 4 → 3 so six rows fit (171 of 176 px).
+  - Backups: `ServerStorage.ScriptBackups.2026-11-29_BeforeInspectorHint`.
+  - Tested in Play: `LowestWheel` (RL at 9 psi), `PlateMatches` false on a car with a changed plate, `Has("Hint")`
+    for Inspector; the gauge showed `LOWEST: REAR LEFT`; the scanner drew all six rows with the hint.
+    **Not tested:** a real scan / gauge check on a customer car in a bay (the remotes were fired by hand), how it
+    looks on a phone.
+- **Customers walk around the car:** after climbing out (and walking back to it after accepting or declining)
+  customers go round the car's front or back corner, sized from its bounding box, instead of walking into the
+  bumper (the navmesh had not updated for the just-parked car). `CustomerService.goAroundCar`,
+  `CustomerConfig.CAR_CLEARANCE` 2.5 / `CAR_PASS_MARGIN` 0.75. Tested in Play: around the front, ~2 studs clear,
+  talk point in ~10 s. Not tested: the walk back to the car.
+- Also today (see the entry below for the characters): drive pose baked into bones so there's no T-pose in cars,
+  the original per-character walk styles back with speed matching, and the HUD money column moved to the top bar row.
+
 ## 2026-11-29 (Syu + Claude): new NPC characters (in-house pack) + 3 monster anomalies (Gameplay, not published)
 
 **Characters.** The team's own Mixamo pack (`assets/characters_extras`, see its README for the pipeline) is now in

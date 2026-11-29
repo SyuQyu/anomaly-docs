@@ -2,6 +2,48 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-11-29 (Syu + Claude): rejoin button in the lobby, gameplay sends stray players to their shift (Lobby + Gameplay, not published)
+
+- **Lobby:** the rejoin panel's "NO THANKS" is now **LATER** (closes the panel, keeps the rejoin pass). A preplaced
+  `StarterGui.LobbyHud.BottomBar.RejoinButton` ("REJOIN SHIFT m:ss", copy of BrowseButton, LayoutOrder 0) stays in
+  the bottom bar while the pass is valid; clicking it (or REJOIN on the panel) teleports straight back into the
+  shift. Copy in `LobbyCopy.Rejoin.Decline` / `.Bar`; `LobbyClient` offer section.
+- **Roblox limit:** "Join" on a friend cannot enter a reserved server (Roblox docs: following does not work into
+  reserved servers), so clicking a friend who is in a shift cannot drop you into it directly.
+- **Gameplay:** a player who lands on a public gameplay server (no teleport data) is no longer kicked with RJ01:
+  `MatchSessionService.redirect` sends them straight into their shift if they hold a valid rejoin pass, otherwise to
+  the lobby (kick only if that teleport fails, also via `TeleportInitFailed`). Rejoin arrivals from the gameplay
+  place itself are accepted (`isRejoin` only); every other check is unchanged.
+- **Contract:** the rejoin route check moved to `MatchStore.ReadRoute` (was `RejoinService.checkRoute`), used by the
+  lobby and the gameplay. MatchStore is code-identical in both places again (len 8836, same hash).
+- Backups: lobby `ServerStorage.ScriptBackups.2026-11-29_BeforeRejoinButton`, gameplay
+  `ServerStorage.ScriptBackups.2026-11-29_BeforeRejoinRedirect`.
+- Tested in Studio: `ReadRoute` against MemoryStore with test records (valid route returned; dead session, not a
+  member and a departing pass all return nil and clear the pass); lobby panel → LATER → bar button with countdown →
+  click hides it. **Not tested:** a real disconnect and rejoin (needs saved places and live servers), the
+  public-server redirect (Studio accepts players without teleport data on purpose).
+
+## 2026-11-29 (Syu + Claude): every car backs into its bay, service order waits for it, physics car drives home (Gameplay, not published)
+
+- **All cars** (not only the physics Saloon) now use the reverse-in bay route and park nose out. The old route turned
+  the car while sliding it into the bay and snapped it straight at the end, which looked crooked. Route code moved
+  to `VehicleService.BayRoute` (settings `VehicleConfig.BAY_ROUTE_*`); old `BAY_LINEUP_OFFSET` /
+  `BAY_APPROACH_OFFSET` / `BAY_TURN_ROOM` removed from ShiftConfig.
+- **Leaving the bay:** `VehicleService.ExitRoute`: straight out 42.5, left turn radius 25 onto the departure lane
+  (x −48.5), then `DeparturePath`. Planned against all collidable parts (2.9 to the rails, 2.1 to the fence with
+  mirrors). `VehicleReleased` is now a physics state, so the Saloon drives itself home. `ShiftConfig.BAY_DRIVE_OUT` removed.
+- Tree `Workspace.Tree.Tree.Mesh_AlpTrees4` at (−12.8, −7.5): both MeshParts set to `CarPassThrough` (their Box
+  collision covered the departure lane; players still collide).
+- **Service order sheet** only slides in once the car is parked (`WorkOrderController` uses `ObjectiveState.Parked`).
+- **Objective while waiting** is spelled out: `WAIT · CUSTOMER GOING TO THE CAR` → `WAIT · CAR PARKING IN BAY n` →
+  `INSPECT`; `WAIT · ALL BAYS FULL` when no bay is free (`BaysFull` car attribute while `BayService.WaitReserve` waits).
+- Backups: `ServerStorage.ScriptBackups.2026-11-29_BeforeBayRouteAll`.
+- Tested in Play: Roadster (old mover) full flow into bay 1, nose out, exact pose; objective texts in order; sheet
+  hidden until parked. Physics Saloon exit from all 3 bays: 22 / 23 / 27 s, no contact, no fallback, 0.15 from the end.
+  Not tested: an old-mover car leaving, a full repair-to-release flow, bays full.
+- Still open for physics: Estate and Roadster conversion (Saloon was built by hand, no builder script), flat-tyre
+  customers on physics, engine audio from `PhysicsSpeed`.
+
 ## 2026-11-29 (Syu + Claude): objective waits until the car is parked in its bay (Gameplay, not published)
 
 - While the customer drives the car to its bay the objective is **WAIT** (no guide marker); **INSPECT** and the

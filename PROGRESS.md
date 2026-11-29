@@ -2,6 +2,22 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-11-29 (Syu + Claude): objective waits until the car is parked in its bay (Gameplay, not published)
+
+- While the customer drives the car to its bay the objective is **WAIT** (no guide marker); **INSPECT** and the
+  marker on the car only appear once it is parked. Two notices tell everyone what is happening:
+  "{Customer} is parking the car in bay {n}. Wait until it stops before you start." and
+  "The car is parked in bay {n}. You can start the inspection."
+- The customer's accept line no longer says "Keys are in the car" (they drive it in themselves), e.g. "Okay. Okay,
+  good. I'll park it in the bay for you, then I'll be inside." All four personalities changed.
+- Code: `ShiftShared.IN_BAY_ATTRIBUTE` ("InBay") set on the car by `ShiftService.parkedIn` after both the physics and
+  the old bay route; `ObjectiveState.Resolve` returns Wait while an Open order's car is not `InBay` and re-resolves
+  when it changes; notices `CarToBay` / `CarInBay` in `ShiftShared.COPY.Notices`; lines in
+  `CustomerConfig.PERSONALITIES.*.Accepted`. Backups `ServerStorage.ScriptBackups.2026-11-29_BeforeBayWait`.
+- Tested in Play (Roadster on the old route, Saloon on the physics route): objective WAIT from accept until parked,
+  then INSPECT; both notices fired at the right moments with the customer's name and bay number. The HUD itself was
+  covered by the unclosed briefing in the test, so the look on screen was not checked.
+
 ## 2026-11-29 (Syu + Claude): physics Saloon backs into its bay by itself (Gameplay, not published)
 
 - The physics Saloon now drives from the customer stop into its bay: forward-right 68° toward the fence, then reverses

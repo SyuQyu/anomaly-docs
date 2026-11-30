@@ -2,6 +2,20 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-11-30 (Aizu + Claude): battery Step 02 is hands-on: cover flip + ratchet strokes (Gameplay, not published)
+
+- Step 2 "Disconnect the positive terminal" is no longer a Hold E. Drag the red cover up: it hinges open and pops off
+  onto its rest spot. Then the wrench works in a tight spot: it only swings inside a 120 deg arc (two red stops on the
+  dial, a clunk when you hit one), so it is stroke anticlockwise to the stop, swing back, repeat. Stuck start, slip,
+  ticks, rumble and the clamp lift are the same as Step 01. Detail: [BATTERY_MINIGAME_HANDOFF.md](BATTERY_MINIGAME_HANDOFF.md).
+- Where: `ProcedureShared` (step 2 `Game = "PosTerminal"`, COVER_* names/tuning, `CoverPose`, PosTerminal copy),
+  `RepairShared` notice `PosTerminalOff`, `BatteryBayService` (cover state/pose/reset, `cover` action, PosTerminal
+  handler), `BatteryGameController` (Cover stage, stroke stops), `ShopClientConfig.BATTERY_GAME` (STROKES, COVER_*,
+  RUMBLE.Stop). New instances: `BatteryBay.Tray.CameraPos`, `Tray.CoverSound`, `ProcedureUI.Game.StopSound`,
+  `Dial.StopLow/StopHigh`. Backups: `ScriptBackups.2026-11-30_BeforeStep02`.
+- Tested solo Play with mouse in one shift: Step 01 then Step 02 end to end, step 2 -> 3, everything restored, no
+  errors. Not tested: stick/touch strokes, + side slip, two players.
+
 ## 2026-11-30 (Aizu + Claude): battery Step 01 tuned: ratchet turning, stuck nut, ticks, rumble, new camera (Gameplay, not published)
 
 - Owner tried Step 01: circling felt awkward, camera off, not enough feedback. Changes:

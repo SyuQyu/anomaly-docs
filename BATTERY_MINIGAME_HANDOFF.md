@@ -13,7 +13,7 @@ do Steps 02-05, then join them up, then add BatterySignal.
 | Step | Text | State |
 |---|---|---|
 | 01 | Disconnect the negative terminal | **Interactive, tuned once, tested solo** (wrench on nut, ratchet 3 turns anticlockwise, stuck start, drag clamp off) |
-| 02 | Disconnect the positive terminal | Hold E (old) |
+| 02 | Disconnect the positive terminal | **Interactive, tested solo** (drag red cover off, ratchet strokes between two stops, drag clamp off) |
 | 03 | Lift out the dead battery | Hold E (old) |
 | 04 | Fit a new battery from the rack | Hold E (old), stock taken by `Advance` as before |
 | 05 | Reconnect and tighten the terminals | Hold E (old) |
@@ -61,6 +61,23 @@ Tuning: rules `ProcedureShared.BATTERY` (LOOSEN_TURNS, SLIP_SPEED, BREAK_TURN, B
 feel `ShopClientConfig.BATTERY_GAME` (MIN/FULL_PIXELS, DIAL_*, BACK_*, TICK_*, STRAIN_*, BREAK_*, CAMERA_PUSH,
 WRENCH_*, SCRAPE_*, RUMBLE). Camera shot = attachment `BatteryBay.Tray.CameraNeg`.
 
+## Step 02 as built (2026-11-30)
+
+Same controller and rules as Step 01 (`PosTerminal` in `BatteryBayService.handlers`), plus two things:
+
+1. **Cover:** stage `Cover` first. Hold on the red `PosCover` and drag up (or stick up): it flips open on its hinge
+   (`ProcedureShared.CoverPose`, `COVER_HINGE` / `COVER_TILT` 72 / `COVER_RAISE`); let go early and it drops back. At the
+   top it pops off with `Tray.CoverSound` and settles on `PosCoverRest` (server attributes `PosCoverLift`, `PosCoverOff`;
+   server rate-limits like the clamp lift).
+2. **Ratchet strokes in a tight spot:** the wrench can only swing inside a 120 deg arc (`ShopClientConfig.BATTERY_GAME
+   .STROKES.PosTerminal` Center -60 / Span 120, screen degrees). Two red marks on the dial show the ends
+   (`Dial.StopLow` / `StopHigh`, the one you are pressed against lights up); hitting an end clunks (`StopSound`) and
+   rumbles. Pushing past an end does nothing, so it is stroke to the stop, swing back (ratchet clicks), repeat.
+   Stuck start, slip, ticks are the same as Step 01. Camera = `Tray.CameraPos`.
+3. Clamp lift as Step 01; it settles on `PosRest`. Notice "Positive terminal off." (`RepairShared` `PosTerminalOff`).
+
+Progress panel: cover 0-12%, turns 12-65%, lift 70-100% of the step.
+
 ## Tested (solo Studio Play, natural shift: forced Saloon + DeadBattery for the test only, restored after)
 
 - Full Step 01 with real mouse input: seat, ~3.5 circles, loosened, drag up, terminal off, `ProcedureStep` 1 -> 2,
@@ -73,6 +90,13 @@ WRENCH_*, SCRAPE_*, RUMBLE). Camera shot = attachment `BatteryBay.Tray.CameraNeg
 
 ## Not tested / open
 
+- Step 02 tested solo Play with mouse (Step 01 run first, both in one shift): cover flipped open and popped off onto
+  `PosCoverRest`, seat, two 120 deg strokes = 2.89 rad (overshoot past the stops added nothing, stop clunk and ratchet
+  clicks played), finished, clamp on `PosRest`, `ProcedureStep` 2 -> 3, prompt "Lift out the dead battery" back to
+  Hold E, HUD / prompts / FOV restored, no errors. Not tested: stick strokes against the stops, touch, a slip on the
+  + side, stopping during the cover drag, two players. Shortened Step 02 hint after the run (not re-seen).
+- Cosmetic: the red `PosCable` is a straight line (curves 0) and reads as a red stick once the clamp is off.
+
 - After the tuning: rumble on a real pad, touch swings, the lowered wrench-loop threshold (0.35 rad/s, changed after
   the last run). Ratchet, stuck nut, slip label, sounds, camera and restore were tested in Play with a mouse.
 
@@ -83,6 +107,7 @@ WRENCH_*, SCRAPE_*, RUMBLE). Camera shot = attachment `BatteryBay.Tray.CameraNeg
 - `StaffService` mechanic auto-complete: bay resets on `Repaired`, not watched in play.
 - Found, not mine, not fixed: the service order's task line is always "Replace <wheel> tire"
   (`WorkOrderController.renderTasks`), even for a dead battery.
-- Steps 02-05, polarity / torque, stock commit in the new Step 04, BatterySignal: next, after the owner reviews Step 01.
+- Steps 03-05, polarity / torque, stock commit in the new Step 04, BatterySignal: next, after the owner reviews Step 02.
 
-Backups of every script touched: `ServerStorage.ScriptBackups.2026-11-30_BeforeBatteryGame`.
+Backups of every script touched: `ServerStorage.ScriptBackups.2026-11-30_BeforeBatteryGame`, `2026-11-30_BeforeStep01Tune`,
+`2026-11-30_BeforeStep02` (also holds the bay template and `ProcedureUI.Game` as they were).

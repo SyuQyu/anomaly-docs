@@ -2,6 +2,21 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-11-30 (Aizu + Claude): battery replacement Step 01 is hands-on (Gameplay, not published)
+
+- Battery job step 1 "Disconnect the negative terminal" is no longer a Hold E: wrench onto the nut, three
+  anticlockwise circles (mouse / finger / scroll / stick; too fast and it slips, progress kept), then drag the clamp up
+  off the post. Steps 2-5 still Hold E until the owner approves Step 01. Full detail:
+  [BATTERY_MINIGAME_HANDOFF.md](BATTERY_MINIGAME_HANDOFF.md).
+- New: `ServerStorage.RepairTemplates.BatteryBay` (real battery, clamps, nuts, cables), `Root.BatteryMount` on
+  Saloon + SaloonPhysics only, `ShopSystem.BatteryBayService`, `ShopClient.BatteryGameController`,
+  `StarterGui.ProcedureUI.Game`. Changed: `ProcedureShared`, `ProcedureService`, `RepairService` (`PlayCustom`),
+  `RepairShared` (game `Battery`), `RepairController`, `ProcedureController` (`SetGame`), `ShopClientConfig.BATTERY_GAME`.
+  Backups: `ScriptBackups.2026-11-30_BeforeBatteryGame`.
+- Tested solo with mouse in a real shift: complete, slip, stop + resume, partial lift falling back, step advance,
+  everything restored after. Not tested: touch, gamepad, two players, last two small fixes in Play.
+- Found, not fixed: service order task always says "Replace ... tire" even for a dead battery.
+
 ## 2026-11-29 (Syu + Claude): backlog sweep: doors, shopper reach, supplier van, host hand-over, CCTV Film, Estate + Roadster physics (Lobby + Gameplay, not published)
 
 - **Lobby VIP text:** `LobbyCopy.Hud.VipHint` "4 spots are free. Spots 5-6 open when the host owns the VIP Car pass.",

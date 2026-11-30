@@ -43,6 +43,21 @@ do Steps 02-05, then join them up, then add BatterySignal.
 - **Tuning:** rules in `ProcedureShared.BATTERY` (turns 3, slip 15 rad/s, lift rate, pose offsets), words in
   `ProcedureShared.GAME_COPY`, client feel in `ShopClientConfig.BATTERY_GAME` (camera, FOV 46, pixel radii, colours).
 
+## Real models (2026-11-30)
+
+The bay now uses free Creator Store models. Details, audit and credits: [BATTERY_ASSET_REVIEW.md](BATTERY_ASSET_REVIEW.md).
+
+- **Battery:** `Battery.Body` is the "MAX POWER" mesh, welded to the now-invisible `Battery.Case`. `CaseJoint` still
+  moves the whole battery.
+- **Nuts:** `NegNut` / `PosNut` are invisible pose drivers. The visible hex nuts are `NegNutHex` / `PosNutHex`, welded
+  to them; `ProcedureShared.BATTERY.NUT_LOOK` names them, and the glow uses them.
+- **Wrench:** the battery game uses `RepairAssets.BatteryWrench` (`ShopClientConfig.BATTERY_GAME.WRENCH_ASSET`), a ring
+  spanner. Its invisible `Socket` PrimaryPart sits at the ring centre (+`SOCKET_UP`), local X is the nut axis, and the
+  handle runs along +Z.
+- **Positions:** mesh posts are at (±0.51, 0.80, -0.165). Clamps, ears, boots, the red cover and the two camera
+  attachments were moved onto them.
+- **If you swap the battery mesh,** move those parts and recompute the clamp and cover weld `C0`s.
+
 ## Step 01 as built (after the 2026-11-30 tuning)
 
 1. Press E at the hood: camera eases onto a close shot of the - terminal (right of the left panel), the wrench is
@@ -95,7 +110,7 @@ Progress panel: cover 0-12%, turns 12-65%, lift 70-100% of the step.
   clicks played), finished, clamp on `PosRest`, `ProcedureStep` 2 -> 3, prompt "Lift out the dead battery" back to
   Hold E, HUD / prompts / FOV restored, no errors. Not tested: stick strokes against the stops, touch, a slip on the
   + side, stopping during the cover drag, two players. Shortened Step 02 hint after the run (not re-seen).
-- Cosmetic: the red `PosCable` is a straight line (curves 0) and reads as a red stick once the clamp is off.
+- Cosmetic: the red `PosCable` now sags like the black one (CurveSize 0.25 / -0.15). Not re-judged once the clamp is off.
 
 - After the tuning: rumble on a real pad, touch swings, the lowered wrench-loop threshold (0.35 rad/s, changed after
   the last run). Ratchet, stuck nut, slip label, sounds, camera and restore were tested in Play with a mouse.

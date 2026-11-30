@@ -2,6 +2,29 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-11-30 (Aizu + Claude): battery bay uses real Creator Store models: battery, hex nuts, ring wrench (Gameplay, not published)
+
+- Owner brief: replace the placeholder battery / nut / wrench with free Creator Store models after a script audit.
+  22 candidates were inserted into `ServerStorage._BATTERY_ASSET_REVIEW` and scanned for scripts. One had 3
+  ModuleScripts and was rejected. Picked:
+  - "Car Battery" 5925343657 (BMWM3Competition), a textured "MAX POWER" mesh.
+  - "Spanner/Wrench" 8467636587 (Oskarster), a 12-point ring combination wrench. Only its body was kept; the engraved
+    text pieces were removed.
+  - "its a nut" 14712768880 (caesuicat), a hex nut.
+  No free terminal clamp exists, so the clamps stay ours (lead grey now). Full report:
+  [BATTERY_ASSET_REVIEW.md](BATTERY_ASSET_REVIEW.md).
+- Where:
+  - Bay template: `BatteryBay.Battery.Body`, `*NutHex`; clamps, cover and cameras moved onto the mesh posts with weld
+    C0s recomputed; +/- marks beside the posts; red cable sags.
+  - New `RepairAssets.BatteryWrench` (the tire game keeps its own wrench).
+  - `ProcedureShared.BATTERY.NUT_LOOK`, `ShopClientConfig.BATTERY_GAME.WRENCH_ASSET`, a smaller dial (0.8-1.15), and
+    `BatteryGameController` uses both.
+  - Backups: `ScriptBackups.2026-11-30_BeforeRealAssets`.
+- Tested solo Play with mouse, one full shift: Steps 01 and 02 played with the new models (ring on the hex nut, clamps
+  ended on their rest spots), then 03-05 Hold E. Battery stock went 2 -> 1 once, the car is `Repaired`, the bay reset,
+  the rescan shows Electrical OK, and there were no errors.
+- Not tested: battery lift / install / torque (Steps 03-05 not built yet), touch, gamepad, phone, two players.
+
 ## 2026-11-30 (Aizu + Claude): battery Step 02 is hands-on: cover flip + ratchet strokes (Gameplay, not published)
 
 - Step 2 "Disconnect the positive terminal" is no longer a Hold E. Drag the red cover up: it hinges open and pops off

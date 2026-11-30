@@ -18,6 +18,8 @@ Read in this order:
    drivetrain, AI driver), test track, results, and the plan for wiring it into arrivals and bays.
 7. [BATTERY_MINIGAME_HANDOFF.md](BATTERY_MINIGAME_HANDOFF.md): hands-on battery replacement steps (Step 01 done:
    wrench, slip, clamp lift), the battery bay model, status of Steps 02-05.
+   - [BATTERY_ASSET_REVIEW.md](BATTERY_ASSET_REVIEW.md): Creator Store models used in the battery bay (battery, hex nut,
+     wrench), the script audit, and the rejected candidates.
 
 Also here (added 2026-11-21):
 

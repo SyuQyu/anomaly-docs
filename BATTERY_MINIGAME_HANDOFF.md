@@ -12,7 +12,7 @@ do Steps 02-05, then join them up, then add BatterySignal.
 
 | Step | Text | State |
 |---|---|---|
-| 01 | Disconnect the negative terminal | **Interactive, tested solo** (wrench on nut, 3 turns anticlockwise, drag clamp off) |
+| 01 | Disconnect the negative terminal | **Interactive, tuned once, tested solo** (wrench on nut, ratchet 3 turns anticlockwise, stuck start, drag clamp off) |
 | 02 | Disconnect the positive terminal | Hold E (old) |
 | 03 | Lift out the dead battery | Hold E (old) |
 | 04 | Fit a new battery from the rack | Hold E (old), stock taken by `Advance` as before |
@@ -43,17 +43,23 @@ do Steps 02-05, then join them up, then add BatterySignal.
 - **Tuning:** rules in `ProcedureShared.BATTERY` (turns 3, slip 15 rad/s, lift rate, pose offsets), words in
   `ProcedureShared.GAME_COPY`, client feel in `ShopClientConfig.BATTERY_GAME` (camera, FOV 46, pixel radii, colours).
 
-## Step 01 as built
+## Step 01 as built (after the 2026-11-30 tuning)
 
-1. Press E at the hood: camera eases onto the battery, the wrench is equipped, the black clamp and its nut glow amber.
+1. Press E at the hood: camera eases onto a close shot of the - terminal (right of the left panel), the wrench is
+   equipped, the black clamp and its nut glow amber. HUD (`MainHUD`, `GuideGui`) and other prompts are hidden.
 2. Click / tap the nut (or Space / pad A): the wrench seats on it.
-3. Circle the mouse or a finger anticlockwise round the nut (scroll up or left stick also work). The dial ticks fill,
-   the nut spins and rises. Going the wrong way undoes half as fast. Too fast (over 15 rad/s, smoothed): the wrench
-   slips with a clang, the view jolts, "The wrench slipped off the nut.", progress kept, re-seat after 0.6 s.
-4. After 3 full turns the clamp goes green ("LOOSE"): hold on it and drag up (or push the stick up). Let go early and
-   it drops back. At the top it comes off with a clunk and settles on its rest spot beside the battery; the step
-   advances on the server.
+3. Swing the mouse / finger / left stick anticlockwise round the nut (scroll up also works). It is a ratchet: only
+   anticlockwise turns the nut, swinging back clicks and undoes nothing, so short swings work. The first 0.9 rad the
+   nut is stuck ("STUCK", 40% of the swing counts, wrench and view tremble), then it cracks free (sound, jolt).
+   Each dial tick clicks and flashes. Too fast (over 15 rad/s forward, smoothed): the wrench slips with a clang,
+   the dial reads "SLIPPED", progress kept, re-seat after 0.6 s. Gamepad rumbles on ticks, strain, break, slip.
+4. After 3 full turns the clamp goes green ("LOOSE"): hold on it and drag up (or push the stick up), with a scrape.
+   Let go early and it drops back. At the top it comes off with a clunk and settles beside the battery.
 5. Backspace / pad B / the X button stops at any time; turns already done are kept on the bay.
+
+Tuning: rules `ProcedureShared.BATTERY` (LOOSEN_TURNS, SLIP_SPEED, BREAK_TURN, BREAK_SHARE, WRONG_WAY_SHARE);
+feel `ShopClientConfig.BATTERY_GAME` (MIN/FULL_PIXELS, DIAL_*, BACK_*, TICK_*, STRAIN_*, BREAK_*, CAMERA_PUSH,
+WRENCH_*, SCRAPE_*, RUMBLE). Camera shot = attachment `BatteryBay.Tray.CameraNeg`.
 
 ## Tested (solo Studio Play, natural shift: forced Saloon + DeadBattery for the test only, restored after)
 
@@ -66,6 +72,9 @@ do Steps 02-05, then join them up, then add BatterySignal.
 - No errors in the output.
 
 ## Not tested / open
+
+- After the tuning: rumble on a real pad, touch swings, the lowered wrench-loop threshold (0.35 rad/s, changed after
+  the last run). Ratchet, stuck nut, slip label, sounds, camera and restore were tested in Play with a mouse.
 
 - Touch (finger circles, tap seat, X button) and gamepad (stick circles, A, B): code paths exist, no device test.
 - A second player: the per-bay lock (`Busy` notice) and others seeing the clamp move (server poses every 0.15 s).

@@ -2,6 +2,28 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-11-30 (Aizu + Claude): battery Step 01 tuned: ratchet turning, stuck nut, ticks, rumble, new camera (Gameplay, not published)
+
+- Owner tried Step 01: circling felt awkward, camera off, not enough feedback. Changes:
+  - **Ratchet:** only anticlockwise turns the nut; swinging back just clicks (no undo), so short back-and-forth swings
+    work as well as full circles. Slip is judged on forward speed only. Pointer near the nut centre counts less
+    (no spikes), dial scales with screen height.
+  - **Stuck nut:** the first 0.9 rad turn at 40% ("STUCK"), then it cracks free (sound, camera jolt, wrench twist).
+    While stuck the wrench and view tremble.
+  - **Feedback:** tick sound + flash each dial tick, ratchet clicks on the back swing (PSE 9116785204), wrench loop
+    pitch follows speed, scrape while pulling the clamp, gamepad rumble (ticks, strain, break, slip, loose, lift,
+    off), dial reads "SLIPPED" in red.
+  - **Camera:** closer shot centred on the terminal, right of the left panel; slow push-in as it loosens. HUD
+    (`MainHUD`, `GuideGui`) and other prompts hidden during the step, restored after.
+- Where: `ProcedureShared` (BREAK_TURN/SHARE, WRONG_WAY_SHARE 0, `LoosenStep`, `TurnSpeed`, copy),
+  `BatteryBayService.onTurn`, `BatteryGameController`, `ShopClientConfig.BATTERY_GAME`, `ProcedureUI.Game`
+  (TickSound, BackSound, BreakSound, Dial.Fit), `RepairTemplates.BatteryBay.Tray.CameraNeg` (old CFrame kept as
+  attribute `PreviousCFrame`). Backups: `ScriptBackups.2026-11-30_BeforeStep01Tune`.
+- Tested solo Play with mouse (2 runs): ratchet swings (back swing undid nothing), break at 0.9, slip by fast scroll
+  (SLIPPED, progress kept), tick/ratchet/scrape sounds and tick flashes playing, lift, step 1 -> 2, HUD/prompts/FOV/
+  mouse restored, no errors. Not tested: rumble on a real pad, touch, the lowered wrench-loop threshold (changed after
+  the last run), two players.
+
 ## 2026-11-30 (Aizu + Claude): battery replacement Step 01 is hands-on (Gameplay, not published)
 
 - Battery job step 1 "Disconnect the negative terminal" is no longer a Hold E: wrench onto the nut, three

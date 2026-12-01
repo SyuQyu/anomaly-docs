@@ -116,8 +116,8 @@ All were removed from `_BATTERY_ASSET_REVIEW`. Only the 3 selected originals are
 | 05 | Clamp separates after loosening | Pass (- and + clamps ended exactly on `NegRest` / `PosRest`) |
 | 06 | Cable moves when disconnected | Pass (beams follow the clamps; not judged for "natural" look) |
 | 07 | Old battery lifts out without clipping | Pass on the Saloon (2026-12-01, Step 03 built): clears the tray, wing and wheel; set down flat on the floor. Other cars not tested |
-| 08 | New battery aligns with the tray | **Not tested**: Step 04 is still Hold E |
-| 09 | No duplicate or lost battery | Pass for stock: Battery 2 -> 1 at Step 04, once |
+| 08 | New battery aligns with the tray | Pass (2026-12-01, Step 04 built): set in exactly at the tray home (offset 0, yaw 0); wrong turn refused |
+| 09 | No duplicate or lost battery | Pass: stock 2 -> 1 once, taken when the new battery is set in, not again by the step advance; cancel takes nothing and removes the new battery; repaired car resets to one battery |
 | 10 | Polarity correct | Pass visually (+ red cover / red cable / "+" mark on the - X post, "-" on the + X post); reconnect order not built |
 | 11 | Tightening feedback | **Not tested**: Step 05 is still Hold E |
 | 12 | Camera framing | Pass in the two close shots; normal gameplay camera only glanced at |

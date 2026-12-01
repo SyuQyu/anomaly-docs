@@ -15,7 +15,7 @@ do Steps 02-05, then join them up, then add BatterySignal.
 | 01 | Disconnect the negative terminal | **Interactive, tuned once, tested solo** (wrench on nut, ratchet 3 turns anticlockwise, stuck start, drag clamp off) |
 | 02 | Disconnect the positive terminal | **Interactive, tested solo** (drag red cover off, ratchet strokes between two stops, drag clamp off) |
 | 03 | Lift out the dead battery | **Interactive, tested solo** (carry along a line, bubble level, knock, set down on a mat) |
-| 04 | Fit a new battery from the rack | Hold E (old), stock taken by `Advance` as before; the battery goes back in the tray |
+| 04 | Fit a new battery from the rack | **Interactive, tested solo** (new battery from stock hangs over the bay, drag over the tray, Q / E turn, green ghost, let go; stock taken once when it is set in) |
 | 05 | Reconnect and tighten the terminals | Hold E (old) |
 
 ## How it fits together
@@ -122,12 +122,51 @@ Own game: `RepairShared.GAMES.BATTERY_LIFT`, client `ShopClient.BatteryLiftContr
    scrape (vol 0.55) while it rises in the tray or leans on the lip.
 4. Let go: in the tray it sinks back; once clear it stays where it is. Backspace / B / X: stop, it goes back in the tray.
 5. At the end: server sets `CaseRemoved`, poses it on the floor (turned 18 deg), `SetDownSound`, notice "Old battery
-   out.", step 3 -> 4. When Step 04 (the step with `Part`) is done, `BatteryBayService.StepDone` puts the battery back
-   in the tray (standing in for the new one) until Step 04 is built.
+   out.", step 3 -> 4. The old battery stays on the mat through Step 04 (a separate new battery is fitted) and goes
+   back into the bay model's tray only when the car is repaired (`BatteryBayService.Reset`).
 
 Server: attributes `CaseOut` (0-1 along the path), `CaseTilt`, `CaseRemoved`; rate-limited like the clamp lift;
 the tilt limit uses the newer of its own and the reported position. Tuning: `ProcedureShared.BATTERY` (OUT_*, TILT_*,
 KNOCK_*), `ShopClientConfig.BATTERY_LIFT` (camera, grab radius, search window, level pixels, colours, rumble).
+
+## Step 04 as built (2026-12-01)
+
+Own game: `RepairShared.GAMES.BATTERY_FIT`, client `ShopClient.BatteryFitController`, server handler `FitNew` in
+`BatteryBayService`. Step 4 in `ProcedureShared.PROCEDURES.DeadBattery` has `Game = "FitNew"` (still `Part = "Battery"`).
+
+1. Press E at the hood. The server checks the old battery is out (`CaseRemoved`, else notice `TrayBlocked`) and that
+   stock has a battery (`EconomyService.StockOf("Battery")`, else notice `NoBattery` and nothing starts). Nothing is
+   taken yet.
+2. A new battery (`BatteryBay.NewBattery`, a clone of the template's `Battery`, its `CaseJoint` on the tray) hangs
+   `FIT_HOVER` 1 stud above the tray, off to the mount side (`FIT_START` (1.6, 0, -0.35), X flipped by `CaseSide`),
+   turned 90, 180 or 270 degrees (random). Camera `Tray.CameraFit` -> `Tray.CameraFitFocus`, FOV 48.
+3. In the tray: a ghost outline (`RepairAssets.BatteryFitGhost`: see-through box + SelectionBox + "+" / "-" marks at
+   the posts), white when far, amber when turned wrong, green when it fits. A label above the battery says what is
+   wrong: TURN IT TO FIT THE TRAY (90 / 270), WRONG WAY ROUND / + goes next to the red cable (180), MOVE IT OVER THE
+   TRAY, LINED UP.
+4. Controls: hold the mouse anywhere and drag (the battery follows the mouse on the hover plane), Q / E turn it 90
+   degrees, let go when green to set it in (also Space / Enter). Touch: drag, `< TURN` / `TURN >` and `SET IN` buttons
+   (`ProcedureUI.Game.FitControls`), X stops. Gamepad: left stick moves (camera-relative), LB / RB turn, A sets, B stops.
+   Letting go when it is not green just leaves it hanging; Space when not green gives a refusal click and a shake.
+5. Server: `NewX`, `NewZ` (tray space, clamped to `FIT_RANGE`, speed `FIT_SPEED` 3.5 studs/s), `NewTurn` (0-3) on the
+   bay model, poses `NewBattery` every 0.15 s. `set` is judged on the server's own values
+   (`ProcedureShared.FitStatus`, tolerance `FIT_TOLERANCE` 0.16 + `FIT_SERVER_SLACK` 0.06).
+6. **Stock:** taken exactly once, in `set`, when it is accepted: `EconomyService.TakePart("Battery")` and car attribute
+   `PartTaken` = true. If stock ran out meanwhile, notice `NoBattery` and the session ends. `ProcedureService.Advance`
+   now skips `TakePart` when the car has `PartTaken`, so the step advance does not take a second one. Cancelling
+   (Backspace / walking off) before it is set destroys `NewBattery` and takes nothing.
+7. When set: `NewFitted` = true, the battery lowers into the tray over `FIT_LOWER_SECONDS` 0.4 (client), the server
+   poses it home and plays `SetDownSound` after that, notice "New battery in. Now reconnect the terminals.", step 4 -> 5.
+   The old battery stays on the mat. `StepDone` no longer puts the old one back when the new one is fitted.
+   `BatteryBayService.Reset` (car repaired) destroys `NewBattery` and puts the old battery model back in the tray.
+
+Tuning: `ProcedureShared.BATTERY` (`NEW_*`, `FIT_*`), words `GAME_COPY.FitNew`, client `ShopClientConfig.BATTERY_FIT`
+(camera, ghost colours / transparency, move / turn smoothing, stick speed, `MAX_DRAG_STEP`, keys, rumble).
+
+Also fixed while testing (both controllers): the camera is now placed (and forced to Scriptable) before the mouse is
+read each frame. Studio's test tool switches the camera back to Custom between calls, and Roblox's camera then moved
+it for one frame, so the mouse was read through the wrong camera (Step 04 drags overshot ~2x; most likely also the
+unexplained instant tilt seen in early Step 03 runs). Step 04 also ignores any single-frame drag jump over 0.6 studs.
 
 ## Tested (solo Studio Play, natural shift: forced Saloon + DeadBattery for the test only, restored after)
 
@@ -170,8 +209,22 @@ KNOCK_*), `ShopClientConfig.BATTERY_LIFT` (camera, grab radius, search window, l
   errors. In two early runs (before the grip-point change) a grab showed a huge tilt at once and knocked; the cause
   was not found and it did not happen in the later runs. Not tested: gamepad, touch (the finger and the grip ring part
   as the camera moves), phone framing of the closer camera, a real full shift after the tuning.
-- Steps 04-05 (install with alignment and a single stock commit, polarity / torque), BatterySignal: next.
+- Step 04 (2026-12-01, solo, mouse + keyboard):
+  - Test car: turn with E, drag over the tray, letting go / Space while it is the wrong way round is refused (stock 2,
+    nothing taken); turned right -> green -> let go -> lowered into the tray exactly (offset 0, yaw 0), stock 2 -> 1.
+    Pressing again after it is fitted finishes without taking stock. Backspace halfway removes the new battery and
+    takes nothing. With stock drained to 0 the step does not start ("The rack has no battery..." shown), and starts
+    again after refilling. Through the real `ProcedureService.Advance`: stock stayed 1 (no second take), step 4 -> 5.
+  - Natural shift (forced Saloon + DeadBattery, restored after; Steps 01-03 skipped by a test script that set the bay
+    to "old battery out" after the scan): the prompt became "Fit a new battery from the rack" as a press, the game
+    started from it, fitted (screenshots: hanging start, lined up green, fitted), Step 05 Hold E -> `Repaired`, 12.6 V,
+    Electrical OK, `NewBattery` removed and the bay reset, stock 2 -> 1 once over the whole job. No errors.
+  - Not tested: touch buttons, gamepad, phone framing, a second player watching, other cars (no mount), the "+" / "-"
+    marks on the ghost in game (fixed after the last run and checked from above in Edit only), Step 03 after the
+    camera-order fix (not replayed).
+- Step 05 (polarity / torque), BatterySignal: next.
 
 Backups of every script touched: `ServerStorage.ScriptBackups.2026-11-30_BeforeBatteryGame`, `2026-11-30_BeforeStep01Tune`,
 `2026-11-30_BeforeStep02` (also holds the bay template and `ProcedureUI.Game` as they were), `2026-12-01_BeforeStep03`,
-`2026-12-01_BeforeStep03Tune` (scripts, `ProcedureUI.Game`, bay `Tray`).
+`2026-12-01_BeforeStep03Tune` (scripts, `ProcedureUI.Game`, bay `Tray`), `2026-12-01_BeforeStep04` (bay service,
+procedure service, both shared modules, client config, `RepairController`, `ProcedureUI.Game`, bay `Tray`).

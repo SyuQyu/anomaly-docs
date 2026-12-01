@@ -2,6 +2,33 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-01 (Aizu + Claude): battery Step 04 is hands-on: fit the new battery from stock (Gameplay, not published)
+
+- Step 4 "Fit a new battery from the rack" is no longer a Hold E. A new battery from stock hangs over the bay, turned
+  the wrong way. Drag it over the tray (mouse anywhere / finger / left stick), turn it with Q / E (touch buttons, LB /
+  RB), and let go when the ghost outline in the tray turns green (Space / SET IN / A also work). The label says what
+  is wrong: not turned to fit, wrong way round (+ goes next to the red cable), or not over the tray. It lowers in and
+  the old battery stays on the mat. Detail: [BATTERY_MINIGAME_HANDOFF.md](BATTERY_MINIGAME_HANDOFF.md) "Step 04 as built".
+- Stock: checked when the step starts (no battery -> "The rack has no battery..." and it does not start), taken once
+  when the server accepts the set-in (car attribute `PartTaken`); `ProcedureService.Advance` skips its own take when
+  `PartTaken` is set. Cancelling takes nothing and removes the new battery.
+- Where: `ProcedureShared` (`PART_TAKEN_ATTRIBUTE`, step 4 `Game = "FitNew"`, `BATTERY.NEW_*` / `FIT_*`, `FitSign`,
+  `FitPose`, `FitStatus`, `GAME_COPY.FitNew`); `RepairShared` (`GAMES.BATTERY_FIT`, notices `BatteryIn`, `NoBattery`,
+  `TrayBlocked`); `BatteryBayService` (new battery make / pose / clear, `FitNew` handler, `playFit`, `Reset` and
+  `StepDone` changes); `ProcedureService.Advance`; new `ShopClient.BatteryFitController` (registered in
+  `RepairController`); `ShopClientConfig.BATTERY_FIT`. Instances: `RepairAssets.BatteryFitGhost`, bay `Tray.CameraFit`
+  / `CameraFitFocus`, `ProcedureUI.Game.Fit` (status label) and `FitControls` (touch buttons). Backup:
+  `ScriptBackups.2026-12-01_BeforeStep04`.
+- Fixed in testing: the new battery's body was left at the template spot (its welds locked a wrong offset; the copy is
+  now placed before parenting). Both the Step 03 and Step 04 controllers now place the camera before reading the mouse
+  (Studio's test tool flips the camera to Custom, and the mouse was read through Roblox's camera for a frame: drags
+  overshot; likely also the unexplained instant tilt in early Step 03 runs). The ghost's +/- marks were off its canvas.
+- Tested solo Play: test car (refused when wrong way round, fitted exactly, stock 2 -> 1 once, re-press takes nothing,
+  cancel takes nothing, no-stock refused, real `Advance` did not take a second one) and a natural shift (Steps 01-03
+  skipped by a test script after the scan; prompt -> game -> fitted -> Step 05 Hold E -> Repaired, 12.6 V, bay reset,
+  stock 2 -> 1 once, no errors). Settings restored, test scripts removed. Not tested: touch, gamepad, phone, second
+  player, other cars, ghost marks in game, Step 03 replay after the camera fix.
+
 ## 2026-12-01 (Aizu + Claude): battery Step 03 tuned: smoother carry, warning before a knock, closer camera (Gameplay, not published)
 
 - Asked for: same speed but smoother, a warning before knocking, a closer camera, a bigger bubble, a clearer line, more

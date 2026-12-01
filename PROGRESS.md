@@ -2,6 +2,37 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-01 (Aizu + Claude): battery Step 03 is hands-on: carry the old battery out (Gameplay, not published)
+
+- Step 3 "Lift out the dead battery" is no longer a Hold E. Grab the battery and drag it along a dotted line: straight
+  up out of the tray, over the wing, down onto a green mat on the floor beside the car. It is heavy (max 2.4 studs/s).
+  A bubble level above it shows the tilt; dragging off the line tips it. Past the limit (9 deg in the tray, 22 deg
+  once clear, +3 grace) it knocks the bay, slides back 0.7 studs and you must grab it again. Letting go in the tray
+  drops it back in; letting go once clear holds it where it is. At the mat it is set down (server poses it there).
+  Gamepad: stick up carries, stick sideways tips. Detail: [BATTERY_MINIGAME_HANDOFF.md](BATTERY_MINIGAME_HANDOFF.md).
+- Where:
+  - `ProcedureShared`: step 3 `Game = "LiftOut"`, `BATTERY.CASE_*`, `OUT_*`, `TILT_*`, `KNOCK_*`, `OutPath`,
+    `OutPoint`, `ClearShare`, `TiltLimit`, `CasePose`, `GAME_COPY.LiftOut`.
+  - `RepairShared`: `GAMES.BATTERY_LIFT`, notices `BatteryKnocked`, `BatteryOut`.
+  - `BatteryBayService`: case joint home, floor probe (`CaseFloor`), side (`CaseSide`), `LiftOut` handler, `StepDone`
+    (the battery is back in the tray once Step 04 fits the new one). `ProcedureService.Advance` calls `StepDone`.
+  - Client: new `ShopClient.BatteryLiftController` (registered in `RepairController`), new `ShopClient.BatteryGameKit`
+    (helpers now shared with `BatteryGameController`), `ShopClientConfig.BATTERY_LIFT`.
+  - Instances: `BatteryBay.Tray.CameraLift` / `CameraLiftFocus`, `Tray.KnockSound`, `Tray.SetDownSound` (PSE
+    9117555269), `RepairAssets.BatteryDropMark`, `ProcedureUI.Game.Level` (bubble level), `Game.Guide` (18 dots),
+    `Game.GripSound` (PSE 9113579415). Backups: `ScriptBackups.2026-12-01_BeforeStep03`.
+- Tested solo Play with mouse:
+  - Full shift (forced Saloon + DeadBattery, restored after): Steps 01 and 02 played (after the helper move), Step 03
+    carried out with a knock along the way, 03 -> 04, Step 04 Hold E put the battery back in the tray and stock went
+    2 -> 1 once, Step 05 -> `Repaired`, 12.6 V, Electrical OK, bay reset. No errors.
+  - Test car in Bay 1: set down on the floor (bottom on the floor exactly), knock in the tray, ~23 deg tilt held
+    without a knock, Backspace halfway puts it back and restores camera / FOV / HUD.
+  - Found and fixed in testing: bubble went to the low side; camera following the battery moved the line under a still
+    pointer (follow 0.35 -> 0.1, tilt per pixel 0.3 -> 0.25); server judged tilt with its older position just past the
+    lip.
+- Not tested: gamepad, touch, phone, two players, other cars (only Saloon has a mount), set-down spot next to a wall
+  or another car. The knock notice sits in the hidden HUD (same as the wrench-slip notice); the level says KNOCKED.
+
 ## 2026-11-30 (Aizu + Claude): battery bay uses real Creator Store models: battery, hex nuts, ring wrench (Gameplay, not published)
 
 - Owner brief: replace the placeholder battery / nut / wrench with free Creator Store models after a script audit.

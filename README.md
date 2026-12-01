@@ -16,8 +16,8 @@ Read in this order:
    restock, free decoration and build mode, 17 retail anomalies, test results.
 6. [PHYSICS_VEHICLE_HANDOFF.md](PHYSICS_VEHICLE_HANDOFF.md): physics customer car prototype (suspension, steering,
    drivetrain, AI driver), test track, results, and the plan for wiring it into arrivals and bays.
-7. [BATTERY_MINIGAME_HANDOFF.md](BATTERY_MINIGAME_HANDOFF.md): hands-on battery replacement steps (Step 01 done:
-   wrench, slip, clamp lift), the battery bay model, status of Steps 02-05.
+7. [BATTERY_MINIGAME_HANDOFF.md](BATTERY_MINIGAME_HANDOFF.md): hands-on battery replacement steps (Steps 01-02:
+   wrench, slip, clamp lift; Step 03: carry the battery out level), the battery bay model, status of Steps 04-05.
    - [BATTERY_ASSET_REVIEW.md](BATTERY_ASSET_REVIEW.md): Creator Store models used in the battery bay (battery, hex nut,
      wrench), the script audit, and the rejected candidates.
 

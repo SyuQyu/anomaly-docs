@@ -115,7 +115,7 @@ All were removed from `_BATTERY_ASSET_REVIEW`. Only the 3 selected originals are
 | 04 | Rotation about the nut axis | Pass (wrench pivots on the nut; the hex stays centred on the nut, offset 0) |
 | 05 | Clamp separates after loosening | Pass (- and + clamps ended exactly on `NegRest` / `PosRest`) |
 | 06 | Cable moves when disconnected | Pass (beams follow the clamps; not judged for "natural" look) |
-| 07 | Old battery lifts out without clipping | **Not tested**: Step 03 is still Hold E, and the battery does not move yet |
+| 07 | Old battery lifts out without clipping | Pass on the Saloon (2026-12-01, Step 03 built): clears the tray, wing and wheel; set down flat on the floor. Other cars not tested |
 | 08 | New battery aligns with the tray | **Not tested**: Step 04 is still Hold E |
 | 09 | No duplicate or lost battery | Pass for stock: Battery 2 -> 1 at Step 04, once |
 | 10 | Polarity correct | Pass visually (+ red cover / red cable / "+" mark on the - X post, "-" on the + X post); reconnect order not built |

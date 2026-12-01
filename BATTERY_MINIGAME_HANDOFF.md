@@ -14,8 +14,8 @@ do Steps 02-05, then join them up, then add BatterySignal.
 |---|---|---|
 | 01 | Disconnect the negative terminal | **Interactive, tuned once, tested solo** (wrench on nut, ratchet 3 turns anticlockwise, stuck start, drag clamp off) |
 | 02 | Disconnect the positive terminal | **Interactive, tested solo** (drag red cover off, ratchet strokes between two stops, drag clamp off) |
-| 03 | Lift out the dead battery | Hold E (old) |
-| 04 | Fit a new battery from the rack | Hold E (old), stock taken by `Advance` as before |
+| 03 | Lift out the dead battery | **Interactive, tested solo** (carry along a line, bubble level, knock, set down on a mat) |
+| 04 | Fit a new battery from the rack | Hold E (old), stock taken by `Advance` as before; the battery goes back in the tray |
 | 05 | Reconnect and tighten the terminals | Hold E (old) |
 
 ## How it fits together
@@ -93,6 +93,30 @@ Same controller and rules as Step 01 (`PosTerminal` in `BatteryBayService.handle
 
 Progress panel: cover 0-12%, turns 12-65%, lift 70-100% of the step.
 
+## Step 03 as built (2026-12-01)
+
+Own game: `RepairShared.GAMES.BATTERY_LIFT`, client `ShopClient.BatteryLiftController`, server handler `LiftOut` in
+`BatteryBayService`. Helpers shared with the terminal game live in `ShopClient.BatteryGameKit`.
+
+1. Press E at the hood: camera `Tray.CameraLift` looking at `Tray.CameraLiftFocus` (follows the battery 10%), FOV 50.
+   Dotted line (`ProcedureUI.Game.Guide`, 18 dots) from the battery to a green mat (`RepairAssets.BatteryDropMark`,
+   local copy) on the floor. Bubble level (`Game.Level`) above the battery.
+2. Hold on the battery and drag along the line. Path (`ProcedureShared.BATTERY.OUT_PATH`, tray space, offsets from the
+   case home): up 0.95, over the wing, out 3.4 studs to the side, down to the floor. The side follows the mount
+   (`CaseSide`: left mount goes left). The floor height is a server raycast when the step starts (`CaseFloor`).
+   Max speed `OUT_SPEED` 2.4 studs/s, so ~3.5 s at best.
+3. Off the line tips it (`TILT_PER_PIXEL` 0.25 deg/px, smoothed). Bubble goes to the high side; red past 60% of the
+   limit (TILTING). Past the limit + 3 grace (9 deg in the tray, 22 deg once clear): `KnockSound`, back 0.7 studs,
+   0.6 s pause, grab released (KNOCKED). Scrape sound while it rises in the tray.
+4. Let go: in the tray it sinks back; once clear it stays where it is. Backspace / B / X: stop, it goes back in the tray.
+5. At the end: server sets `CaseRemoved`, poses it on the floor (turned 18 deg), `SetDownSound`, notice "Old battery
+   out.", step 3 -> 4. When Step 04 (the step with `Part`) is done, `BatteryBayService.StepDone` puts the battery back
+   in the tray (standing in for the new one) until Step 04 is built.
+
+Server: attributes `CaseOut` (0-1 along the path), `CaseTilt`, `CaseRemoved`; rate-limited like the clamp lift;
+the tilt limit uses the newer of its own and the reported position. Tuning: `ProcedureShared.BATTERY` (OUT_*, TILT_*,
+KNOCK_*), `ShopClientConfig.BATTERY_LIFT` (camera, grab radius, search window, level pixels, colours, rumble).
+
 ## Tested (solo Studio Play, natural shift: forced Saloon + DeadBattery for the test only, restored after)
 
 - Full Step 01 with real mouse input: seat, ~3.5 circles, loosened, drag up, terminal off, `ProcedureStep` 1 -> 2,
@@ -122,7 +146,12 @@ Progress panel: cover 0-12%, turns 12-65%, lift 70-100% of the step.
 - `StaffService` mechanic auto-complete: bay resets on `Repaired`, not watched in play.
 - Found, not mine, not fixed: the service order's task line is always "Replace <wheel> tire"
   (`WorkOrderController.renderTasks`), even for a dead battery.
-- Steps 03-05, polarity / torque, stock commit in the new Step 04, BatterySignal: next, after the owner reviews Step 02.
+- Step 03 (2026-12-01): tested solo with mouse in a full shift (01-02 played, 03 carried with a knock, 04-05 Hold E,
+  stock 2 -> 1 once, `Repaired`, no errors) and on a test car (set down flat on the floor, tray knock, 23 deg held
+  without a knock, Backspace halfway restores everything). Not tested: gamepad stick carry, touch drag, phone framing,
+  two players watching the pose (server poses every 0.15 s), a car parked against a wall or next to another car (the
+  mat could land in it), other cars (no mount yet).
+- Steps 04-05 (install with alignment and a single stock commit, polarity / torque), BatterySignal: next.
 
 Backups of every script touched: `ServerStorage.ScriptBackups.2026-11-30_BeforeBatteryGame`, `2026-11-30_BeforeStep01Tune`,
 `2026-11-30_BeforeStep02` (also holds the bay template and `ProcedureUI.Game` as they were).

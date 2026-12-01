@@ -2,6 +2,29 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-01 (Aizu + Claude): battery Step 03 tuned: smoother carry, warning before a knock, closer camera (Gameplay, not published)
+
+- Asked for: same speed but smoother, a warning before knocking, a closer camera, a bigger bubble, a clearer line, more
+  sound, a clearer knock. Detail: [BATTERY_MINIGAME_HANDOFF.md](BATTERY_MINIGAME_HANDOFF.md) "Step 03 as built".
+- Carry eases in and out (same 2.4 studs/s cap). Past the limit it now warns for 0.3 s (TIPPING!, pulsing bubble, red
+  screen edges) and only knocks if you stay past it; the server checks the same window. Knock: second metal hit
+  sound, red edge flash, harder jolt with a roll.
+- Camera: FOV 50 -> 42, a little closer, aim follows the battery along the line (up over the wing, down to the mat).
+  To stop the moving camera from tilting a still mouse, the grip point now moves with the world and only real mouse
+  movement moves it; the cursor hides while dragging and a ring shows the grip.
+- Level 1.45x bigger, kept on screen, bubble colour shifts amber -> red with the tilt. Dots bigger, brighter, outlined,
+  with a fading trail behind the battery. New acid slosh loop while tilting (PSE 9114190684), louder scrape on the lip.
+- Where: `ProcedureShared.BATTERY.TILT_GRACE_SECONDS`, `GAME_COPY.LiftOut.Carry.DangerState`; `BatteryBayService`
+  `onCarry` (`overSince`, `KnockHitSound`); `ShopClient.BatteryLiftController`; `ShopClientConfig.BATTERY_LIFT`
+  (CAMERA_TRACK / PUSH, CARRY_*, LEVEL_SIZE / EDGE, BUBBLE_SHIFT_FROM, DANGER_*, GUIDE_SIZE_*, TRAIL_*, TILT_SOUND_*,
+  EDGE_*, GRIP_PIXELS, SCRAPE_TILT_SHARE). New instances: `ProcedureUI.Game.TiltSound`, `EdgeFlash`, `Trail`, `Grip`,
+  outlines on the `Guide` dots; template `BatteryBay.Tray.KnockHitSound` (PSE 9116519635), `KnockSound` volume 1.
+  Backup: `ScriptBackups.2026-12-01_BeforeStep03Tune`.
+- Tested solo Play on a test car with the mouse: two full carries won with no knock; a still mouse held the tilt steady;
+  a short overshoot did not knock, a held one did (screenshot checked); Backspace mid-drag restored everything; no
+  errors; test script removed. Not tested: gamepad, touch, phone, a full shift after the tuning. Two early runs showed
+  an instant huge tilt on grab; cause not found, not seen after the grip change.
+
 ## 2026-12-01 (Aizu + Claude): battery Step 03 is hands-on: carry the old battery out (Gameplay, not published)
 
 - Step 3 "Lift out the dead battery" is no longer a Hold E. Grab the battery and drag it along a dotted line: straight

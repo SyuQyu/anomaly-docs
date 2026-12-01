@@ -98,16 +98,28 @@ Progress panel: cover 0-12%, turns 12-65%, lift 70-100% of the step.
 Own game: `RepairShared.GAMES.BATTERY_LIFT`, client `ShopClient.BatteryLiftController`, server handler `LiftOut` in
 `BatteryBayService`. Helpers shared with the terminal game live in `ShopClient.BatteryGameKit`.
 
-1. Press E at the hood: camera `Tray.CameraLift` looking at `Tray.CameraLiftFocus` (follows the battery 10%), FOV 50.
-   Dotted line (`ProcedureUI.Game.Guide`, 18 dots) from the battery to a green mat (`RepairAssets.BatteryDropMark`,
-   local copy) on the floor. Bubble level (`Game.Level`) above the battery.
+1. Press E at the hood: camera `Tray.CameraLift` moved 20% of the way toward `Tray.CameraLiftFocus` (sideways only, so
+   it stays above the wing), FOV 42. Its aim follows the battery's place on the line 55% (`CAMERA_TRACK`), so it looks
+   up as the battery rises and down to the mat as it comes down. Dotted line (`ProcedureUI.Game.Guide`, 18 dots, 13 px
+   near to 8 px far, dark outline) from the battery to a green mat (`RepairAssets.BatteryDropMark`, local copy) on the
+   floor, plus a fading trail of 6 dots behind it (`Game.Trail`). Bubble level (`Game.Level`, drawn 1.45x) above the
+   battery, kept on screen (`LEVEL_EDGE`).
 2. Hold on the battery and drag along the line. Path (`ProcedureShared.BATTERY.OUT_PATH`, tray space, offsets from the
    case home): up 0.95, over the wing, out 3.4 studs to the side, down to the floor. The side follows the mount
    (`CaseSide`: left mount goes left). The floor height is a server raycast when the step starts (`CaseFloor`).
-   Max speed `OUT_SPEED` 2.4 studs/s, so ~3.5 s at best.
-3. Off the line tips it (`TILT_PER_PIXEL` 0.25 deg/px, smoothed). Bubble goes to the high side; red past 60% of the
-   limit (TILTING). Past the limit + 3 grace (9 deg in the tray, 22 deg once clear): `KnockSound`, back 0.7 studs,
-   0.6 s pause, grab released (KNOCKED). Scrape sound while it rises in the tray.
+   Max speed `OUT_SPEED` 2.4 studs/s, so ~3.5 s at best. The client eases into and out of that speed
+   (`CARRY_FOLLOW` 7, `CARRY_EASE` 9) instead of sticking to the pointer.
+   While dragging, the grip point is a world point that moves with the camera; only real mouse / finger movement
+   moves it. Without this, a still mouse drifted off the line as the camera followed and tilted the battery by itself
+   (~17 deg measured). The system cursor hides during a mouse drag and a ring (`Game.Grip`) marks the grip.
+3. Off the line tips it (`TILT_PER_PIXEL` 0.25 deg/px, smoothed). Bubble goes to the high side and its colour shifts
+   from amber to red from 30% of the limit; the frame's outline follows. Red past 60% of the limit (TILTING). Past the
+   limit + 3 (9 deg in the tray, 22 deg once clear) it warns first: TIPPING!, the bubble pulses, the screen edges pulse
+   red (`Game.EdgeFlash`), a pad rumbles. Only if it stays past that for `TILT_GRACE_SECONDS` 0.3 does it knock: server
+   checks the same 0.3 s from the client's timestamps (`overSince`). Knock: `KnockSound` + `KnockHitSound` (PSE
+   9116519635), back 0.7 studs, 0.6 s pause, grab released (KNOCKED), red edge flash, harder camera jolt with a roll.
+   Sounds: acid slosh loop (`Game.TiltSound`, PSE 9114190684) louder and higher as it tilts past 30% of the limit;
+   scrape (vol 0.55) while it rises in the tray or leans on the lip.
 4. Let go: in the tray it sinks back; once clear it stays where it is. Backspace / B / X: stop, it goes back in the tray.
 5. At the end: server sets `CaseRemoved`, poses it on the floor (turned 18 deg), `SetDownSound`, notice "Old battery
    out.", step 3 -> 4. When Step 04 (the step with `Part`) is done, `BatteryBayService.StepDone` puts the battery back
@@ -151,7 +163,15 @@ KNOCK_*), `ShopClientConfig.BATTERY_LIFT` (camera, grab radius, search window, l
   without a knock, Backspace halfway restores everything). Not tested: gamepad stick carry, touch drag, phone framing,
   two players watching the pose (server poses every 0.15 s), a car parked against a wall or next to another car (the
   mat could land in it), other cars (no mount yet).
+- Step 03 tuning (2026-12-01, test car, solo mouse): two full carries won with no knock (tilt peaked 8 deg, and 22
+  deg once at the turn down, under the 25 deg knock line); mouse held still for 2 s mid-carry: tilt stayed at 8.2 deg
+  (no drift); a short overshoot (15 deg for just under 0.3 s) did not knock; a held one knocked once (screenshot: red
+  edges, KNOCKED, red bubble); Backspace mid-drag restored camera Custom / FOV 70 / cursor / HUD; new sounds load; no
+  errors. In two early runs (before the grip-point change) a grab showed a huge tilt at once and knocked; the cause
+  was not found and it did not happen in the later runs. Not tested: gamepad, touch (the finger and the grip ring part
+  as the camera moves), phone framing of the closer camera, a real full shift after the tuning.
 - Steps 04-05 (install with alignment and a single stock commit, polarity / torque), BatterySignal: next.
 
 Backups of every script touched: `ServerStorage.ScriptBackups.2026-11-30_BeforeBatteryGame`, `2026-11-30_BeforeStep01Tune`,
-`2026-11-30_BeforeStep02` (also holds the bay template and `ProcedureUI.Game` as they were).
+`2026-11-30_BeforeStep02` (also holds the bay template and `ProcedureUI.Game` as they were), `2026-12-01_BeforeStep03`,
+`2026-12-01_BeforeStep03Tune` (scripts, `ProcedureUI.Game`, bay `Tray`).

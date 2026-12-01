@@ -2,6 +2,59 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-01 (Syu + Claude): horror pass: jumpscares, oil-leak anomaly, trash chore, CCTV face (Gameplay, not published)
+
+Why: the owner found the game had almost no horror feel. Before this pass no anomaly scared anyone on screen: the
+Lurker grab was only a text notice. Research (Exit 8, Scary Shawarma Kiosk, night-shift anomaly games, horror pacing)
+pointed to: quiet build-up and then a short sharp scare, scares hidden inside chores, and evidence that contradicts the
+scanner. Scares are rationed: an optional scare needs a 70 s gap per player.
+
+- **Jumpscare presenter (client).** New `ShopClient.HorrorController` and preplaced `StarterGui.HorrorGui` (Flash,
+  Static, Veil). A scare plays a stinger, a short flash, camera shake, then a monster face 2-3 studs in front of the
+  camera playing its `Jumpscare` clip, then a cut to black. Sounds: `ReplicatedStorage.Shop.HorrorSounds` (Sting =
+  APM "Brute Force Sting 3" 1837950656; Hit / Wail / Heartbeat / Cut = Daily Sounds FX, synthesized, free). Each
+  sound records its source in a `Source` attribute. Kinds and timings live in `ReplicatedStorage.Shop.HorrorShared`.
+- **Server owner.** New `ShopSystem.HorrorService` (started in `ShopServer`), remote `Remotes.Horror`.
+  `Scare(player, kind)`, `Opportunity(player, kind)` (chance + gap), `Complaint`, `MarkLeak`, `LookUnder`, trash chore.
+  Director kit gained `Kit.Scare`; the Lurker grab now plays the `Grab` scare.
+- **Oil leak (anomaly A6 `OilLeak` in `AnomalyDefinitions`).** The customer adds a leak line to the complaint
+  (`WorkOrderConfig.LEAK_COMPLAINTS`, appended in `CustomerService.Arrive` via `HorrorService.Complaint`), but the
+  scanner shows only the normal fault. Every car in a bay now has two preplaced **Look under** prompts
+  (`Root.UnderPromptL/R` on all 7 `VehicleTemplates`, enabled with the panels in `CarBodyService`). Looking under
+  drops the camera to the floor with a flashlight (`ReplicatedStorage.Shop.UnderLight`):
+  - On a leaking car: a black puddle (`AnomalyTemplates.OilPuddle`), a heartbeat, and a monster's feet on the far side
+    of the car. The feet vanish, the camera comes up into the monster's face, then the notice "Black oil is pooling
+    under the car, but the scanner found no leak... Send it away."
+  - On a normal car: "Nothing under there. The floor is dry."
+  - Decoys: 20 % of normal customers also complain about a leak (`LEAK_DECOY_CHANCE`), so the check is needed, not a
+    giveaway.
+- **Delivery boxes:** opening one has a 30 % chance of a `Box` scare (`DeliveryService.Open`).
+- **Trash chore:** every finished repair (`Repaired` attribute) drops a "Bag of old parts" beside the car (template
+  `ServerStorage.TrashBag`, max 3 bags, notice `TrashReady`). Pick it up (it sits in the right hand) and **Throw out**
+  at the preplaced `BinPrompt` on the two bins in `Workspace.Trash`: +$5 to the till, and a 40 % `Bin` scare. Dying
+  or leaving drops the bag.
+- **CCTV:** new event `CameraFace` (CCTV only): 1-2.5 s after you switch cameras, a monster face fills the lens (or
+  stands 7 studs away) with a static burst and a power-down sound. `CctvAnomalyController` handles the `Face` kind.
+  CCTV trigger chance 0.35 -> 0.45, gap 12 -> 10 s.
+- Notices added to `ShiftShared.COPY.Notices`: UnderLeak, UnderDry, UnderBusy, TrashReady, TrashDumped, TrashFull.
+  Backup: `ScriptBackups.2026-12-01_BeforeHorror`.
+- **Tested in solo Play:**
+  - all 5 sounds load
+  - remote scare: flash, plus a monster 2.6 studs in front of the camera on screen
+  - look-under on a leaking test car in bay 2 (video and still): the camera drops, the flashlight shows the puddle and
+    the monster's legs, the face pops, the screen cuts to black, the notice shows, and the camera comes back
+  - trash bag spawns on `Repaired`, pick-up with E, throw-out with E (bag gone, Bin scare fired)
+  - CCTV face entry: head 2.2 studs in front of Cam01, facing it
+- **Not tested:**
+  - a full natural shift where `OilLeak` is rolled (the complaint line and puddle placement on a real parked car)
+  - phone and touch
+  - two players
+  - the box scare from a real delivery
+- **Known issues:**
+  - A shop shelf placed next to the bins wins the E key (closer prompt), so the player has to stand on the bin's far
+    side.
+  - Look-under started during the shift-start intro camera is overridden by the intro.
+
 ## 2026-12-01 (Aizu + Claude): battery Step 04 is hands-on: fit the new battery from stock (Gameplay, not published)
 
 - Step 4 "Fit a new battery from the rack" is no longer a Hold E. A new battery from stock hangs over the bay, turned

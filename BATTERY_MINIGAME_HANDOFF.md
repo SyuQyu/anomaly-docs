@@ -65,6 +65,18 @@ do Steps 02-05, then join them up, then add BatterySignal.
   the pointer. The slide is one shared value in the kit: `Kit.TakeHandoff(setup.handoff)` removes it from the
   handed-over frame, and a start with no handoff resets it to 0. Step 02's PULL UP bar is placed beside the
   screen bounds of the part being lifted (`Kit.ScreenBounds`, `BATTERY_GAME.LIFT_BAR_GAP`).
+- **BatterySignal in the game (2026-12-02):** the Director's existing `BatterySignal` anomaly stays the only
+  battery anomaly. Its `Run` stamps `BatterySignalUntil` (`ProcedureShared.BATTERY.SIGNAL`, server time) on the
+  car for its `Duration` (40 s), and `Cleanup` clears it. `InRun = true` keeps the one-press run going when it
+  fires.
+  - `ShopClient.BatterySignalFx` (`Watch(car, bay)` / `Stop()` / `Jitter()`) is driven by `RepairController`.
+    While the time is in the future it sparks the disconnected clamps (`RepairAssets.SignalArc`), plays
+    `RepairAssets.SignalHum` at the tray, and gives a needle offset that Step 05 adds to the drawn needle only.
+  - Nothing here touches progress, validation or the server's settle check. Tunables:
+    `ShopClientConfig.BATTERY_SIGNAL`.
+  - Testing: Studio has no natural way to force the roll. Use a test script that sets
+    `Director.Context = { Car = car, Spec = { Anomalous = true, Fault = "DeadBattery" } }` and calls
+    `Director.Force("BatterySignal", "Scanner", context)`. The `Check` needs step 3-5.
 
 ## Real models (2026-11-30)
 
@@ -351,7 +363,12 @@ source was found, so wrong polarity is a metal clang plus red feedback.
   shift (both clamps on, 7.0 / 7.3 Nm, Repaired 12.6 V, normal camera back). Scripted full run, anomaly stop and
   Backspace stop re-checked after the handover fix and the panel slide. Panel overlaps (Steps 02-04) fixed and
   screenshot-checked. Still open: phone sizes, gamepad, touch, a second player, no stock at step 4.
-- BatterySignal: next.
+- BatterySignal in the game (2026-12-02): forced through the Director at the Step 03 advance. The run kept going,
+  loose clamps sparked (6 zaps in 8 s), the hum played, and after 40 s the attribute cleared and the hum stopped.
+  Step 05's needle flickered while the readout and the real torque stayed put, and + still settled normally at
+  7.2 Nm. Only loose clamps spark, and everything is removed at run end. Not seen on screen (Studio drew no 3D),
+  not heard by ear, Headlights variant not tried in the game, no natural roll in a real shift.
+- Next: BatteryMount for Estate / Roadster / Sedan.
 
 Backups of every script touched: `ServerStorage.ScriptBackups.2026-11-30_BeforeBatteryGame`, `2026-11-30_BeforeStep01Tune`,
 `2026-11-30_BeforeStep02` (also holds the bay template and `ProcedureUI.Game` as they were), `2026-12-01_BeforeStep03`,
@@ -362,5 +379,7 @@ Backups of every script touched: `ServerStorage.ScriptBackups.2026-11-30_BeforeB
 `2026-12-02_BeforeJoinSteps` (RepairController, the four battery controllers, client config, ProcedureService,
 RepairService, RepairConfig),
 `2026-12-02_BeforeOverlapFix` (BatteryGameKit, the four battery controllers, client config, `ProcedureUI`),
+`2026-12-02_BeforeBatterySignal` (AnomalyCatalog, ProcedureService, ProcedureShared, RepairController, connect
+controller, client config),
 `2026-12-01_BeforeStep04` (bay service,
 procedure service, both shared modules, client config, `RepairController`, `ProcedureUI.Game`, bay `Tray`).

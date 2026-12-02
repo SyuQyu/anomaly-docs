@@ -2,6 +2,50 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-02 (Aizu + Claude): BatterySignal shows inside the hands-on battery game (Gameplay, not published)
+
+Asked for: the last item of the battery plan, "add BatterySignal". The original brief (section 12) says to keep the
+existing Director anomaly as the only battery anomaly, let it show in the battery game without breaking normal
+validation or progress, keep the server authoritative, and not fire on every job.
+
+- No new anomaly system. The Director's existing `BatterySignal` (catalog, triggers, Anomalous + DeadBattery
+  requirements, Scanner / Headlights variants, 12.9 V reading) is unchanged except:
+  - `Duration` 25 -> 40, so the effect can last from Step 03 into Step 05.
+  - `Run` also stamps `ProcedureShared.BATTERY.SIGNAL` (`BatterySignalUntil`, server time) on the car;
+    `Cleanup` clears it.
+  - New field `InRun = true`: `ProcedureService` no longer stops the one-press run when this anomaly fires (any
+    other DuringRepair anomaly still stops it), because this one now shows inside the game.
+- Client, cosmetic only: new `ShopClient.BatterySignalFx`, started by `RepairController` for each battery step and
+  stopped on run end, a non-run stop, a failed start or character removal. While `BatterySignalUntil` is in the
+  future:
+  - Every 0.8-2.6 s a disconnected clamp (`<Side>Off` true) throws sparks with a blue flash and a zap. It looks
+    live although it's off. Once a clamp is back on, it stops sparking.
+  - A low electrical hum plays at the tray, fading in and out.
+  - In Step 05 the torque needle flickers in short bursts (up to 14% of the gauge). Only the needle drawing
+    changes: the readout, the IN RANGE / TOO TIGHT words and the server's settle check use the real value.
+  - A Heartbeat runs only while the signal is live or the hum is fading out.
+- New assets in `ReplicatedStorage.Shop.RepairAssets`:
+  - `SignalArc`: an Attachment with `Sparks` (built-in sparkle texture), `Glow` and `Zap`, using Pro Sound Effects
+    "Electric Arcing 6", 9114237705.
+  - `SignalHum`: Pro Sound Effects "Electrical Hum Buzz 1", 9119997638, looped, volume 0.18, speed 0.7.
+  - Tunables in `ShopClientConfig.BATTERY_SIGNAL`.
+- Tested in solo Studio Play (test car with a real work order and the real prompt; the test hook made the Director
+  pick BatterySignal through `Director.Force` at the Step 03 advance, with an anomalous DeadBattery spec):
+  - The anomaly started, the attribute was set, and the run carried on into Step 03 without stopping.
+  - In 8 s there were 6 zaps and 6 flashes alternating between both loose clamps; the hum was loaded and playing.
+  - After 40 s the Director cleared the attribute and the hum faded out and stopped.
+  - In Step 05, with the signal re-stamped by hand: + clamp dragged on with the mouse. The needle was off the real
+    value in 10 of 75 frames (peak 8.8%) while the readout stayed at 3.4 Nm. With the signal off: 0 frames off.
+  - With the signal on, + still tightened and settled normally at 7.2 Nm. After that only the - clamp sparked
+    (3 zaps in 7 s, + none).
+  - Run end: car Repaired, 12.6 V; every spark and hum object removed. No errors.
+- Not tested: the sparks and needle seen on screen (Studio stopped drawing 3D, so these were measured, not
+  watched); how loud the hum and zap are by ear; the Headlights variant inside the game; a natural Director roll
+  in a real shift (Trigger chance); phone, gamepad, a second player.
+- Backup: `ServerStorage.ScriptBackups.2026-12-02_BeforeBatterySignal` (AnomalyCatalog, ProcedureService,
+  ProcedureShared, RepairController, BatteryConnectController, ShopClientConfig). Shift config unchanged and test
+  scripts removed.
+
 ## 2026-12-02 (Aizu + Claude): battery screens kept clear of the panel, Step 05 by hand, run checks re-done (Gameplay, not published)
 
 - Overlaps fixed:

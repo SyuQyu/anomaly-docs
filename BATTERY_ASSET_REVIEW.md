@@ -129,8 +129,8 @@ All were removed from `_BATTERY_ASSET_REVIEW`. Only the 3 selected originals are
 
 ## 7. Open
 
-- Steps 03-05 are built (2026-12-01 / 12-02). Still open: one full shift with all five hands-on steps in a row, and
-  BatterySignal.
+- Steps 03-05 are built (2026-12-01 / 12-02). All five run as one by hand in a real shift, and BatterySignal shows
+  inside the game (2026-12-02, see BATTERY_MINIGAME_HANDOFF.md).
 - Estate, Roadster and Sedan still have no `BatteryMount`, so they keep Hold E for all steps.
 - The positive cap and the clamps are still our own parts.
 - Look on a real phone (dial size 0.8-1.15), and a second player.

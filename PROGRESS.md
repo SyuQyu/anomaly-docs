@@ -2,6 +2,22 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-02 (Aizu + Claude): battery run played by hand in a real shift + handover fix (Gameplay, not published)
+
+- Real shift (Saloon + DeadBattery forced for the test, set back after): window opened, customer accepted, tyres
+  gauged, scanned, then Steps 01-04 played by hand with the mouse in one run. Each next step started by itself
+  1.1 s after the win.
+- Bug found and fixed: Step 04 keeps running ~1 s after its win to lower the battery, then restored the player
+  camera in the middle of the hold (camera snapped to the player and back), and the hold saved the step camera as
+  the "normal" one, which could leave the player stuck in a bay camera after the run. Now every battery controller's
+  `Stop(won, done)` calls `done(lastFrame, lastFov)` once it has fully cleaned up; `RepairController` holds the shot
+  only then, and finishes a still-winding-down step before the next one starts. Re-played: no camera jump 04 -> 05.
+- Seen while playing (not fixed): Step 02's PULL UP bar is drawn across the cover and the clamp; Step 03's
+  procedure panel covers the left part of the battery; Step 04's panel touches the outline; one knock near the end
+  of a Step 03 carry (game rule, not a bug).
+- Not done: Step 05 by hand in this run (Studio stopped accepting simulated mouse moves), and the scripted full-run /
+  anomaly / Backspace checks were not re-run after the fix. Backup before the fix: `2026-12-02_BeforeJoinSteps`.
+
 ## 2026-12-02 (Aizu + Claude): battery job plays as one run (Gameplay, not published)
 
 Asked for: join the five battery steps into one run.

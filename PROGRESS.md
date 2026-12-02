@@ -2,6 +2,24 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-02 (Aizu + Claude): battery minigame UI matches the procedure panel (Gameplay, not published)
+
+Asked for: the minigame UI and font to look like the procedure panel, so all UI is balanced.
+
+- The battery overlays (`ProcedureUI.Game`: Step 03 level, Step 04 fit labels and touch buttons, Step 05 connect
+  labels and torque gauge, the Step 01/02/05 dial) were all typewriter text, the floating lines sat straight on the 3D
+  view, and the gauge was a plain rounded box.
+- Now they use the panel's rule: Josefin Sans for state lines, details and buttons, Special Elite only for small tags
+  and numbers, the panel's greys (D3D3D0 / 9E9E9B / 898986), and the same brushed dark plate and grain as the touch
+  Stop button behind each floating label, the gauge, the level readout and the touch buttons. Label plates size
+  themselves to the text; an empty detail line is hidden.
+- Code: `ShopClientConfig.BATTERY_GAME.TEXT` / `TEXT_DIM` for text colours; the fit and connect controllers find the
+  labels inside the new `Plate`. Logic unchanged.
+- Checked in Play: Step 05 started and drove the new labels; a preview of every overlay on a plain backdrop (the 3D
+  view did not render in Studio this time, so the look over the engine bay was not seen). Rule written down in
+  [UI_DESIGN_SYSTEM.md](UI_DESIGN_SYSTEM.md). Backup `ServerStorage.ScriptBackups.2026-12-02_BeforeUiStyle`.
+- Left as they are: CCTV (all typewriter on purpose, a camera overlay) and the guide arrow glyph.
+
 ## 2026-12-02 (Aizu + Claude): battery Step 05 hands-on: reconnect and torque (Gameplay, not published)
 
 Step 5 "Reconnect and tighten the terminals" is no longer Hold E. Order: + on and tight, then -.

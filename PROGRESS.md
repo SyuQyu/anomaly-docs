@@ -2,6 +2,26 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-02 (Aizu + Claude): battery job plays as one run (Gameplay, not published)
+
+Asked for: join the five battery steps into one run.
+
+- One press of the engine prompt now plays Steps 01-05 back to back. After each won step the next one starts 1.1 s
+  later for the same player (`ProcedureService.playStep` / `continueRun`, `RepairConfig.PROCEDURE_RUN_DELAY`).
+- The run stops, and the player gets their normal view back, when a DuringRepair anomaly fires after a step, the
+  player walks off, another repair session is open, the order closes, or the next step can't start (no battery in
+  stock). Backspace still stops at any time; pressing the prompt again carries on from the current step.
+- Between steps the camera holds the finished shot and the next step's camera glides from it, instead of cutting to
+  the player and back (`RepairController` hold, `ShopClientConfig.RUN_HOLD_SECONDS` 4 s max; controllers take
+  `setup.handoff`). Server/client signal: `RepairService.MarkRun` / `EndRun`, `RepairStop` third argument `run`,
+  `RepairShared.RUN_END_ID`.
+- Tested (solo Studio Play, test car with a real work order, real prompt, a test hook winning each step after 2.5 s):
+  all five steps in one run -> step 6, `Repaired`, 12.6 V, order Repaired; no camera jump between steps; a forced
+  anomaly after step 1 ended the run with the normal camera back; Backspace in step 1 stopped with no next step.
+  No errors; test scripts removed. Not tested: all five games played by hand in one run, how the hold looks (no 3D
+  in Studio this session), a real shift, no stock at step 4, phone, gamepad, a second player.
+  Backup `ServerStorage.ScriptBackups.2026-12-02_BeforeJoinSteps`.
+
 ## 2026-12-02 (Aizu + Claude): Step 05 clamp stays under the pointer (Gameplay, not published)
 
 Asked for: fix the Step 05 clamp drag found during the style pass.

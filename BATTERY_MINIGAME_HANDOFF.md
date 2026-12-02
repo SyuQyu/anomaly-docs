@@ -42,6 +42,19 @@ do Steps 02-05, then join them up, then add BatterySignal.
   hint and progress through `ProcedureController.SetGame`.
 - **Tuning:** rules in `ProcedureShared.BATTERY` (turns 3, slip 15 rad/s, lift rate, pose offsets), words in
   `ProcedureShared.GAME_COPY`, client feel in `ShopClientConfig.BATTERY_GAME` (camera, FOV 46, pixel radii, colours).
+- **One run (2026-12-02):** one press of the engine prompt plays all five steps back to back.
+  - Server: `ProcedureService.playStep` starts a step; when it is won and advanced, `continueRun` starts the next one
+    after `RepairConfig.PROCEDURE_RUN_DELAY` (1.1 s) for the same player. It does not continue if a DuringRepair
+    anomaly fired on that advance (`quiet[car]`), the player walked out of reach, already has another repair
+    session, the order closed, or the next step can't start (e.g. no battery in stock). Then
+    `RepairService.EndRun(player)` tells the client the run is over. The player can stop with Backspace at any
+    time; pressing the prompt again resumes from the current step and runs on from there.
+  - `RepairService.MarkRun` flags a session that has a next step; its won stop then carries `run = true`
+    (third argument of `RepairStop`). `RepairShared.RUN_END_ID` (0) is the "run over" stop.
+  - Client: `RepairController` holds the finished shot on a won `run` stop (camera stays where the step left it,
+    HUD screens and prompts stay hidden, at most `ShopClientConfig.RUN_HOLD_SECONDS` 4 s), then hands that camera to
+    the next step (`setup.handoff` / `handoffFov`), so each step's camera glides from the last one instead of
+    snapping to the player and back.
 
 ## Real models (2026-11-30)
 
@@ -316,6 +329,14 @@ source was found, so wrong polarity is a metal clang plus red feedback.
   cursor, clamp and post on the same pixel -> clamps on; - first still refused. Touch: the finger now covers the
   clamp; if that reads badly on a phone, aim a little above the finger for touch only.
 - Overlay style tuned over the real bay on 2026-12-02 (see PROGRESS.md and UI_DESIGN_SYSTEM.md).
+- One run (2026-12-02, solo Studio Play, test car with a real work order through the real prompt and
+  `ProcedureService`; each step won by a test hook that set the step's done state and finished the session the way
+  its handler does, 2.5 s per step): steps 1-5 ran from one press, next step 1.1 s after each win, step 6,
+  `Repaired`, 12.6 V, order Repaired, prompt off. Camera never moved more than 1 stud in a frame and never went
+  back to the player between steps. A forced DuringRepair anomaly after step 1 ended the run and gave the normal
+  camera back; Backspace in step 1 stopped it with no next step. Not tested: the five games played by hand in one
+  run, how the 1.1 s hold looks and feels (Studio drew no 3D), a real shift from the counter, no-stock at step 4,
+  phone, gamepad, a second player.
 - BatterySignal: next.
 
 Backups of every script touched: `ServerStorage.ScriptBackups.2026-11-30_BeforeBatteryGame`, `2026-11-30_BeforeStep01Tune`,
@@ -324,5 +345,7 @@ Backups of every script touched: `ServerStorage.ScriptBackups.2026-11-30_BeforeB
 `ProcedureUI`, bay template), `2026-12-02_BeforeStep04Tune` (bay service, fit controller, both shared configs, ghost, bay template),
 `2026-12-02_BeforeStyleScene` (fit / connect controllers, client config, `ProcedureShared`, `ProcedureUI`),
 `2026-12-02_BeforeDragFix` (connect controller, client config),
+`2026-12-02_BeforeJoinSteps` (RepairController, the four battery controllers, client config, ProcedureService,
+RepairService, RepairConfig),
 `2026-12-01_BeforeStep04` (bay service,
 procedure service, both shared modules, client config, `RepairController`, `ProcedureUI.Game`, bay `Tray`).

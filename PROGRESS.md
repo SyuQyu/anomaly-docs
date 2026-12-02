@@ -2,6 +2,174 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-02 (Syu + Claude): Lobby class screen cleanup, "roles" renamed "class" (Lobby + Gameplay copy, not published, not saved)
+
+Owner feedback on the role screen. Backup in Lobby `ServerStorage.ScriptBackups.2026-12-02_BeforeClassScreen`.
+- **Wording:** player-facing "role" is now "class" in `ClassConfig.COPY` (screen title, board, prompt, captions,
+  hints) and in 4 `GachaConfig.COPY` strings. Internal keys (`Role` reward type, `NoRole*`, `RoleScreen`) are
+  unchanged. Both modules were edited in Lobby **and** Gameplay; the hashes match after the edit (ClassConfig
+  1890966417, GachaConfig 1229322308). New key: `ClassConfig.COPY.XpLocked`.
+- **`RoleScreen` template:**
+  - `Middle.Current` is now a horizontal UIListLayout with the Portrait and a `TextBlock` (UIFlexItem Fill). The
+    portrait is hidden when no class is worn, so "NO CLASS YET" sits flush left.
+  - `XpTrack` and `XpText` moved from `Right.Detail` into `Middle.Levels`.
+  - Levels shows one row: the next level (LV 1 when not owned), with header "NEXT LEVEL".
+  - The detail text now has a 44 px right margin; `StateText` moved to y 254; Detail is 300 tall.
+  - Levels is resized so both panels end at y 562.
+  - Card `NameStrip.RoleName` is inset 12 px with a minimum text size of 6, so "MECHANIC" and "DIAGNOSTIC TECH"
+    fit the painted strip.
+- **`LobbyClient.RoleScreen`:** hides the Portrait; uses `TextBlock.*`, the Levels XP elements and the single
+  next-level row.
+- **Checked in Lobby Play:** screenshot `playtest-evidence/12_class_screen.jpg`. Not checked: owned and worn states,
+  max level, the gacha tab, phone.
+
+## 2026-12-02 (Syu + Claude): DoorService with locks, generator blackouts (Gameplay, not published, not saved)
+
+**Doors.** New `ShopSystem.DoorService` and `DoorConfig` own every model tagged `SwingDoor`. The office door moved out
+of ShopFrontService, and its door code and `DOOR_*` keys were removed. The back double door, `Workspace.Door`, was
+renamed `Workspace.BackDoor`; nothing referred to it.
+- **Leaves:** any part with a `Hinge` attachment. The back door's two leaves hinge at their outer edges. Each leaf
+  swings away from whoever comes within 5 studs, and closes 1.5 s after nobody is near.
+- **Lock:** a `LockAnchor` part (invisible, static) in each door holds `LockPoint.LockPrompt` (Lock / Unlock, hold
+  0.5 s).
+  - A locked door stays shut for players and anomaly entities. Customers and staff still pass, so the shift can't jam.
+  - A player at a locked door gets the notice "It's locked." (4 s cooldown).
+  - State is shown in the model attributes `Open` and `Locked`.
+- **Tested in Play:**
+  - Both doors open away from the player, from both sides, and close after.
+  - Locking shuts the door even with the player standing at it.
+  - A staff NPC still opens a locked door; a Lurker doesn't.
+  - The notice shows.
+- **Not tested:** customers walking through on their real routes, and two players.
+
+**Generator.** The generator assets already existed: `Workspace.Generator` with a prompt, fail, run, repair and done
+sounds, sparks, smoke, lamps and `RepairId=3`, but no code used them. New `GeneratorService`, `GeneratorConfig` and
+`ReplicatedStorage.Shop.GeneratorShared`:
+- **State:** the only state is the model attribute `Running`. A change handler drives the lights, sounds, particles,
+  prompt and notices.
+- **Breakdown:** new catalog event `PowerFailure` (Environmental, from customer 2, cooldown 420 s). The lights
+  flicker for 1.5 s, then `Running = false`:
+  - FailSound plays and sparks come on;
+  - every light tagged `GeneratorPowered` goes off (21 lights: the garage lamps, the interior spot, the industrial
+    lights and the generator floods; street lights stay on);
+  - every player gets the notice "The power just died. Fix the generator behind the waiting room."
+- **Repair:** hold E on the generator for 5 s. On the first hold of each blackout there's a 35% chance of a jumpscare
+  (new `HorrorShared.KINDS.Generator`) 1–3.5 s into the hold, or a 30% chance a Rusher Lurker is forced. When it's
+  fixed, the lights come back, DoneSound plays and players get "Power's back."
+- `HorrorController.flicker` no longer switches powered lights back on during a blackout.
+- **Tested in Play:** the fail (21/21 lights off, sparks, prompt, notice) and the repair (lights back, engine on).
+  The scare and chase rolls weren't hit in the runs.
+- **Check with the team:** someone built these generator assets; make sure this doesn't clash with their plans.
+
+## 2026-12-02 (Syu + Claude): radio switch, self-opening office door, Roadster driver re-tune (Gameplay, not published, not saved)
+
+- **Radio.** A new preplaced prompt `Office.WaitingProps.Radio.Body.RadioPromptPoint.RadioPrompt` turns the radio off
+  and on. `WaitingRoomService` stays the only owner. `renderRadio()` sets the music, the static and the dial light
+  from `switchedOff` plus the anomaly static count, so `SilentPayment`'s static still plays with the radio off.
+  Wording is in `ShiftShared.COPY.Prompts` (RadioOff, RadioOn, Radio). Tested in Play: off, on, then anomaly static
+  and back.
+- **Office door.** `ShopFront.OfficeDoor` no longer has a prompt or a ClickDetector; both are backed up in
+  `OfficeDoorInputs`. `ShopFrontService.watchDoor` checks the door every 0.15 s; there is no event for "someone is
+  near". When a player, customer, staff NPC or anomaly entity comes within 5 studs, the door swings away from them,
+  and it closes 1.5 s after nobody is near. Settings are in `ShopFrontConfig` (`DOOR_SENSE_*`, `DOOR_CLOSE_DELAY`).
+  Tested in Play from both sides, and the door closed after the player left. Not tested with NPCs walking through.
+- **Roadster driver.** Appdod-style check from the side with the door hidden: at the default 1.5 forward the driver sat
+  in front of the seat, hugging the wheel. It is now `PoseForward = 0.6`, `PoseLift = 0.8` on both Roadster seats, and
+  the driver sits upright in the bucket seat with hands at the wheel. The Estate and Saloon were checked the same way
+  and are fine at the defaults.
+
+## 2026-12-02 (Syu + Claude): wheels, driver pose, and research-based horror pacing (Gameplay, not published, not saved)
+
+Follow-up to the entry below. Backups are in `ServerStorage.ScriptBackups.2026-12-02_BeforePlaytestFixes`: the
+AnomalyCatalog, AnomalyDirector and AnomalyConfig scripts, `RoadsterWheels` and `RoadsterPhysicsWheels`, and the
+old driver-seat CFrames as `*_DriverSeatCFrame` values.
+
+**Wheels.** The earlier Roadster fix was wrong. The real fault: on 3 of the 4 Roadster wheels (FR, RL, RR) the rim
+mesh faced inward, so from outside you saw the back of the rim, a black disc. All four wheels are now rebuilt from the
+front-left wheel, turned 180° for the right side. This covers `VehicleTemplates.Roadster`, `RoadsterPhysics` (welds
+re-pointed) and `RepairAssets.Wheels.Roadster`. Checked from both sides on the Roadster, RoadsterPhysics, Estate and
+Saloon.
+
+**Item 9: driver pose.**
+- The Estate and Roadster interiors are left-hand drive, but their DriverSeat sat on the right, so the driver sat in
+  the passenger seat with no wheel in front. Their seats are mirrored to the left (physics variants too), and
+  `DriverDoor` is now `Door_FrontLeft`.
+- `CustomerService.exitPoint` mirrors `EXIT_OFFSET` to whichever side the seat is on.
+- Per-car tuning lives in DriverSeat attributes `PoseLift` and `PoseForward`, with CustomerConfig defaults. The
+  Roadster uses `PoseLift = 0.6`, because at the default its head went through the roof.
+- Checked by eye with `CustomerService.Board` on the Saloon, Estate and Roadster.
+- Not yet checked: a full arrival, park and exit on the left side.
+
+**Horror pacing from the research** (sources in the research summary in chat):
+- **Shorter jumpscares:** Grab hold 1.6 → 1.1 s, Under hold 1.2 → 1.0 s.
+- **Quiet start:** the optional Box and Bin scares only fire from customer 2 on (`HorrorShared.MIN_CUSTOMER`).
+- **Lurker warning:** the Lurker now picks its spot and calls `kit.Warn`. Every client hears an electric crackle
+  (`HorrorSounds.Warn`, Pro Sound Effects 9114237487) and the lights within 90 studs flicker for 6 s; the monster
+  spawns after that. Client side: `HorrorController.flicker`, token-guarded, which re-enables only the lights it
+  switched off.
+- **Fake-out scares:** new `FalseAlarm` catalog event (Audio, from customer 2). A clank, a door bang or a chair drop
+  plays 14–26 studs behind a player, with no monster. The template is `AnomalyTemplates.FalseAlarm`, with Pro Sound
+  Effects assets 9116521880, 9113431334 and 9113768971.
+- **Tested in Play:**
+  - FalseAlarm played 23 studs behind the player.
+  - The Lurker spawned at about 7 s, not at 0.
+  - 13–18 of 28 lights were off during the warning, and all were back afterwards. The 8 generator lamps are off by
+    design.
+- **Not tested:** how it all feels in a full shift, and two players.
+
+## 2026-12-02 (Syu + Claude): fixes for Appdod's playtest list (Gameplay, not published, not saved)
+
+Appdod's list from #staff-chat, 2026-12-02. Backup: `ServerStorage.ScriptBackups.2026-12-02_BeforePlaytestFixes`. It holds
+HorrorService, CustomerService, CarBodyService, CarBodyConfig, CustomerConfig, HorrorShared, HorrorController,
+PromptController and the old Roadster wheel set. ShiftController, RepairController, RepairWheelController,
+ShopClientConfig and ObjectiveHighlight were edited before that backup was taken.
+
+1. **NPCs walking or standing in a sit pose.** Cause: the waiting-room bench mesh `Workspace.Garage.Seat` still had
+   its own 4 Seat parts, sitting exactly on top of `Office.Waiting.Chair1-3`. A second copy of the bench, at the back of
+   the garage (z 133), had 4 more. Any NPC that touched them was auto-seated, including a customer standing up from a
+   chair. Fix: all 8 are now `Disabled`, and staff and retail NPCs have `HumanoidStateType.Seated` turned off
+   (StaffService.spawnNpc, RetailCustomerService). Players can still sit on Chair1-3.
+2. **Only the highlighted part shows a prompt.**
+   - `ObjectiveHighlight.focusPrompts` hides the objective car's other prompts locally, by setting
+     `MaxActivationDistance` to 0 and restoring it later. Inspect allows only the next wheel to check, then the scanner.
+     Repair allows only the flat wheel, or the engine. Verify allows only that wheel, or the scanner.
+   - Rules live in `ShopClientConfig.GUIDE.PROMPT_FOCUS`. Look under is always allowed.
+   - Look under is enabled only when the customer complained about a leak: car attribute `LeakComplaint`, set by
+     `HorrorService.Complaint(text, spec, vehicle)`.
+   - The Look under prompts are now the Custom style. They used to draw a second, default Roblox prompt.
+3. **Customer sinking into the bench.** `CustomerService.sitDown` raises the SeatWeld by `CustomerConfig.CHAIR_LIFT` (1.1).
+4. **Tire looked unchanged.** The Roadster's rims were near-black and the same width as the tire, so the tire sidewall
+   covered them and the wheel read as a black disc. The rims now use the Saloon's silver and are 0.07 wider than the tire.
+   Applied to `VehicleTemplates.Roadster`, `RoadsterPhysics` and `RepairAssets.Wheels.Roadster`.
+5. **Tire repair objective.** The RepairUI panel shows only the current step; the panel was shortened by 104 px.
+6. and 7. **Objective and notices.** New `MainHUD.TopCenter` (top middle) holds the Objective with the Notice below it.
+   Item-use and repair notices therefore show under the objective. `BottomLeft` is empty now.
+8. **Look under camera in the grass.** The camera height came from the car pivot, not the floor, so it could end up below
+   the shop floor and show the terrain. It now:
+   - raycasts down to the real floor;
+   - looks from the side the player is standing on;
+   - stops before any wall, and stays between the car and the player's legs (`UNDER.FLOOR_REACH`, `WALL_GAP`,
+     `BODY_GAP`, `CAMERA_MIN_OUT`).
+
+**Tested in solo Play:**
+- Prompt focus: one wheel prompt at a time, then the "Change tire" prompt on the flat wheel only.
+- Tire job on a Saloon up to step 3: a single step shows at a time and the spare is correct.
+- The objective shows at the top middle.
+- Bench sit: tested by raising the weld by hand. It looks right; the code does the same thing.
+- Look under on a test Saloon with a leak: camera at floor level, puddle and monster feet visible.
+
+**Not tested:**
+- Item 9 (NPC sitting in the car, driver pose): not changed. I couldn't get a lit shot of the driver.
+- A staff NPC walking past the benches after the fix.
+- A full tire job finished on a Roadster.
+- Phone and two players.
+
+**Found:**
+- An arriving physics Estate gave up as `DriverStatus=Blocked` against `Workspace.Garage.Outside.Folder.Part` on the
+  approach road.
+- The first prompt-focus version used a weak-keyed table, so the hidden prompts were never restored. It's fixed: the
+  table is strong now.
+
 ## 2026-12-01 (Syu + Claude): horror pass: jumpscares, oil-leak anomaly, trash chore, CCTV face (Gameplay, not published)
 
 Why: the owner found the game had almost no horror feel. Before this pass no anomaly scared anyone on screen: the

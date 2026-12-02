@@ -2,6 +2,71 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-02 (Syu + Claude): Appdod feedback round 4 (Gameplay + Lobby, not published)
+
+From Appdod's 11:26 list. Backups are in `ServerStorage.ScriptBackups.2026-12-02_BeforeFeedback4` (both places).
+
+**Bugs**
+1. **Lobby car signs blank until someone gets in.** Streaming: the CarSign billboard arrived after `LobbyClient`
+   rendered the car, and nothing redrew it until an attribute changed. `trackCar` now redraws when a BillboardGui
+   streams in, and watches seats that stream in later.
+   - Tested in Lobby Play: all three signs read "CAR 0x 0/4 OPEN - WALK IN" (`27_lobby_car_signs.jpg`). The real
+     streaming race was not reproduced in Studio.
+2. **Calling a customer before the repair.**
+   - Reproduced his steps (call from INSPECT, then let them give up). After they sat down, INSPECT and focus came back.
+   - What was still wrong: while the customer walked back, the objective stayed DECIDE with every prompt showing.
+     `waitAgain` now resets the state as soon as they give up.
+   - The decision also left the order sheet open; `DecisionController.hide` now closes it
+     (`WorkOrderController.Hide`).
+   - Tested: after "Not yet", the sheet closes and INSPECT with 9 hidden prompts shows straight away.
+3. **Car customer and shopper lines collide.** There is one dialogue box and a new line replaced the old one mid-type.
+   `DialogueController` now queues a line from a different speaker until the current one finishes (max 3; lines older
+   than 8 s are dropped).
+   - Tested with two lines fired 0.4 s apart: shown one after the other.
+4. **Look-under camera.** Could not reproduce. Tested in a bay with the oil-leak feet: clean view, and the camera and
+   walk speed restored (`24_look_under.jpg`). Need details from Appdod.
+5. **Blue-shirt character walks sitting.** Not reproduced solo; the intro owner walks normally
+   (`26_intro_owner_walk.jpg`). Likely cause: ArrivalService stopped a player's intro crouch/fix animation and
+   destroyed the track in the same frame, which can leave it looping on other clients.
+   - Fix: stop the track, destroy it 1 s later; stop it as soon as the player leaves the seat; never stack two.
+   - Needs a two-player test.
+
+**Suggestions**
+- **Walk speed:** customers walked at 3.5–5.5 studs/s. `CustomerConfig` WALK_PACE is now 2.6, MIN 6.5, MAX 8, and the
+  walk animation speeds up to match. Retail fallback is 7.6–9.6.
+- **Objective text:** brighter. The word is off-white, the hint pale yellow, with a dark stroke; set on the MainHUD
+  template. The OPEN/TALK/... word stays (Syu's call). The Talk hint no longer says "press E".
+- **Battery job, one step at a time** (Aizu's panel, with Syu's OK): `ProcedureController` shows only the current
+  step. The panel is 120 px shorter (Steps 52 px, a row 50 px) (`25_battery_one_step.jpg`).
+- **Analog clock:** the minute hand ticks per minute, and a time jump (next customer) catches up a few minutes per
+  tick instead of snapping (`ShopClientConfig.CLOCK_CATCHUP`). Tested with a 40-minute jump.
+- **Order sheet** no longer opens by itself; the SERVICE ORDER tab shows instead (J or tap). It still opens for the
+  release/quarantine decision.
+- **Left for Syu (design questions, no code):** what is the difference between the shop and the class gacha, and why
+  the customer doesn't wait at the counter.
+
+**Screenshot review by two independent agents, then fixes:**
+- **Service order sheet.**
+  - The Disposition prompt was cut off. It now wraps, and the copy is shortened to "%s is at the counter."
+  - The stamp hints are shortened ("keep car · no pay", "till locked · no pay").
+  - Checklist rows used mixed text sizes (TextScaled). They are now a fixed 16 px with truncation.
+  - The SERVICE ORDER [J] tab was clipped at the screen edge. It is now 210 px wide.
+- **Car scrape (`AnomalyTemplates.CarDamage`)** looked like a plate. It is now one decal on a surface part, using a
+  procedural texture we generated (grey tapered scratches plus a small rust fleck, no text): rbxassetid://131343597710216
+  (`33_car_scrape_texture.jpg`).
+- **No blood anywhere.** A procedural blood-stain texture I uploaded (126519640360252) was flagged by Roblox moderation
+  within minutes. It put a warning on Syu's account and disconnected Studio; it was never used in the game.
+  - The stain is now `AnomalyTemplates.TornStain`: a dark grease smear with light torn-cloth lines, built from parts,
+    nothing uploaded (`32_torn_grease_stain.jpg`).
+  - The anomaly's Short and Reveal text now say "torn and smeared with grease".
+  - **Rule for everyone: never upload or add blood/gore-looking visuals; Roblox moderates them against the account.**
+- `BodyMarks` gives every mark a random size (0.85–1.15) and twist (±25°).
+- The scale's LOAD line is down to 34 px so "kg" stays on the panel.
+- **Bay scale** re-shot: the text is clear of the shelf (`30_bay_scale_v2.jpg`).
+- **Reviewer flags that were test artifacts:** the blank Supply Shop buttons (I enabled the screen directly, so it
+  never rendered), four mirrored stains (a test put all four corners on one customer), and the battery hint saying
+  "negative" (my own preview text).
+
 ## 2026-12-02 (Aizu + Claude): battery minigame UI matches the procedure panel (Gameplay, not published)
 
 Asked for: the minigame UI and font to look like the procedure panel, so all UI is balanced.
@@ -80,12 +145,12 @@ WOUNDS, BREATH). Each item below was tested in Play with `AnomalyConfig.TEST_ANO
    - Tested: 1,503 kg against 1,190 kg (`17_bay_scale_overweight.jpg`), and a thump after 9 s.
    - The panels were raised to y 11.4 so the bay 1 shelf no longer covers them.
 5. **Wounds match the dents (A12, customer).** The new `BodyMarks` module adds a scrape to one corner of the car
-   (`AnomalyTemplates.CarDamage`) and a blood stain on the customer's shirt on the same side (`AnomalyTemplates.Wound`):
-   front corners go on the chest, rear corners on the stomach.
-   - 35% of other customers get a scrape with no blood as a decoy (`NightSignService.Dress`).
+   (`AnomalyTemplates.CarDamage`) and a mark on the customer's shirt on the same side (now `AnomalyTemplates.TornStain`,
+   torn cloth plus grease; see the round 4 entry above). Front corners go on the chest, rear corners on the stomach.
+   - 35% of other customers get a scrape with no shirt mark as a decoy (`NightSignService.Dress`).
    - Face cuts were tried first and dropped: the skinned face renders in front of its bind-pose collision hull by a
      different amount on each look, so a cut either hid or floated.
-   - Tested on 3 customer looks (`18_wound_stains.jpg`, `19_car_damage.jpg`).
+   - Tested on 3 customer looks (`19_car_damage.jpg`; the stain shots were removed).
 6. **Breathing tire (A13, vehicle).** One tire that isn't flat reads normal, but after the count the gauge keeps rising
    and falling (±1.4 psi), faster the longer you look. For that tire the gauge stays open for 11 s.
    - Tested: 33.0, then 34.4, then 32.1 psi. The longer display time was not re-tested after the change.

@@ -55,6 +55,16 @@ do Steps 02-05, then join them up, then add BatterySignal.
     HUD screens and prompts stay hidden, at most `ShopClientConfig.RUN_HOLD_SECONDS` 4 s), then hands that camera to
     the next step (`setup.handoff` / `handoffFov`), so each step's camera glides from the last one instead of
     snapping to the player and back.
+  - Handover: each controller's `Stop(won, done)` calls `done(lastFrame, lastFov)` only after it has fully cleaned
+    up (Fit / Connect lower the battery or clamp first). `RepairController` starts the hold in that callback, and
+    finishes a still-winding-down step (`winding`) before the next one starts.
+- **Clear of the panel (2026-12-02):** `BatteryGameKit.ClearOfPanel(frame, fov, parts, panel, settings, dt, frozen)`
+  slides each step's camera sideways so the listed parts sit right of `ProcedureUI.Panel`
+  (`ShopClientConfig.PANEL_CLEAR`). If the parts are wider than the free space, it centres them between the panel
+  and the screen edge. `frozen` (a part is held) keeps the current slide, so a drag never moves the view under
+  the pointer. The slide is one shared value in the kit: `Kit.TakeHandoff(setup.handoff)` removes it from the
+  handed-over frame, and a start with no handoff resets it to 0. Step 02's PULL UP bar is placed beside the
+  screen bounds of the part being lifted (`Kit.ScreenBounds`, `BATTERY_GAME.LIFT_BAR_GAP`).
 
 ## Real models (2026-11-30)
 
@@ -337,6 +347,10 @@ source was found, so wrong polarity is a metal clang plus red feedback.
   camera back; Backspace in step 1 stopped it with no next step. Not tested: the five games played by hand in one
   run, how the 1.1 s hold looks and feels (Studio drew no 3D), a real shift from the counter, no-stock at step 4,
   phone, gamepad, a second player.
+- Real shift by hand (2026-12-02): Steps 01-04 played by hand in one run, plus Step 05 by hand in a second real
+  shift (both clamps on, 7.0 / 7.3 Nm, Repaired 12.6 V, normal camera back). Scripted full run, anomaly stop and
+  Backspace stop re-checked after the handover fix and the panel slide. Panel overlaps (Steps 02-04) fixed and
+  screenshot-checked. Still open: phone sizes, gamepad, touch, a second player, no stock at step 4.
 - BatterySignal: next.
 
 Backups of every script touched: `ServerStorage.ScriptBackups.2026-11-30_BeforeBatteryGame`, `2026-11-30_BeforeStep01Tune`,
@@ -347,5 +361,6 @@ Backups of every script touched: `ServerStorage.ScriptBackups.2026-11-30_BeforeB
 `2026-12-02_BeforeDragFix` (connect controller, client config),
 `2026-12-02_BeforeJoinSteps` (RepairController, the four battery controllers, client config, ProcedureService,
 RepairService, RepairConfig),
+`2026-12-02_BeforeOverlapFix` (BatteryGameKit, the four battery controllers, client config, `ProcedureUI`),
 `2026-12-01_BeforeStep04` (bay service,
 procedure service, both shared modules, client config, `RepairController`, `ProcedureUI.Game`, bay `Tray`).

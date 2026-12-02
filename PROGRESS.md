@@ -2,6 +2,37 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-02 (Aizu + Claude): battery screens kept clear of the panel, Step 05 by hand, run checks re-done (Gameplay, not published)
+
+- Overlaps fixed:
+  - New `BatteryGameKit.ClearOfPanel`: each battery step's camera slides sideways just enough that the job's parts
+    sit right of the procedure panel (tunables `ShopClientConfig.PANEL_CLEAR`: MARGIN 44, EDGE 24, SPEED 6). The
+    slide freezes while a part is held, so dragging never moves the view under the pointer. The slide carries
+    across the step handover through `Kit.TakeHandoff`, so there's no jump between steps.
+  - Parts measured: Steps 01-02 the clamp, nut and cover; Step 03 the battery; Step 04 the battery and the outline;
+    Step 05 both clamps and nuts while connecting, only the active terminal while tightening.
+  - Step 02's PULL UP bar now sits beside the cover and clamp (right side, left if no room), not on a fixed +70/+40
+    offset (`BATTERY_GAME.LIFT_BAR_GAP` 26).
+  - The ANTICLOCKWISE label in Step 01 was clear in the screenshots, so it was left as is.
+- Found and fixed while playing: the first version also moved the view while dragging the - clamp, because the
+  held clamp counted as a part. The post slid 80 px and the clamp missed. That's why the slide now freezes while
+  holding.
+- Tested in solo Studio Play:
+  - Screenshots of all five steps: nothing under the panel; Step 04 outline edge at 346 px against the panel's
+    316 px.
+  - Scripted run (test car, real prompt, test hook winning each step): all five steps chain, step 6, Repaired,
+    12.6 V. A forced anomaly after Step 01 ended the run. Backspace in Step 01 stopped with no next step.
+  - Real shift (Saloon + DeadBattery forced, set back after): Steps 01-04 skipped by a test hook (they were played
+    by hand in the entry below). Step 05 played by hand with the mouse: + clamp dragged on, tightened to 7.0 Nm;
+    - clamp on, tightened to 7.3 Nm. The car ended Repaired at 12.6 V, with the normal camera back.
+  - The first try overtightened to 10 Nm, then backing off anticlockwise to 7.6 Nm settled fine.
+- Not tested: the scripted run again after the "freeze while holding" change (the hand-played Step 05 covers
+  dragging); phone sizes (narrow screens fall back to centring between the panel and the edge); gamepad; touch;
+  a second player.
+- No errors. Shift config restored, test scripts removed.
+- Backup: `ServerStorage.ScriptBackups.2026-12-02_BeforeOverlapFix` (kit, the four controllers, client config,
+  ProcedureUI).
+
 ## 2026-12-02 (Aizu + Claude): battery run played by hand in a real shift + handover fix (Gameplay, not published)
 
 - Real shift (Saloon + DeadBattery forced for the test, set back after): window opened, customer accepted, tyres

@@ -2,6 +2,51 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-02 (Syu + Claude): research round 3, six new anomalies (Gameplay, not published)
+
+All wording and tuning live in `ReplicatedStorage.Shop.NightShared` (new tables PULSE, FEED, DEAD_FEED, HACK, SCALE,
+WOUNDS, BREATH). Each item below was tested in Play with `AnomalyConfig.TEST_ANOMALIES`, which is back to `nil`.
+
+1. **Pulse (A10, customer).** While this customer is within 30 studs of a player, every 6 to 10 s the lights near them
+   dip, their car's lights double-blink and the radio crackles, all at the same moment.
+   - Code: `HorrorService.Pulse` and the client `HorrorController.pulse`. `flicker` now takes a centre and a radius.
+   - Tested: two pulses about 6 s apart, and the headlights blinked on cue.
+2. **Dead camera feed (catalog event `DeadFeed`).** One camera covering a bay shows NO SIGNAL, and a ShadowFigure
+   stands in that bay. Walking up to it gives a Grab scare and brings the feed back. If nobody checks, it ends after
+   45 s.
+   - New preplaced `CCTVUI.Screen.Feed.NoSignal`. New `Kit.CctvEnd`. `CctvAnomalyController.Bind` reports the feed
+     state to `CCTVController.renderSignal`.
+   - Tested: CAM 02 went black (`16_dead_feed_no_signal.jpg`). Walking up removed the figure and cleared the feed.
+3. **Voice in the CCTV laptop (catalog event `LaptopVoice`).** While someone watches the cameras, a whisper plays with
+   four taunt lines. Then every feed goes black until someone resets the new `Workspace.ShopSetup.Router`, on the wall
+   by the generator (hold E for 3 s). The router LED is red while hacked.
+   - Tested: the lines, the blackout, the red LED, the reset and the green LED afterwards.
+   - Audio: Pro Sound Effects whisper, 9126213995 (free Creator Store).
+4. **Overweight (A11, vehicle).** New wall displays `Workspace.ShopSetup.BayScales` (tag BayScale), rendered by the new
+   `BayScaleService`, show LOAD against SPEC for the car in each bay. This car reads 260 to 340 kg heavy, and something
+   thumps underneath while a player is within 12 studs.
+   - Audio: Metal Tank Impact, 9116887596.
+   - Tested: 1,503 kg against 1,190 kg (`17_bay_scale_overweight.jpg`), and a thump after 9 s.
+   - The panels were raised to y 11.4 so the bay 1 shelf no longer covers them.
+5. **Wounds match the dents (A12, customer).** The new `BodyMarks` module adds a scrape to one corner of the car
+   (`AnomalyTemplates.CarDamage`) and a blood stain on the customer's shirt on the same side (`AnomalyTemplates.Wound`):
+   front corners go on the chest, rear corners on the stomach.
+   - 35% of other customers get a scrape with no blood as a decoy (`NightSignService.Dress`).
+   - Face cuts were tried first and dropped: the skinned face renders in front of its bind-pose collision hull by a
+     different amount on each look, so a cut either hid or floated.
+   - Tested on 3 customer looks (`18_wound_stains.jpg`, `19_car_damage.jpg`).
+6. **Breathing tire (A13, vehicle).** One tire that isn't flat reads normal, but after the count the gauge keeps rising
+   and falling (±1.4 psi), faster the longer you look. For that tire the gauge stays open for 11 s.
+   - Tested: 33.0, then 34.4, then 32.1 psi. The longer display time was not re-tested after the change.
+
+**Also:**
+- Because the car's `Bay` attribute is now set, `LiftService.ForCar` works, so a bought lift's faster hold time now
+  actually applies. Not tested.
+- The `BriefingController` "Actions is not a valid member" errors in the log came from my test destroying the briefing
+  screen. They are not a game bug.
+- **Not covered:** a natural (unforced) roll of any of these, two players, phone, and the decoy scrape on a normal
+  customer.
+
 ## 2026-12-02 (Syu + Claude): Appdod feedback round 3 (Gameplay + Lobby, not published)
 
 1. **Objective hints:** a second line `StarterGui.MainHUD.TopCenter.Objective.Hint` sits under the objective word.

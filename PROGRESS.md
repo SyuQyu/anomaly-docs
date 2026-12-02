@@ -2,6 +2,23 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-02 (Aizu + Claude): Step 05 clamp stays under the pointer (Gameplay, not published)
+
+Asked for: fix the Step 05 clamp drag found during the style pass.
+
+- `BatteryConnectController.stepHold` no longer adds up pointer moves. Each frame the held clamp goes to the point the
+  pointer aims at, on a plane at the clamp's clamped-on height (`holdPlane` uses `clampHome.Y`, was
+  `clampHome.Y + HOLD_LIFT`). So pointing at a post puts the clamp on that post.
+- `holdPose` lifts the held clamp toward the camera instead of straight up, so it is still raised off the battery but
+  drawn right under the cursor (`ShopClientConfig.BATTERY_CONNECT.LIFT_TOWARD_MIN` 0.25 = fallback to straight up).
+  Other players' screens still use the server's straight-up pose.
+- `BATTERY_CONNECT.MAX_DRAG_STEP` removed (unused). Server rules, snap distances and the gamepad stick path unchanged.
+- Tested (solo Studio Play, mouse, test car): clamp, its grip point and the cursor on the same pixel while dragging
+  (700,338); over the + post they all meet the post (760,198), "LET GO TO CLAMP IT ON", let go -> clamped on, 0.012
+  studs from home. - clamp onto the - post first -> "+ GOES ON FIRST", sent back to its rest. No errors; test script
+  removed. Not tested: touch (the finger hides the clamp now that it sits under it), gamepad, phone, a second player.
+  Backup `ServerStorage.ScriptBackups.2026-12-02_BeforeDragFix`.
+
 ## 2026-12-02 (Aizu + Claude): battery overlays tuned over the real engine bay (Gameplay, not published)
 
 Asked for: adjust the style (no preference given; keep both the floating hint and the panel hint).

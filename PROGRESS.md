@@ -2,6 +2,24 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-02 (Aizu + Claude): battery Step 04 tuned (Gameplay, not published)
+
+Asked for: easier lining up, a closer camera, a clearer outline and +/-, more sound, a heavier set-in. Drag kept.
+
+- Green zone 0.16 -> 0.26 studs, no flicker at the edge, and a magnet: turned right and close, it pulls to the centre;
+  letting go of the mouse near the outline drops it in by itself.
+- Camera follows the battery and zooms from FOV 40 to 33 as it nears the tray (was a fixed FOV 48).
+- Outline: brighter Neon box, thicker edge, corner brackets, pale blue when far; a shadow of the battery on the tray
+  plus a drop line.
+- Round red + / dark - tags over the battery's posts and the outline's posts; the rule is "red + on red +".
+- New sounds (Pro Sound Effects): turn rub, latch click when green, heavy thud on landing, latch after it; slosh while
+  moving.
+- Set-in: lift, drop, small sink and settle; thud, camera dip, dust puff, rumble, FITTED pops.
+- Tested solo with mouse on a test car (refusal, magnet, auto drop, landing log, stock once per job, no errors). Not
+  tested: touch, gamepad, phone, two players, a full shift, sounds by ear.
+- Details: [BATTERY_MINIGAME_HANDOFF.md](BATTERY_MINIGAME_HANDOFF.md) "Step 04 tuning". Backup
+  `ServerStorage.ScriptBackups.2026-12-02_BeforeStep04Tune`.
+
 ## 2026-12-02 (Syu + Claude): research round 3, six new anomalies (Gameplay, not published)
 
 All wording and tuning live in `ReplicatedStorage.Shop.NightShared` (new tables PULSE, FEED, DEAD_FEED, HACK, SCALE,

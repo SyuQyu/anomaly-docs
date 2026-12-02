@@ -15,7 +15,7 @@ do Steps 02-05, then join them up, then add BatterySignal.
 | 01 | Disconnect the negative terminal | **Interactive, tuned once, tested solo** (wrench on nut, ratchet 3 turns anticlockwise, stuck start, drag clamp off) |
 | 02 | Disconnect the positive terminal | **Interactive, tested solo** (drag red cover off, ratchet strokes between two stops, drag clamp off) |
 | 03 | Lift out the dead battery | **Interactive, tested solo** (carry along a line, bubble level, knock, set down on a mat) |
-| 04 | Fit a new battery from the rack | **Interactive, tested solo** (new battery from stock hangs over the bay, drag over the tray, Q / E turn, green ghost, let go; stock taken once when it is set in) |
+| 04 | Fit a new battery from the rack | **Interactive, tuned once, tested solo** (new battery from stock hangs over the bay, drag its shadow onto the outline, Q / E turn so red + meets red +, let go near it and it drops in; stock taken once when it is set in) |
 | 05 | Reconnect and tighten the terminals | Hold E (old) |
 
 ## How it fits together
@@ -139,7 +139,8 @@ Own game: `RepairShared.GAMES.BATTERY_FIT`, client `ShopClient.BatteryFitControl
    taken yet.
 2. A new battery (`BatteryBay.NewBattery`, a clone of the template's `Battery`, its `CaseJoint` on the tray) hangs
    `FIT_HOVER` 1 stud above the tray, off to the mount side (`FIT_START` (1.6, 0, -0.35), X flipped by `CaseSide`),
-   turned 90, 180 or 270 degrees (random). Camera `Tray.CameraFit` -> `Tray.CameraFitFocus`, FOV 48.
+   turned 90, 180 or 270 degrees (random). Camera `Tray.CameraFit` -> `Tray.CameraFitFocus`; since the 2026-12-02 tuning it follows the battery and zooms in as
+   it nears the tray (see below).
 3. In the tray: a ghost outline (`RepairAssets.BatteryFitGhost`: see-through box + SelectionBox + "+" / "-" marks at
    the posts), white when far, amber when turned wrong, green when it fits. A label above the battery says what is
    wrong: TURN IT TO FIT THE TRAY (90 / 270), WRONG WAY ROUND / + goes next to the red cable (180), MOVE IT OVER THE
@@ -150,15 +151,46 @@ Own game: `RepairShared.GAMES.BATTERY_FIT`, client `ShopClient.BatteryFitControl
    Letting go when it is not green just leaves it hanging; Space when not green gives a refusal click and a shake.
 5. Server: `NewX`, `NewZ` (tray space, clamped to `FIT_RANGE`, speed `FIT_SPEED` 3.5 studs/s), `NewTurn` (0-3) on the
    bay model, poses `NewBattery` every 0.15 s. `set` is judged on the server's own values
-   (`ProcedureShared.FitStatus`, tolerance `FIT_TOLERANCE` 0.16 + `FIT_SERVER_SLACK` 0.06).
+   (`ProcedureShared.FitStatus`, tolerance `FIT_TOLERANCE` + `FIT_SERVER_SLACK`; 0.26 + 0.12 since the tuning).
 6. **Stock:** taken exactly once, in `set`, when it is accepted: `EconomyService.TakePart("Battery")` and car attribute
    `PartTaken` = true. If stock ran out meanwhile, notice `NoBattery` and the session ends. `ProcedureService.Advance`
    now skips `TakePart` when the car has `PartTaken`, so the step advance does not take a second one. Cancelling
    (Backspace / walking off) before it is set destroys `NewBattery` and takes nothing.
-7. When set: `NewFitted` = true, the battery lowers into the tray over `FIT_LOWER_SECONDS` 0.4 (client), the server
-   poses it home and plays `SetDownSound` after that, notice "New battery in. Now reconnect the terminals.", step 4 -> 5.
+7. When set: `NewFitted` = true, the battery lowers into the tray over `FIT_LOWER_SECONDS` (client), the server
+   poses it home and plays `SetDownSound` when it lands (`FIT_LOWER_SECONDS` x `FIT_LAND_SHARE`), notice "New battery in. Now reconnect the terminals.", step 4 -> 5.
    The old battery stays on the mat. `StepDone` no longer puts the old one back when the new one is fitted.
    `BatteryBayService.Reset` (car repaired) destroys `NewBattery` and puts the old battery model back in the tray.
+
+### Step 04 tuning (2026-12-02)
+
+Asked for: lining up was too strict, the camera too far, the outline hard to see, +/- unclear, too quiet, and the
+set-in not satisfying. The drag itself was kept.
+
+- **Strictness** (`ProcedureShared.BATTERY`): `FIT_TOLERANCE` 0.16 -> 0.26. Once green it stays green until
+  0.26 + `FIT_HYSTERESIS` 0.06 (no flicker at the edge). Server slack 0.06 -> 0.12.
+- **Magnet:** turned the right way and within `FIT_SNAP_RADIUS` 0.5 of the outline, the battery is pulled to the centre
+  (`FIT_SNAP_PULL` 6 per second when let go, `FIT_SNAP_PULL_HELD` 1.2 while dragged, so a drag still goes past it).
+  Letting go of the mouse inside that radius drops it in by itself as soon as it turns green (`dropWhenReady`);
+  turning or grabbing again cancels that. Touch still needs SET IN, gamepad A.
+- **Camera** (`ShopClientConfig.BATTERY_FIT`): FOV 48 -> `FAR_FIELD_OF_VIEW` 40 at the start, zooming to
+  `NEAR_FIELD_OF_VIEW` 33 over the tray (`FOV_SPEED`); the focus follows the battery (`FOCUS_TRACK` 0.5, the camera
+  `CAMERA_TRACK` 0.3, both sideways only) and sits `FOCUS_LIFT` 0.35 higher so the hanging battery is not cut off.
+- **Outline** (`RepairAssets.BatteryFitGhost`): Neon box, transparency 0.74 / 0.58 when green, outline 0.03 thick, 8
+  corner brackets (`Brackets`, attribute `FitTint`) tinted with the status colour. Far colour is now pale blue
+  `8EC5FF` (was off-white, lost against the engine bay) and breathes slowly. The old SurfaceGui `Marks` were removed.
+- **Shadow:** `RepairAssets.FitFootprint` (dark plate, tinted edge) on the tray plane under the battery, with its turn,
+  plus a thin tinted line `FitDrop` down to it. Hidden once it is set. Over the fender it is hidden by the bodywork.
+- **+/-:** round tags `RepairAssets.FitTagPlus` (red) / `FitTagMinus` (dark) above the new battery's posts
+  (`PosPost` / `NegPost`) and, fainter, above the outline's posts (attachments `PlusTag` / `MinusTag` on the ghost
+  box). Rule on screen: red + on red +. Wording: Reversed detail "Red + must sit on the red + of the outline".
+- **Sounds** (all `ProcedureUI.Game`, Pro Sound Effects, free; regions measured with an AudioAnalyzer):
+  `FitTurnSound` 9113579462 (Box Slide Cardboard Rub 9, 0-0.38 s) on each turn; `FitReadySound` 9125920864 (seat belt
+  latch, 0.3-0.62 s) when it turns green; `FitLandSound` 9113527923 (Body Impact 1, 0.3-0.85 s) on landing;
+  `FitLatchSound` 9125920864 (1.02-1.45 s) 0.22 s later; the slosh loop `TiltSound` while it moves, by speed.
+- **Set-in:** `FIT_LOWER_SECONDS` 0.4 -> 0.6: lifts 0.06 first, drops (ease in), sinks 0.018 and settles at
+  `FIT_LAND_SHARE` 0.8. On landing: thud, camera dip + roll (`LAND_JOLT` / `LAND_ROLL`), dust puff
+  (`RepairAssets.FitDust`, built-in smoke texture, 16 particles), big rumble (`RUMBLE.Land`), the FITTED label pops,
+  then the latch click.
 
 Tuning: `ProcedureShared.BATTERY` (`NEW_*`, `FIT_*`), words `GAME_COPY.FitNew`, client `ShopClientConfig.BATTERY_FIT`
 (camera, ghost colours / transparency, move / turn smoothing, stick speed, `MAX_DRAG_STEP`, keys, rumble).
@@ -222,9 +254,16 @@ unexplained instant tilt seen in early Step 03 runs). Step 04 also ignores any s
   - Not tested: touch buttons, gamepad, phone framing, a second player watching, other cars (no mount), the "+" / "-"
     marks on the ghost in game (fixed after the last run and checked from above in Edit only), Step 03 after the
     camera-order fix (not replayed).
+- Step 04 tuning (2026-12-02, test car, solo mouse + keyboard): E to the wrong way round + Space refused (WRONG WAY
+  ROUND, red + tags on opposite ends, screenshot); dragged in and held: the magnet pulled it to LINED UP; dragged past
+  and let go 0.33 studs off (outside green): it pulled in and set itself 0.23 s later; landing logged frame by frame
+  (drop, 0.017 sink, settle, land sound on contact, camera dip 0.035 then back, latch 0.24 s later), set exactly at
+  home; ghost, tags, shadow, dust and camera cleaned up; stock 2 -> 1 -> 0 over two separate jobs (one each), no
+  errors. Not tested: touch, gamepad, phone framing, a second player, a full shift after the tuning, the sounds by ear.
 - Step 05 (polarity / torque), BatterySignal: next.
 
 Backups of every script touched: `ServerStorage.ScriptBackups.2026-11-30_BeforeBatteryGame`, `2026-11-30_BeforeStep01Tune`,
 `2026-11-30_BeforeStep02` (also holds the bay template and `ProcedureUI.Game` as they were), `2026-12-01_BeforeStep03`,
-`2026-12-01_BeforeStep03Tune` (scripts, `ProcedureUI.Game`, bay `Tray`), `2026-12-01_BeforeStep04` (bay service,
+`2026-12-01_BeforeStep03Tune` (scripts, `ProcedureUI.Game`, bay `Tray`), `2026-12-02_BeforeStep04Tune` (bay service, fit controller, both shared configs, ghost, bay template),
+`2026-12-01_BeforeStep04` (bay service,
 procedure service, both shared modules, client config, `RepairController`, `ProcedureUI.Game`, bay `Tray`).

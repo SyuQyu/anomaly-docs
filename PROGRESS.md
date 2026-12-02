@@ -2,6 +2,21 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-02 (Aizu + Claude): battery Step 05 hands-on: reconnect and torque (Gameplay, not published)
+
+Step 5 "Reconnect and tighten the terminals" is no longer Hold E. Order: + on and tight, then -.
+
+- Drag each cable clamp from its rest onto its post. It glows green and says LET GO TO CLAMP IT ON over the right post.
+  Over the wrong post it shows WRONG POST and goes back; the - clamp before + is tight shows "+ GOES ON FIRST".
+- Then put the wrench on the nut and circle clockwise: the nut runs down, then a torque gauge (6-8 Nm green) rises.
+  Stop turning in the green to lock it. Too tight: turn back a little. No fail state.
+- The red + cover drops back on when + is tight. When - is tight the procedure finishes (repaired, 12.6 V).
+- Server checks the post, the order, the torque and the stop; stopping keeps progress and resumes there.
+- Tested solo with mouse on a test car, including the real step advance. Not tested: touch, gamepad, phone, two
+  players, a full shift, sounds by ear.
+- Details: [BATTERY_MINIGAME_HANDOFF.md](BATTERY_MINIGAME_HANDOFF.md) "Step 05 as built". Backup
+  `ServerStorage.ScriptBackups.2026-12-02_BeforeStep05`.
+
 ## 2026-12-02 (Aizu + Claude): battery Step 04 tuned (Gameplay, not published)
 
 Asked for: easier lining up, a closer camera, a clearer outline and +/-, more sound, a heavier set-in. Drag kept.

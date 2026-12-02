@@ -16,7 +16,7 @@ do Steps 02-05, then join them up, then add BatterySignal.
 | 02 | Disconnect the positive terminal | **Interactive, tested solo** (drag red cover off, ratchet strokes between two stops, drag clamp off) |
 | 03 | Lift out the dead battery | **Interactive, tested solo** (carry along a line, bubble level, knock, set down on a mat) |
 | 04 | Fit a new battery from the rack | **Interactive, tuned once, tested solo** (new battery from stock hangs over the bay, drag its shadow onto the outline, Q / E turn so red + meets red +, let go near it and it drops in; stock taken once when it is set in) |
-| 05 | Reconnect and tighten the terminals | Hold E (old) |
+| 05 | Reconnect and tighten the terminals | **Interactive, tested solo** (drag + clamp onto its post, torque it into the green, then -; wrong post / wrong order refused; over-tight backs off) |
 
 ## How it fits together
 
@@ -200,6 +200,47 @@ read each frame. Studio's test tool switches the camera back to Custom between c
 it for one frame, so the mouse was read through the wrong camera (Step 04 drags overshot ~2x; most likely also the
 unexplained instant tilt seen in early Step 03 runs). Step 04 also ignores any single-frame drag jump over 0.6 studs.
 
+## Step 05 as built (2026-12-02)
+
+Own game: `RepairShared.GAMES.BATTERY_CONNECT` ("BatteryConnect"), client `ShopClient.BatteryConnectController`,
+server handler `Reconnect` in `BatteryBayService`. Step 5 in `ProcedureShared.PROCEDURES.DeadBattery` has
+`Game = "Reconnect"`, so the prompt is a press, not Hold E. One session covers the whole step, in this order (real
+practice: + on first, - last): **connect +, tighten +, connect -, tighten -**.
+
+1. Press E at the hood. The server refuses if the new battery is not in (`NewFitted`, notice `NoNewBattery`). The
+   stage comes from the bay attributes (`<side>Off`, `<side>Loose`), so stopping and pressing E again resumes where it
+   was. Camera `Tray.CameraConnect` -> `CameraConnectFocus`, FOV 44.
+2. **Connect:** both cable clamps lie on their rests, glowing amber, with + / - tags (the Step 04 tags) on the clamps
+   and fainter ones on the battery's posts. Hold the mouse on a clamp and drag it: it rises `HOLD_LIFT` 0.32 and follows
+   on that plane (server: `<side>Held`, `<side>HoldX/Z`, speed `HOLD_SPEED` 4, area `HOLD_MIN/MAX`). Near its own post
+   (`CONNECT_SNAP` 0.14, server + 0.08) it dips, glows green and says LET GO TO CLAMP IT ON. Let go there: it clamps on
+   loose (`ConnectSound`), nut raised one turn (`RUN_DOWN_TURNS`).
+   - Over the other post: red glow, WRONG POST; letting go sends it back to its rest (`WrongPostSound`, notice
+     `WrongPost`). Reversed polarity is never accepted.
+   - The - clamp on its own post before + is tight: amber "+ GOES ON FIRST", sent back (notice `PositiveFirst`).
+   - Let go anywhere else: it swings back to its rest. Gamepad: LB / RB pick a clamp, A grabs and drops, stick moves.
+3. **Tighten:** camera moves to that post (`Tray.CameraPos` / `CameraNeg`, as Step 01/02). Click the nut to put the
+   wrench on, circle clockwise (or scroll down / stick). The dial ring fills as the nut runs down (one turn), then the
+   **torque gauge** (`ProcedureUI.Game.Torque`: arc of 25 segments, needle, Nm readout) takes over:
+   - Torque rises with each turn past snug and stiffens as it goes (`ProcedureShared.TorqueOf`, `TORQUE_RATE` 0.2,
+     `TORQUE_STIFF` 0.55, full gauge = `TORQUE_NM_FULL` 10 Nm). Green zone `TORQUE_LOW` 0.6 - `TORQUE_HIGH` 0.8 (6-8 Nm).
+   - A click (torque-wrench style) when the needle enters the green; a metal groan when it passes it.
+   - **Stop turning** for `TORQUE_SETTLE` 0.45 s to lock it. The server checks: below green -> STILL LOOSE, keep
+     going; in green -> tight (`TightSound`); above -> TOO TIGHT (`StrainSound`, notice `OverTight`), turn back
+     anticlockwise into the green and stop again. Nothing is lost by a mistake; there is no fail.
+   - Too fast still slips the wrench (`SLIP_SPEED`, as Step 01); the torque so far is kept.
+4. When + is tight its red cover drops back on by itself (`CoverOff` false, `CoverSound`). When - is tight: notice
+   `TerminalsOn`, the session wins, `ProcedureService.Advance` finishes the procedure (`Repaired`, 12.6 V, bay reset).
+5. Stopping (Backspace / B / X / walking off) drops a held clamp back to its rest; connected and tightened sides stay.
+
+Tuning: `ProcedureShared.BATTERY` (`HOLD_*`, `CONNECT_*`, `RUN_DOWN_TURNS`, `TORQUE_*`), words
+`GAME_COPY.Reconnect`, client `ShopClientConfig.BATTERY_CONNECT` (camera, drag, gauge position, colours, rumble).
+Sounds (Pro Sound Effects, regions measured with an AudioAnalyzer): on the tray `ConnectSound` 9113756805 (Chain Hit
+Metal 11), `WrongPostSound` 9116768135 (Metal Pole Impact With Wrench 4, 0.05-0.7 s), `TightSound` 9125920864 (seat
+belt latch, 1.02-1.45 s), `StrainSound` 9114882891 (Iron Door Movements 2, 0.28-1.2 s); in `ProcedureUI.Game`
+`TorqueClickSound` and `TorqueStrainSound` (same clips). No spark sound: no free Creator Store spark with a clear
+source was found, so wrong polarity is a metal clang plus red feedback.
+
 ## Tested (solo Studio Play, natural shift: forced Saloon + DeadBattery for the test only, restored after)
 
 - Full Step 01 with real mouse input: seat, ~3.5 circles, loosened, drag up, terminal off, `ProcedureStep` 1 -> 2,
@@ -260,10 +301,20 @@ unexplained instant tilt seen in early Step 03 runs). Step 04 also ignores any s
   (drop, 0.017 sink, settle, land sound on contact, camera dip 0.035 then back, latch 0.24 s later), set exactly at
   home; ghost, tags, shadow, dust and camera cleaned up; stock 2 -> 1 -> 0 over two separate jobs (one each), no
   errors. Not tested: touch, gamepad, phone framing, a second player, a full shift after the tuning, the sounds by ear.
-- Step 05 (polarity / torque), BatterySignal: next.
+- Step 05 (2026-12-02, test car with `Fault` DeadBattery and step 5, solo mouse): - clamp onto its post first ->
+  "+ GOES ON FIRST", sent back; + clamp onto + -> clamped loose, camera to the + nut; 1.7 clockwise turns -> 6.7 Nm IN
+  RANGE, stopped -> tight, red cover back on, camera back for -; - clamp onto + post -> WRONG POST, sent back, + stayed
+  tight; - onto - -> clamped; turned to 8.5 Nm -> TOO TIGHT, stopping did not lock it; a quarter turn back -> locked at
+  7.1 Nm. Second run: Backspace after + clamped, pressing again resumed at "tighten +", then the full step through the
+  real `ProcedureService.Advance`: `Repaired`, 12.6 V, step 6, bay reset, new battery cleared, one win. Both clamps end
+  exactly at home, camera / FOV / HUD restored, no errors. Screenshots: start, wrong order, near post, wrench on, too
+  tight, in range. Not tested: touch, gamepad, phone, a second player watching (server poses every 0.15 s), a full
+  shift from the counter, the sounds by ear.
+- BatterySignal: next.
 
 Backups of every script touched: `ServerStorage.ScriptBackups.2026-11-30_BeforeBatteryGame`, `2026-11-30_BeforeStep01Tune`,
 `2026-11-30_BeforeStep02` (also holds the bay template and `ProcedureUI.Game` as they were), `2026-12-01_BeforeStep03`,
-`2026-12-01_BeforeStep03Tune` (scripts, `ProcedureUI.Game`, bay `Tray`), `2026-12-02_BeforeStep04Tune` (bay service, fit controller, both shared configs, ghost, bay template),
+`2026-12-01_BeforeStep03Tune` (scripts, `ProcedureUI.Game`, bay `Tray`), `2026-12-02_BeforeStep05` (bay service, procedure service, both shared modules, client config, `RepairController`,
+`ProcedureUI`, bay template), `2026-12-02_BeforeStep04Tune` (bay service, fit controller, both shared configs, ghost, bay template),
 `2026-12-01_BeforeStep04` (bay service,
 procedure service, both shared modules, client config, `RepairController`, `ProcedureUI.Game`, bay `Tray`).

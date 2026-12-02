@@ -118,19 +118,19 @@ All were removed from `_BATTERY_ASSET_REVIEW`. Only the 3 selected originals are
 | 07 | Old battery lifts out without clipping | Pass on the Saloon (2026-12-01, Step 03 built): clears the tray, wing and wheel; set down flat on the floor. Other cars not tested |
 | 08 | New battery aligns with the tray | Pass (2026-12-01, Step 04 built): set in exactly at the tray home (offset 0, yaw 0); wrong turn refused |
 | 09 | No duplicate or lost battery | Pass: stock 2 -> 1 once, taken when the new battery is set in, not again by the step advance; cancel takes nothing and removes the new battery; repaired car resets to one battery |
-| 10 | Polarity correct | Pass visually (+ red cover / red cable / "+" mark on the - X post, "-" on the + X post); reconnect order not built |
-| 11 | Tightening feedback | **Not tested**: Step 05 is still Hold E |
+| 10 | Polarity correct | Pass (2026-12-02, Step 05 built): - clamp on the + post refused, - before + refused, + then - accepted |
+| 11 | Tightening feedback | Pass: torque gauge with green zone; under keeps going, over refused until backed off, green locks |
 | 12 | Camera framing | Pass in the two close shots; normal gameplay camera only glanced at |
 | 13 | Car appearance preserved | Pass (only the bay template changed) |
 | 14 | No executable scripts | Pass by recursive scan (see 2) |
-| 15 | Full procedure end to end | Pass: Steps 01-02 hands-on, 03-05 Hold E, `Repaired = true`, bay reset to connected, no errors |
+| 15 | Full procedure end to end | Pass for each step on its own; Step 05 ran through the real step advance to `Repaired`. A full shift with all five hands-on steps in a row is not yet run |
 | 16 | Work order and scanner | Pass: diagnosis before, rescan after shows Electrical OK. The customer hand-over after that was not run |
 | 17 | PC and mobile | PC mouse only. Touch, gamepad and phone **not tested** |
 
 ## 7. Open
 
-- Steps 03-05 (lift out, install with alignment, reconnect with torque) still need building. The real battery mesh is
-  ready for them on `CaseJoint`.
+- Steps 03-05 are built (2026-12-01 / 12-02). Still open: one full shift with all five hands-on steps in a row, and
+  BatterySignal.
 - Estate, Roadster and Sedan still have no `BatteryMount`, so they keep Hold E for all steps.
 - The positive cap and the clamps are still our own parts.
 - Look on a real phone (dial size 0.8-1.15), and a second player.

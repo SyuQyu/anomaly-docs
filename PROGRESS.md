@@ -2,6 +2,25 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-02 (Syu + Claude): shift test of the night anomalies (Gameplay, not published)
+
+Played a real shift with `AnomalyConfig.TEST_INDEX = 1` and `TEST_ANOMALIES = { "NightRider", "NightSign" }`.
+Both are back to `nil` afterwards (checked).
+- **Bulletin at shift start:** tonight's sign was NoShadow.
+- **Customer 1, through the normal pipeline:** arrived with `NightAnomaly=Rider` (Killer_08) and `NightTell=NoShadow`, with
+  every part's CastShadow off.
+- **Real CCTV flow** (laptop prompt, Cameras icon, N): `CctvNight` went true and the rider clone was created. At 4×
+  zoom on CAM 01 a second, taller figure stands behind the customer by the car. It's subtle in the dark night vision.
+  Screenshot: `playtest-evidence/15_cctv_night_rider_real.jpg`.
+- **Radio off:** switched off with E, customer 1 declined, customer 2 arrived with **no** RADIO line. The gate works.
+  Customer 2 was normal and got no decoy (30% chance).
+- **Test artifacts, not bugs:**
+  - My positioning sat the player on Chair3, so client moves didn't replicate.
+  - One of my E presses closed the service window, so the departing car waited (departures wait for the shop to be
+    open).
+- **Not covered:** a decoy customer, a natural (unforced) roll of these anomalies, CeilingDrip arriving on its own,
+  phone, two players.
+
 ## 2026-12-02 (Syu + Claude): research round 2, three new anomalies (Gameplay, not published)
 
 Built the top 3 from the second research round (Scary Shawarma Kiosk, Doors, No I'm Not a Human). New data module

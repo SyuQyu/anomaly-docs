@@ -2,6 +2,26 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-02 (Syu + Claude): three bug fixes, stuck arrival, bin prompt, look under in intro (Gameplay, not published)
+
+Backup: Gameplay `ServerStorage.ScriptBackups.2026-12-02_BeforeBugFixes`.
+1. **Physics car stuck on arrival stalled the whole shift.** `PhysicsDriver` gave up as "Blocked" but never
+   finished, so `VehicleService.DriveAlong`'s existing kinematic fallback never ran and the customer never arrived. Both
+   paths now call `_finish({ status = "Blocked" })`: giving up after failed recoveries, and a new
+   `DRIVER.BLOCKED_GIVE_UP = 15` s spent stuck behind an obstacle. The fallback then drives the car in.
+   - The physics Estate alone drives the arrival path fine (13 s), so the original stall came from something in the
+     road.
+   - Tested with a wall across the road: it yields, then shows Blocked at (−49, 221), the same spot as the original
+     bug. After 15 s it falls back and arrives.
+   - `DriverStatus` stays "Blocked" during the fallback drive; that's cosmetic only.
+2. **Shelf RestockPrompt stealing E at the bins.** While the local player carries a trash bag (`CarryingTrash`),
+   `HorrorController.focusTrash` hides every prompt except the bin prompts and car prompts by setting
+   `MaxActivationDistance` to 0 locally, and restores them on drop. The kept folder is `HorrorShared.TRASH.KEEP_FOLDER`.
+   Tested with a fake restock prompt 1.5 studs from a bin: hidden while carrying, back after dropping.
+3. **Look under during the shift-start intro.** `HorrorService.LookUnder` refuses while `State.IntroPhase` is set and
+   isn't `ArrivalConfig.PHASE_DONE`. That constant is new, and ArrivalService now uses it. Tested: refused during
+   "Owner", allowed at "Done".
+
 ## 2026-12-02 (Syu + Claude): Lobby class screen cleanup, "roles" renamed "class" (Lobby + Gameplay copy, not published, not saved)
 
 Owner feedback on the role screen. Backup in Lobby `ServerStorage.ScriptBackups.2026-12-02_BeforeClassScreen`.

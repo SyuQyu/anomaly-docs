@@ -56,9 +56,13 @@ From Appdod's 11:26 list. Backups are in `ServerStorage.ScriptBackups.2026-12-02
   (`33_car_scrape_texture.jpg`).
 - **No blood anywhere.** A procedural blood-stain texture I uploaded (126519640360252) was flagged by Roblox moderation
   within minutes. It put a warning on Syu's account and disconnected Studio; it was never used in the game.
-  - The stain is now `AnomalyTemplates.TornStain`: a dark grease smear with light torn-cloth lines, built from parts,
-    nothing uploaded (`32_torn_grease_stain.jpg`).
-  - The anomaly's Short and Reveal text now say "torn and smeared with grease".
+  - A torn shirt with a grease stain was tried next. Syu felt it no longer read as an anomaly.
+  - **Now:** `AnomalyTemplates.BodyScrape` puts the car's *exact* scrape decal (grey scratches plus a rust fleck) on
+    the customer's body, as if they were sheet metal, with small pale glass shards stuck in it like windscreen glass.
+    The shards are WedgeParts (Glass, 0.35 transparency). It is placed on the same side as the car's dented corner
+    (`34_body_scrape_glass.jpg`). Template scale 1.35.
+  - New wording. Short: "carried the car's scrape on their own body". Reveal: "The same scrape and rust as the car's
+    dented corner were on the left side of their chest, with windscreen glass stuck in it."
   - **Rule for everyone: never upload or add blood/gore-looking visuals; Roblox moderates them against the account.**
 - `BodyMarks` gives every mark a random size (0.85–1.15) and twist (±25°).
 - The scale's LOAD line is down to 34 px so "kg" stays on the panel.
@@ -145,8 +149,8 @@ WOUNDS, BREATH). Each item below was tested in Play with `AnomalyConfig.TEST_ANO
    - Tested: 1,503 kg against 1,190 kg (`17_bay_scale_overweight.jpg`), and a thump after 9 s.
    - The panels were raised to y 11.4 so the bay 1 shelf no longer covers them.
 5. **Wounds match the dents (A12, customer).** The new `BodyMarks` module adds a scrape to one corner of the car
-   (`AnomalyTemplates.CarDamage`) and a mark on the customer's shirt on the same side (now `AnomalyTemplates.TornStain`,
-   torn cloth plus grease; see the round 4 entry above). Front corners go on the chest, rear corners on the stomach.
+   (`AnomalyTemplates.CarDamage`) and a mark on the customer's shirt on the same side (now `AnomalyTemplates.BodyScrape`,
+   the car's scrape plus glass shards; see the round 4 entry above). Front corners go on the chest, rear corners on the stomach.
    - 35% of other customers get a scrape with no shirt mark as a decoy (`NightSignService.Dress`).
    - Face cuts were tried first and dropped: the skinned face renders in front of its bind-pose collision hull by a
      different amount on each look, so a cut either hid or floated.

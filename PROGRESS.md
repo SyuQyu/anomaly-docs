@@ -2,6 +2,45 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-02 (Syu + Claude): research round 2, three new anomalies (Gameplay, not published)
+
+Built the top 3 from the second research round (Scary Shawarma Kiosk, Doors, No I'm Not a Human). New data module
+`ReplicatedStorage.Shop.NightShared` holds all wording and tuning. Backups in
+`ScriptBackups.2026-12-02_BeforeBugFixes`.
+
+1. **Camera-only anomalies** (new AnomalyDefinitions `NightRider` A8 and `NightMissing` A9, Uncommon, conflicting with
+   each other). In person the customer looks normal. On the CCTV with night vision on, either a monster clings to their
+   back or there's nobody there.
+   - `CCTVController.applyNight` sets the local player attribute `CctvNight`.
+   - `HorrorController.setNight` binds a render step while it's on: it places the rider clone (scaled relative to the
+     template, which is at scale 0.04) at `RIDER_OFFSET`, or sets `LocalTransparencyModifier` 1 on "Missing"
+     customers. Everything is cleared when it turns off.
+2. **Ceiling drip** (catalog event `CeilingDrip`, Environmental, from customer 2, cooldown 300 s).
+   - It picks a player inside the shop and raycasts up 3 studs ahead of them. The hang point is
+     min(ceiling, player + 9 studs).
+   - `HorrorService.Drip` tells every client. Each client shows the `ReplicatedStorage.Shop.CeilingDrip` template:
+     dark drops, a constant drip, a growl 2–5 s in, and a monster hanging upside down.
+   - A local player within 12 studs whose camera looks up (LookVector.Y ≥ 0.55) gets the new jumpscare kind
+     `Ceiling`, which drops from above. The effect ends after 16 s.
+   - Sounds: Pro Sound Effects 9120548428 and 9114628818.
+3. **Nightly radio bulletin with honest decoys** (new `NightSignService`, AnomalyDefinitions `NightSign` A7):
+   - Each new shift picks a sign into `State.NightSign`: NoShadow (CastShadow off), HeadTilt (neck attachment 24°) or
+     SlowWalk (walk speed × 0.55).
+   - The radio announces it 8 s after shift start and on every customer arrival, through the Dialogue line
+     ("RADIO") and the `Radio.Body.Bulletin` sound (Pro Sound Effects 9113734204). It only plays if the radio is
+     switched on (`WaitingRoomService.RadioOn`).
+   - Anomalous NightSign customers show tonight's sign. 30% of normal customers show a different sign as an honest
+     decoy (`CustomerService.Arrive` calls `NightSignService.Dress`).
+   - The case file reads "The radio warned about people who …".
+- **Tested in Play:**
+  - Bulletin at shift start: sign picked, line shown about 6 s in.
+  - Rider shows on the customer's back when night vision is on and clears when it's off; the Missing customer hides.
+  - Forced CeilingDrip: monster hung at y 12; looking up fired the scare and removed it.
+  - All three tells apply (shadows off, 24° tilt, walk 7 → 3.8).
+- **Not tested:** the real CCTV laptop flow (I set the night attribute directly), the bulletin with the radio off, the
+  NightSign, NightRider and NightMissing anomalies or decoys appearing in a natural shift, phone, two players.
+  Screenshots: `playtest-evidence/13_drip_and_radio.jpg`, `14_night_rider.jpg`.
+
 ## 2026-12-02 (Syu + Claude): three bug fixes, stuck arrival, bin prompt, look under in intro (Gameplay, not published)
 
 Backup: Gameplay `ServerStorage.ScriptBackups.2026-12-02_BeforeBugFixes`.

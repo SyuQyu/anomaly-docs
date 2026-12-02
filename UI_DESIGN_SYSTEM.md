@@ -103,13 +103,13 @@ the same rule:
 
 | Role | Font | Size | Colour |
 |---|---|---|---|
-| Heading / state line ("LINED UP", "IN RANGE: STOP") | Josefin Sans SemiBold | 21 floating, 16 on a dial / gauge / level | D3D3D0, or the status colour (green 7BC47F, amber C19B53, red C2493F, pale blue 8EC5FF) |
+| Heading / state line ("LINED UP", "IN RANGE: STOP") | Josefin Sans SemiBold | 19 floating (the panel's step size), 16 on a dial / gauge / level | D3D3D0, or the status colour (green 7BC47F, amber C19B53, red C2493F, pale blue 8EC5FF) |
 | Detail / hint line | Josefin Sans Regular | 16 | 9E9E9B |
-| Button | Josefin Sans Bold | 18 | D3D3D0 |
+| Button | Josefin Sans Bold | 17 | D3D3D0 |
 | Small tag or number ("TORQUE", "CLOCKWISE", "KEEP IT LEVEL", "6.6 Nm") | Special Elite | 12-13 | 898986 / 9E9E9B / D3D3D0 |
 
 Floating text never sits straight on the 3D view: it goes on a brushed dark plate (the small brush
-`rbxassetid://79113488936779`, Slice 14,14,114,50, SliceScale 0.6, colour 191916, transparency 0.2, plus the
+`rbxassetid://79113488936779`, Slice 14,14,114,50, SliceScale 0.6, colour 191916, transparency 0.28, plus the
 `99310308346139` grain), the same plate as the touch Stop button. The big panel brush (`97262305096663`) is only for
 large panels like the procedure card; squeezed onto a small label it turns into a flat box. Label plates size
 themselves to the text (`Plate` > `Lines` with AutomaticSize and a list layout, `Back` behind).

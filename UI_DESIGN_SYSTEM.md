@@ -109,10 +109,21 @@ the same rule:
 | Small tag or number ("TORQUE", "CLOCKWISE", "KEEP IT LEVEL", "6.6 Nm") | Special Elite | 12-13 | 898986 / 9E9E9B / D3D3D0 |
 
 Floating text never sits straight on the 3D view: it goes on a brushed dark plate (the small brush
-`rbxassetid://79113488936779`, Slice 14,14,114,50, SliceScale 0.6, colour 191916, transparency 0.28, plus the
-`99310308346139` grain), the same plate as the touch Stop button. The big panel brush (`97262305096663`) is only for
-large panels like the procedure card; squeezed onto a small label it turns into a flat box. Label plates size
-themselves to the text (`Plate` > `Lines` with AutomaticSize and a list layout, `Back` behind).
+`rbxassetid://79113488936779`, Slice 14,14,114,50, SliceScale 0.6, colour 191916, transparency 0.12 like the procedure
+card, plus the `99310308346139` grain), the same plate as the touch Stop button. 0.28 was tried and was too thin over
+the bright shop floor. The big panel brush (`97262305096663`) is only for large panels like the procedure card;
+squeezed onto a small label it turns into a flat box. Label plates size themselves to the text (`Plate` > `Lines` with
+AutomaticSize and a list layout, `Back` behind).
+
+Placement (checked over the real engine bay, 2026-12-02):
+
+- A floating state line never covers the thing you are moving. Step 04's line sits above the battery's on-screen box,
+  or under it when there is no room above (`BATTERY_FIT.STATE_GAP`, `STATE_FLIP_MARGIN`).
+- Keep floating lines out of the top 70 px (`STATE_EDGE` Y 70): Roblox's top bar is there.
+- One message per place: on Step 05 the dial says what to do (put the wrench on, run it down, slipped) and the gauge
+  says the result (still loose, in range, too tight, tight) (`BATTERY_CONNECT.GAUGE_STATES`).
+- The procedure card grows with its hint (`Panel` and `Hint` AutomaticSize Y) and its brush reaches 16 px further
+  right, so long hints and "CAR BATTERY · RACK 2" stay on the dark. `Tool.Value` shrinks to fit (13-19).
 
 ## Phase 3: audit of what is built (pass 1)
 

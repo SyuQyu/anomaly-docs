@@ -310,11 +310,18 @@ source was found, so wrong polarity is a metal clang plus red feedback.
   exactly at home, camera / FOV / HUD restored, no errors. Screenshots: start, wrong order, near post, wrench on, too
   tight, in range. Not tested: touch, gamepad, phone, a second player watching (server poses every 0.15 s), a full
   shift from the counter, the sounds by ear.
+- Step 05 drag bug (found 2026-12-02, not fixed): the held clamp does not stay under the pointer. `stepHold` adds
+  pointer moves measured on the hold plane (`clampHome.Y + HOLD_LIFT`, tray y ~1.18), starting from the clamp's rest
+  (y 0.12). With the connect camera, pointing straight at the + post put the clamp at z +0.04 instead of -0.17 (~170 px
+  off on screen), so a player who aims at the post overshoots. Likely fix: on grab, keep the offset between the
+  pointer's plane hit and the clamp, and place the clamp at hit + offset each frame (absolute, not summed deltas).
+- Overlay style tuned over the real bay on 2026-12-02 (see PROGRESS.md and UI_DESIGN_SYSTEM.md).
 - BatterySignal: next.
 
 Backups of every script touched: `ServerStorage.ScriptBackups.2026-11-30_BeforeBatteryGame`, `2026-11-30_BeforeStep01Tune`,
 `2026-11-30_BeforeStep02` (also holds the bay template and `ProcedureUI.Game` as they were), `2026-12-01_BeforeStep03`,
 `2026-12-01_BeforeStep03Tune` (scripts, `ProcedureUI.Game`, bay `Tray`), `2026-12-02_BeforeStep05` (bay service, procedure service, both shared modules, client config, `RepairController`,
 `ProcedureUI`, bay template), `2026-12-02_BeforeStep04Tune` (bay service, fit controller, both shared configs, ghost, bay template),
+`2026-12-02_BeforeStyleScene` (fit / connect controllers, client config, `ProcedureShared`, `ProcedureUI`),
 `2026-12-01_BeforeStep04` (bay service,
 procedure service, both shared modules, client config, `RepairController`, `ProcedureUI.Game`, bay `Tray`).

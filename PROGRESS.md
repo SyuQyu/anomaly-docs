@@ -2,6 +2,28 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-02 (Aizu + Claude): battery overlays tuned over the real engine bay (Gameplay, not published)
+
+Asked for: adjust the style (no preference given; keep both the floating hint and the panel hint).
+
+- Seen in Play over the engine bay for the first time (Step 04 on a test car, Step 05 up to the torque gauge). Fixed:
+  - Step 04's floating line covered the hanging battery. It now sits above the battery's screen box, or under it when
+    there is no room (`BatteryFitController.screenBounds`, `ShopClientConfig.BATTERY_FIT.STATE_GAP` 12,
+    `STATE_FLIP_MARGIN` 24). Floating lines keep out of the top 70 px (Roblox top bar; `STATE_EDGE` Y 40 -> 70, both
+    steps).
+  - The label plates were too thin over the bright floor: plate transparency 0.28 -> 0.12, the same as the panel
+    (`Fit` / `Connect` plates, `Torque.Back`, `Level.Plate`).
+  - The procedure card cut off long hints and the text ran past its dark brush ("RACK 2", "Q /"). `ProcedureUI.Panel`
+    and its `Hint` now grow with the text (AutomaticSize Y), the brush reaches 16 px further right, `Tool.Value`
+    shrinks to fit (13-19). Checked: Step 04 / 05 hints and the part line all fit.
+  - Step 05 said "PUT THE WRENCH ON" twice (dial and gauge). The dial now says what to do, the gauge only the torque
+    result (`BATTERY_CONNECT.GAUGE_STATES`). The gauge plate is 16 px taller at the top so "TORQUE" stays on the dark.
+- Found, not fixed: in Step 05 a dragged clamp runs ahead of the pointer (pointing at the + post left it ~0.4 studs
+  past, ~170 px off on screen). The drag is relative and is measured on the raised hold plane while the clamp starts
+  low in the tray. Logged in the battery handoff.
+- Tested: solo Studio Play, mouse, test car; no new errors; test script removed. Not tested: phone, gamepad, the
+  Step 01-03 overlays over the scene, a full shift. Backup `ServerStorage.ScriptBackups.2026-12-02_BeforeStyleScene`.
+
 ## 2026-12-02 (Aizu + Claude): battery minigame UI matches the procedure panel (Gameplay, not published)
 
 Asked for: the minigame UI and font to look like the procedure panel, so all UI is balanced.

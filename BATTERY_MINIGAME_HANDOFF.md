@@ -26,9 +26,19 @@ do Steps 02-05, then join them up, then add BatterySignal.
   `PosCable`, attachments `Work`, `CameraNeg`, `NegRest`, `PosRest`, `PosCoverRest`, sounds `SlipSound`, `OffSound`,
   `LooseSound`). Movable bits hang on `Weld`s (`NegClampJoint`, `NegNutJoint`, `PosClampJoint`, `PosNutJoint`,
   `PosCoverJoint`, `CaseJoint`) so the server moves them by `C0` and every player sees it.
-- **Where it goes:** attachment `Root.BatteryMount` in each car template. Only `Saloon` and `SaloonPhysics` have one
-  so far, at (-1.8, 0.55, -7.7) (fits under the closed hood). A car without a mount keeps the old Hold E for every
-  step. **Estate / Roadster / Sedan need a mount** (Roadster has a real engine mesh in the bay: place carefully).
+- **Where it goes:** attachment `Root.BatteryMount` in each car template; shifts spawn the `*Physics` copies, so
+  set both. A car without a mount keeps the old Hold E for every step.
+  - `Saloon` / `SaloonPhysics`: (-1.8, 0.55, -7.7), fits under the closed hood.
+  - `Roadster` / `RoadsterPhysics`: (-2.0, 0.78, -6.6), front-left on the black panel beside the engine.
+    Attributes `StowWhenClosed = true` (the bonnet is too low there, so `BatteryBayService` removes the bay 1 s,
+    `BATTERY.STOW_DELAY`, after `Repaired` or `Leaving`) and `RestLift = 0.3` (raises the tray's clamp/cover rest
+    points so loose clamps sit on the cover).
+  - `Estate` / `EstatePhysics`: no mount, on purpose (owner's call, 2026-12-02). The van's lid opens onto the
+    cabin with no engine compartment and the step cameras get blocked. It needs an engine-bay model first.
+  - `Sedan`: not spawned, no hood.
+  - Placing a mount: check it in Edit with a preview copy, hood open (hinge `Body.Hood.Hinge`, `OpenAngle` about
+    X) and closed, and from the bay's own camera attachments (`Tray.CameraNeg/Pos/Lift/Fit/Connect`). Box overlap
+    and raycasts don't work on these single-mesh bodies.
 - **Server:** `ServerScriptService.ShopSystem.BatteryBayService` clones the bay into the car (welded to `Root`) when a
   DeadBattery car is diagnosed, keeps the terminal state as attributes on the bay model (`NegTurned`, `NegLoose`,
   `NegLift`, `NegOff`, same for `Pos`), poses the welds from them, and judges every input. `ProcedureService`
@@ -368,7 +378,11 @@ source was found, so wrong polarity is a metal clang plus red feedback.
   Step 05's needle flickered while the readout and the real torque stayed put, and + still settled normally at
   7.2 Nm. Only loose clamps spark, and everything is removed at run end. Not seen on screen (Studio drew no 3D),
   not heard by ear, Headlights variant not tried in the game, no natural roll in a real shift.
-- Next: BatteryMount for Estate / Roadster / Sedan.
+- BatteryMount (2026-12-02): the Roadster ran through all five steps with every step screenshot-checked. The +
+  clamp was dragged from its lifted rest by mouse, and the bay was stowed 1.02 s after Repaired. The Saloon is
+  unchanged. The Estate stays Hold E. Not tested: the real hood-close moment, a customer leaving mid-job, a
+  natural Roadster shift.
+- Open: an engine-bay model for the Estate van if it should get the hands-on game.
 
 Backups of every script touched: `ServerStorage.ScriptBackups.2026-11-30_BeforeBatteryGame`, `2026-11-30_BeforeStep01Tune`,
 `2026-11-30_BeforeStep02` (also holds the bay template and `ProcedureUI.Game` as they were), `2026-12-01_BeforeStep03`,
@@ -380,6 +394,6 @@ Backups of every script touched: `ServerStorage.ScriptBackups.2026-11-30_BeforeB
 RepairService, RepairConfig),
 `2026-12-02_BeforeOverlapFix` (BatteryGameKit, the four battery controllers, client config, `ProcedureUI`),
 `2026-12-02_BeforeBatterySignal` (AnomalyCatalog, ProcedureService, ProcedureShared, RepairController, connect
-controller, client config),
+controller, client config), `2026-12-02_BeforeBatteryMount` (BatteryBayService, ProcedureShared),
 `2026-12-01_BeforeStep04` (bay service,
 procedure service, both shared modules, client config, `RepairController`, `ProcedureUI.Game`, bay `Tray`).

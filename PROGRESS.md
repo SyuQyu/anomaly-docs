@@ -2,6 +2,51 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-02 (Aizu + Claude): BatteryMount for the Roadster; Estate stays on Hold E (Gameplay, not published)
+
+Asked for: BatteryMount for Estate / Roadster / Sedan. The owner chose how to handle the two problem cars
+(see below).
+
+- Shifts spawn the `*Physics` templates (`VehicleConfig.PHYSICS_TEMPLATES`), so a mount goes on both a car and its
+  Physics copy. **Sedan** isn't spawned anywhere and has no hood: skipped.
+- **Roadster / RoadsterPhysics:** `Root.BatteryMount` at (-2.0, 0.78, -6.6), on the flat black panel at the
+  car's front-left, beside the real engine.
+  - With the hood open all five steps look right: Step 03's carry path arcs over the fender to the mat, Step 04's
+    outline sits in the bay, and the panel clearance from the last entry works.
+  - The bonnet is too low there (about 0.3 studs over the panel): with the hood shut, the terminals and fuse box
+    poke through. Lowering or moving the battery didn't work: further down it sinks into the cover, and nearer
+    the windscreen it's inside the engine mesh.
+  - Owner's choice: keep the spot and stow the bay once the hood shuts. Two new optional mount attributes, read
+    by `BatteryBayService.Ensure`:
+    - `StowWhenClosed = true`: the bay model is removed `ProcedureShared.BATTERY.STOW_DELAY` (1 s) after the car
+      becomes `Repaired` or `Leaving`, the same moments `CarBodyService` closes the hood. The delay outlasts
+      Step 05's 0.7 s finish animation.
+    - `RestLift = 0.3`: raises the tray's `NegRest` / `PosRest` / `PosCoverRest` before anything reads them, so the
+      loose clamps rest on top of the engine cover instead of inside it.
+  - Saloon mounts have neither attribute and behave as before.
+- **Estate / EstatePhysics:** no mount, so it stays on Hold E (owner's choice). The van's "Hood" is the lid
+  behind the back window. It opens onto the cabin, with no engine compartment, and the step cameras were blocked
+  by interior trim (tested: Step 01 showed seat trim and glass, not the battery). A proper hands-on battery needs
+  an engine-bay model first.
+- Tested in solo Studio Play (test car of each template with a real work order and the real prompt; Steps 01-04
+  and the final win skipped by a test hook):
+  - RoadsterPhysics: all five steps screenshot-checked. After `RestLift` both loose clamps sit visibly on the cover,
+    and the + clamp was dragged from its lifted rest onto the post with the mouse. The bay was removed 1.02 s after
+    Repaired (12.6 V). No errors.
+  - SaloonPhysics: unchanged. Rests at their normal height, bay kept after Repaired, 12.6 V.
+  - Closed-hood checks were done in Edit with preview copies: Saloon and Estate show nothing through the hood;
+    Roadster pokes through, hence the stow.
+- Not tested:
+  - The real hood-close moment with the stow (the test car isn't driven by `CarBodyService`; the stow only reads
+    the attributes).
+  - A Roadster mid-job customer leaving.
+  - A natural shift with a Roadster dead battery.
+  - Phone, gamepad, a second player.
+- Note for tests: while the shift briefing is up, the player camera is a Scriptable intro shot, and a battery run
+  started then correctly returns to it.
+- Backup: `ServerStorage.ScriptBackups.2026-12-02_BeforeBatteryMount` (BatteryBayService, ProcedureShared). Shift
+  config unchanged, test scripts and previews removed.
+
 ## 2026-12-02 (Aizu + Claude): BatterySignal shows inside the hands-on battery game (Gameplay, not published)
 
 Asked for: the last item of the battery plan, "add BatterySignal". The original brief (section 12) says to keep the

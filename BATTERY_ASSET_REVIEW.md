@@ -131,6 +131,7 @@ All were removed from `_BATTERY_ASSET_REVIEW`. Only the 3 selected originals are
 
 - Steps 03-05 are built (2026-12-01 / 12-02). All five run as one by hand in a real shift, and BatterySignal shows
   inside the game (2026-12-02, see BATTERY_MINIGAME_HANDOFF.md).
-- Estate, Roadster and Sedan still have no `BatteryMount`, so they keep Hold E for all steps.
+- Roadster has a `BatteryMount` (2026-12-02; stowed when the hood shuts, clamp rests lifted). Estate stays on
+  Hold E (no engine compartment in the van model), and Sedan isn't spawned.
 - The positive cap and the clamps are still our own parts.
 - Look on a real phone (dial size 0.8-1.15), and a second player.

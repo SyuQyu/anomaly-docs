@@ -2,6 +2,29 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-02 (Syu + Claude): Appdod feedback round 3 (Gameplay + Lobby, not published)
+
+1. **Objective hints:** a second line `StarterGui.MainHUD.TopCenter.Objective.Hint` sits under the objective word.
+   - The wording is in `ShiftShared.COPY.ObjectiveHints`, and `ShiftController.hintFor` fills in the wheel and the tool
+     key, e.g. "Equip the gauge [1] and check the front left tire."
+   - Tested in Play: OPEN, WAIT, TALK, GOING TO THE CAR, PARKING IN BAY 1, INSPECT and DECIDE all show the right hint.
+   - Not tested in Play: the REPAIR and VERIFY hints.
+2. **"Customer stuck boarding":**
+   - **The objective never left GOING TO THE CAR.** Nothing ever set the car's `Bay` attribute, so the whole drive
+     into the bay looked stuck. `ShiftService.moveToBay` now sets `ShiftShared.BAY_ATTRIBUTE`, and `ObjectiveState`
+     reads that constant (the copy in `ShopClientConfig.GUIDE` is removed).
+   - **The door point was inside the car.** It was a fixed 4.6 studs, but the Roadster is 4.46 per side and the
+     Estate 5.7. `CustomerService.exitPoint` now uses the car's half-width plus `CustomerConfig.EXIT_SIDE_GAP` (2).
+   - **Tested** with an Estate (left-hand drive): the customer boarded in 4.8 s, the objective went to PARKING IN
+     BAY 1, then to INSPECT.
+3. **Calling an unrepaired customer:** after a customer gives up at the window, `CustomerService.waitAgain` resets
+   them to WaitingForInspection.
+   - **Tested:** the customer went CustomerCalled, then Payment, then back to their seat. The objective returned to
+     INSPECT and prompt focus came back (9 prompts hidden).
+4. **Lobby Supply Shop overflow:** `SupplyScreen.Content.List` is now a ScrollingFrame with the same name, size and
+   layout, so there are no code changes.
+   - **Tested:** all 9 rows load, and the last row (Lucky Charm) is reachable by scrolling.
+
 ## 2026-12-02 (Syu + Claude): shift test of the night anomalies (Gameplay, not published)
 
 Played a real shift with `AnomalyConfig.TEST_INDEX = 1` and `TEST_ANOMALIES = { "NightRider", "NightSign" }`.

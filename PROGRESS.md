@@ -38,9 +38,18 @@ Details: [FIRST_PERSON_CAMERA_HANDOFF.md](FIRST_PERSON_CAMERA_HANDOFF.md). Backu
   - Step 01's close-up took the camera (FOV 46, cursor free, no body in the shot). Clicking and turning the nut
     worked.
   - Backspace returned first person cleanly, twice.
-  - The clamp drag and steps 02–05 were not reached: simulated drags don't move the clamp.
+  - A later run finished the whole job (steps 01–05, car `Repaired`) in first person:
+    - every step kept the close-up camera with the cursor free;
+    - stopping and resuming mid-run worked;
+    - first person came back on its own at the end;
+    - no errors.
+  - The fault was forced for the test only and is back to `nil`.
+- **Fix: the scanner prompt is no longer hidden during the guided tyre checks.**
+  - `ShopClientConfig.GUIDE.PROMPT_FOCUS.ALWAYS` gets `Scan`.
+  - Before, a battery car couldn't be scanned until all four tyres were checked.
+- **Unexplained, once:** in step 02 the server ignored the turns while the client showed the wrench seated. Backspace
+  and E cleared it, and it didn't repeat.
 - **Not tested:**
-  - battery steps 02–05;
   - wheel repair, cleaning, face scare;
   - phone, gamepad, R6, two players;
   - Alt freeing the real cursor, and how the bob feels by hand.

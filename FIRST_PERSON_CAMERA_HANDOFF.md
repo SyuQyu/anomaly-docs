@@ -159,15 +159,45 @@ ShopClient, BuildModeController, and the old StarterPlayer camera settings).
     - after the server's turn count was set near the end, the nut came loose.
   - **Backspace out (both times):** Custom, `LockCenter`, FOV 70, zoom 0.5, eye 5.38 above the floor, head hidden, HUD
     back. Pressing E again resumed the step.
-- **Not reached:**
-  - Dragging the clamp up after the nut came loose; the MCP's simulated drag didn't move it.
-  - Steps 02–05 (BatteryLift/Fit/Connect controllers), run by hand only.
+- **The first attempt stopped at the clamp drag.** My drags were 58 px off: the MCP mouse tool's coordinates sit below
+  the top bar, while the game reads the full screen.
+
+### Full battery job run (third Play session): steps 01–05, car repaired
+
+- **Scanner fix checked.** The scanner prompt appeared and worked straight away, with no tyre checks first (see
+  "Fix" below).
+- **Run as one press of E** (the battery game plays all five steps back to back), all in first person:
+  - **01 and 02:** nut seated and loosened, then the clamp dragged off. For step 02, flip the red cover first.
+  - **03:** lifted the old battery out along the dotted path to the mat.
+  - **04:** turned the new battery so red + matched, dragged it until "LINED UP", and it dropped in.
+  - **05:** dragged the + clamp on and torqued it (7.4 Nm, in the green), then the − clamp. The car was marked
+    `Repaired`.
+  - The nut-turning counts were set near the end on the server, to skip about 70 simulated mouse loops per nut.
+- **Camera through the whole run:**
+  - Scriptable the whole time, with the cursor `Default` and the body hidden in every step.
+  - Each controller's own FOV (46, 42, then 40–44) and no flicker back to first person between steps.
+  - **Stopping and resuming** in the middle of step 02 (Backspace, then E) returned first person and resumed
+    cleanly.
+  - **After the last step,** first person came back on its own: Custom, `LockCenter`, FOV 70, zoom 0.5, eye 5.36, body
+    hidden, prompts visible again, HUD back.
+- **Output:** no errors.
+- **One unexplained moment, not from first person:**
+  - In step 02 the client showed the wrench seated and "Stop reached", but the server didn't count the turns.
+  - Backspace and E fixed it at once. I couldn't reproduce it; it may come from my test input or the server-side
+    shortcut.
+  - Watch for it when playing by hand.
+
+### Fix: scanner prompt no longer hidden
+
+- **The problem.** The guided Inspect objective points at each tyre in turn. While it does, `ObjectiveHighlight` set
+  the scanner prompt's range to 0. On a battery car the right tool (the scanner) couldn't be used until all four tyres
+  were checked.
+- **The fix.** `ShopClientConfig.GUIDE.PROMPT_FOCUS.ALWAYS` now includes `Scan` (the scanner prompt's attachment), so
+  that prompt is never hidden. The objective still suggests the tyres first.
 
 ## Not tested
 
-- **Battery steps 02–05:** not reached (see above). They save, switch to Scriptable and restore the same way step 01
-  does.
-- **Not run either:** tyre/wheel repair, cleaning close-up, horror face scare.
+- **Not run:** tyre/wheel repair, cleaning close-up, horror face scare.
 - **Phones and gamepad:** not tried. Roblox's touch and gamepad camera aren't replaced. The phone jump button should
   hide.
 - **R6 and avatars without a Head:** only the fallback code path.

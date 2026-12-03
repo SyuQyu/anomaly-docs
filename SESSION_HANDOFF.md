@@ -155,6 +155,17 @@ Notice, Case Files, Leave Shift) · Case file Q/E tabs, Up/Down cases · Repair:
   (wait ~1 s after `PivotTo`). The Talk prompt is `Customers.CustomerN.HumanoidRootPart.TalkPrompt` (also used for Call back).
 - GUI buttons: `user_mouse_input` `moveTo` with an `instance_path` like
   `LocalPlayer.PlayerGui.WorkOrderUI.Disposition.Buttons.QuarantineButton`, then click.
+- `user_mouse_input` x/y are GUI coordinates, below the top bar.
+  - `GetMouseLocation()`, `WorldToViewportPoint` and screenshots use full-screen coordinates, 58 px lower (the
+    `GetGuiInset().Y` at the time).
+  - To aim at a 3D part, compute `WorldToViewportPoint(part.Position)` and subtract the inset from Y.
+- In first person a prompt only shows when it's on screen: point the camera at it before pressing E.
+  - Set `CameraType = Custom` from a `task.delay` thread, because `execute_luau` restores the camera type when it
+    returns.
+- Battery game by MCP:
+  - For drags, move in small steps (5–8 px, 60–160 ms).
+  - Step 03 follows the `Dot##` GUI frames.
+  - The nut turn count is `BatteryBay` attribute `NegTurned`/`PosTurned` (need = `ProcedureShared.LoosenNeeded()`).
 - `script_read` fails in Play mode; read `.Source` with `execute_luau`. Edits made during Play don't persist; Edit
   datamodel isn't available in Play.
 - Screenshots sometimes show a grey/black world when Studio isn't focused; GUI still renders.
@@ -182,7 +193,8 @@ Notice, Case Files, Leave Shift) · Case file Q/E tabs, Up/Down cases · Repair:
    - Not done: a sweeping arm animation, per-surface player footsteps, tyre/brake sounds (no licensed clips found),
      audio sliders in the pause menu, and a cleanliness/appeal effect.
 7. **First-person camera (2026-12-03, see [FIRST_PERSON_CAMERA_HANDOFF.md](FIRST_PERSON_CAMERA_HANDOFF.md)):**
-   - Battery step 01 and dialogue are checked in first person.
-   - Play battery steps 02–05 and one wheel repair by hand.
+   - The full battery job (steps 01–05) and dialogue are checked in first person.
+   - Play one wheel repair by hand.
+   - Watch for the step 02 wrench seated on screen while the turns don't count (seen once).
    - Check by hand: Alt frees the cursor, and how the bob feels.
    - Try a phone and a gamepad. Run a two-player test.

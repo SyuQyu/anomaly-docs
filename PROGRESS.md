@@ -2,6 +2,87 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-03 (Aizu + Claude): repair softlock fix: whole-car highlight, Step 02 slip feedback (Gameplay, not published)
+
+Asked for: fix the reported softlock (Step 02 wrench "can't be rotated", then on exit the whole car is highlighted,
+the guide is wrong and the car can't be used). Phase 0 was a reproduction in Studio Play before any edit.
+
+**Root causes (reproduced in Play):**
+
+1. **Whole-car highlight and dead car: a tyre-job bug in the objective, not the battery game.**
+   - Repro: flat-tyre job, start the tyre game, jack 6 times (the wheel comes off), Backspace. Result: the whole
+     car and the jack highlighted, hint "Work on the engine under the open hood", hood closed, and every
+     `WheelPrompt` at `MaxActivationDistance` 0. This matches the owner's screenshot.
+   - Why: `VehicleService.RemoveWheel` renames the wheel to `RemovedWheel<key>`. `ObjectiveState.wheel()` only
+     looked for `Wheel<key>`, so it fell back to the whole car. `ObjectiveHighlight.focusPrompts` then found no wheel
+     key in the target and switched off every wheel prompt, so the tyre game couldn't be resumed.
+   - The battery job can't produce this: its target is `Body.Hood`, which every spawned template has.
+2. **Step 02 "wrench can't be rotated": no lock, unclear feedback.**
+   - Repro: two strokes (2.93 rad, 24%), then a fast turn. The server slipped the wrench and kept the progress
+     (7.12 rad).
+   - The wrench then floats unseated, and the dial reads **CONNECTED**, with no arrow and no handle. Swings do
+     nothing until the nut is clicked again. Clicking it resumed at once (7.12 → 9.22).
+   - The 120° stops never locked anything: pushing past both red marks and coming back kept counting.
+3. **Battery exits were already clean** in the same build:
+   - Backspace mid cover-drag (cover dropped back to 0).
+   - Backspace after a slip.
+   - Walking 14 studs away (server distance cancel).
+   - Death mid-game.
+   - Each restored HUD, guide, hood highlight, `MaxPromptsVisible` 16, camera Custom / FOV 70 and mouse, kept the
+     progress, and pressing E resumed at the right stage.
+
+**Changes:**
+
+- `ShopClient.ObjectiveState`:
+  - `wheel()` looks for each name in `GUIDE.WHEEL_NAMES` (`Wheel`, `RemovedWheel`).
+  - Repair/Verify no longer fall back to the whole car (no wheel → nil); `hood()` returns nil without a hood.
+  - `Watch` re-resolves when a wheel is renamed, added or removed.
+- `ShopClientConfig.GUIDE`:
+  - New: `WHEELS_FOLDER`, `WHEEL_NAMES`.
+  - `PROMPT_FOCUS.WHEEL_TARGET` is now `"Wheel(%u%u)$"`, so the removed wheel keeps its own prompt focused.
+- `ShopClient.ShiftController.hintFor`: uses that pattern, so the hint stays "change the front left tire".
+- `ReplicatedStorage.Shop.ProcedureShared.GAME_COPY` (Neg/PosTerminal):
+  - Seat state words: `CLICK NUT` / `TAP NUT` / `PRESS A` (was `CONNECTED`), plus `WaitState`
+    "RESEAT IN %.1fs" and the `SlipHint*` texts.
+  - Step 02 Loosen: `StopState` "STOP REACHED", `ReturnState` "RATCHET RETURN", with `AtStopHint*` and
+    `ReturnHint*` texts.
+  - Lift hints start "Nut loose."; Lift/Done states are "PULL CLAMP UP" / "TERMINAL OFF".
+- `ShopClient.BatteryGameController`:
+  - Hint and dial word follow the real state. After a slip: red SLIPPED, the dial's direction label counts
+    "RESEAT IN 0.6s" down, then a red CLICK NUT until the wrench is seated again.
+  - Stroke phase (`strokeState`: Forward / Stop / Return) is judged by distance, so slow swings count:
+    `STROKE_TURN_DEGREES` 8 back from the forward stop (`STROKES.PosTerminal.ForwardStop = "Low"`). Stop and return
+    words win over STUCK.
+  - Unused nut glows are switched off; before, a glow with no target outlined everything under the camera.
+  - `WindowFocusReleased` drops any held drag, touch or stick.
+  - `Stop` restores screens, prompts, camera, FOV, mouse icon and MouseBehavior first, then destroys the visuals.
+- `StarterGui.ProcedureUI.Game.Dial.State.Outline` (UIStroke): the red words were hard to read over the red
+  terminal.
+- Not changed: server rules (slip speed 15, pause 0.6 s, 3 turns, 120° arc), the tyre game, RepairService.
+- Backup: `ServerStorage.ScriptBackups.2026-12-03_BeforeSoftlockFix` (ProcedureShared, BatteryGameController,
+  ShopClientConfig, ObjectiveState, ShiftController, ObjectiveHighlight).
+
+**Tested after the fix (solo Studio Play, mouse; real shift with forced Saloon + fault, restored after):**
+
+- Tyre (forced FlatTire), same repro:
+  - Highlight on `RemovedWheelFL`, hint "change the front left tire", FL prompt live (7).
+  - Pressing it resumed the tyre game at Align; Backspace again left it the same.
+- Battery Step 02 by hand (Step 01 and 03-05 skipped by the test hook):
+  - The dial read COVER → CLICK NUT → STUCK → STOP REACHED → RATCHET RETURN → LOOSENING → STOP REACHED →
+    RATCHET RETURN.
+  - Slip: SLIPPED + countdown 0.6 → 0.1 s → red CLICK NUT. A click reseated it with the turns kept (2.69 → 3.38).
+  - Then turned to loose, pulled the clamp off, and the run went on to Step 03.
+  - Backspace in Step 03 restored camera Custom (logged by a listener), HUD and hood highlight.
+- Full job: Repaired 12.6 V, rescan "Electrical OK / no fault codes", order Verified, objective CALL. No
+  game-script errors. The Director ran its anomalies as normal.
+- Note for testers: an MCP `execute_luau` call puts the camera type back to what it was when the call began ("The
+  execute_luau changed camera type. Resetting …" in the output). Check the camera with a listener or a
+  screenshot, not a probe that sets it.
+
+**Not tested:** touch (the X button, finger strokes), gamepad (stick strokes against the stops, B), a real fast
+mouse slip (MCP mouse moves are smoothed, so the slip was forced with the scroll wheel), the full tyre game to the
+end after the fix, two players, a phone, cashier / radiator / staff mechanic in this build.
+
 ## 2026-12-02 (Aizu + Claude): BatteryMount for the Roadster; Estate stays on Hold E (Gameplay, not published)
 
 Asked for: BatteryMount for Estate / Roadster / Sedan. The owner chose how to handle the two problem cars

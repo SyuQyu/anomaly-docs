@@ -138,6 +138,33 @@ Same controller and rules as Step 01 (`PosTerminal` in `BatteryBayService.handle
 
 Progress panel: cover 0-12%, turns 12-65%, lift 70-100% of the step.
 
+### Clear feedback and exits (2026-12-03, Steps 01-02)
+
+The dial word and the panel hint now follow the real state (`BatteryGameController.renderDial` / `hintFor`, copy in
+`ProcedureShared.GAME_COPY.NegTerminal` / `PosTerminal`):
+
+| State | Dial word | Panel hint |
+|---|---|---|
+| Wrench not seated | CLICK NUT / TAP NUT / PRESS A | "Click the red + terminal nut to seat the wrench." |
+| First 0.9 rad | STUCK | "Turn anticlockwise to the red stop. Too fast slips." |
+| Pressed on the forward stop (`STROKES.PosTerminal.ForwardStop` "Low") | STOP REACHED | "Stop reached. Swing back clockwise; the ratchet keeps your turns." |
+| Swung back 8 deg or more from it (`STROKE_TURN_DEGREES`) | RATCHET RETURN | "Ratchet return. Now turn anticlockwise to the stop again." |
+| Turning forward | LOOSENING | as the first Loosen hint |
+| Slip, during the 0.6 s pause | SLIPPED (red), direction label "RESEAT IN 0.6s" counting down | "Slipped. Your turns are kept. Wait, then click the nut to reseat the wrench." |
+| After the pause, until reseated | CLICK NUT (red) | same slip hint |
+| Nut loose | dial hidden | "Nut loose. Hold the mouse on the clamp and drag it up off the post." |
+
+- Stop and return are judged by distance, not speed, so a slow swing still counts. They win over STUCK on the dial.
+- `Dial.State` has a dark `Outline` UIStroke so the red words read over the red terminal.
+- Exits: Backspace, pad B, the X button, walking off (server distance watch), death and run end all go through
+  `RepairController` cancel/stop → the controller's `Stop`. `Stop` is idempotent (`view` cleared first).
+  - It restores screens, prompts, camera type / CFrame / FOV, mouse icon and MouseBehavior first, then removes the
+    wrench, glows and lamp.
+  - The server keeps the bay attributes, so pressing E again resumes at the same stage. An unused nut glow is
+    switched off instead of outlining the camera's contents.
+- The "whole car highlighted, car can't be used" report was the tyre job: see PROGRESS.md 2026-12-03 and
+  `ObjectiveState.wheel()`.
+
 ## Step 03 as built (2026-12-01)
 
 Own game: `RepairShared.GAMES.BATTERY_LIFT`, client `ShopClient.BatteryLiftController`, server handler `LiftOut` in
@@ -383,6 +410,11 @@ source was found, so wrong polarity is a metal clang plus red feedback.
   unchanged. The Estate stays Hold E. Not tested: the real hood-close moment, a customer leaving mid-job, a
   natural Roadster shift.
 - Open: an engine-bay model for the Estate van if it should get the hands-on game.
+- Softlock fix (2026-12-03, see "Clear feedback and exits" above and PROGRESS.md):
+  - Tested: Step 02 by hand through stops, return, slip and reseat to clamp-off. Backspace in Steps 02-03,
+    walk-away and death restore everything. Full job to Verified.
+  - Not tested: touch / gamepad strokes and slips, a real fast mouse slip (MCP mouse is smoothed), phone, two
+    players.
 
 Backups of every script touched: `ServerStorage.ScriptBackups.2026-11-30_BeforeBatteryGame`, `2026-11-30_BeforeStep01Tune`,
 `2026-11-30_BeforeStep02` (also holds the bay template and `ProcedureUI.Game` as they were), `2026-12-01_BeforeStep03`,
@@ -395,5 +427,7 @@ RepairService, RepairConfig),
 `2026-12-02_BeforeOverlapFix` (BatteryGameKit, the four battery controllers, client config, `ProcedureUI`),
 `2026-12-02_BeforeBatterySignal` (AnomalyCatalog, ProcedureService, ProcedureShared, RepairController, connect
 controller, client config), `2026-12-02_BeforeBatteryMount` (BatteryBayService, ProcedureShared),
+`2026-12-03_BeforeSoftlockFix` (ProcedureShared, BatteryGameController, ShopClientConfig, ObjectiveState,
+ShiftController, ObjectiveHighlight),
 `2026-12-01_BeforeStep04` (bay service,
 procedure service, both shared modules, client config, `RepairController`, `ProcedureUI.Game`, bay `Tray`).

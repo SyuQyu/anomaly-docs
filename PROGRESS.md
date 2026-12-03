@@ -2,14 +2,37 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-03 (Syu + Claude): customers can no longer stay in the driving pose outside the car (Gameplay, not published)
+
+Correction to the entry below: Syu looked at the 9:55 crop more closely. There is no chair under that customer, and the
+pillar is a bay-entrance pillar inside build mode's Blocked zone (`PlacementRules.Validate` refuses a WaitingChair there
+at every distance tried). The pose is the **driving pose** (arms forward, knees up), next to a car. It is the same family
+as "the blue-shirt character walks sitting".
+
+Two ways a customer could end up in the driving pose while not in the car (`CustomerService`):
+1. **`rideToBay` and the arrival driver set the driving pose first, then `seat:Sit`.** If the seat refused them, they
+   stood beside the car in the pose while it drove off; the pose was only reset when the ride finished.
+   - `sitInCar` now returns whether the weld was made.
+   - On failure the pose is cleared at once. A boarding customer rides hidden in `RidingFolder`, like the existing
+     no-seat path.
+2. **Leaving a seat any other way** (the weld breaks, physics knocks them out) kept the pose until the ride ended.
+   - `Humanoid.Seated(false)` now clears the driving pose.
+   - A customer who walks while not seated has the driving pose and any Sit track cleared.
+   - `holdDrivePose` is forward-declared so `setupAnimation` can call it.
+
+**Tested in Play:** an Estate customer seated for the ride to the bay; the server destroyed the SeatWeld and set
+`Sit=false`. The first DrivePose bone went back to rest, and only Idle was playing. **Not tested:** a natural seat
+refusal (can't force one without changing the seat), two players. Backup:
+`ServerStorage.ScriptBackups.2026-12-03_BeforeDrivePoseGuard`.
+
 ## 2026-12-03 (Syu + Claude): Appdod's 3 Dec screenshots checked; removed tyre no longer sinks into the floor (Gameplay, not published)
 
 Went through everything Appdod posted since 2 Dec 12:52: a video (2:25), text (5:55) and four screenshots with no text
 (9:55, 10:00, 10:10).
 - **Video, "gabisa di apa apakan":** the tyre softlock Aizu already fixed. It shows the whole Estate outlined and
   "REPAIR · Work on the engine under the open hood". It was recorded on the build published before the fix.
-- **Customer sitting in mid-air by a pillar (9:55):** not a bug. The object under him is the blue build-mode
-  `DecorTemplates.WaitingChair` (tag DecorSeat), placed against a pillar; customers use DecorSeats on purpose.
+- **Customer sitting in mid-air by a pillar (9:55):** first read as a build-mode chair. **That was wrong; see the
+  entry above** (driving pose stuck outside the car).
   - Also checked: the intro van's six `ArrivalVan.WorkSeats` are enabled Seats on the bay floor, but they move with the
     van when it drives away, so they are not the cause.
 - **Highlighted wheel stuck against the car (10:00): fixed.**

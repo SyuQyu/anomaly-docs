@@ -26,7 +26,11 @@ waiting.
 - While sweeping, scrubbing or pouring:
   - Movement is locked and the camera frames the mess from the side.
   - The player snaps to a stance where the tool touches the mess.
-  - A small panel shows the hint and a progress bar. Backspace, B or the LEAVE button exits; progress is kept.
+  - A card shows the title, the reward, the hint, a progress bar with a percentage, and the stop key.
+  - It is built like the procedure card (same brushed frame, grain, header strip, rules, bar, Josefin Sans and
+    Special Elite) and sits in the same place on the left.
+  - Backspace, B or the STOP button exits; progress is kept.
+  - The hint and key text change for gamepad; on touch the key line is hidden and the STOP button stays.
 
 ## 2. Where things live
 
@@ -106,6 +110,9 @@ waiting.
 
 ## 3. Creator Store models: review
 
+**Superseded by [ASSET_SECURITY_REPORT.md](ASSET_SECURITY_REPORT.md)** (the full re-inspection under the security
+gate, with the final decisions). The table below is the first pass.
+
 Each candidate was inserted into `ServerStorage.AssetReview.Cleaning` and every descendant was counted. A candidate
 was rejected when the insert tool flagged the Toolbox script indicator, even if no script was left in the copy.
 
@@ -129,6 +136,9 @@ was rejected when the insert tool flagged the Toolbox script indicator, even if 
 | — | 136725500094220 Cement Bag | Wish Game | Rejected: re-upload of 444599361 |
 
 Not found: a usable rag or absorbent-pad model.
+
+The debris pile no longer shows a square dust patch: its `Base` part is invisible (it only anchors the prompt and
+the dust effect). The paper balls and bolts are 1.6–1.7× bigger than before.
 
 The debris pile base (a flat dust patch) and the small bolts are simple Parts, and so is the rack board.
 

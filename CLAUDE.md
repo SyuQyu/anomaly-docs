@@ -28,3 +28,50 @@ shared memory, kept in sync with https://github.com/SyuQyu/anomaly-docs. Read [R
 - Tunables go in config ModuleScripts. Server is authoritative. Phones are the limiting device.
 - Read a script right before editing it: teammates edit the same place.
 
+## New UI must match the game's UI
+
+Every new screen, panel, label or button copies the look that is already in the game. Don't invent a new style.
+
+- **Fonts:**
+  - Josefin Sans: SemiBold for titles, Regular for hints, Bold for buttons.
+  - Special Elite: small tags, numbers and key labels.
+- **Colours:** D3D3D0 title, 898986 / 9E9E9B secondary, 191916 plates.
+- **Surfaces:**
+  - The brushed dark frame (`97262305096663`, the same Slice as `ProcedureUI.Panel.Frame`) and the grain tile
+    (`99310308346139`).
+  - The header paint strip.
+  - Thin 9A9A97 rules.
+  - A 373734 / 8F8F8C progress bar.
+  - Small plates use `79113488936779`.
+- **Start from an existing piece:** clone or copy from a matching panel (the procedure card
+  `StarterGui.ProcedureUI.Panel` for small cards) and keep its sizes and spacing.
+- Details: [UI_DESIGN_SYSTEM.md](UI_DESIGN_SYSTEM.md), section "Hands-on repair overlays".
+
+## Third-party asset security gate (Toolbox / Creator Store)
+
+No free asset is assumed safe. Before anything from the Toolbox reaches the game:
+
+1. Insert it only into `ServerStorage.AssetReview.<Topic>`, and **don't run Play while assets are under review**.
+2. Recursively inspect every descendant.
+   - List every Script, LocalScript and ModuleScript with its full path, and whether its source is readable.
+   - Check PackageLinks, LinkedSource, value objects, attributes, and external mesh/texture/decal references.
+3. Read script sources statically (never run them). Look for `require(id)`, `loadstring`, `getfenv`/`setfenv`,
+   HttpService, remote module loading, obfuscation, generated code, and Network/DataStore/AssetRequire capabilities.
+4. **Reject any asset with an executable script, whatever its purpose.**
+   - Also reject an asset with unreadable source, or any inspection the MCP can't complete (including the insert
+     tool flagging scripts that the walk can't find).
+   - Never strip the scripts out and call it safe.
+5. Production assets are static only: Model, MeshPart, Part, Attachment, Decal, Texture. All behaviour comes from our
+   own scripts.
+6. Audio: record the ID, name, creator, availability, and whether it loads. Never invent IDs.
+7. Write the result in an Asset Security Report (example: [ASSET_SECURITY_REPORT.md](ASSET_SECURITY_REPORT.md)).
+   - Fields: name, ID, creator, URL, descendant count, scripts by class, script paths, dependency findings, limits,
+     decision.
+   - Use exactly these decisions:
+     - REJECTED — suspicious or executable third-party content found
+     - REJECTED — incomplete security inspection
+     - STATIC ASSET
+     - APPROVED FOR TESTING
+   - Never write "guaranteed safe".
+8. Delete rejected candidates from the place once they are recorded.
+

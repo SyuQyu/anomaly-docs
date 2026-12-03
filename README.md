@@ -23,6 +23,8 @@ Read in this order:
      wrench), the script audit, and the rejected candidates.
 8. [CLEANING_AUDIO_HANDOFF.md](CLEANING_AUDIO_HANDOFF.md): optional cleaning chores (broom + dustpan, loose trash,
    ordinary oil spill), MaintenanceService, the asset and audio source lists, ambience mix, NPC footsteps, tests.
+   - [ASSET_SECURITY_REPORT.md](ASSET_SECURITY_REPORT.md): security gate decisions for every Toolbox model and audio
+     clip used by cleaning.
 
 Also here (added 2026-11-21):
 

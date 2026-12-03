@@ -2,6 +2,27 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-03 (Aizu + Claude): cleaning card restyled, debris square removed, asset security gate (Gameplay, not published)
+
+- **Cleaning card** (`StarterGui.CleaningUI`): rebuilt from the procedure card's pieces.
+  - The first draft is in `ScriptBackups.2026-12-03_BeforeCleaning.CleaningUI_FirstDraft`.
+  - Same brushed frame, grain, header strip, rules, bar and placement.
+  - Fonts: Josefin Sans title and hint, Special Elite reward, percent and key tag; a STOP plate button.
+  - The title, hint and key line follow the input device; the text lives in `MaintenanceConfig.COPY`.
+  - Checked in Play: it renders next to the HUD in the same fonts and the progress reads 33%. The world wasn't
+    rendering then, so it wasn't seen over the 3D view.
+- **Debris pile:** the square dust patch is now invisible; it only anchors the prompt. The trash pieces are 1.6–1.7×
+  bigger. Seen in an Edit screenshot.
+- **Security gate:** the owner's rule is now in [CLAUDE.md](CLAUDE.md). Every cleaning asset was re-inspected
+  recursively: [ASSET_SECURITY_REPORT.md](ASSET_SECURITY_REPORT.md).
+  - 7 production assets: APPROVED FOR TESTING.
+  - 2 REJECTED for executable content (push broom 117766724597218: 3 ModuleScripts; cement bag 109979031971092:
+    a Script). My first count missed the cement bag's Script.
+  - 3 REJECTED as incomplete inspections.
+  - All 5 rejected candidates were deleted from the place; 0 third-party scripts remain.
+  - Earlier Play tests ran while they sat in ServerStorage (where they cannot run). That's now forbidden by the gate.
+- **New team rule in CLAUDE.md:** new UI must copy the game's existing UI (fonts, colours, frames).
+
 ## 2026-12-03 (Aizu + Claude): workshop cleaning chores + audio atmosphere (Gameplay, not published)
 
 Full detail: [CLEANING_AUDIO_HANDOFF.md](CLEANING_AUDIO_HANDOFF.md). Backups:

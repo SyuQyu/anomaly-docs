@@ -2,6 +2,31 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-03 (Syu + Claude): Appdod's 3 Dec screenshots checked; removed tyre no longer sinks into the floor (Gameplay, not published)
+
+Went through everything Appdod posted since 2 Dec 12:52: a video (2:25), text (5:55) and four screenshots with no text
+(9:55, 10:00, 10:10).
+- **Video, "gabisa di apa apakan":** the tyre softlock Aizu already fixed. It shows the whole Estate outlined and
+  "REPAIR · Work on the engine under the open hood". It was recorded on the build published before the fix.
+- **Customer sitting in mid-air by a pillar (9:55):** not a bug. The object under him is the blue build-mode
+  `DecorTemplates.WaitingChair` (tag DecorSeat), placed against a pillar; customers use DecorSeats on purpose.
+  - Also checked: the intro van's six `ArrivalVan.WorkSeats` are enabled Seats on the bay floor, but they move with the
+    van when it drives away, so they are not the cause.
+- **Highlighted wheel stuck against the car (10:00): fixed.**
+  - Since Aizu's softlock fix, the objective outlines `RemovedWheel<key>` during a tyre job (`GUIDE.WHEEL_NAMES`). That
+    is the intended target.
+  - But `VehicleService.RemoveWheel` set the old wheel's height to `floor + Tire.Size.X / 2`. `Size.X` is the tyre's
+    width (~1.0), not its radius (~1.48), so the upright tyre stood ~0.95 studs inside the floor and read as a broken
+    wheel stuck to the car.
+  - Now it uses `math.max(Tire.Size.Y, Tire.Size.Z) / 2`.
+  - Measured on a SaloonPhysics rig with the same math: bottom -0.91 → 0.04 on a 0.04 floor
+    (`playtest-evidence/35_removed_wheel_sunk_before.jpg`, `36_removed_wheel_on_floor_after.jpg`).
+  - Backup in `ServerStorage.ScriptBackups.2026-12-03_BeforeRemovedWheelHeight`.
+  - **Not tested:** a full tyre job in Play after the change. Aizu's "gap 0.000" measurement in the master fix pass
+    probably checked the floor hit, not the tyre bottom.
+- **Clock "NIGHT SHIFT 01 00:30" plus a floor guide arrow (10:10):** unclear what is wrong. Asked Appdod.
+- **The sparks on players' heads in several shots** are most likely a held Flare from the Supply Shop, not a bug.
+
 ## 2026-12-03 (Aizu + Claude): cleaning card restyled, debris square removed, asset security gate (Gameplay, not published)
 
 - **Cleaning card** (`StarterGui.CleaningUI`): rebuilt from the procedure card's pieces.

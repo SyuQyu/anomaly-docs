@@ -11,6 +11,23 @@ Status on 2026-11-27 (Aizu + Claude), Gameplay place, not published:
   `assets/vehicles/physics_convert.lua` (SaloonPhysics as reference). Only flat-tyre customers still use the old
   cars and the old mover.
 
+## Parking height, freeze and top supports (2026-12-03, Aizu + Claude)
+
+- **Bay height.** Templates have their pivot at tyre contact, but `CustomerVehicleStop` and `Bay1-3CarSpot` are at Y 0.2
+  over a floor at 0.0, so `moveToBay`'s snap parked every car 0.2 high. `moveToBay` now calls
+  `VehicleService.SettleOnFloor(car)` after `Rebase`: `PhysicsCarService.ResetPose` puts a frozen physics car's wheel
+  colliders and knuckles back to their template offsets, then the car and its rest pose drop by the smallest
+  wheel-to-floor gap (raycast; lifts, vehicles, customers, characters ignored; `VehicleConfig.SETTLE_*`).
+  A car with a flat settles on its real good-tyre bottoms (`SettledOnFlat`) and settles again on its rest pose once the
+  flat is fitted and the car is back at level 0. Measured after the fix: all tyres -0.017..+0.005 from the floor.
+- **Freeze** zeroes the assembly's velocity (an anchored car kept its last velocity and carried players like a
+  conveyor) and switches on `<Car>.TopSupport` (thin massless blocks fitted to hood, windscreen, roof, rear glass,
+  trunk); `Release` switches them off, so they never collide while driving.
+- **RoadsterPhysics** FR/RL/RR Tire and Rim now have their `PhysWeld` to the Collider (only FL had it).
+- **RemoveWheel** resets the wheel Model's pivot to its hub before moving it (the old mover leaves nested Model pivots
+  at the spawn point) and lays it on the raycast floor.
+- Real shifts: RoadsterPhysics bay legs drove physically with no fallback. Details in PROGRESS.md 2026-12-03.
+
 ## Live arrival (2026-11-27)
 
 | Thing | Path |

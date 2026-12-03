@@ -33,8 +33,9 @@ do Steps 02-05, then join them up, then add BatterySignal.
     Attributes `StowWhenClosed = true` (the bonnet is too low there, so `BatteryBayService` removes the bay 1 s,
     `BATTERY.STOW_DELAY`, after `Repaired` or `Leaving`) and `RestLift = 0.3` (raises the tray's clamp/cover rest
     points so loose clamps sit on the cover).
-  - `Estate` / `EstatePhysics`: no mount, on purpose (owner's call, 2026-12-02). The van's lid opens onto the
-    cabin with no engine compartment and the step cameras get blocked. It needs an engine-bay model first.
+  - `Estate` / `EstatePhysics` (2026-12-03): (-1.85, 0, -7.1) in Root space, tray 2.2 above the ground, same side as
+    the Saloon; the fuse box sits on the left wall ledge. The earlier "no engine bay" note was wrong: `Body.Hood` is a
+    normal front bonnet over a basin ~4.8 wide (floor at local Y 0.9-1.3). Closed-hood clearance 0.48; no stow needed.
   - `Sedan`: not spawned, no hood.
   - Placing a mount: check it in Edit with a preview copy, hood open (hinge `Body.Hood.Hinge`, `OpenAngle` about
     X) and closed, and from the bay's own camera attachments (`Tray.CameraNeg/Pos/Lift/Fit/Connect`). Box overlap
@@ -409,7 +410,11 @@ source was found, so wrong polarity is a metal clang plus red feedback.
   clamp was dragged from its lifted rest by mouse, and the bay was stowed 1.02 s after Repaired. The Saloon is
   unchanged. The Estate stays Hold E. Not tested: the real hood-close moment, a customer leaving mid-job, a
   natural Roadster shift.
-- Open: an engine-bay model for the Estate van if it should get the hands-on game.
+- Estate mount (2026-12-03): EstatePhysics played in Studio with every step camera screenshot-checked. Steps 01, 02,
+  04 and 05 by hand, Step 03 lifted out by hand (clears the bay, level) and the carry finished by the test hook;
+  Repaired 12.6 V. Hood shut over the new battery shows nothing through it. All six spawnable templates now pick the
+  five hands-on steps (checked with the `ProcedureService` rule); per-car table in PROGRESS.md 2026-12-03.
+  Not tested: the base `Estate` copy in play (only arrives with a flat tyre), a natural Estate battery shift, phone.
 - Softlock fix (2026-12-03, see "Clear feedback and exits" above and PROGRESS.md):
   - Tested: Step 02 by hand through stops, return, slip and reseat to clamp-off. Backspace in Steps 02-03,
     walk-away and death restore everything. Full job to Verified.

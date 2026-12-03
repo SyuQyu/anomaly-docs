@@ -2,93 +2,112 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
-## 2026-12-03 (Aizu + Claude): master fix pass: bay height, sliding on cars, door click/tap, Estate battery (Gameplay, IN PROGRESS, not published)
+## 2026-12-03 (Aizu + Claude): master fix pass: bay height, sliding on cars, door click/tap, battery on every car (Gameplay, not published)
 
 Asked for (in this order): NPC sitting / T-pose, cars floating in the bay, players sliding on parked cars, door
 prompts replaced by click/tap, BatteryMount on every customer car. Backups: `ServerStorage.ScriptBackups.2026-12-03_BeforeMasterFix`
 (ShiftService, VehicleService, VehicleConfig, PhysicsCarService, CustomerService, CustomerConfig, CarBodyService,
-CarBodyConfig, BatteryBayService); the removed door prompts are in `ServerStorage.TemplateBackups.2026-12-03_DoorPrompts`.
+CarBodyConfig, BatteryBayService). The removed door prompts are in `ServerStorage.TemplateBackups.2026-12-03_DoorPrompts`.
 
-**1. NPC sitting / T-pose: not reproduced, nothing changed.** Watched one full solo customer (RoadsterPhysics) with a
-server monitor on seat, state, playing tracks and leg bones every 0.1 s: arrival seated in the DriverSeat with the
-baked drive pose, climb-out to Idle, walk, talk, ride to the bay seated, climb-out, sit on Chair1 (Sit track), call-back,
-stand up, walk to the cashier. No sit pose while moving, no seated T-pose. Also checked: the drive pose arrives on the
-client (legs ~88°, arms down), all 26 customer characters have a complete DrivePose and loadable Idle/Walk/Sit clips
-(two Idles were only slow on a cold first load), a DifferentPerson body swap while seated keeps the Sit animation,
-and the 8 bench Seats are still Disabled with Chair1-3 still usable. The screenshots mentioned in the brief were not
-attached here.
+**1. NPC sitting / T-pose: not reproduced, nothing changed.** Three natural customers were watched with a server monitor
+(seat, state, playing tracks, every 0.1 s): RoadsterPhysics battery job, RoadsterPhysics anomaly (quarantined), Estate and
+Saloon flat-tyre jobs. Arrival seated with the baked drive pose, climb-out to Idle, walk, talk, ride to the bay seated
+until the car stopped, climb-out, Sit on Chair1/Chair2, call-back, stand up, cashier, back to the chair ("later"),
+departure and boarding. No sit pose while moving and no seated T-pose anywhere. Also checked: the drive pose reaches the
+client (legs ~88 degrees, arms down); all 26 customer characters have a complete DrivePose and loadable Idle/Walk/Sit
+(two Idles were only slow on a cold first load); a DifferentPerson body swap while seated keeps the Sit animation;
+the 8 bench Seats are still Disabled and Chair1-3 still usable. The screenshots in the brief didn't come through.
 
 **2. Cars floating in the bay: fixed.** Root cause: every template's pivot is at tyre contact, but
 `CustomerVehicleStop` and `Bay1-3CarSpot` sit at Y 0.2 over a floor at Y 0.0, so `ShiftService.moveToBay`'s final
-`car:PivotTo(parked)` left every car ~0.2 high. On top of that `PhysicsCarService.Freeze` welds the wheel colliders
-wherever the suspension happens to be; after a physics leg that fell back to the old mover the wheels were frozen up to
-~1.5 studs off their built positions (one RoadsterPhysics ended 1 stud high with three wheels in the air).
-- New `PhysicsCarService.ResetPose(car)`: a frozen physics car's wheel colliders and knuckles go back to their template
-  offsets from Root (re-welded).
-- New `VehicleService.FloorGap(car)` / `SettleOnFloor(car)`: raycast the real floor under each wheel (lifts, vehicles,
-  customers and characters ignored), lower the car **and its rest pose** (`Rebase`) by the smallest gap, so the jack,
-  `FloorY` and removed-wheel placement follow. Skips a flat wheel; ignores gaps under `SETTLE_MIN_GAP` 0.01 or over
-  `SETTLE_MAX_GAP` 1.5 (`VehicleConfig`). Called once in `moveToBay` after the existing snap.
-- The lift upgrade only speeds up the jack (`LiftService.HoldScale`); it never raises the car, so there is no lifted
-  parking state to keep.
+`car:PivotTo(parked)` left every car ~0.2 high. `PhysicsCarService.Freeze` also welds the wheel colliders wherever the
+suspension happens to be; after a physics leg that fell back to the old mover they ended up to ~1.5 studs off their built
+positions (one RoadsterPhysics sat a stud high with three wheels in the air).
+- `PhysicsCarService.ResetPose(car)` (new): a frozen physics car's wheel colliders and knuckles go back to their template
+  offsets from Root.
+- `VehicleService.FloorGap(car)` / `SettleOnFloor(car)` (new): raycast the real floor under each wheel (lifts, vehicles,
+  customers and characters ignored) and lower the car **and its rest pose** (`Rebase`) by the smallest gap, so the jack and
+  `FloorY` follow. Skips the flat wheel; ignores gaps under `SETTLE_MIN_GAP` 0.01 or over `SETTLE_MAX_GAP` 1.5. Called once
+  in `moveToBay` after the existing snap.
+- Flat-tyre cars: the old flat lean (about the opposite wheel) would sink two good tyres once the rest pose sits on the
+  floor, so while a car has a flat it settles by its real good-tyre bottoms instead (attribute `SettledOnFlat`). When the
+  flat is fixed and the car is back at level 0 (`SetLevel` or `FitWheel`, either order) it settles again on its rest pose.
+- The lift upgrade only speeds up the jack (`LiftService.HoldScale`); there is no lifted parking state.
 - RoadsterPhysics FR/RL/RR Tire and Rim had **no weld to their Collider** (FL had `PhysWeld`), so those tyres were loose
-  once the car was released. Added the same `PhysWeld`s. A loose-part audit of all three physics templates now finds none.
-- Measured (solo Play, all 3 physics cars x all 3 bays, real `BayRoute` legs): old snap left tyres +0.17..+0.23 (clean
-  physics leg) or -1.2..+1.5 (fallback leg) from the floor; after the fix every case is -0.017..+0.005, unchanged 3 s
-  later, roll/pitch 0.00, velocity 0. (Roadster rears read -0.017: the template's own tyre vs collider offset.)
-- In that test most physics legs fell back to the old mover because the test skipped the shop open/passing state.
-  Whether a real shift's bay leg falls back is still to be checked in the full-flow test.
+  once the car drove. Added the same `PhysWeld`s; a loose-part audit of all three physics templates now finds none.
+- **Removed wheel under the map (found while testing, pre-existing):** a base car's wheel Models keep their spawn-time
+  pivot because the old mover moves the car by its welded parts, so `RemoveWheel`'s `PivotTo` put the removed wheel
+  ~64 studs under the floor on every flat-tyre job. `RemoveWheel` now resets the wheel's pivot to its hub first and lays
+  it on the raycast floor.
+- Measured (solo Play):
+  - Test harness, all 3 physics cars x all 3 bays: the old snap left tyres +0.17..+0.23 (clean leg) or -1.2..+1.5
+    (fallback leg); after the fix every case is -0.017..+0.005, unchanged 3 s later, roll/pitch 0.00, velocity 0.
+    (Roadster rears -0.017 is the template's own tyre vs collider offset.)
+  - Real shift, RoadsterPhysics twice into bay 1: physical bay leg, no fallback, tyres +0.002/+0.002/-0.017/-0.017.
+  - Real shift, flat Estate and flat Saloon: lowest good tyre on the floor (FL -0.008), nothing sinks; jack raised the flat
+    corner 0.72; removed wheel lies on the floor (gap 0.000) beside the car; after fit + lower all four tyres
+    -0.001..+0.004.
+  - The test harness's fallbacks came from skipping the shop open/passing state (`ShopFrontService.WaitUntilOpen`); real
+    shift legs did not fall back.
 
-**3. Sliding on parked cars: fixed for the physics cars.** Reproduced: a still player on a parked car drifted ~1.4
-studs/s and fell off in ~2.3 s. Cause: `Freeze` anchored the car but kept the assembly velocity it had at that moment,
-so the anchored car acted like a conveyor (zeroing it stopped the drift completely). Second problem: the only collider on
-top was `MainCollision`, a flat box at 3.75, under the hood and ~2.6 below the roof, so players sank into the bodywork.
-- `Freeze` now zeroes `AssemblyLinearVelocity` / `AssemblyAngularVelocity`.
-- New invisible, massless support blocks fitted to the real hood, windscreen, roof, rear glass and trunk profile
-  (`<Car>.TopSupport`, 12 / 10 / 9 blocks on Saloon / Estate / RoadsterPhysics, welded to Root, `CustomerCars`). They
-  only collide while the car is frozen (`Freeze` turns them on, `Release` off), so they can't touch anything while it
-  drives. Name in `VehicleConfig.TOP_SUPPORT`.
-- Tested (solo Play, parked SaloonPhysics): 0.000 drift over 3 s on hood, roof and trunk; feet within 0.00..0.06 of the
-  visible paint/glass; walked hood > windscreen > roof, jumped, landed and stood on the trunk.
-- Base cars (flat-tyre jobs) are moved as an anchored body and carry no velocity (measured 0); they keep their own
-  `Body_Paint` collision. The base Estate's `Body_Paint` is a Box hull, so standing on its hood holds you at roof height:
-  not changed.
+**3. Sliding on parked cars: fixed for the physics cars.** Reproduced: a still player on a parked car drifted ~1.4 studs/s
+and fell off in ~2.3 s. Cause: `Freeze` anchored the car but kept its velocity from that moment, so the anchored car acted
+like a conveyor (zeroing it stopped the drift completely). Also the only collider on top was `MainCollision`, a flat box at
+3.75, under the hood and ~2.6 below the roof.
+- `Freeze` zeroes `AssemblyLinearVelocity` / `AssemblyAngularVelocity`.
+- New invisible massless support blocks fitted to the real hood, windscreen, roof, rear glass and trunk
+  (`<Car>.TopSupport`, 12 / 10 / 9 blocks on Saloon / Estate / RoadsterPhysics, welded to Root, `CustomerCars`). They only
+  collide while frozen (`Freeze` on, `Release` off). Name in `VehicleConfig.TOP_SUPPORT`.
+- Tested: 0.000 drift over 3 s on hood, roof and trunk; feet within 0.00..0.06 of the visible paint/glass; walked hood >
+  windscreen > roof, jumped, landed and stood on the trunk. In a real departure the supports were off while driving.
+- Base cars carry no velocity (moved as an anchored body, measured 0) and keep their own `Body_Paint` collision. The base
+  Estate's `Body_Paint` is a Box hull (standing on its hood holds you at roof height): not changed.
 
-**4. Door prompts replaced by click/tap: built, click not yet tested.**
-- The side-door `PanelPrompt` ProximityPrompts (20 doors on Saloon, Estate, Roadster and their Physics copies) were moved
-  to the backup folder. Hood (no prompt), Trunk/Tailgate prompts and all other prompts are unchanged.
+**4. Door prompts replaced by click/tap: done.**
+- The 20 side-door `PanelPrompt`s (Saloon, Estate, Roadster and their Physics copies) were moved to the backup folder. Hood
+  (no prompt), Trunk/Tailgate prompts and all other prompts are unchanged.
 - Each `Body.Door_*` model has a `DoorClick` ClickDetector (covers every door part) and a thin invisible
-  `DoorClickTarget` plate welded to the door's Hinge, just outside the body. It is needed because clicks use collision
-  geometry and the body shell hulls cover most of the door (only 3 of 221 screen points around a door reached a door part).
-- `CarBodyService`: click distance is `DOOR_CLICK_DISTANCE` 10 while the car is in the bay and not leaving, 0
-  otherwise. The server checks: in bay and not leaving, side door only, player alive and within 10 + `DOOR_CLICK_SLACK` 2
-  of the door, not in a repair game (`RepairService.HasSession`), and a `DOOR_CLICK_COOLDOWN` of 0.35 s per player. Then it
-  uses the same open/close tween and sounds as before; doors still close when the car leaves.
-- Tested so far: in a parked bay car all four doors had click distance 10 and no door prompt; the trunk prompt was still on.
-  **Not tested yet:** an actual click or tap (the Studio viewport was collapsed to 1x1 px, so no mouse input or
-  screenshots were possible).
+  `DoorClickTarget` plate welded to the door's Hinge, just outside the body. The plate is needed because clicks use
+  collision geometry and the body hulls covered most doors (3 of 221 screen points reached the door before, 60 of 165 with
+  the plate, the rest being off the door's edge).
+- `CarBodyService`: click distance `DOOR_CLICK_DISTANCE` 10 while in the bay and not leaving, 0 otherwise. The server checks
+  in bay and not leaving, side door only, player alive and within 10 + `DOOR_CLICK_SLACK` 2, not in a repair game
+  (`RepairService.HasSession`), and a `DOOR_CLICK_COOLDOWN` of 0.35 s per player; then the same tween and sounds as before.
+- Tested with the real mouse: front-left open and close, rear-right open and close (DoorClose sound on the hinge), only the
+  clicked door moves, a 0.1 s double-click toggles once, a click from 17.8 studs does nothing, `Leaving` closes the door and
+  a click then does nothing. **Not tested:** a real touch tap (ClickDetectors take taps natively).
 
-**5. Battery on every customer car: Estate added.** The 2026-12-02 entry said the Estate's hood opens onto the cabin.
-Measured again: `Body.Hood` on Estate / EstatePhysics is a normal front bonnet (hinge at z -3.9, Engine attachment z
--8.15, headlights z -8.9) over a basin ~4.8 wide whose floor sits at local Y 0.9-1.3.
-- New `Root.BatteryMount` on Estate and EstatePhysics: Root-space (-1.85, 0, -7.1), i.e. tray 2.2 above the ground,
-  same side as the Saloon; the fuse box sits on the left wall ledge. Closed-hood clearance measured 0.48 at the tightest
-  part (ground bolt).
-- Compatibility (solo Play, server; same rule as `ProcedureService.playable`):
+**5. Battery on every customer car.** The 2026-12-02 entry said the Estate's hood opens onto the cabin; measured again,
+`Body.Hood` on Estate / EstatePhysics is a normal front bonnet over a basin ~4.8 wide.
+- New `Root.BatteryMount` on Estate and EstatePhysics: Root-space (-1.85, 0, -7.1), tray 2.2 above the ground, same side as
+  the Saloon. Closed-hood clearance 0.48 at the tightest part; screenshot with the hood shut shows nothing through it.
+- EstatePhysics played in Studio: Step 01 (seat, 18.85 rad, clamp off), Step 02 (cover, ratchet with returns, clamp off),
+  Step 04 (turn with E, drop on the outline) and Step 05 (both clamps, torque in the green after backing off an
+  overtighten) **by hand**; Step 03 lifted out by hand (clears the bay, stays level), the carry finished by the test hook.
+  Result Repaired 12.6 V, objective moved to VERIFY. Every step camera shows the battery clearly.
 
-| Template | In the shift? | BatteryMount | Steps chosen | Bay placed on mount | Visual fit | Five games played |
+| Template | Spawned by the shift? | BatteryMount | Steps chosen | Bay on mount | Visual fit | Five games |
 |---|---|---|---|---|---|---|
 | Saloon | flat-tyre jobs only | existing | 5 hands-on | yes, 0.000, one bay | earlier entries | earlier entries |
 | SaloonPhysics | yes | existing | 5 hands-on | yes, 0.000, one bay | earlier entries | earlier entries |
 | Roadster | flat-tyre jobs only | existing (stows when shut) | 5 hands-on | yes, 0.000, one bay | 2026-12-02 entry | 2026-12-02 entry |
 | RoadsterPhysics | yes | existing (stows when shut) | 5 hands-on | yes, 0.000, one bay | 2026-12-02 entry | 2026-12-02 entry |
-| Estate | flat-tyre jobs only | **new** | 5 hands-on | yes, 0.000, one bay | **not checked** | **not played** |
-| EstatePhysics | yes | **new** | 5 hands-on | yes, 0.000, one bay | **not checked** | **not played** |
+| Estate | flat-tyre jobs only | **new** | 5 hands-on | yes, 0.000, one bay | same body as EstatePhysics | not played on this copy |
+| EstatePhysics | yes | **new** | 5 hands-on | yes, 0.000, one bay | **checked, hood shut and open** | **played (4 by hand, Step 03 half)** |
 | Sedan | **no** (not in `VEHICLE_TEMPLATES`, no hood panel) | none | Hold E | n/a | n/a | n/a |
 
-**Still to do in this pass:** door click/tap, Estate battery look and all five steps by hand, a full real shift
-(arrival, bay leg, park height, repair, call-back, release), regression (tyre, radiator, cashier, retail, CCTV,
-anomalies), multiplayer. Studio needs a visible viewport for these.
+"Steps chosen" and "Bay on mount" were checked headlessly on all six with `ProcedureService`'s own rule. Base Estate,
+Roadster and Saloon only arrive with a flat tyre, so they can't get a DeadBattery job in a normal shift.
+
+**Integrated flow (real shift, solo Studio Play):** arrival > talk > accept > ride to bay (seated) > park on the floor >
+customer to chair > call-back > cashier > "later" back to chair > call-back > pay > release > customer boards > physical
+departure (supports off) > removed. Anomaly customer > quarantine fade-out. Flat-tyre job > jack > removed wheel on floor >
+fit + lower > all four tyres on the floor. No game-script errors in the console.
+
+**Not tested:** multiplayer (Studio runs one player), phone touch tap on doors, gamepad, a full tyre game by hand after
+this change (jack and the final fit/lower were tested; align and nuts were not), radiator job, retail, CCTV, staff
+mechanic (its `SetLevel` then `FitWheel` order is covered by the `FitWheel` re-settle but wasn't run). Test scripts
+removed, `ShiftConfig` back to all three templates and no forced fault.
 
 ## 2026-12-03 (Aizu + Claude): repair softlock fix: whole-car highlight, Step 02 slip feedback (Gameplay, not published)
 
@@ -366,6 +385,75 @@ Asked for: adjust the style (no preference given; keep both the floating hint an
 - Tested: solo Studio Play, mouse, test car; no new errors; test script removed. Not tested: phone, gamepad, the
   Step 01-03 overlays over the scene, a full shift. Backup `ServerStorage.ScriptBackups.2026-12-02_BeforeStyleScene`.
 
+## 2026-12-02 (Syu + Claude): Appdod feedback round 4 (Gameplay + Lobby, not published)
+
+From Appdod's 11:26 list. Backups are in `ServerStorage.ScriptBackups.2026-12-02_BeforeFeedback4` (both places).
+
+**Bugs**
+1. **Lobby car signs blank until someone gets in.** Streaming: the CarSign billboard arrived after `LobbyClient`
+   rendered the car, and nothing redrew it until an attribute changed. `trackCar` now redraws when a BillboardGui
+   streams in, and watches seats that stream in later.
+   - Tested in Lobby Play: all three signs read "CAR 0x 0/4 OPEN - WALK IN" (`27_lobby_car_signs.jpg`). The real
+     streaming race was not reproduced in Studio.
+2. **Calling a customer before the repair.**
+   - Reproduced his steps (call from INSPECT, then let them give up). After they sat down, INSPECT and focus came back.
+   - What was still wrong: while the customer walked back, the objective stayed DECIDE with every prompt showing.
+     `waitAgain` now resets the state as soon as they give up.
+   - The decision also left the order sheet open; `DecisionController.hide` now closes it
+     (`WorkOrderController.Hide`).
+   - Tested: after "Not yet", the sheet closes and INSPECT with 9 hidden prompts shows straight away.
+3. **Car customer and shopper lines collide.** There is one dialogue box and a new line replaced the old one mid-type.
+   `DialogueController` now queues a line from a different speaker until the current one finishes (max 3; lines older
+   than 8 s are dropped).
+   - Tested with two lines fired 0.4 s apart: shown one after the other.
+4. **Look-under camera.** Could not reproduce. Tested in a bay with the oil-leak feet: clean view, and the camera and
+   walk speed restored (`24_look_under.jpg`). Need details from Appdod.
+5. **Blue-shirt character walks sitting.** Not reproduced solo; the intro owner walks normally
+   (`26_intro_owner_walk.jpg`). Likely cause: ArrivalService stopped a player's intro crouch/fix animation and
+   destroyed the track in the same frame, which can leave it looping on other clients.
+   - Fix: stop the track, destroy it 1 s later; stop it as soon as the player leaves the seat; never stack two.
+   - Needs a two-player test.
+
+**Suggestions**
+- **Walk speed:** customers walked at 3.5–5.5 studs/s. `CustomerConfig` WALK_PACE is now 2.6, MIN 6.5, MAX 8, and the
+  walk animation speeds up to match. Retail fallback is 7.6–9.6.
+- **Objective text:** brighter. The word is off-white, the hint pale yellow, with a dark stroke; set on the MainHUD
+  template. The OPEN/TALK/... word stays (Syu's call). The Talk hint no longer says "press E".
+- **Battery job, one step at a time** (Aizu's panel, with Syu's OK): `ProcedureController` shows only the current
+  step. The panel is 120 px shorter (Steps 52 px, a row 50 px) (`25_battery_one_step.jpg`).
+- **Analog clock:** the minute hand ticks per minute, and a time jump (next customer) catches up a few minutes per
+  tick instead of snapping (`ShopClientConfig.CLOCK_CATCHUP`). Tested with a 40-minute jump.
+- **Order sheet** no longer opens by itself; the SERVICE ORDER tab shows instead (J or tap). It still opens for the
+  release/quarantine decision.
+- **Left for Syu (design questions, no code):** what is the difference between the shop and the class gacha, and why
+  the customer doesn't wait at the counter.
+
+**Screenshot review by two independent agents, then fixes:**
+- **Service order sheet.**
+  - The Disposition prompt was cut off. It now wraps, and the copy is shortened to "%s is at the counter."
+  - The stamp hints are shortened ("keep car · no pay", "till locked · no pay").
+  - Checklist rows used mixed text sizes (TextScaled). They are now a fixed 16 px with truncation.
+  - The SERVICE ORDER [J] tab was clipped at the screen edge. It is now 210 px wide.
+- **Car scrape (`AnomalyTemplates.CarDamage`)** looked like a plate. It is now one decal on a surface part, using a
+  procedural texture we generated (grey tapered scratches plus a small rust fleck, no text): rbxassetid://131343597710216
+  (`33_car_scrape_texture.jpg`).
+- **No blood anywhere.** A procedural blood-stain texture I uploaded (126519640360252) was flagged by Roblox moderation
+  within minutes. It put a warning on Syu's account and disconnected Studio; it was never used in the game.
+  - A torn shirt with a grease stain was tried next. Syu felt it no longer read as an anomaly.
+  - **Now:** `AnomalyTemplates.BodyScrape` puts the car's *exact* scrape decal (grey scratches plus a rust fleck) on
+    the customer's body, as if they were sheet metal, with small pale glass shards stuck in it like windscreen glass.
+    The shards are WedgeParts (Glass, 0.35 transparency). It is placed on the same side as the car's dented corner
+    (`34_body_scrape_glass.jpg`). Template scale 1.35.
+  - New wording. Short: "carried the car's scrape on their own body". Reveal: "The same scrape and rust as the car's
+    dented corner were on the left side of their chest, with windscreen glass stuck in it."
+  - **Rule for everyone: never upload or add blood/gore-looking visuals; Roblox moderates them against the account.**
+- `BodyMarks` gives every mark a random size (0.85–1.15) and twist (±25°).
+- The scale's LOAD line is down to 34 px so "kg" stays on the panel.
+- **Bay scale** re-shot: the text is clear of the shelf (`30_bay_scale_v2.jpg`).
+- **Reviewer flags that were test artifacts:** the blank Supply Shop buttons (I enabled the screen directly, so it
+  never rendered), four mirrored stains (a test put all four corners on one customer), and the battery hint saying
+  "negative" (my own preview text).
+
 ## 2026-12-02 (Aizu + Claude): battery minigame UI matches the procedure panel (Gameplay, not published)
 
 Asked for: the minigame UI and font to look like the procedure panel, so all UI is balanced.
@@ -444,12 +532,12 @@ WOUNDS, BREATH). Each item below was tested in Play with `AnomalyConfig.TEST_ANO
    - Tested: 1,503 kg against 1,190 kg (`17_bay_scale_overweight.jpg`), and a thump after 9 s.
    - The panels were raised to y 11.4 so the bay 1 shelf no longer covers them.
 5. **Wounds match the dents (A12, customer).** The new `BodyMarks` module adds a scrape to one corner of the car
-   (`AnomalyTemplates.CarDamage`) and a blood stain on the customer's shirt on the same side (`AnomalyTemplates.Wound`):
-   front corners go on the chest, rear corners on the stomach.
-   - 35% of other customers get a scrape with no blood as a decoy (`NightSignService.Dress`).
+   (`AnomalyTemplates.CarDamage`) and a mark on the customer's shirt on the same side (now `AnomalyTemplates.BodyScrape`,
+   the car's scrape plus glass shards; see the round 4 entry above). Front corners go on the chest, rear corners on the stomach.
+   - 35% of other customers get a scrape with no shirt mark as a decoy (`NightSignService.Dress`).
    - Face cuts were tried first and dropped: the skinned face renders in front of its bind-pose collision hull by a
      different amount on each look, so a cut either hid or floated.
-   - Tested on 3 customer looks (`18_wound_stains.jpg`, `19_car_damage.jpg`).
+   - Tested on 3 customer looks (`19_car_damage.jpg`; the stain shots were removed).
 6. **Breathing tire (A13, vehicle).** One tire that isn't flat reads normal, but after the count the gauge keeps rising
    and falling (±1.4 psi), faster the longer you look. For that tire the gauge stays open for 11 s.
    - Tested: 33.0, then 34.4, then 32.1 psi. The longer display time was not re-tested after the change.

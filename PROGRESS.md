@@ -2,6 +2,51 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-03 (Syu + Claude): three new customer cars from Sketchfab: Riverside, Kiri, Fairheaven (Gameplay, not published, not saved)
+
+- **Source:** three free CC BY 4.0 models by Daniel Zhabotinsky. Credit is required before publishing, see
+  [CREDITS.md](CREDITS.md). Brand badges were deleted, and the plate texture (US state names) was dropped.
+- **Pipeline (local, in the project's `assets/vehicles/`):**
+  - `sketchfab_prep_car.py` runs Blender headless. It removes the badges, cuts the doors, hood and trunk into
+    their own panels, splits the wheels into Tire/Rim, scales the cars so the tyre is 3 studs, and exports an FBX.
+  - The FBXs were uploaded to group 225192202: meshes 119885072805510, 91941772342929 and 123839725025114.
+  - `sketchfab_build.lua` builds a template in the Saloon layout.
+    - Root attachments (hubs, jacks, contacts, prompts, scan, battery mount, under prompts) are mapped from Saloon.
+    - Hinge + `HingeMotor` on the hood, trunk and 4 doors, with `DoorClick` / `DoorClickTarget` / `PanelPrompt`.
+    - `Paint` parts, `LightGroup` lights (Head / Tail / Reverse), plates with `PlateGui`, the driver seat and the
+      ground shadow.
+  - `sketchfab_physics.lua` builds the physics variant, using the same steps as `physics_convert.lua` plus a
+    `TopSupport` folder that follows each roof line.
+- **In Studio:**
+  - `ServerStorage.VehicleTemplates`: `Riverside`, `Kiri`, `Fairheaven`, `RiversidePhysics`, `KiriPhysics` and
+    `FairheavenPhysics`.
+  - `ReplicatedStorage.Shop.RepairAssets.Wheels`: `Riverside`, `Kiri` and `Fairheaven` spare sets.
+  - **Registered:**
+    - `ShiftConfig.VEHICLE_TEMPLATES` (6 cars now, so AnomalyCatalog picks them too);
+    - `VehicleConfig.PHYSICS_TEMPLATES`;
+    - `PhysicsVehicleConfig.PROFILES`: Riverside RWD, Kiri FWD, Fairheaven RWD, all WheelRadius 1.5;
+    - `NightShared` SCALE.CURB: 1450 / 1300 / 1600.
+  - Backup: `ServerStorage.ScriptBackups.2026-12-03_BeforeSketchfabCars`.
+  - The `ServerStorage.CarImport` staging folder was deleted.
+- **Tested in Play (server calls, the same steps as `ShiftService.serve` / `moveToBay`):** all three ran these
+  steps.
+  - They spawned painted, with the plate text set.
+  - Each drove the physics arrival path to the stop: 7.8–9.2 s, 0.19 studs off, upright, no fallback.
+  - Each backed into its own bay (Bay1/2/3): 23–36 s, 0.20 off, then settled on the floor.
+  - Hood, trunk and all 4 doors opened through `CarBodyService.SetOpen`.
+  - A wheel was removed and refitted with `FitWheel` (0.01 studs from the hub).
+  - No new console errors.
+- **Not tested:**
+  - A full shift with a real customer: the customer walking out of the driver door, and the cashier.
+  - Clicking doors as a player.
+  - The flat-tyre path (`SetFlat` on the non-physics template).
+  - Battery fitting.
+  - The scanner / underbody prompts.
+  - Anomalies on these cars.
+- **Known limits:**
+  - Fairheaven has no modelled engine bay (flat panel under the hood).
+  - Headlights are one mesh per car, so both glow together.
+
 ## 2026-12-03 (Syu + Claude): trash bag uses a Creator Store model (Gameplay, not published, not saved)
 
 - **`ServerStorage.TrashBag`** is now the free "Garbage Bag" mesh [107197703837401](https://create.roblox.com/store/asset/107197703837401)

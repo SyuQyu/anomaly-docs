@@ -25,6 +25,8 @@ Read in this order:
    ordinary oil spill), MaintenanceService, the asset and audio source lists, ambience mix, NPC footsteps, tests.
    - [ASSET_SECURITY_REPORT.md](ASSET_SECURITY_REPORT.md): security gate decisions for every Toolbox model and audio
      clip used by cleaning.
+   - [CREDITS.md](CREDITS.md): CC BY credit lines that must ship with the game (Sketchfab cars Riverside, Kiri,
+     Fairheaven).
 
 Also here (added 2026-11-21):
 

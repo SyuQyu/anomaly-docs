@@ -2,6 +2,64 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-03 (Syu + Claude): playtest batch: shared Decide, trash after the car leaves, objective hints, drip clipping, jumpscare glitch, blackout flashlight, hub caps, battery clamp (Gameplay, not published, not saved)
+
+Backups: `ServerStorage.ScriptBackups.2026-12-03_BeforeIntroPose`, `_BeforeSharedDecide`, `_BeforeFlashlight`,
+`_BeforeClampRelease`.
+
+- **Intro pose and radio timing** (asked: players sit in the work pose in the intro van, like in the lobby car; the
+  radio bulletin only after the screen transition):
+  - `ArrivalService` sets the player attribute `IntroPose` (`ArrivalConfig.POSE_ATTRIBUTE`) from the seat's `Pose`
+    attribute instead of playing tracks on the server.
+  - `ArrivalController` plays Fix/Crouch looped from a random start while the player is seated and the attribute is
+    set (`ArrivalConfig.POSE_FADE`).
+  - `NightSignService.onShift` waits for `IntroPhase` (timeout `NightShared.BULLETIN_WAIT` = 60) before the bulletin
+    delay.
+- **Everyone can answer the customer's DECIDE**, not only the player the panel opened for:
+  - `DecisionService.Handoff(orderId, player)` moves the open decision to the player who pressed the prompt.
+  - `CustomerService.offerDecision` / `endDecision` enable the customer prompt ("Decide", `ShiftShared` Prompts)
+    while a decision is pending. TalkPrompt reach is now 12 studs with no line-of-sight check, so it works across the
+    counter window.
+  - Tested solo (handoff to the same player re-opens the panel; Later resolves). **Two players not tested.**
+- **Repair junk is thrown out after the car is done:**
+  - `HorrorService.watchCar` records the bag spot when `Repaired` is set and spawns the bag only when the car leaves
+    (or is destroyed), once. Bags go in the preplaced `Workspace.TrashBags`.
+  - Objective "TAKE OUT THE TRASH" highlights the bag, then "THROW IT OUT" highlights the bins.
+  - Tested in Play: 0 bags before Leaving, 1 after, no duplicate on Destroying; the bag and bin steps highlight and clear.
+- **Restock, trash and floor cleaning now have objectives with hints and highlights** (`ObjectiveState`, wording in
+  `ShiftShared` ObjectiveWords/ObjectiveHints/ObjectiveTools): RESTOCK (nearest low shelf with backroom stock), CLEAN
+  (fetch the broom/oil kit from the cleaning rack first), SWEEP THE FLOOR, CLEAN THE OIL SPILL, PICK UP THE RUBBISH.
+  Tested: RESTOCK on Decor.D1, CLEAN on the rack without a broom, SWEEP on Sweep1 with one. The rack prompt itself
+  could not be pressed through MCP, so the broom was given by attribute.
+- **Green monster stuck in a shelf (ceiling drip):** `AnomalyCatalog` CeilingDrip now tries the spots in
+  `NightShared.DRIP.SPOTS`. It keeps one only if the ceiling is at least `MIN_HEADROOM` up and the hanging box is
+  empty, otherwise it skips the anomaly. On a 235-spot grid test the old code clipped 19 times and the new code never
+  did.
+- **Jumpscare is tenser:** during the scare hold only, `HorrorController.glitch` flickers the Static layer, shows the
+  new preplaced `HorrorGui.Tears` bars and pulses the new `Lighting.ScareGrade` (disabled at rest). It plays "Cut"
+  with the scare and "Heartbeat" after. Tunables are in `HorrorShared.GLITCH`. Tested: the layers are on during the
+  hold and reset after (Static 1, Tears hidden, grade off); no errors.
+- **Blackout flashlight:** when `Workspace.Generator.Running` goes false, each player gets a dim warm-yellow light.
+  - It clones the new `ReplicatedStorage.Shop.Flashlight` (SpotLight "Beam" plus a faint PointLight; colour, range
+    and `Offset` attribute are set on the template). It sits at the head, aims where the camera looks, and is removed
+    when the power is back.
+  - Client-only, so a player sees their own beam, not teammates'.
+  - Tested: on at blackout and aligned with the camera, gone after the fix.
+- **Brand emblems on rims covered:**
+  - A plain `HubCap` cylinder was added to every Saloon, Estate and Roadster wheel model (36 in total): static
+    templates, `*Physics` (with a `PhysWeld` to Collider, massless, no collide/query) and
+    `RepairAssets.Wheels.<Car>`.
+  - The cap matches the rim colour; the Roadster one is near-black to match its dark rim.
+  - Not touched: the old Sedan rims, and the small "Sport" badge on the Estate fender (part of the body texture, a
+    generic word, not a brand).
+  - Checked by close-up capture; a car driving or a tyre change with the cap was **not** played through.
+  - Test cars `Workspace.BrandTest` deleted.
+- **Battery clamp PULL UP didn't release right away** (Aizu's `BatteryGameController.stepLift`): the server caps how
+  fast the lift can rise per update. A fast drag to the top was clamped part-way, and the client stopped sending while
+  held at 1 (the value didn't change), so it sat there until the mouse moved. The client now keeps sending every
+  `SEND_INTERVAL` while held at the top, so it releases in about 0.2 s. The same path drives the cover lift. Compiles;
+  **not played through in Play.**
+
 ## 2026-12-03 (Syu + Claude): lobby cars wait for the host's START; Endless smoke test (Lobby + Gameplay, not published)
 
 Asked for: joining a car must not start the countdown; the host presses START first.

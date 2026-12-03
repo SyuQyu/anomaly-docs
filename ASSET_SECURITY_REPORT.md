@@ -102,3 +102,30 @@ Audio cannot contain scripts.
 | Outdoor bed | 9112777807 | Pro Sound Effects | yes | licensed library |
 | Compressor / machine | 9112838931 | Pro Sound Effects | yes | licensed library |
 | Distant traffic | 9112784654 | Pro Sound Effects | yes | licensed library |
+
+## Trash bag (2026-12-03, Syu + Claude)
+
+Same method as above. Candidates were inserted into `ServerStorage.AssetReview.TrashBag`, and no Play ran while they
+were there.
+
+| Asset | ID / URL | Creator | Descendants | Scripts by class | Script paths | Dependencies | Decision |
+|---|---|---|---|---|---|---|---|
+| Garbage Bag | [107197703837401](https://create.roblox.com/store/asset/107197703837401) | DD8083101316 | 3 (Model, Model, 1 MeshPart) | 0 / 0 / 0 | none | mesh 76710641728831, no texture; no PackageLink, no values, no attributes. The insert tool did not flag scripts. | **APPROVED FOR TESTING** |
+| Trash Bag Garbage Rubbish Litter Bin Waste City | [110079984141350](https://create.roblox.com/store/asset/110079984141350) | Content Deleted - 158552482 | 411 | 1 Script / 1 LocalScript / 0 | `Trash bag.GarbageBagWhite.Runtime` (Script, 5634 chars); `…Runtime.RuntimeInput.RuntimeInputContext.MovementElevateAction.InputBinding.ScreenBuilder` (LocalScript, 35631 chars) | 1 RemoteFunction `InputBindingPlatform`, 1 Sound 112503411915717, a full ScreenGui (56 Frames, 6 TextButtons, 1 TextBox) | **REJECTED — suspicious or executable third-party content found** |
+| Garbage Bag | [9415763448](https://create.roblox.com/store/asset/9415763448) | holymolyjeansrich | 2 (UnionOperation + Weld) | 0 / 0 / 0 found | none found | none found | **REJECTED — incomplete security inspection** |
+
+- **110079984141350:** its store listing says "No scripts". It hides a Script that only runs in Studio
+  (`if RunService:IsStudio() then task.wait(1 + math.random() * 2) else return end`). That Script drives a LocalScript
+  that builds an overlay "procedure page and code sample" window with a text box. This is the shape of a lure aimed
+  at developers. Read statically only, never run. Deleted.
+- **9415763448:** the insert tool reported it sandboxed scripts, but the walk found none. The mismatch can't be
+  explained, so it is treated as not fully inspected. Deleted.
+- **Production copy:** `ServerStorage.TrashBag`.
+  - It is made only of the approved mesh, renamed `Bag` and recoloured 2B2B29.
+  - The store mesh's own `PivotOffset` was reset, so the bag rests on the floor.
+  - Our own `Grip` and `PickPrompt` attachments sit on it, and the source is recorded as attribute
+    `SourceAssetId`.
+  - Walked again: 0 scripts.
+  - The old primitive bag is in `ServerStorage.ScriptBackups.2026-12-03_BeforeBagModel`.
+- **Cleanup check:** after deleting `AssetReview.TrashBag`, a place-wide search found no copy of `Runtime`,
+  `ScreenBuilder`, `InputBindingPlatform` or `GarbageBagWhite`.

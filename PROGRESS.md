@@ -2,6 +2,23 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-03 (Syu + Claude): trash bag uses a Creator Store model (Gameplay, not published, not saved)
+
+- **`ServerStorage.TrashBag`** is now the free "Garbage Bag" mesh [107197703837401](https://create.roblox.com/store/asset/107197703837401)
+  instead of the primitive sphere-and-knot, which looked like a bomb.
+  - The mesh part is renamed `Bag` (PrimaryPart), dark grey 2B2B29, anchored, no collide, box collision.
+  - It keeps our `Grip` attachment (top of the bag) and the `PickPrompt` attachment with its prompt.
+  - The store mesh's `PivotOffset` was reset; without that the bag floated 0.9 studs.
+- The repair junk bag (`HorrorService`) and the used-absorbent bag (`MaintenanceService`) both clone it. Neither
+  depends on the old shape.
+- **Tested in Play:** spawned with the same floor math (bottom 0.04 on a 0.04 floor), carried with
+  `HorrorService.CarryItem` (objective switched to THROW IT OUT, bag top at the hand). No new console errors.
+  - **Not tested:** throwing it in the bin and the absorbent bag. Carrying wasn't seen from a third-person view, because
+    the Play camera ignored the capture angle.
+- **Security gate:** two other candidates were rejected; one hid a Studio-only script that opens a fake
+  "procedure / code sample" window. See [ASSET_SECURITY_REPORT.md](ASSET_SECURITY_REPORT.md), section "Trash bag".
+  Backup: `ServerStorage.ScriptBackups.2026-12-03_BeforeBagModel`.
+
 ## 2026-12-03 (Syu + Claude): playtest batch: shared Decide, trash after the car leaves, objective hints, drip clipping, jumpscare glitch, blackout flashlight, hub caps, battery clamp (Gameplay, not published, not saved)
 
 Backups: `ServerStorage.ScriptBackups.2026-12-03_BeforeIntroPose`, `_BeforeSharedDecide`, `_BeforeFlashlight`,

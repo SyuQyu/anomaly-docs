@@ -21,6 +21,8 @@ Read in this order:
    outline; Step 05: clamp + then - onto their posts and torque them), the battery bay model.
    - [BATTERY_ASSET_REVIEW.md](BATTERY_ASSET_REVIEW.md): Creator Store models used in the battery bay (battery, hex nut,
      wrench), the script audit, and the rejected candidates.
+8. [CLEANING_AUDIO_HANDOFF.md](CLEANING_AUDIO_HANDOFF.md): optional cleaning chores (broom + dustpan, loose trash,
+   ordinary oil spill), MaintenanceService, the asset and audio source lists, ambience mix, NPC footsteps, tests.
 
 Also here (added 2026-11-21):
 

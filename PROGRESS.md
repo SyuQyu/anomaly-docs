@@ -2,6 +2,41 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-03 (Aizu + Claude): workshop cleaning chores + audio atmosphere (Gameplay, not published)
+
+Full detail: [CLEANING_AUDIO_HANDOFF.md](CLEANING_AUDIO_HANDOFF.md). Backups:
+`ServerStorage.ScriptBackups.2026-12-03_BeforeCleaning`.
+
+- **Cleaning (optional, server-paid once per task):**
+  - Sweep a dirt pile with a broom, then use the dustpan: $5.
+  - Loose paper or oil can to the existing bins: $4.
+  - Ordinary oil spill: pour absorbent, scrub, bag it up, bin it: $10.
+  - Tools hang on a new rack by the trash bins.
+  - New `MaintenanceService` + `MaintenanceConfig` (director: 3 active max, spawn gaps, per-type and per-spot
+    cooldowns, claims, expiry) and `CleaningController`. CLEAN objective only when idle.
+- **No second trash system:** `HorrorService` gained `CarryItem` (same hand weld, bins, `CarryingTrash`, Bin scare). The
+  old-parts bag is unchanged. `AnomalyTemplates.OilPuddle` / OilLeak untouched; ordinary spills use their own
+  `CleaningAssets.WorkshopOilSpill`.
+- **Creator Store models:** 7 accepted with 0 scripts (glli push broom, Section2B dustpan, crumpled paper, oil can, oil
+  decal, sack, cone), 9 rejected (script flags, primitive-heavy, wrong style). Review attributes in
+  `ServerStorage.AssetReview.Cleaning`.
+- **Audio:**
+  - SoundGroups Ambience/Vehicles/Footsteps/Cleaning/Mechanical/Horror.
+  - Outdoor bed (PSE Farmland Presence) with an indoor/outdoor crossfade (`WorkshopAmbienceController`,
+    `AmbienceConfig`, `Markers.Areas.Interior`).
+  - Positional fluorescent hum, compressor, road traffic.
+  - Ambience ducks during scares.
+  - `Bug Night` is now looped (it went silent after 87 s).
+  - Footsteps for service customers and staff.
+  - Cleaning foley.
+  - Vehicle audio audited and kept as is.
+- **Tested solo in Play:** every task end to end with real mouse drags and keys, payouts once, the rack swap,
+  stow/restore while carrying trash, distance/spam/rate rejection, the respawn reset, the CLEAN objective, the
+  ambience crossfade and ducking (values read back), and screenshots of the broom pose and sweep framing.
+- **Not tested:** two players, phone/touch/gamepad, a natural full shift, NPC footsteps watched live, the echo
+  scare, anything by ear, the community audio uploads in a live server, and the `Died` release path (added after
+  the death test).
+
 ## 2026-12-03 (Aizu + Claude): tyre "objective gone" report checked against the current build (no code change)
 
 Report: the owner's screenshot from a two-player session (Appdod). After the tyre job, the objective read "REPAIR · Work on the

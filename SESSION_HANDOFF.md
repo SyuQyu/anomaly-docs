@@ -175,3 +175,9 @@ Notice, Case Files, Leave Shift) · Case file Q/E tabs, Up/Down cases · Repair:
    cooldowns, variants), more anomalies (GDD wants 15 × 2 variants), battery and radiator faults, threat encounter,
    Further Inspection / Reject decisions, texture pass for the UI, pause-menu settings (none exist yet).
 5. Optional offer made to the user: an online form version of the playtest questions.
+6. **Cleaning + audio (2026-12-03, see [CLEANING_AUDIO_HANDOFF.md](CLEANING_AUDIO_HANDOFF.md)):**
+   - Needs a two-player test: shared tasks, one payout, others seeing and hearing the sweeping.
+   - Also untested: phone/touch drags and listening by ear.
+   - Two community audio uploads may be silent live.
+   - Not done: a sweeping arm animation, per-surface player footsteps, tyre/brake sounds (no licensed clips found),
+     audio sliders in the pause menu, and a cleanliness/appeal effect.

@@ -24,7 +24,7 @@ Went through everything Appdod posted since 2 Dec 12:52: a video (2:25), text (5
   - Backup in `ServerStorage.ScriptBackups.2026-12-03_BeforeRemovedWheelHeight`.
   - **Not tested:** a full tyre job in Play after the change. Aizu's "gap 0.000" measurement in the master fix pass
     probably checked the floor hit, not the tyre bottom.
-- **Clock "NIGHT SHIFT 01 00:30" plus a floor guide arrow (10:10):** unclear what is wrong. Asked Appdod.
+- **Clock "NIGHT SHIFT 01 00:30" plus a floor guide arrow (10:10):** unclear what is wrong; still to ask Appdod.
 - **The sparks on players' heads in several shots** are most likely a held Flare from the Supply Shop, not a bug.
 
 ## 2026-12-03 (Aizu + Claude): cleaning card restyled, debris square removed, asset security gate (Gameplay, not published)

@@ -182,6 +182,7 @@ Notice, Case Files, Leave Shift) · Case file Q/E tabs, Up/Down cases · Repair:
    - Not done: a sweeping arm animation, per-surface player footsteps, tyre/brake sounds (no licensed clips found),
      audio sliders in the pause menu, and a cleanliness/appeal effect.
 7. **First-person camera (2026-12-03, see [FIRST_PERSON_CAMERA_HANDOFF.md](FIRST_PERSON_CAMERA_HANDOFF.md)):**
-   - Play one battery replacement and one wheel repair in first person.
+   - Battery step 01 and dialogue are checked in first person.
+   - Play battery steps 02–05 and one wheel repair by hand.
    - Check by hand: Alt frees the cursor, and how the bob feels.
    - Try a phone and a gamepad. Run a two-player test.

@@ -139,14 +139,35 @@ ShopClient, BuildModeController, and the old StarterPlayer camera settings).
   camera follows its Humanoid.
 - **Output.** No errors from the new code.
 
+### Battery job run (same day, second Play session)
+
+- **Setup.**
+  - `ShiftConfig.FORCE_FAULT` was set to `"DeadBattery"` for the run and set back to `nil` afterwards.
+  - The shutters were opened with `ShopFrontDebug("Window"/"Bays", true)`.
+- **Dialogue with the real customer.** The camera stayed first person (Custom), and the reply buttons freed the cursor;
+  clicking "I'll take a look" accepted the job.
+- **Scanner.**
+  - The scanner prompt sits low on the car: it only appeared once the view looked down at it. A real player looks down
+    to it.
+  - Older issue, not from first person: `ObjectiveHighlight` hides the scanner prompt while the objective points at a
+    wheel. For the test the prompt's range was put back on the client.
+- **Step 01, "Disconnect the negative terminal"** (pressed E with the wrench), started twice:
+  - **During the step:** Scriptable camera, FOV 46, cursor `Default`, body hidden. The close-up shows no body or head.
+  - **Input works:**
+    - clicking the nut seats the wrench;
+    - swinging the mouse anticlockwise turns it ("LOOSENING");
+    - after the server's turn count was set near the end, the nut came loose.
+  - **Backspace out (both times):** Custom, `LockCenter`, FOV 70, zoom 0.5, eye 5.38 above the floor, head hidden, HUD
+    back. Pressing E again resumed the step.
+- **Not reached:**
+  - Dragging the clamp up after the nut came loose; the MCP's simulated drag didn't move it.
+  - Steps 02–05 (BatteryLift/Fit/Connect controllers), run by hand only.
+
 ## Not tested
 
-- **Battery replacement steps 01–05** were not run live: there's no debug shortcut to a diagnosed DeadBattery car.
-  - They use the same Scriptable save/restore path that the laptop and CCTV passed.
-  - Check: during a step the cursor moves freely; after Backspace or finishing, first person comes back with no body
-    showing.
-- **Not run either:** tyre/wheel repair, cleaning close-up, horror face scare, dialogue with a real customer. Dialogue
-  choices are Modal buttons, so the cursor should free.
+- **Battery steps 02–05:** not reached (see above). They save, switch to Scriptable and restore the same way step 01
+  does.
+- **Not run either:** tyre/wheel repair, cleaning close-up, horror face scare.
 - **Phones and gamepad:** not tried. Roblox's touch and gamepad camera aren't replaced. The phone jump button should
   hide.
 - **R6 and avatars without a Head:** only the fallback code path.

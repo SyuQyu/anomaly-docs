@@ -32,9 +32,16 @@ Details: [FIRST_PERSON_CAMERA_HANDOFF.md](FIRST_PERSON_CAMERA_HANDOFF.md). Backu
   - walk and run bob, standing still, jump blocked, landing;
   - laptop → CCTV → back to first person (FOV, mouse lock, hidden head restored);
   - build mode in and out, respawn; no errors in Output.
+- **Battery job run** (dead battery forced with `ShiftConfig.FORCE_FAULT` for the test, set back to `nil`):
+  - Talking to the real customer stays first person, and the reply buttons free the cursor.
+  - The scanner works once you look down at its prompt.
+  - Step 01's close-up took the camera (FOV 46, cursor free, no body in the shot). Clicking and turning the nut
+    worked.
+  - Backspace returned first person cleanly, twice.
+  - The clamp drag and steps 02–05 were not reached: simulated drags don't move the clamp.
 - **Not tested:**
-  - the battery steps live (same hand-off path as the laptop and CCTV, which passed);
-  - wheel repair, cleaning, face scare, dialogue with a customer;
+  - battery steps 02–05;
+  - wheel repair, cleaning, face scare;
   - phone, gamepad, R6, two players;
   - Alt freeing the real cursor, and how the bob feels by hand.
 

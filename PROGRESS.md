@@ -2,6 +2,25 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-03 (Aizu + Claude): tyre "objective gone" report checked against the current build (no code change)
+
+Report: the owner's screenshot from a two-player session (Appdod). After the tyre job, the objective read "REPAIR · Work on the
+engine under the open hood", the whole car and the jack were outlined, and nobody could do anything.
+
+- **That screenshot is the old objective code**, the softlock fixed earlier today (entry "repair softlock fix" below).
+  - The current `ObjectiveState` never outlines the whole car for Repair/Verify.
+  - The old one did when `Wheel<key>` was missing: the old wheel was off (`RemovedWheel<key>`) and the new one was not yet
+    fitted, i.e. the tyre game ended between the jack and the last nut.
+  - So the game that was played most likely doesn't have today's Studio changes yet.
+- **Full tyre job in the current Studio build, played by hand** (solo Play, real shift, forced Estate + flat FL; the forced
+  ShiftConfig was restored after):
+  - Shutter, customer talk, car into Bay 1, gauge check → Diagnosed.
+  - Real input, start to finish: 6 jack pumps; spare lined up by mouse + scroll; 5 nuts by scroll, no slip; Jack [3] + Space.
+  - Server: `stop won=true`, `TireChanged`, order `Repaired`, `WheelFL` fitted, jack removed, `TireTaken`.
+  - Client objective: "VERIFY · Check the front left tire again with the gauge [1]", with the FL prompt live.
+- Space at the Lower step while holding the wrench does nothing; the panel says "USE THE JACK [3]".
+- Not tested: a live two-player server, the staff mechanic working the same car as a player, phone/gamepad.
+
 ## 2026-12-03 (Aizu + Claude): master fix pass: bay height, sliding on cars, door click/tap, battery on every car (Gameplay, not published)
 
 Asked for (in this order): NPC sitting / T-pose, cars floating in the bay, players sliding on parked cars, door

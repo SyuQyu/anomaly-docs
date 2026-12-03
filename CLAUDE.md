@@ -27,6 +27,11 @@ shared memory, kept in sync with https://github.com/SyuQyu/anomaly-docs. Read [R
 - Never write code comments. Make GUI and other instances as real instances in Studio; code clones templates.
 - Tunables go in config ModuleScripts. Server is authoritative. Phones are the limiting device.
 - Read a script right before editing it: teammates edit the same place.
+- The Gameplay place is first person (`ShopClient.FirstPersonCameraController`).
+  - For a close-up, set `CameraType = Scriptable` and restore what you saved.
+  - For a third-person mode, call `FirstPersonCameraController.Hold(key, on)`.
+  - Never set `CameraMode` or `Humanoid.CameraOffset` yourself.
+  - Details: [FIRST_PERSON_CAMERA_HANDOFF.md](FIRST_PERSON_CAMERA_HANDOFF.md).
 
 ## New UI must match the game's UI
 

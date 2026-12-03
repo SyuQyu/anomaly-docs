@@ -2,6 +2,42 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-03 (Aizu + Claude): first-person camera at each avatar's own eye height, jump off (Gameplay, not published, not saved)
+
+Details: [FIRST_PERSON_CAMERA_HANDOFF.md](FIRST_PERSON_CAMERA_HANDOFF.md). Backup:
+`ServerStorage.ScriptBackups.2026-12-03_BeforeFirstPerson`.
+
+- **The Gameplay place is first person.**
+  - `StarterPlayer.CameraMode = LockFirstPerson`.
+  - New `ShopClient.FirstPersonCameraController` with `ShopClientConfig.FIRST_PERSON`.
+  - Roblox's camera still does all looking. The controller only sets `Humanoid.CameraOffset` from one render step.
+  - The Lobby place is unchanged.
+- **Eye height comes from the avatar's own head.**
+  - It walks the rest-pose joints from the head to the root (Motor6D and AnimationConstraint).
+  - The height above the feet is smoothed, so scale changes ease in instead of snapping.
+  - Taller avatars see from higher up. The pitch is never touched.
+- **Motion, only in normal play:**
+  - walk bob (±0.05, sway 0.025);
+  - run bob above walk speed (±0.08);
+  - idle breathing;
+  - a small landing dip.
+  - All of it is off in Scriptable close-ups, build mode, while seated and when dead.
+- **Hand-off.**
+  - When a close-up sets Scriptable, the controller frees the locked mouse, so drag minigames still work.
+  - Build mode calls `FirstPersonCameraController.Hold("Build")` and gets third person, zoom 10–40.
+  - Holding Alt shows a Modal button (`StarterGui.FirstPersonUI.Cursor`) to free the cursor for HUD clicks.
+- **Jump disabled** on the client (`DISABLE_JUMP`).
+- **Tested solo in Play:**
+  - spawn, eye height at scale 1 / 1.35 / 0.8, the smooth transition;
+  - walk and run bob, standing still, jump blocked, landing;
+  - laptop → CCTV → back to first person (FOV, mouse lock, hidden head restored);
+  - build mode in and out, respawn; no errors in Output.
+- **Not tested:**
+  - the battery steps live (same hand-off path as the laptop and CCTV, which passed);
+  - wheel repair, cleaning, face scare, dialogue with a customer;
+  - phone, gamepad, R6, two players;
+  - Alt freeing the real cursor, and how the bob feels by hand.
+
 ## 2026-12-03 (Syu + Claude): playtest batch: shared Decide, trash after the car leaves, objective hints, drip clipping, jumpscare glitch, blackout flashlight, hub caps, battery clamp (Gameplay, not published, not saved)
 
 Backups: `ServerStorage.ScriptBackups.2026-12-03_BeforeIntroPose`, `_BeforeSharedDecide`, `_BeforeFlashlight`,

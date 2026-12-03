@@ -143,7 +143,7 @@ to Roblox yet. To force anomalies for a test, set `AnomalyConfig.TEST_ANOMALIES 
 
 ## 7. Controls
 
-WASD move · E interact · 1–4 tools (gauge, scanner, jack, wrench) · J service order · Tab players · F CCTV monitor
+First person, mouse look, no jump · hold Alt for a free cursor · WASD move · E interact · 1–4 tools (gauge, scanner, jack, wrench) · J service order · Tab players · F CCTV monitor
 (1–4 / Q E switch, Backspace exit) · Scanner F1 rescan, F2 details, Backspace back · P menu (Resume, Controls, Night
 Notice, Case Files, Leave Shift) · Case file Q/E tabs, Up/Down cases · Repair: Space press, Q/R turn, Backspace stop.
 
@@ -181,3 +181,7 @@ Notice, Case Files, Leave Shift) · Case file Q/E tabs, Up/Down cases · Repair:
    - Two community audio uploads may be silent live.
    - Not done: a sweeping arm animation, per-surface player footsteps, tyre/brake sounds (no licensed clips found),
      audio sliders in the pause menu, and a cleanliness/appeal effect.
+7. **First-person camera (2026-12-03, see [FIRST_PERSON_CAMERA_HANDOFF.md](FIRST_PERSON_CAMERA_HANDOFF.md)):**
+   - Play one battery replacement and one wheel repair in first person.
+   - Check by hand: Alt frees the cursor, and how the bob feels.
+   - Try a phone and a gamepad. Run a two-player test.

@@ -2,6 +2,67 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-04 (Syu + Claude): four more Sketchfab cars: Negotiator, Murphy, Milano, Urban (Gameplay, not published, not saved)
+
+- **Source:** four more CC BY 4.0 models by Daniel Zhabotinsky (credit lines in [CREDITS.md](CREDITS.md)), badges
+  deleted the same way as the first three.
+- **Pipeline changes (`assets/vehicles/`):**
+  - `sketchfab_prep_car.py`:
+    - `hood_cut` / `trunk_cut` cut a panel out of a body mesh by box + face normal (Urban has no separate hood or
+      tailgate mesh);
+    - `trunk_islands` moves whole mesh islands inside a box to the trunk (Milano's tailgate pieces);
+    - a car can list only `Front` doors (Milano is a 3-door hatch);
+    - the front-of-car check now uses the FL wheel, not the hood.
+  - `sketchfab_build.lua`: skips doors a car does not have; `Body_Wheel` parts (Murphy's brake calipers) get the
+    rim look.
+  - New helpers:
+    - `sketchfab_verify.py` renders the export with every panel coloured and pulled open, to check the cuts;
+    - `sketchfab_profile.py` raycasts the roof line into `TopSupport` blocks (it replaces the lost generator,
+      matched against the Riverside profile);
+    - `sketchfab_inspect.py` / `sketchfab_islands.py` render grids and list mesh islands for picking cut lines.
+- **Uploaded to group 225192202:**
+
+  | Car | Mesh |
+  |---|---|
+  | Negotiator | 105074723114089 |
+  | Murphy | 104927468588687 |
+  | Milano | 119838437203400 |
+  | Urban | 115979703476864 |
+
+- **In Studio:**
+  - `ServerStorage.VehicleTemplates`:
+    - `Negotiator`, `Murphy`, `Milano`, `Urban` and their `*Physics` variants;
+    - `TopSupport` blocks: 8 / 8 / 5 / 4.
+  - `RepairAssets.Wheels`: spare sets for all four.
+  - **Registered:**
+    - `ShiftConfig.VEHICLE_TEMPLATES` (10 cars now);
+    - `VehicleConfig.PHYSICS_TEMPLATES`;
+    - `PhysicsVehicleConfig.PROFILES`:
+
+      | Car | Drive | SpringSag | TopSpeed |
+      |---|---|---|---|
+      | Negotiator | RWD | 0.6 | 38 |
+      | Murphy | FWD | 0.55 | 40 |
+      | Milano | FWD | 0.5 | 40 |
+      | Urban | FWD | 0.6 | 38 |
+
+    - `NightShared` SCALE.CURB: 1700 / 1350 / 1050 / 1300.
+  - Backup: `ServerStorage.ScriptBackups.2026-12-04_BeforeSketchfabBatch2`.
+  - `CarImport` was deleted again.
+- **Tested in Play (same server steps as the first batch):** all four ran these steps.
+  - Arrival: 7.8–7.9 s, 0.19 off, upright, no fallback.
+  - Into Bay1/Bay2: 23–33 s, 0.20 off, then settled.
+  - Every panel each car has opened: Milano hood, tailgate and 2 doors; the others hood, trunk and 4 doors.
+  - The RR wheel was refitted (≤0.04 from the hub).
+  - No new console errors.
+- **Not tested:** same list as the first batch (full shift with a customer, player door clicks, flat tyre, battery,
+  scanner, anomalies).
+- **Known limits:**
+  - Milano is the widest car (10.45 studs incl. mirrors), because every car is scaled to the same tyre. It fits
+    the bay.
+  - Milano / Urban: the rear plate rides on the tailgate.
+  - Murphy: a small strip of fender comes with the front door when it opens.
+
 ## 2026-12-03 (Syu + Claude): three new customer cars from Sketchfab: Riverside, Kiri, Fairheaven (Gameplay, not published, not saved)
 
 - **Source:** three free CC BY 4.0 models by Daniel Zhabotinsky. Credit is required before publishing, see

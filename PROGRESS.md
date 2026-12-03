@@ -2,7 +2,7 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
-## 2026-12-04 (Syu + Claude): four more Sketchfab cars: Negotiator, Murphy, Milano, Urban (Gameplay, not published, not saved)
+## 2026-12-04 (Syu + Claude): four more Sketchfab cars: Negotiator, Murphy, Milano, Urban (Gameplay, saved as version 450, not published)
 
 - **Source:** four more CC BY 4.0 models by Daniel Zhabotinsky (credit lines in [CREDITS.md](CREDITS.md)), badges
   deleted the same way as the first three.

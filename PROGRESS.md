@@ -2,6 +2,28 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-03 (Syu + Claude): lobby cars wait for the host's START; Endless smoke test (Lobby + Gameplay, not published)
+
+Asked for: joining a car must not start the countdown; the host presses START first.
+- **`ServerScriptService.Matchmaking.CarService` (Lobby only, not a contract module):**
+  - `addMember` no longer calls `setCountdown`: not on the first join (was 20 s), not when the car fills (was 5 s).
+  - **Start** (host only) now works from **Open** as well as Countdown and sets `MatchConfig.FULL_COUNTDOWN_SECONDS`
+    (5 s). `COUNTDOWN_SECONDS` is now unused.
+  - A failed departure (`abortDeparture`) goes back to Open instead of restarting a countdown.
+  - If the host leaves during a countdown, it is cancelled (back to Open) and the new host has to press START.
+- **Copy:** `LobbyCopy.Hud.Waiting` is now "Waiting for the host to press START." and the new `HostWaiting` reads "Press
+  START when your crew is in." `LobbyClient.renderCarPanel` shows the host the second line.
+- Backup: `ServerStorage.ScriptBackups.2026-12-03_BeforeHostStart` (Lobby).
+- **Tested in Lobby Play:**
+  - Quick Play into CAR 02: state Open, CountdownEnds 0, still Open 5 s later.
+  - The host panel read "Press START when your crew is in."
+  - START gave Countdown with 3.8 s left after 1.2 s.
+- **Not tested:** a second player (guest text; host leaves while others stay).
+- **Endless Night smoke test (Gameplay):** `State.Mode` was set to Endless by hand and removed after.
+  - HUD: "ENDLESS NIGHT LV 1", "CUSTOMER n · STRIKES 0/3", $250 run bank.
+  - Two customers arrived; the first was declined and left; no script errors in the console.
+  - No bug found. Need a description from Syu/Appdod of what goes wrong.
+
 ## 2026-12-03 (Syu + Claude): customers can no longer stay in the driving pose outside the car (Gameplay, not published)
 
 Correction to the entry below: Syu looked at the 9:55 crop more closely. There is no chair under that customer, and the

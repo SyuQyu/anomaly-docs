@@ -11,7 +11,8 @@ engine under the open hood", the whole car and the jack were outlined, and nobod
   - The current `ObjectiveState` never outlines the whole car for Repair/Verify.
   - The old one did when `Wheel<key>` was missing: the old wheel was off (`RemovedWheel<key>`) and the new one was not yet
     fitted, i.e. the tyre game ended between the jack and the last nut.
-  - So the game that was played most likely doesn't have today's Studio changes yet.
+  - So the game that was played most likely doesn't have today's Studio changes yet. **Confirmed by the owner: that session
+    ran a version published before today's fixes.**
 - **Full tyre job in the current Studio build, played by hand** (solo Play, real shift, forced Estate + flat FL; the forced
   ShiftConfig was restored after):
   - Shutter, customer talk, car into Bay 1, gauge check → Diagnosed.

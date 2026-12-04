@@ -2,6 +2,42 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-04 (Syu + Claude): feature and anomaly test of the 7 Sketchfab cars (Gameplay, no code change, not saved, not published)
+
+Cars: Riverside, Kiri, Fairheaven, Negotiator, Murphy, Milano, Urban. All seven are in
+`ShiftConfig.VEHICLE_TEMPLATES`. Tested in Play with the real services. Nothing broke, so nothing was edited.
+
+- **Parked in a bay** (Reserve, Rebase, SettleOnFloor, `WorkshopService.Watch`, InBay): all 7 work.
+- **Flat tyre:** `SetFlat(RR)` gives IsFlat true. The tyre drops 0.55 and the body sags 0.14. Remove + FitWheel puts it
+  back on the hub (within 0.05) with IsFlat false.
+- **Prompts:**
+  - The scanner sits 0.3 in front of the bumper on every car.
+  - UnderPromptL/R sit at about ±(half width − 0.4) at the centre.
+  - The Engine prompt and BatteryMount exist.
+- **Battery:** `BatteryBayService.CanMount` is true on all 7. The bay model sits under the closed hood (inside the hood
+  box, x −1.8).
+- **Anomalies:**
+  - WrongPlate: both plates change, including the tailgate plate on Milano (photographed).
+  - OilLeak: the puddle sits on the floor (+0.05).
+  - PassengerShadow: same root-relative spot as Saloon on every car, so no regression. The figure is hard to see
+    through the glass, as on Saloon.
+  - BatterySignal: 5 light parts per car.
+  - BreathingTire attribute set without errors.
+- **Customer:** real `CustomerService.Board` + `Arrive` (training spec) on Milano, Urban, Riverside, Kiri, Fairheaven and
+  Negotiator; Murphy was already done by Aizu.
+  - The driver sits on the right.
+  - Getting out puts the customer on the driver side, outside the body (Milano: x 2.0 to 7.2), and they then walk
+    round the front.
+- **Not tested:**
+  - a full shift serve with the dialogue and moving to the bay through the drive path;
+  - a player doing the battery procedure by hand.
+- **Open, not car-specific:** when the customer gets out at the stop (`CustomerService.Arrive` climbOut), the driver
+  door does not open. `CarBodyService.Alight` only runs on the get-out-in-the-bay path (`Alighting` hook). It is the
+  same on Saloon.
+- **Test tip:** `require` from MCP `execute_luau` (Server) returns fresh, unstarted module copies (EconomyService
+  `workshop` is nil, so `WorkshopService.Watch` errors). To use the real service state, run test code from a temporary
+  Script in ServerScriptService during Play.
+
 ## 2026-12-04 (Aizu + Claude): First Night Orientation phase 9: regression pass, Night Notice button, final report (Gameplay, not published, not saved)
 
 Details and the full acceptance and test table: [FIRST_NIGHT_TUTORIAL_HANDOFF.md](FIRST_NIGHT_TUTORIAL_HANDOFF.md)

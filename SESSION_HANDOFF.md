@@ -203,8 +203,9 @@ Notice, Case Files, Leave Shift) · Case file Q/E tabs, Up/Down cases · Repair:
    - Check by hand: Alt frees the cursor, and how the bob feels.
    - Try a phone and a gamepad. Run a two-player test.
 8. **First Night Orientation (2026-12-04, see [FIRST_NIGHT_TUTORIAL_HANDOFF.md](FIRST_NIGHT_TUTORIAL_HANDOFF.md)):**
-   - Phases 0–5 are in and played solo twice.
-   - Next: co-op participation (the tyre job and Talk for 2+ trainees), a rejoin test, an Endless play-through,
+   - Phases 0–6 are in. 0–5 were played solo twice; phase 6 (co-op, tyre rotation, mentors) was tested with a
+     Studio stand-in trainee.
+   - Next: a real 2–4 client test (Studio Test → Clients and Servers), a rejoin test, an Endless play-through,
      phone and gamepad.
    - Mirror the profile scripts to the Lobby.
    - Test tip: `ServerStorage.DataDebug:Invoke("SetTutorial", player, {CompletedVersion = 1})` before the gate

@@ -2,6 +2,32 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-04 (Aizu + Claude): First Night Orientation phase 6: co-op participation and tyre rotation (Gameplay, not published, not saved)
+
+Details: [FIRST_NIGHT_TUTORIAL_HANDOFF.md](FIRST_NIGHT_TUTORIAL_HANDOFF.md) "Phase 6". Backup of `RepairService`
+added to `ServerStorage.ScriptBackups.2026-12-04_BeforeTutorial`.
+
+- **Every trainee does their own part:**
+  - Talk: by pressing Talk, or by meeting the customer within 10 studs, which is the new GREET task. INSPECT waits
+    for it.
+  - Their own service order and their own tyre reading (tyres split by seat).
+  - At least one part of the tyre change, then their own verify reading, CCTV and evidence drill.
+- **Tyre rotation:**
+  - `RepairService` reports each finished part (jack off, line up, nuts) and has `Yield(player)`.
+  - `TutorialService` hands the next part to a trainee who hasn't done one yet. The worker gets "Good. Step back,
+    {name} takes the next part."; the next trainee gets "Your turn on the tire."
+  - A guard in `WorkshopService` refuses the tyre to anyone else, and to everyone before INSPECT is done.
+  - Mentors (returning players) can't take a trainee's part, and their actions never count for a trainee.
+- **Training car only:** a stopped job resumes at the nut stage on the next nut. Real shifts are unchanged.
+- Early finishers see "Waiting for the rest of the crew"; the shift starts when nobody present is unfinished.
+- Tested in Play with one real player plus a Studio-only stand-in trainee (`TutorialDebug Ghost/GhostMark/GhostLeave`):
+  - two trainees: the group waits, the tyre is handed over, the second trainee is blocked, it resumes after the
+    other leaves, it resumes at the nuts;
+  - early finisher waits, shift starts on leave;
+  - mixed party: the mentor gets nothing counted and is refused the tyre.
+  - No errors.
+- **Not tested:** real 2–4 client sessions (the Studio tools can't start a second client).
+
 ## 2026-12-04 (Aizu + Claude): First Night Orientation, phases 0–5: mandatory tutorial gate, training flat-tyre job, CCTV demo, evidence drill (Gameplay, not published, not saved)
 
 Details: [FIRST_NIGHT_TUTORIAL_HANDOFF.md](FIRST_NIGHT_TUTORIAL_HANDOFF.md). Backup:

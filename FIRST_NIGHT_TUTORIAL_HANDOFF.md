@@ -1,7 +1,10 @@
 # First Night Orientation (mandatory tutorial): handoff
 
-Status (2026-12-04, Aizu + Claude): **phases 0–5 done and played solo end to end, twice.** Phases 6–9 (co-op
-participation, rejoin resume, Endless hand-off test, full test list) are next. Nothing published. Gameplay place only:
+Status (2026-12-04, Aizu + Claude):
+- **Phases 0–6 done.** Phases 0–5 were played solo end to end twice.
+- Phase 6 (co-op) was tested with a Studio-only stand-in trainee, because the Studio tools can't start a second
+  real client. A real 2–4 player test is still needed.
+- Phases 7–9 (rejoin resume, Endless hand-off test, full test list) are next. Nothing published. Gameplay place only:
 the Lobby copy of the profile scripts still has to be mirrored (see "Profile schema").
 Source brief: the owner's "MANDATORY FIRST NIGHT ORIENTATION" implementation prompt (tutorial version 1).
 
@@ -300,17 +303,90 @@ firing the real `RepairAction` reports, the same way as the M3 test.
   - the plate text was hard to read and the cards sat over the objective;
   - the button text drew under its plate.
 
+## Phase 6: co-op participation
+
+Every trainee must do each personal step themselves. A mentor (someone who already finished the tutorial) can help
+with the shared world actions, but can't earn milestones for anyone or take a trainee's turn.
+
+- **Talk:**
+  - Whoever presses Talk gets it, and so does any trainee within 20 studs when the job is accepted.
+  - A trainee who missed it gets the task GREET ("Meet the customer in the waiting room…"). The server gives Talk
+    when they stand within `GREET_RADIUS` 10 of the training customer, checked every second during ORDER and
+    INSPECT.
+  - INSPECT now also waits for every trainee's Talk, so nobody can miss the customer before they leave.
+- **Order:** each trainee opens their own service order. The others see `WAIT · CREW STILL TRAINING`.
+- **Inspect:**
+  - Each trainee gets a seat (`TutorialSeat`), and the client points each seat at a different unchecked tyre.
+  - A trainee with no reading yet is sent to a good tyre once all four are done.
+  - The step needs one reading per trainee.
+- **Repair rotation:**
+  - The tyre change has 4 parts: jack the wheel off, line up the spare, tighten the nuts, lower.
+  - `RepairService` now reports when each part finishes (`TutorialHooks.Note(player, "RepairStage")`). It also has
+    `RepairService.Yield(player)`, which stops a wheel session without lowering the car.
+  - When a part finishes and a present trainee still has no Repair milestone:
+    - the server makes them the holder;
+    - tells the worker "Good. Step back, {name} takes the next part.";
+    - stops the worker's session after 1.2 s;
+    - tells the next trainee "Your turn on the tire."
+  - `TutorialHooks.SetGuard` + `WorkshopService` refuse the tyre change to anyone who isn't the holder
+    ("Another trainee has this part…"), and to everyone before INSPECT is done ("Finish the inspection first.").
+  - Mentors are refused while any trainee still needs a part.
+  - Non-holders get the task WATCH (WATCH DONE if they already did a part), pointed at the wheel.
+  - If the holder leaves, the turn goes to whoever starts next.
+  - 1 trainee does all 4 parts without being stopped. 2–4 trainees each get at least one part.
+  - **Training car only:** a session stopped after the spare is lined up now resumes at the nut stage on the next
+    nut, instead of going back to the line-up (`lift.aligned`, `lift.nut`, `lift.angle`). Real shifts are unchanged.
+- **Verify:** each trainee takes their own good reading on the new tyre. Those done see CREW.
+- **Observe / evidence drill:** individual, as before.
+- **Finish:** a trainee who finishes early sees ORIENTATION COMPLETE with "Waiting for the rest of the crew". The
+  shift starts when no present trainee is unfinished.
+- New player attributes: `TutorialSeat`, `TutorialMilestones` (the player's own milestone keys, for the objective
+  only). New state attribute: `TutorialTrainees`.
+- **Test stand-in (Studio only):** `ServerStorage.TutorialDebug`:
+  - `Ghost` adds a stand-in trainee that counts as present;
+  - `GhostMark <key>` gives it a milestone;
+  - `GhostLeave` removes it (like a disconnect);
+  - `Holder` returns who has the tyre.
+  - It is a BindableFunction connected only in Studio; players can't reach it.
+
+### Tested in Play (one real player + the stand-in)
+
+- **Two trainees (me + stand-in):**
+  - ORDER waited for the stand-in (my task showed CREW), then INSPECT.
+  - My objective pointed at FL (seat 1).
+  - With all four tyres read and scanned, INSPECT still waited for the stand-in's Gauge and then its Talk; then
+    REPAIR.
+  - Pressing the tyre during INSPECT was refused with "Finish the inspection first".
+  - I jacked the wheel off: Repair milestone, the hand-over notice, my session stopped after 1.2 s, and my task
+    became WATCH DONE.
+  - The wheel stayed off, my retry was refused, and the holder was the stand-in.
+  - The stand-in left: my retry resumed at the line-up. I lined up and did nut 1, then cancelled on purpose. The
+    next start resumed at the nut stage on nut 2 (spare in place, wrench equipped).
+  - Nuts done, lowered, verified, called back, released.
+  - A second stand-in was added at OBSERVE. I did CCTV and the drill: ORIENTATION COMPLETE with "Waiting for the
+    rest of the crew", HUD still ORIENTATION, no shift.
+  - After the stand-in left: gate `Trained`, Night Shift 01 (number 1), my profile `CompletedVersion = 1`.
+- **Mixed party (me as a returning player, stand-in as the new player):**
+  - The gate still chose the orientation; I was a mentor and no shift ran.
+  - My Talk, J, four tyre readings and scan gave the stand-in nothing, and ORDER and INSPECT waited for its own
+    actions.
+  - At REPAIR my tyre attempt was refused ("Another trainee has this part…"), and my objective was WATCH on the
+    wheel.
+- No errors in Output.
+- **Not tested:** real 2–4 client sessions (use Studio Test → Clients and Servers), 3–4 trainee rotation with real
+  hand-overs, two real players gauging different tyres at once.
+
+### MCP test tips for the tyre game
+
+- The real wheel controller also sends its own line-up reports, from the mouse position and Q/R turns.
+- Before scripting the line-up:
+  - put the mouse on the hub: `WorldToViewportPoint(hub)` minus the GUI inset;
+  - hold R or Q for `|start angle| / 90` seconds (the start angle is in the `RepairStart` setup).
+- Otherwise the server keeps getting a misaligned wheel and never fills the hold.
+
 ## Not done / not tested yet
 
-- **Co-op (phase 6):**
-  - Only one person can do the tyre change, and only one can press Talk.
-  - A second trainee therefore can't get `Repair` (or `Talk`, if they were far away), and the group would wait
-    forever.
-  - The plan is to split the tyre job by sub-step between trainees and give a nearby-listener or greeting check
-    for Talk.
-  - Not tested with 2–4 clients.
-  - Mentors can't add milestones to trainees, but they can push the shared steps (for example do the repair
-    themselves).
+- **Co-op:** built and tested with the stand-in (above); a real multi-client session is still needed.
 - **Rejoin (phase 7):** milestones are saved and reloaded, but leaving and rejoining mid-tutorial wasn't tested.
   A trainee who rejoins after the real shift started can't be put back into a tutorial (known limit).
 - **Endless (phase 8):** the code path is the same (`ShiftService.Start` reads `State.Mode`, so `BeginRun` happens

@@ -2,6 +2,30 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-04 (Aizu + Claude): First Night Orientation phase 7: saving, resume, disconnect grace, late trainees (Gameplay, not published, not saved)
+
+Details: [FIRST_NIGHT_TUTORIAL_HANDOFF.md](FIRST_NIGHT_TUTORIAL_HANDOFF.md) "Phase 7".
+
+- **Disconnects:** a trainee who leaves keeps their place for `REJOIN_GRACE` = 90 s.
+  - The crew's shared steps don't wait for them, but the real shift doesn't start before the 90 s are up.
+  - If they rejoin, their milestones are reattached.
+  - If the tyre holder leaves, the next trainee can take the tyre.
+- **Deferred:** a trainee who comes back or joins too late to earn a missing milestone (tyre already fitted, or car
+  gone) is told they'll finish next time.
+  - Their progress is saved and they stop blocking. They still play that shift unfinished (known limit).
+- **Resume in a new match:** saved personal milestones are restored. The shared job restarts from OPEN.
+- `Gauge` now counts at any time before the repair.
+- **Tested in Play** (one real player + stand-ins, grace 15 s for the test):
+  - restored progress let ORDER clear without J;
+  - the profile showed checkpoint `Inspect` with milestones Order, Talk;
+  - a character reset mid-INSPECT recovered;
+  - the holder disconnecting freed the tyre;
+  - VERIFY didn't wait for the absent trainee;
+  - a late return and a late join were both deferred;
+  - the shift started 15.8 s after the last unfinished trainee left;
+  - no errors.
+- **Not tested:** a real lobby rejoin, live DataStore saving.
+
 ## 2026-12-04 (Aizu + Claude): First Night Orientation phase 6: co-op participation and tyre rotation (Gameplay, not published, not saved)
 
 Details: [FIRST_NIGHT_TUTORIAL_HANDOFF.md](FIRST_NIGHT_TUTORIAL_HANDOFF.md) "Phase 6". Backup of `RepairService`

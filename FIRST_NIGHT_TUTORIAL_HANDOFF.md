@@ -1,10 +1,11 @@
 # First Night Orientation (mandatory tutorial): handoff
 
 Status (2026-12-04, Aizu + Claude):
-- **Phases 0–6 done.** Phases 0–5 were played solo end to end twice.
+- **Phases 0–7 done.** Phases 0–5 were played solo end to end twice.
 - Phase 6 (co-op) was tested with a Studio-only stand-in trainee, because the Studio tools can't start a second
   real client. A real 2–4 player test is still needed.
-- Phases 7–9 (rejoin resume, Endless hand-off test, full test list) are next. Nothing published. Gameplay place only:
+- Phase 7 (save, restore, reset, disconnect grace, late trainees) was tested in the same way.
+- Phases 8–9 (Endless hand-off test, full test list) are next. Nothing published. Gameplay place only:
 the Lobby copy of the profile scripts still has to be mirrored (see "Profile schema").
 Source brief: the owner's "MANDATORY FIRST NIGHT ORIENTATION" implementation prompt (tutorial version 1).
 
@@ -384,11 +385,72 @@ with the shared world actions, but can't earn milestones for anyone or take a tr
   - hold R or Q for `|start angle| / 90` seconds (the start angle is in the `RepairStart` setup).
 - Otherwise the server keeps getting a misaligned wheel and never fills the hold.
 
+## Phase 7: saving, resuming, disconnects
+
+- **Saving:**
+  - Every milestone and every step change writes `Tutorial.ProgressVersion`, `Checkpoint` (the step) and
+    `Milestones` through `PlayerDataService.SaveTutorialProgress`, which calls `profile:Save()`.
+  - `CompletedVersion` changes only in `CompleteTutorial`, after all `REQUIRED` milestones are done.
+- **Resuming in a new match:**
+  - A trainee whose saved `ProgressVersion` = 1 starts with their saved personal milestones.
+  - The shared job (car, customer, tyre) always starts again from OPEN, because the world is new. Steps that only
+    wait for personal milestones go by on their own.
+- **Same-server rejoin (MatchSession rejoin pass):**
+  - A trainee who leaves keeps their record (by UserId) for `REJOIN_GRACE` = 90 s.
+  - During that time:
+    - they don't block the crew's shared steps (those only count present trainees);
+    - the real shift is **not** started while their own orientation is unfinished.
+  - If they come back, the record (milestones, seat) is reattached and they continue.
+  - After 90 s without them, the shift may start, and their `CompletedVersion` stays unchanged.
+  - If the tyre holder leaves, the next trainee who still needs a part can take it.
+- **Deferred (too late to finish here):**
+  - When a trainee is back or joins but a milestone they lack can't be earned any more, they are marked
+    `Deferred`. That means the tyre is already fitted (Repair), or the car has left (Talk, Order, Gauge, Verify).
+  - They get "You missed part of this orientation… you'll finish it next time" and the task WAIT.
+  - They stop blocking the crew and the shift. Their progress is saved, and they do the orientation in their next
+    match. This is the known limit: they play that shift without having finished.
+- A tyre reading now counts as `Gauge` at any time before the repair (it used to count only before the REPAIR
+  step), so a returning trainee can still get it.
+- **Character reset:** step, task, objective, HUD and the first-person camera all come back. A stopped tyre job
+  resumes (training-car resume rules).
+- **Test hooks (Studio only):**
+  - `TutorialDebug`: `GhostDrop <id>` / `GhostBack <id>` (disconnect / rejoin a stand-in);
+  - `GhostMark <key> <id>`;
+  - `Grace <seconds>` (runtime override for tests).
+  - `Info` now shows Present / Grace / Deferred.
+
+### Tested in Play (one real player + stand-ins, grace set to 15 s for the test)
+
+- **Restore:** saved progress `{Talk, Order}` was set before the gate decided. The record started with Talk and
+  Order, and ORDER cleared when the car parked, with no J.
+- **Saving:** at INSPECT the profile showed `Checkpoint = Inspect`, `ProgressVersion = 1`, milestones
+  `Order, Talk`, `CompletedVersion = 0`.
+- **Reset:** I was killed during INSPECT and respawned in about 6 s: same step and task, HUD and objective (INSPECT
+  → FL) back, first person restored. The inspection then went on normally.
+- **Holder disconnect:**
+  - I jacked the wheel off and the turn went to stand-in A.
+  - A dropped: in grace, the crew count went 3 → 2, and the tyre was free again. Stand-in B took its part.
+  - I lined up, did the nuts and lowered.
+  - VERIFY waited for B (present) but not for A (gone).
+- **Deferred:**
+  - A came back after the tyre was fitted: Deferred, not counted.
+  - A new stand-in joining after the repair: Deferred at once.
+- **Grace:**
+  - I finished (ORIENTATION COMPLETE, waiting for crew), then B disconnected unfinished.
+  - The shift started 15.8 s later: Night Shift 01, my `CompletedVersion = 1`.
+- No errors in Output.
+- **Not tested:**
+  - a real disconnect and rejoin through the lobby (Studio can't do it);
+  - live DataStore saving across servers (Studio API access is off);
+  - leaving during the evidence card or the CCTV.
+
 ## Not done / not tested yet
 
 - **Co-op:** built and tested with the stand-in (above); a real multi-client session is still needed.
-- **Rejoin (phase 7):** milestones are saved and reloaded, but leaving and rejoining mid-tutorial wasn't tested.
-  A trainee who rejoins after the real shift started can't be put back into a tutorial (known limit).
+- **Rejoin:** grace, reattach, deferral and restore were tested with stand-ins; a real lobby rejoin wasn't. Two
+  known limits:
+  - a trainee who rejoins after the real shift started can't be put back into a tutorial;
+  - a deferred trainee plays that shift unfinished and finishes next match.
 - **Endless (phase 8):** the code path is the same (`ShiftService.Start` reads `State.Mode`, so `BeginRun` happens
   only after the tutorial), but it wasn't played.
 - **Persistence:** Studio API access is off, so ProfileStore ran in mock mode. Saving across sessions wasn't

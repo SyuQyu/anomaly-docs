@@ -203,10 +203,9 @@ Notice, Case Files, Leave Shift) · Case file Q/E tabs, Up/Down cases · Repair:
    - Check by hand: Alt frees the cursor, and how the bob feels.
    - Try a phone and a gamepad. Run a two-player test.
 8. **First Night Orientation (2026-12-04, see [FIRST_NIGHT_TUTORIAL_HANDOFF.md](FIRST_NIGHT_TUTORIAL_HANDOFF.md)):**
-   - Phases 0–8 are in. 0–5 were played solo twice. Phases 6 (co-op), 7 (save, resume, disconnect grace, late
-     trainees) and 8 (Endless / Night Shift hand-off, once) were tested with a Studio stand-in trainee.
-   - Next (phase 9): a real 2–4 client test (Studio Test → Clients and Servers), a real lobby rejoin, phone and
-     gamepad, a regression pass on battery, radiator, retail on Shift 02, cleaning and staff.
+   - All phases (0–9) are in and tested as far as Studio allows. The acceptance table is in the handoff.
+   - Still needed: a real 2–4 client test (Studio Test → Clients and Servers), a real lobby rejoin, phone and
+     gamepad, live saving.
    - Mirror the profile scripts to the Lobby.
    - Test tip: `ServerStorage.DataDebug:Invoke("SetTutorial", player, {CompletedVersion = 1})` before the gate
      decides makes a returning player. `ServerStorage.TutorialDebug:Invoke("Info")` shows gate, step and

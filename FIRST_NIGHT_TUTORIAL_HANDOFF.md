@@ -1,12 +1,13 @@
 # First Night Orientation (mandatory tutorial): handoff
 
 Status (2026-12-04, Aizu + Claude):
-- **Phases 0–8 done.** Phases 0–5 were played solo end to end twice.
+- **Phases 0–9 done** as far as Studio alone allows. Phases 0–5 were played solo end to end twice.
 - Phase 6 (co-op) was tested with a Studio-only stand-in trainee, because the Studio tools can't start a second
   real client. A real 2–4 player test is still needed.
 - Phase 7 (save, restore, reset, disconnect grace, late trainees) was tested in the same way.
 - Phase 8 (hand-off to the selected mode, exactly once) was tested in Endless.
-- Phase 9 (the full test list, including real multi-client and device tests) is what's left. Nothing published. Gameplay place only:
+- Still needed: real multi-client sessions, a real lobby rejoin, phone and gamepad, live saving, and the Lobby
+  profile mirror. See "Final report". Nothing published. Gameplay place only:
 the Lobby copy of the profile scripts still has to be mirrored (see "Profile schema").
 Source brief: the owner's "MANDATORY FIRST NIGHT ORIENTATION" implementation prompt (tutorial version 1).
 
@@ -474,6 +475,125 @@ with the shared world actions, but can't earn milestones for anyone or take a tr
     Workspace or ReplicatedStorage references it, so it probably comes from Studio or a plugin.
 - **Not tested:** Endless with a real trainee finishing the whole orientation. The hand-off code is the same one
   the Night Shift runs used.
+
+## Phase 9: regression and final report
+
+### Regression pass (2026-12-04, returning player, dead battery forced for the test, set back to `nil`)
+
+- **Gate:** a returning player got gate `Shift`, and Night Shift 01 started after the intro.
+- **Real customer (Murphy):**
+  - went through `ShiftService.serveCar` (the split serve);
+  - the dialogue offered all four answers, Decline included;
+  - accepted → order No. 1 → bay;
+  - the scanner diagnosed `DeadBattery`, the engine-bay prompt came on, and the battery procedure opened
+    (`RepairStart` Battery, close-up camera). Backspace returned first person.
+  - Called back unrepaired, then QUARANTINE was accepted on a real car.
+- **Settle:** shift log row 1 (Quarantine, Normal, reputation −1, pay 0). `ShiftDebug Skip` ended the shift and
+  the report showed.
+- **Shift 02:** NEW SHIFT started Night Shift 02 with retail unlocked (`ShiftDebug Info`). Cleaning chores existed
+  during the real shift (3).
+- **During an orientation:**
+  - no chores, no trash bags, no shoppers, no shift after 30 s;
+  - the pause menu's Night Notice opened, and closing it changed nothing (same step, still no shift).
+  - **Fixed:** the memo's button said "START SHIFT" there. During the orientation it now says "CLOSE [ENTER]" /
+    "CLOSE" / "CLOSE [A]" (`TutorialConfig.COPY.Briefing`, `BriefingController.renderButton`).
+- **Test switches after the runs:**
+  - `ShiftConfig.FORCE_FAULT = nil`, `CUSTOMERS = 3`;
+  - `AnomalyConfig.TEST_ANOMALIES` / `TEST_INDEX = nil`;
+  - `TutorialConfig.ENABLED = true`, `REJOIN_GRACE = 90`.
+- No script errors in any run.
+- **Not re-run in this pass:** radiator, a full battery job to the end, staff mechanic and decoration, CCTV
+  anomalies in a real shift.
+
+### Final report
+
+**Implemented and played in Studio:**
+- the gate;
+- the training job through the real services;
+- all 12 steps;
+- the CCTV demo and the evidence drill;
+- economy and Director isolation;
+- per-player milestones;
+- the tyre rotation and mentor guard (with a stand-in trainee);
+- save, restore, reset, disconnect grace and deferral (with stand-ins);
+- the Endless / Night hand-off, exactly once;
+- the Night Notice changes.
+
+**Implemented, not played:**
+- real 2–4 clients;
+- a lobby rejoin;
+- live DataStore saving (Studio API access is off, so ProfileStore ran in mock mode);
+- phone and touch, gamepad;
+- the Lobby copy of the profile scripts (not mirrored yet).
+
+**Existing systems reused:**
+- `ArrivalService`, `ShiftService` (serve split), `CustomerService`, `DialogueService`, `VehicleService` / physics
+  arrival, `OrderService` + `WorkOrderUI`;
+- `WorkshopService` (gauge, scanner, verify), `RepairService` (FIT THE WHEEL), `DecisionService`,
+  `CashierService`, `ShopFrontService`;
+- the CCTV / laptop UIs + `CctvAnomalyController`, `ObjectiveState` / `ObjectiveHighlight` / `ShiftController`;
+- `RepairNotice`, the radio dialogue line, `PlayerDataService` / ProfileStore, `MatchSessionService` (mode, rejoin).
+
+**Scripts changed** (backups in `ServerStorage.ScriptBackups.2026-12-04_BeforeTutorial`):
+- `PlayerDataConfig`, `PlayerDataService`;
+- `ShopServer`, `ShiftService`, `CustomerService`, `WorkshopService`, `RepairService`, `DecisionService`,
+  `StaffService`, `HorrorService`, `AnomalyDirector`;
+- `ObjectiveState`, `ShiftController`, `WorkOrderController`, `RepairController`, `BriefingController`,
+  `ShopClient`, `ShopClientConfig`.
+
+**New:**
+- `ShopSystem.TutorialService`, `ShopSystem.TutorialHooks`, `Shop.TutorialConfig`;
+- `ShopClient.TutorialController`, `StarterGui.OrientationUI` (Evidence, Card);
+- `Shop.Remotes.TutorialAction`, `ServerStorage.TutorialDebug` (Studio only).
+
+**Profile:** `Tutorial { CompletedVersion, LastCompletedAt, ProgressVersion, Checkpoint, Milestones }`.
+
+### Acceptance criteria (from the brief)
+
+| # | Criterion | Status |
+|---|---|---|
+| 1 | New players can't enter a real shift without the tutorial | ✅ solo; a trainee who misses part is deferred to next match (known limit) |
+| 2 | Returning players skip it | ✅ |
+| 3 | Intro cinematic intact | ✅ untouched; the gate waits for `IntroPhase = Done` |
+| 4 | Tutorial starts only after the arrival | ✅ (+2 s) |
+| 5 | Opens the workshop where needed | ✅ (skipped if already open); tested with the debug shutter hook, not the panel |
+| 6 | Talks to a real training customer | ✅ |
+| 7 | Reviews a real work order | ✅ |
+| 8 | Inspects with real tools | ✅ |
+| 9 | Completes FIT THE WHEEL | ✅ (real repair reports) |
+| 10 | Verifies | ✅ |
+| 11 | Calls the customer back | ✅ |
+| 12 | Normal Release | ✅ |
+| 13 | CCTV-only event | ✅ |
+| 14 | Quarantine evidence drill | ✅ |
+| 15 | Individual completion tracking | ✅ (stand-in) |
+| 16 | One shared scenario, no duplicate customers | ✅ by design; one car and one customer seen in every run |
+| 17 | Returning player can't bypass a new player | ✅ (stand-in) |
+| 18 | Progress in the existing ProfileStore | ✅ in mock mode; live saving not verified |
+| 19 | No real shift statistics | ✅ no shift, log, or `RecordShift` during the tutorial |
+| 20 | No money or rewards | ✅ bank and stock unchanged, no coins, no trash bag |
+| 21 | Real shift starts at the right state | ✅ Shift 01 |
+| 22 | Endless stays Endless | ✅ (stand-in) |
+| 23 | Normal 3-customer shift and anomalies after | ✅ shift Total 3, Director seeded at start |
+| 24 | No skip or client completion exploit | ✅ by design: no skip button; the client can only report "opened order" and an answer the server checks |
+| 25 | No new errors or regressions | ✅ in the paths above; not every system was re-played |
+
+### Brief's test list
+
+| Test | Status |
+|---|---|
+| 01 first-time solo | ✅ three full runs |
+| 02 returning | ✅ |
+| 03 mid-tutorial disconnect | ⚠ grace, reattach and restore with stand-ins; not a real lobby rejoin |
+| 04 persistence | ⚠ mock store only |
+| 05 two new players | ⚠ one real player + a stand-in |
+| 06 four new players | ❌ not run (the rotation supports 4) |
+| 07 mixed party | ⚠ me as returning + a stand-in |
+| 08 shift isolation | ✅ |
+| 09 Endless | ⚠ hand-off with a stand-in |
+| 10 Night Notice | ✅ |
+| 11 cross-platform | ❌ not run |
+| 12 regression | ⚠ partial (see above) |
 
 ## Not done / not tested yet
 

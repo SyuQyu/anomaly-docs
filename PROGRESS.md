@@ -2,6 +2,26 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-04 (Aizu + Claude): First Night Orientation phase 9: regression pass, Night Notice button, final report (Gameplay, not published, not saved)
+
+Details and the full acceptance and test table: [FIRST_NIGHT_TUTORIAL_HANDOFF.md](FIRST_NIGHT_TUTORIAL_HANDOFF.md)
+"Phase 9".
+
+- **Regression** (returning player, dead battery forced for the test and set back):
+  - Shift 01 started straight away;
+  - a real customer had Decline in the dialogue;
+  - the battery was diagnosed and the battery procedure opened and closed;
+  - a real quarantine was accepted and logged (reputation −1);
+  - the report showed, then Shift 02 started with retail unlocked;
+  - chores were active in the real shift.
+- **During the orientation:** no chores, bags, shoppers or shift.
+  - The Night Notice opens from the pause menu, and closing it changes nothing.
+  - **Fixed:** its button said "START SHIFT" there; during the orientation it now says CLOSE.
+- All test switches are back to normal. No script errors.
+- **Still needed:**
+  - real 2–4 clients, a lobby rejoin, phone and gamepad, live saving;
+  - mirroring `PlayerDataConfig` and `PlayerDataService` to the Lobby (hashes in the handoff).
+
 ## 2026-12-04 (Aizu + Claude): First Night Orientation phase 8: hand-off to Endless / Night Shift, exactly once (Gameplay, not published, not saved)
 
 Details: [FIRST_NIGHT_TUTORIAL_HANDOFF.md](FIRST_NIGHT_TUTORIAL_HANDOFF.md) "Phase 8". No code change.

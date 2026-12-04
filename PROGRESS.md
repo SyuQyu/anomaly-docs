@@ -2,6 +2,58 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-04 (Aizu + Claude): First Night Orientation, phases 0–5: mandatory tutorial gate, training flat-tyre job, CCTV demo, evidence drill (Gameplay, not published, not saved)
+
+Details: [FIRST_NIGHT_TUTORIAL_HANDOFF.md](FIRST_NIGHT_TUTORIAL_HANDOFF.md). Backup:
+`ServerStorage.ScriptBackups.2026-12-04_BeforeTutorial`.
+
+- **Profile:** a `Tutorial` table was added to `PlayerDataConfig.TEMPLATE`.
+  - Fields: `CompletedVersion`, `LastCompletedAt`, `ProgressVersion`, `Checkpoint`, `Milestones`.
+  - `PlayerDataService` gets `Tutorial`, `SaveTutorialProgress`, `CompleteTutorial` and the attribute
+    `TutorialVersion`.
+  - Old profiles load with `CompletedVersion = 0` and everything else unchanged.
+  - **Lobby copy not mirrored yet** (the place wasn't open). New hashes: config `d129e0ec`, service `c537139d`.
+- **Shift gate:** new `ShopSystem.TutorialService` + `TutorialHooks` + `Shop.TutorialConfig`.
+  - `ShopServer` now calls `TutorialService.Start(ShiftService.Start)` instead of starting the shift on the first
+    spawn.
+  - After the intro and once all profiles have loaded:
+    - returning players start Shift 01 at once;
+    - anyone with `CompletedVersion < 1` gets the orientation first.
+  - `ENABLED = false` brings back the old start.
+- **Training job through the real code:**
+  - `ShiftService.serve` split into `serveCar`, plus `TrainingSpec` and `ServeTraining`.
+  - The job: Estate, flat FL, fixed complaint, order No. 0000.
+  - No pay, log, coins, reputation, Director, tyre stock, staff mechanic or trash bag.
+  - No Decline in the dialogue; QUARANTINE refused on the training car.
+- **Steps:** OPEN → WAIT → TALK → ORDER → INSPECT (4 tyres + scanner) → REPAIR (FIT THE WHEEL) → VERIFY → CALL →
+  DECIDE (Release) → OBSERVE → QUARANTINE → FINISH.
+  - Per-player milestones are recorded only from server events.
+  - The one-word objective comes from `ObjectiveState`; the HUD shows ORIENTATION.
+- **CCTV demo:** `AnomalyDirector.Stage/Unstage` put a figure on CAM 03 only, on the client only. It has no Director
+  record.
+- **Evidence drill:** new `StarterGui.OrientationUI` (Evidence + Card), built from the procedure card, and a client
+  `TutorialController`.
+  - Shows JRX-204 vs JRX-240; the right answer is QUARANTINE.
+  - A wrong answer shows one hint and lets you retry.
+- **Night Notice:** auto-opens only when the shift starts without an orientation. It is still in the pause menu.
+- **Tested solo in Play, two full runs** (mock ProfileStore; tyre change driven by the real `RepairAction`
+  reports):
+  - new player → orientation → `CompletedVersion = 1` → Night Shift 01 started once with real customers;
+  - returning player → Shift 01 straight after the intro, with the Night Notice;
+  - bank and tyre stock unchanged; no shift, log or Director seed during the orientation;
+  - no errors.
+- **Fixed during the runs:**
+  - a trash bag from the training car;
+  - the decision panel staying shut after the refused QUARANTINE;
+  - plate readability, card position, button z-order.
+- **Not done yet:**
+  - co-op (only one player can do the tyre change and press Talk, so 2+ trainees would wait forever);
+  - a rejoin test;
+  - an Endless play-through;
+  - live persistence;
+  - phone and gamepad;
+  - Lobby mirror.
+
 ## 2026-12-04 (Syu + Claude): four more Sketchfab cars: Negotiator, Murphy, Milano, Urban (Gameplay, saved as version 450, not published)
 
 - **Source:** four more CC BY 4.0 models by Daniel Zhabotinsky (credit lines in [CREDITS.md](CREDITS.md)), badges

@@ -29,6 +29,8 @@ Read in this order:
      Fairheaven).
 9. [FIRST_PERSON_CAMERA_HANDOFF.md](FIRST_PERSON_CAMERA_HANDOFF.md): first-person camera at each avatar's eye height,
    head bob, jump off, how close-up cameras and build mode hand the camera over, tests.
+10. [FIRST_NIGHT_TUTORIAL_HANDOFF.md](FIRST_NIGHT_TUTORIAL_HANDOFF.md): mandatory First Night Orientation: startup
+    audit, profile `Tutorial` data, shift gate, training flat-tyre job, CCTV demo, evidence drill, tests, what's next.
 
 Also here (added 2026-11-21):
 

@@ -27,6 +27,11 @@ shared memory, kept in sync with https://github.com/SyuQyu/anomaly-docs. Read [R
 - Never write code comments. Make GUI and other instances as real instances in Studio; code clones templates.
 - Tunables go in config ModuleScripts. Server is authoritative. Phones are the limiting device.
 - Read a script right before editing it: teammates edit the same place.
+- The real shift is started only by `TutorialService` (mandatory First Night Orientation). Never call
+  `ShiftService.Start` yourself.
+  - Anything that pays money, uses stock, spawns per-car effects or rolls anomalies must skip cars with the
+    attribute `Training`.
+  - Details: [FIRST_NIGHT_TUTORIAL_HANDOFF.md](FIRST_NIGHT_TUTORIAL_HANDOFF.md).
 - The Gameplay place is first person (`ShopClient.FirstPersonCameraController`).
   - For a close-up, set `CameraType = Scriptable` and restore what you saved.
   - For a third-person mode, call `FirstPersonCameraController.Hold(key, on)`.

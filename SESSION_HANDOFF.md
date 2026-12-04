@@ -56,8 +56,12 @@ Nothing has been published. Everything was tested solo in Studio only.
 
 ## 4. How a shift works
 
-1. Server `ShopServer` starts services; `ShiftService.Start` runs when the first character spawns.
-2. A one-time **Night Notice** memo appears on each client (`BriefingUI`).
+1. Server `ShopServer` starts services, then `TutorialService.Start(ShiftService.Start)`.
+   - After the arrival intro and once profiles load, returning players start the shift at once.
+   - Anyone with `Tutorial.CompletedVersion < 1` plays the First Night Orientation first. Then `ShiftService.Start`
+     runs once. See [FIRST_NIGHT_TUTORIAL_HANDOFF.md](FIRST_NIGHT_TUTORIAL_HANDOFF.md).
+2. The **Night Notice** memo (`BriefingUI`) auto-opens only when the shift starts without an orientation. It is
+   always in the pause menu.
 3. 3 customers in a row. One (random) is anomalous with 1–2 anomalies.
 4. Per customer: car drives into bay 1 → customer walks to the counter → **Talk** prompt → dialogue, keys handed over
    → **service order** opens → customer sits in the waiting room.
@@ -198,3 +202,11 @@ Notice, Case Files, Leave Shift) · Case file Q/E tabs, Up/Down cases · Repair:
    - Watch for the step 02 wrench seated on screen while the turns don't count (seen once).
    - Check by hand: Alt frees the cursor, and how the bob feels.
    - Try a phone and a gamepad. Run a two-player test.
+8. **First Night Orientation (2026-12-04, see [FIRST_NIGHT_TUTORIAL_HANDOFF.md](FIRST_NIGHT_TUTORIAL_HANDOFF.md)):**
+   - Phases 0–5 are in and played solo twice.
+   - Next: co-op participation (the tyre job and Talk for 2+ trainees), a rejoin test, an Endless play-through,
+     phone and gamepad.
+   - Mirror the profile scripts to the Lobby.
+   - Test tip: `ServerStorage.DataDebug:Invoke("SetTutorial", player, {CompletedVersion = 1})` before the gate
+     decides makes a returning player. `ServerStorage.TutorialDebug:Invoke("Info")` shows gate, step and
+     milestones.

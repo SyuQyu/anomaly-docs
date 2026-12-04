@@ -1,0 +1,324 @@
+# First Night Orientation (mandatory tutorial): handoff
+
+Status (2026-12-04, Aizu + Claude): **phases 0–5 done and played solo end to end, twice.** Phases 6–9 (co-op
+participation, rejoin resume, Endless hand-off test, full test list) are next. Nothing published. Gameplay place only:
+the Lobby copy of the profile scripts still has to be mirrored (see "Profile schema").
+Source brief: the owner's "MANDATORY FIRST NIGHT ORIENTATION" implementation prompt (tutorial version 1).
+
+Three things must be proven in Play before this feature counts as done:
+
+1. **New vs returning.** A new player must finish the tutorial; a player whose completion is saved never repeats it.
+2. **Co-op.** One player can't do all the work and finish the tutorial for the whole party.
+3. **Shift isolation.** The tutorial is not Shift 01. It has no three-customer queue, and it doesn't touch money,
+   reputation, XP, coins or anomaly production.
+
+The training job is a **flat tyre** (FIT THE WHEEL). Batteries and radiators are taught later, in real shifts.
+
+## Phase 0 audit: how the Gameplay place starts today
+
+### Startup order (as of 2026-12-04)
+
+1. `MatchSessionService` (Matchmaking folder):
+   - It turns `CharacterAutoLoads` off and admits each player from teleport data.
+   - In Studio with no teleport data, every player is accepted.
+   - When the match is claimed it sets `Shop.State.Mode` (`Endless` or the default) and `IntroBay` from the match
+     record, **before** any character loads.
+   - Then `player:LoadCharacter()`.
+2. `PlayerDataService` (ProfileStore, store `DEV_AnomalyPlayer_v1` in Studio) loads each profile in parallel:
+   - `Reconcile` adds missing template keys, then `Migrate` and `sanitize` run.
+   - It sets the player attribute `DataLoaded = true` and fires the `OnLoaded` callbacks.
+   - If loading fails, the player is kicked (`ANOM-DATA01`).
+   - Nothing waits for the profile before the character spawns.
+3. `ShopServer` starts every service, then calls `ShiftService.Init()`.
+   - **`ShiftService.Start()` runs as soon as the first character exists.** No profile check, no intro check.
+4. `ShiftService.Start` runs these, all at once:
+   - shift number +1;
+   - `EconomyService.BeginRun()` (Endless only);
+   - `RetailCustomerService.BeginShift`, `CoinPickupService.Begin`, `EconomyService.Delivery()`;
+   - `AnomalyDirector.BeginShift` (starts the idle anomaly loop and reseeds);
+   - the clock sync;
+   - it publishes `State.Shift`, which starts the HUD, `NightSignService` (picks tonight's sign, radio bulletin after
+     the intro), `MaintenanceService` chores (they pay into the bank) and `HorrorService` readiness.
+5. `ShiftService.run`:
+   - `ShopFrontService.WaitUntilOpen()` blocks the first customer until a player opens both required shutters;
+   - `FIRST_ARRIVAL_DELAY` 4 s;
+   - `serve(index)` × `CUSTOMERS` (3), or the Endless loop.
+   - At the end: wages, reputation, `PlaytestLog.ShiftEnded`, then `MatchSession.ShiftEnded`, which runs
+     `PlayerDataService.RecordShift` for every accepted player (cash, coins, XP, class XP, `Shift.Completed`).
+6. Arrival cinematic, in parallel (`ArrivalService`):
+   - each player's first character is seated in the van (`Arriving = true`);
+   - `IntroPhase` goes Work → Owner → Leave → `Done`, then every player gets `Arriving = false`;
+   - only players whose first character spawns within `WINDOW_SECONDS` get a van slot; later ones spawn normally.
+7. `BriefingController` (client) opens the Night Notice as soon as `Arriving` turns false. It is one-time and
+   closable, and it can be reread from the pause menu.
+
+### What a tutorial must stop or replace
+
+| Runs today during the first minutes | Problem for a tutorial | Plan |
+|---|---|---|
+| `ShiftService.Start` on first spawn | Shift 01 starts before the tutorial; the clock, HUD, retail, delivery and the Director's idle loop all start | Gate it: start only after every required trainee finishes, exactly once |
+| `AnomalyDirector` `CCTVMonitoring` trigger | Fires on any CCTV watch, even with no shift, so a real anomaly could appear in the tutorial | Suppress Director triggers while the tutorial is active |
+| `MaintenanceService` chores | Active whenever a shift exists and isn't ended; they pay the bank | No real shift exists during the tutorial, so they stay off |
+| `HorrorService` scares | Need `shift.Customer >= MIN_CUSTOMER` | No shift, so they stay off |
+| `NightSignService` | Picks a sign per shift number | No shift, so it stays off; it runs normally when Shift 01 starts |
+| `WorkshopService` tyre change | `EconomyService.StockOf("Tire")`, then `TakePart("Tire")` uses the host's saved stock; at 0 it blocks with `NoTire` | Training tyre: skip the stock check and don't take a part in the tutorial |
+| `ShiftService.settle` | Deposits pay, tips, retail, coins (Endless), PlaytestLog, reputation | Tutorial settle: no deposit, no log, no analytics, "training" notice only |
+| `StaffService` mechanic (if hired in a returning host's workshop) | Could do the tyre job for the trainee | Staff idle while the tutorial is active |
+| Night Notice auto-open | Covers the tutorial | Don't auto-open; keep it in the pause menu |
+
+### Systems the tutorial reuses (no copies)
+
+- **Arrival:** `ShiftService.serve`'s pipeline: `VehicleService.Spawn` → physics or path arrival → stop →
+  `CustomerService.Arrive` (dialogue, keys, order, waiting room, call-back, `DecisionService`) → `moveToBay` →
+  departure.
+  - Plan: split `serve` so the same code runs a training spec without touching `shift`, the Director or `settle`.
+- **Work order:** `OrderService` (`State.WorkOrder`), with `WorkOrderUI` and `WorkOrderController` on the client.
+- **Inspection:**
+  - `WorkshopService` gauge (`checkPressure`: player, wheel, psi → `order.Checked`, diagnose on the flat wheel);
+  - scanner (`scan` → `order.Scanned`);
+  - verify (gauge on the repaired wheel with good psi → `Verified`).
+  - All of these know the acting player, so per-player milestones can be server-side.
+- **Repair:** `RepairService.PlayWheel(player, car, key, done)`, the existing FIT THE WHEEL game, owned by the
+  player who started it.
+- **Decision:** `DecisionService.Ask/Handoff`. Release is refused unless the order is `Verified`.
+- **Objectives:** `ObjectiveState.Resolve` is order-driven: Open, Talk, Inspect, Repair, Verify, Call, Decide.
+  - Today it returns nothing without `State.Shift`. The tutorial adds an orientation state, so it resolves the same
+    words with no shift, plus `Order`, `Observe`, `Quarantine` and `Finish`.
+- **CCTV-only visuals:**
+  - `CctvAnomalyController` (client) draws entries from `State.CctvEvents` (kind `Figure` = a figure model at a
+    position, only on that camera, until `Until`).
+  - The server writes that list only in `AnomalyDirector`.
+  - The client reports the camera it is watching through remote `CctvWatching`, so the server can see who watched
+    the training camera.
+- **Shop front:** `ShopFrontService` (`IsOpen`, `OnChanged`, `REQUIRED` shutters).
+
+### Profile and places
+
+- `PlayerDataConfig` and `PlayerDataService` are **code-identical in Lobby and Gameplay** (the Lobby copy is
+  authoritative; compare hashes after edits).
+  - The Lobby place is not open in Studio right now, so the Lobby copy has to be mirrored when it is.
+  - `Reconcile` only adds keys, so an old profile gets the new `Tutorial` table with `CompletedVersion = 0` and
+    keeps everything else.
+- Existing Studio debug hooks: `ServerStorage.DataDebug` (profile data), `ShiftDebug`, `ShopFrontDebug`,
+  `AnomalyDebug`. All are Studio-only BindableFunctions; players can't reach them.
+
+### Risks found while reading
+
+- Players are admitted one at a time, so "the party" is only known once the van scene's join window has passed.
+  - The gate decides at `IntroPhase = Done` (or after the first spawn plus the window when there is no van).
+  - Profiles still loading at that moment are waited for (with a timeout and an on-screen state).
+- A trainee who drops out after the others finish can't hold the real shift forever.
+  - Rule: a disconnected trainee is dropped from the wait list. Their `CompletedVersion` stays unchanged, so they
+    do the tutorial in their next match.
+  - A trainee who rejoins while the real shift is already running can't be put back into a tutorial; this is a
+    known limit.
+- FIT THE WHEEL is one player's mini-game.
+  - With 2–4 trainees and one flat tyre, only one person can do the tyre change.
+  - Each other trainee needs a different genuine repair interaction (planned in phase 6: split the job by
+    sub-step).
+
+## Phase plan
+
+| Phase | What | Proof in Play |
+|---|---|---|
+| 1 | `Tutorial` table in the profile template + sanitize (both places, identical code, hashes) | An old profile loads with `CompletedVersion = 0` and nothing else changes |
+| 2 | `TutorialService` gate: decide after the intro, returning party → `ShiftService.Start` once; any trainee → hold the shift | Returning: Shift 01 starts after the intro. New: no shift, no customers, no Director |
+| 3 | Training spec (normal customer, flat tyre, fixed car) through the real serve pipeline, isolated settle | One customer arrives, no pay, no log, no stock used |
+| 4 | Steps OPEN → WAIT → TALK → ORDER → INSPECT → REPAIR → VERIFY → CALL → DECIDE with objectives | Solo run end to end |
+| 5 | OBSERVE (CCTV-only figure on one camera) + evidence drill (RELEASE / QUARANTINE) | Solo run; Director history unchanged |
+| 6 | Per-player milestones, repair sub-step rotation, mentors can't complete for trainees | Two-client test |
+| 7 | Checkpoint saves and resume | Leave mid-way and rejoin |
+| 8 | Hand-off to the selected mode exactly once (Night Shift or Endless) | Shift 01 / Endless starts once, `BeginRun` after the tutorial |
+| 9 | Full tests + docs | Test list in the brief |
+
+
+## What was built (phases 1–5)
+
+Backups: `ServerStorage.ScriptBackups.2026-12-04_BeforeTutorial` (every script touched below, as it was before).
+
+### Profile schema (phase 1)
+
+- `PlayerDataConfig.TEMPLATE.Tutorial`:
+  - `CompletedVersion = 0`, `LastCompletedAt = 0`;
+  - `ProgressVersion = 0`, `Checkpoint = ""`, `Milestones = {}`.
+  - Plus `TUTORIAL_TEXT_MAX = 32` and `TUTORIAL_MAX_MILESTONES = 64`.
+- `PlayerDataService`:
+  - `sanitize` cleans the `Tutorial` table (numbers ≥ 0, short strings, `true`-only milestone keys).
+  - `render` sets the player attribute `TutorialVersion`.
+  - New `Tutorial(player)` returns a copy.
+  - New `SaveTutorialProgress(player, version, checkpoint, milestones)` writes the table, then `profile:Save()`.
+  - New `CompleteTutorial(player, version)` sets `CompletedVersion`, clears progress, then `profile:Save()`.
+  - Studio-only `DataDebug` actions `Tutorial` and `SetTutorial`.
+  - The client has no way to set any of this.
+- Old profiles get the table through `Reconcile` with `CompletedVersion = 0`. Nothing else changes (checked in Play:
+  Cash, Coins, Shift, Workshop, Endless intact).
+- **Lobby place not updated yet** (it wasn't open in Studio).
+  - Copy both scripts to the Lobby so the two copies are code-identical again.
+  - Until then the Lobby still loads these profiles fine: `Reconcile` never deletes keys, and the Lobby's `sanitize`
+    ignores `Tutorial`.
+- Code hashes (FNV-1a 32 over `.Source`):
+
+| Script | before | after |
+|---|---|---|
+| `ReplicatedStorage.PlayerData.PlayerDataConfig` | `0eaa31c3` | `d129e0ec` |
+| `ServerScriptService.PlayerData.PlayerDataService` | `47289689` | `c537139d` |
+
+  The hash snippet: `h = 2166136261`, then for each byte `h = bxor(h, byte)` and
+  `h = (lshift(h, 24) + h * 403) % 2^32` (= × 16777619). `"a"` gives `e40c292c`.
+
+### Gate (phase 2): `ServerScriptService.ShopSystem.TutorialService`
+
+- `ShopServer` no longer starts the shift on the first character. It calls `TutorialService.Start(ShiftService.Start)`.
+  TutorialService starts the shift exactly once.
+- Order of events:
+  1. Wait for the first character.
+  2. Wait for `IntroPhase = Done` plus `DECIDE_GRACE` 2 s. With no arrival van, wait `NO_INTRO_WAIT` 8 s instead.
+  3. Wait for every present player's profile. While any is missing, `State.TutorialGate = "Loading"`; it never
+     starts the shift without a completion check.
+  4. Every present player with `CompletedVersion < TutorialConfig.VERSION` (1) becomes a trainee; the rest are
+     mentors.
+  5. No trainees: gate `Shift` and `ShiftService.Start()` right away, which is the old behaviour, just after the
+     intro instead of at the first spawn. Otherwise gate `Tutorial` and the scenario runs.
+- `TutorialConfig.ENABLED = false` brings back the old start (shift on the first character).
+- While the tutorial is active (`TutorialHooks.Active()`):
+  - `AnomalyDirector.Trigger` returns nil, so CCTV watching can't roll a real anomaly.
+  - No `State.Shift` exists, so there are no maintenance chores, no horror scares, no night sign and no retail.
+- `BriefingController` auto-opens the Night Notice only when the gate becomes `Shift` directly. For trainees and
+  after an orientation it stays shut; it can still be read from the pause menu.
+- State used:
+  - `ReplicatedStorage.Shop.State`: `TutorialGate` (Waiting / Loading / Tutorial / Shift / Trained),
+    `TutorialActive`, `TutorialStep`.
+  - Player attributes: `TutorialTrainee`, `TutorialDone`, `TutorialTask`.
+
+### Training scenario (phase 3)
+
+- `ReplicatedStorage.Shop.TutorialConfig.TRAINING`:
+  - Estate (the template with a full hand-played tyre job), Navy, plate `JA 1024 TR`;
+  - flat front left at 6 psi, others 32–33;
+  - seed 424242, order number 0;
+  - complaint "Hey, I got a flat tire on the way here. Can you take a look?"
+- `ShiftService`:
+  - `serve` was split. The new `serveCar(spec, index, training)` is the same code for real customers and the
+    training one.
+  - New `ShiftService.TrainingSpec(training)` and `ShiftService.ServeTraining(spec, callbacks)`.
+  - With a training spec: no Director context or triggers, no cashier Director hooks, decline doesn't log, and
+    `Decided` only sets the order status and calls the tutorial back.
+  - `settle` never runs, so there is no pay, tip, coins, reputation, PlaytestLog, ShiftLog or CaseFile.
+  - The car gets the attribute `Training = true`.
+- `CustomerService` (training spec only):
+  - doesn't bump the order counter, and the model is named `TrainingCustomer`;
+  - uses the fixed complaint and sets `order.Training`;
+  - no night-sign dressing and no hybrid retail;
+  - the dialogue offers no **Decline**.
+- `DecisionService` refuses QUARANTINE on a training order, shows "This one checks out. Release the car." and
+  re-opens the decision panel.
+- `WorkshopService`:
+  - a training car doesn't need tyre stock and doesn't take one;
+  - gauge, scan and tyre change report the acting player to `TutorialHooks`.
+- `StaffService`: the staff mechanic never takes a training car.
+- `HorrorService`: no old-parts trash bag for a training car (it paid money in the real shift).
+
+### Steps and objectives (phases 4–5)
+
+`TutorialService.runScenario` runs one step at a time. Each step plays one owner radio line
+(`TutorialConfig.COPY.Lines`) and sets `TutorialStep` and each player's `TutorialTask`.
+
+| Step | Advances when (server) | Per-trainee milestone |
+|---|---|---|
+| OPEN | `ShopFrontService.IsOpen()` (skipped if already open) | – |
+| WAIT | the training car's `CustomerState = AwaitingInteraction` | – |
+| TALK | the training order exists (job accepted) | `Talk`: whoever pressed Talk, plus trainees within `TALK_RADIUS` 20 at acceptance |
+| ORDER | car parked and every trainee has `Order` | `Order`: the client reports opening the service order; only accepted from this step on, with the order present and the car parked |
+| INSPECT | all four tyres checked, scanned, diagnosed, every trainee has `Gauge` | `Gauge`: a real gauge reading on the training car |
+| REPAIR | order `Repaired` (real FIT THE WHEEL) | `Repair`: whoever finished the tyre change |
+| VERIFY | order `Verified` and every trainee has `Verify` | `Verify`: a good reading on the repaired wheel |
+| CALL | the customer was called back | – |
+| DECIDE | the training car has left (Release only) | – |
+| OBSERVE | (individual) | `Observe`: the server sees this player's `CctvWatching` = `Cam03` while the figure is staged |
+| QUARANTINE | (individual) | `Quarantine`: evidence card answered QUARANTINE (server checks the answer) |
+
+- When a trainee has every `TutorialConfig.REQUIRED` milestone (Talk, Order, Gauge, Repair, Verify, Observe,
+  Quarantine):
+  - `PlayerDataService.CompleteTutorial` runs; if the save fails it retries every 5 s;
+  - the client shows ORIENTATION COMPLETE.
+- When no present trainee is left unfinished: clean-up (figure, any leftover car, customer or order), gate
+  `Trained`, then `ShiftService.Start()` once, which is Night Shift 01.
+- Milestones are saved at every milestone and step change (`SaveTutorialProgress`). A trainee who joins again
+  starts with their saved milestones.
+- **CCTV demo:**
+  - New `AnomalyDirector.Stage(id, cam, kind, data, seconds)` / `Unstage(id)` put one entry in `State.CctvEvents`
+    with no record, history or listeners.
+  - The tutorial stages a `Figure` on Cam03 (waiting room, `-131, 3.2, 44`) and refreshes it while the step lasts.
+  - `CctvAnomalyController` draws it only on that camera, only on the client.
+- **Evidence drill:**
+  - `StarterGui.OrientationUI.Evidence` was made in Studio from the procedure card (`ProcedureUI.Panel` frame,
+    header paint, plates, rule, the Set-button style).
+  - It shows record plate JRX-204 next to car plate JRX-240 with RELEASE / QUARANTINE.
+  - It opens by itself when the task is QUARANTINE and no CCTV, laptop, pause or repair screen is open.
+  - A wrong answer shows one hint and lets you try again.
+- **Client changes:**
+  - `ObjectiveState`: during the orientation it resolves from `TutorialTask`. It reuses its normal resolution for
+    Talk, Repair, Verify, Call and Decide, and handles OPEN, WAIT, ORDER, INSPECT (all four tyres, then the
+    scanner), OBSERVE (laptop), QUARANTINE, FINISH and CREW itself.
+  - `ShiftController`: during the orientation the HUD shows `ORIENTATION` and the objective, but no money.
+  - `WorkOrderController` reports opening the order. `RepairController` notices also read
+    `TutorialConfig.COPY.Notices`.
+  - New `TutorialController` (opening card, evidence card, completion card); `ShopClientConfig.TUTORIAL`.
+- All player-facing text is in `TutorialConfig.COPY`. Remote `Shop.Remotes.TutorialAction` carries only "Order"
+  and "Evidence"; it can't complete anything by itself.
+
+## Tested in solo Play (Studio, mock ProfileStore)
+
+Two full runs, start to Night Shift 01. Real prompts, keys and GUI clicks were used. The tyre change was driven by
+firing the real `RepairAction` reports, the same way as the M3 test.
+
+- **New player:** the orientation started 2 s after the intro.
+  - There was no shift, no customers and no Night Notice.
+  - The HUD showed ORIENTATION; the objective was OPEN, with the owner's radio line.
+- **Returning player** (`DataDebug SetTutorial CompletedVersion = 1` before the gate decided): gate `Shift`,
+  Shift 01 started at the end of the intro, and the Night Notice opened as before.
+- **Steps, all passed:**
+  - Shutters (via `ShopFrontDebug`), then the training Estate drove the real arrival route.
+  - Talk → dialogue without Decline → accept. The order (No. 0000, the fixed complaint) was created and the car
+    drove into the bay.
+  - J → ORDER done.
+  - Gauge on all four tyres (FL diagnosed at 6 psi) and the scanner → REPAIR.
+  - FIT THE WHEEL (6 pumps, aligned, 5 nuts, lowered) → `Repaired`. The host's tyre stock stayed at 2.
+  - Gauge again → `Verified`.
+  - Call back.
+  - QUARANTINE refused with the hint; the panel re-opened (second run).
+  - RELEASE: "TransactionCompleted", the customer left and the car departed. Bank unchanged, no shift, no shift log.
+  - Laptop → Cameras → CAM 03: the figure exists only in the client's camera folder. No Director entity, no
+    Director seed.
+  - Evidence card: RELEASE showed the hint; QUARANTINE → ORIENTATION COMPLETE.
+  - Profile `CompletedVersion = 1`; gate `Trained`.
+  - Night Shift 01 started once (number 1, 3 customers), and its first real customer drove in.
+- No errors in Output.
+- **Found and fixed during the runs:**
+  - the training car left an old-parts trash bag (paid money in the real shift);
+  - the decision panel stayed closed after the refused QUARANTINE;
+  - the plate text was hard to read and the cards sat over the objective;
+  - the button text drew under its plate.
+
+## Not done / not tested yet
+
+- **Co-op (phase 6):**
+  - Only one person can do the tyre change, and only one can press Talk.
+  - A second trainee therefore can't get `Repair` (or `Talk`, if they were far away), and the group would wait
+    forever.
+  - The plan is to split the tyre job by sub-step between trainees and give a nearby-listener or greeting check
+    for Talk.
+  - Not tested with 2–4 clients.
+  - Mentors can't add milestones to trainees, but they can push the shared steps (for example do the repair
+    themselves).
+- **Rejoin (phase 7):** milestones are saved and reloaded, but leaving and rejoining mid-tutorial wasn't tested.
+  A trainee who rejoins after the real shift started can't be put back into a tutorial (known limit).
+- **Endless (phase 8):** the code path is the same (`ShiftService.Start` reads `State.Mode`, so `BeginRun` happens
+  only after the tutorial), but it wasn't played.
+- **Persistence:** Studio API access is off, so ProfileStore ran in mock mode. Saving across sessions wasn't
+  verified.
+- **Other:**
+  - Phone and gamepad weren't tested (the evidence card selects RELEASE first on gamepad).
+  - Pause menu and reset mid-step weren't tested.
+  - The arrival route needs the shop open; a stuck car has no tutorial-specific recovery yet.
+- **Lobby place:** mirror `PlayerDataConfig` and `PlayerDataService`, then compare hashes.

@@ -133,3 +133,14 @@ reach 8, in front of you), only works on entities marked `Vulnerable` (the Lurke
 - Server scripts can't be searched or read with the MCP while Play is running; stop Play first.
 - Stamp buttons: `LocalPlayer.PlayerGui.WorkOrderUI.Clipboard.Paper.Columns.Right.Decide.Stamps.ReleaseButton` /
   `QuarantineButton` (click with `user_mouse_input`). Dialogue options: keys 1–4.
+
+## 2026-12-04: First Night Orientation in front of the loop
+
+- New players (profile `Tutorial.CompletedVersion < 1`) play a guided training job before Shift 01.
+  - The job is one normal customer with a flat front-left tyre.
+  - It runs through the same `ShiftService.serveCar` / `CustomerService` / `WorkshopService` / `DecisionService`
+    code, with a `Training` flag that turns off pay, logs, the Director, stock and staff.
+- Then a CCTV-only demo and an evidence drill.
+- `ShiftService.Start` now runs from `TutorialService`, after the arrival intro, exactly once.
+- See [FIRST_NIGHT_TUTORIAL_HANDOFF.md](FIRST_NIGHT_TUTORIAL_HANDOFF.md).
+

@@ -95,3 +95,12 @@ Door hinge data is stored as attributes on each door model; the client door / li
 4. Create the VIP car gamepass and set `BIG_CAR_PASS_ID`.
 5. Untested: real disconnect + rejoin with 2 players on live servers; cross-server FIND A CAR on live.
 6. Save the Gameplay place (UI pass not saved yet as of this file).
+
+## 2026-12-04: profile contract change pending in the Lobby
+
+- The Gameplay copies of `PlayerDataConfig` and `PlayerDataService` gained the `Tutorial` profile table (First Night
+  Orientation).
+- The Lobby copies have **not** been mirrored yet. Copy both from Gameplay and check the hashes: config `d129e0ec`,
+  service `c537139d` (FNV-1a, snippet in [FIRST_NIGHT_TUTORIAL_HANDOFF.md](FIRST_NIGHT_TUTORIAL_HANDOFF.md)).
+- Until then the Lobby keeps loading the profiles safely (it never removes the new key).
+

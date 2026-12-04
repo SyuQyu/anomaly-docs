@@ -31,9 +31,12 @@ Cars: Riverside, Kiri, Fairheaven, Negotiator, Murphy, Milano, Urban. All seven 
 - **Not tested:**
   - a full shift serve with the dialogue and moving to the bay through the drive path;
   - a player doing the battery procedure by hand.
-- **Open, not car-specific:** when the customer gets out at the stop (`CustomerService.Arrive` climbOut), the driver
-  door does not open. `CarBodyService.Alight` only runs on the get-out-in-the-bay path (`Alighting` hook). It is the
-  same on Saloon.
+- **Driver door at the stop works (not a bug):**
+  - `CarBodyService.Watch` opens `DriverDoor` when `CustomerState` becomes `CarBodyConfig.EXIT_STATE`
+    (`CustomerExiting`), and ShiftService writes that state through the `StateChanged` hook.
+  - My first test stubbed that hook, which is why the door looked shut.
+  - Re-tested with the real hook on Milano, Urban and Saloon: the door is open about 1.5 s while the customer climbs
+    out, then closes.
 - **Test tip:** `require` from MCP `execute_luau` (Server) returns fresh, unstarted module copies (EconomyService
   `workshop` is nil, so `WorkshopService.Watch` errors). To use the real service state, run test code from a temporary
   Script in ServerScriptService during Play.

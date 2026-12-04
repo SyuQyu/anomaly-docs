@@ -2,6 +2,129 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-04 (Syu + Claude): four more Sketchfab cars: Negotiator, Murphy, Milano, Urban (Gameplay, saved as version 450, not published)
+
+- **Source:** four more CC BY 4.0 models by Daniel Zhabotinsky (credit lines in [CREDITS.md](CREDITS.md)), badges
+  deleted the same way as the first three.
+- **Pipeline changes (`assets/vehicles/`):**
+  - `sketchfab_prep_car.py`:
+    - `hood_cut` / `trunk_cut` cut a panel out of a body mesh by box + face normal (Urban has no separate hood or
+      tailgate mesh);
+    - `trunk_islands` moves whole mesh islands inside a box to the trunk (Milano's tailgate pieces);
+    - a car can list only `Front` doors (Milano is a 3-door hatch);
+    - the front-of-car check now uses the FL wheel, not the hood.
+  - `sketchfab_build.lua`: skips doors a car does not have; `Body_Wheel` parts (Murphy's brake calipers) get the
+    rim look.
+  - New helpers:
+    - `sketchfab_verify.py` renders the export with every panel coloured and pulled open, to check the cuts;
+    - `sketchfab_profile.py` raycasts the roof line into `TopSupport` blocks (it replaces the lost generator,
+      matched against the Riverside profile);
+    - `sketchfab_inspect.py` / `sketchfab_islands.py` render grids and list mesh islands for picking cut lines.
+- **Uploaded to group 225192202:**
+
+  | Car | Mesh |
+  |---|---|
+  | Negotiator | 105074723114089 |
+  | Murphy | 104927468588687 |
+  | Milano | 119838437203400 |
+  | Urban | 115979703476864 |
+
+- **In Studio:**
+  - `ServerStorage.VehicleTemplates`:
+    - `Negotiator`, `Murphy`, `Milano`, `Urban` and their `*Physics` variants;
+    - `TopSupport` blocks: 8 / 8 / 5 / 4.
+  - `RepairAssets.Wheels`: spare sets for all four.
+  - **Registered:**
+    - `ShiftConfig.VEHICLE_TEMPLATES` (10 cars now);
+    - `VehicleConfig.PHYSICS_TEMPLATES`;
+    - `PhysicsVehicleConfig.PROFILES`:
+
+      | Car | Drive | SpringSag | TopSpeed |
+      |---|---|---|---|
+      | Negotiator | RWD | 0.6 | 38 |
+      | Murphy | FWD | 0.55 | 40 |
+      | Milano | FWD | 0.5 | 40 |
+      | Urban | FWD | 0.6 | 38 |
+
+    - `NightShared` SCALE.CURB: 1700 / 1350 / 1050 / 1300.
+  - Backup: `ServerStorage.ScriptBackups.2026-12-04_BeforeSketchfabBatch2`.
+  - `CarImport` was deleted again.
+- **Tested in Play (same server steps as the first batch):** all four ran these steps.
+  - Arrival: 7.8–7.9 s, 0.19 off, upright, no fallback.
+  - Into Bay1/Bay2: 23–33 s, 0.20 off, then settled.
+  - Every panel each car has opened: Milano hood, tailgate and 2 doors; the others hood, trunk and 4 doors.
+  - The RR wheel was refitted (≤0.04 from the hub).
+  - No new console errors.
+- **Not tested:** same list as the first batch (full shift with a customer, player door clicks, flat tyre, battery,
+  scanner, anomalies).
+- **Known limits:**
+  - Milano is the widest car (10.45 studs incl. mirrors), because every car is scaled to the same tyre. It fits
+    the bay.
+  - Milano / Urban: the rear plate rides on the tailgate.
+  - Murphy: a small strip of fender comes with the front door when it opens.
+
+## 2026-12-03 (Syu + Claude): three new customer cars from Sketchfab: Riverside, Kiri, Fairheaven (Gameplay, not published, not saved)
+
+- **Source:** three free CC BY 4.0 models by Daniel Zhabotinsky. Credit is required before publishing, see
+  [CREDITS.md](CREDITS.md). Brand badges were deleted, and the plate texture (US state names) was dropped.
+- **Pipeline (local, in the project's `assets/vehicles/`):**
+  - `sketchfab_prep_car.py` runs Blender headless. It removes the badges, cuts the doors, hood and trunk into
+    their own panels, splits the wheels into Tire/Rim, scales the cars so the tyre is 3 studs, and exports an FBX.
+  - The FBXs were uploaded to group 225192202: meshes 119885072805510, 91941772342929 and 123839725025114.
+  - `sketchfab_build.lua` builds a template in the Saloon layout.
+    - Root attachments (hubs, jacks, contacts, prompts, scan, battery mount, under prompts) are mapped from Saloon.
+    - Hinge + `HingeMotor` on the hood, trunk and 4 doors, with `DoorClick` / `DoorClickTarget` / `PanelPrompt`.
+    - `Paint` parts, `LightGroup` lights (Head / Tail / Reverse), plates with `PlateGui`, the driver seat and the
+      ground shadow.
+  - `sketchfab_physics.lua` builds the physics variant, using the same steps as `physics_convert.lua` plus a
+    `TopSupport` folder that follows each roof line.
+- **In Studio:**
+  - `ServerStorage.VehicleTemplates`: `Riverside`, `Kiri`, `Fairheaven`, `RiversidePhysics`, `KiriPhysics` and
+    `FairheavenPhysics`.
+  - `ReplicatedStorage.Shop.RepairAssets.Wheels`: `Riverside`, `Kiri` and `Fairheaven` spare sets.
+  - **Registered:**
+    - `ShiftConfig.VEHICLE_TEMPLATES` (6 cars now, so AnomalyCatalog picks them too);
+    - `VehicleConfig.PHYSICS_TEMPLATES`;
+    - `PhysicsVehicleConfig.PROFILES`: Riverside RWD, Kiri FWD, Fairheaven RWD, all WheelRadius 1.5;
+    - `NightShared` SCALE.CURB: 1450 / 1300 / 1600.
+  - Backup: `ServerStorage.ScriptBackups.2026-12-03_BeforeSketchfabCars`.
+  - The `ServerStorage.CarImport` staging folder was deleted.
+- **Tested in Play (server calls, the same steps as `ShiftService.serve` / `moveToBay`):** all three ran these
+  steps.
+  - They spawned painted, with the plate text set.
+  - Each drove the physics arrival path to the stop: 7.8–9.2 s, 0.19 studs off, upright, no fallback.
+  - Each backed into its own bay (Bay1/2/3): 23–36 s, 0.20 off, then settled on the floor.
+  - Hood, trunk and all 4 doors opened through `CarBodyService.SetOpen`.
+  - A wheel was removed and refitted with `FitWheel` (0.01 studs from the hub).
+  - No new console errors.
+- **Not tested:**
+  - A full shift with a real customer: the customer walking out of the driver door, and the cashier.
+  - Clicking doors as a player.
+  - The flat-tyre path (`SetFlat` on the non-physics template).
+  - Battery fitting.
+  - The scanner / underbody prompts.
+  - Anomalies on these cars.
+- **Known limits:**
+  - Fairheaven has no modelled engine bay (flat panel under the hood).
+  - Headlights are one mesh per car, so both glow together.
+
+## 2026-12-03 (Syu + Claude): trash bag uses a Creator Store model (Gameplay, not published, not saved)
+
+- **`ServerStorage.TrashBag`** is now the free "Garbage Bag" mesh [107197703837401](https://create.roblox.com/store/asset/107197703837401)
+  instead of the primitive sphere-and-knot, which looked like a bomb.
+  - The mesh part is renamed `Bag` (PrimaryPart), dark grey 2B2B29, anchored, no collide, box collision.
+  - It keeps our `Grip` attachment (top of the bag) and the `PickPrompt` attachment with its prompt.
+  - The store mesh's `PivotOffset` was reset; without that the bag floated 0.9 studs.
+- The repair junk bag (`HorrorService`) and the used-absorbent bag (`MaintenanceService`) both clone it. Neither
+  depends on the old shape.
+- **Tested in Play:** spawned with the same floor math (bottom 0.04 on a 0.04 floor), carried with
+  `HorrorService.CarryItem` (objective switched to THROW IT OUT, bag top at the hand). No new console errors.
+  - **Not tested:** throwing it in the bin and the absorbent bag. Carrying wasn't seen from a third-person view, because
+    the Play camera ignored the capture angle.
+- **Security gate:** two other candidates were rejected; one hid a Studio-only script that opens a fake
+  "procedure / code sample" window. See [ASSET_SECURITY_REPORT.md](ASSET_SECURITY_REPORT.md), section "Trash bag".
+  Backup: `ServerStorage.ScriptBackups.2026-12-03_BeforeBagModel`.
+
 ## 2026-12-03 (Aizu + Claude): first-person camera at each avatar's own eye height, jump off (Gameplay, not published, not saved)
 
 Details: [FIRST_PERSON_CAMERA_HANDOFF.md](FIRST_PERSON_CAMERA_HANDOFF.md). Backup:

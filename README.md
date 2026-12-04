@@ -25,6 +25,8 @@ Read in this order:
    ordinary oil spill), MaintenanceService, the asset and audio source lists, ambience mix, NPC footsteps, tests.
    - [ASSET_SECURITY_REPORT.md](ASSET_SECURITY_REPORT.md): security gate decisions for every Toolbox model and audio
      clip used by cleaning.
+   - [CREDITS.md](CREDITS.md): CC BY credit lines that must ship with the game (Sketchfab cars Riverside, Kiri,
+     Fairheaven).
 9. [FIRST_PERSON_CAMERA_HANDOFF.md](FIRST_PERSON_CAMERA_HANDOFF.md): first-person camera at each avatar's eye height,
    head bob, jump off, how close-up cameras and build mode hand the camera over, tests.
 

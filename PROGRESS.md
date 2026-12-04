@@ -2,6 +2,58 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-04 (Syu + Claude): 15 folklore ghost NPC templates from Sketchfab (Gameplay, inert templates, not saved, not published)
+
+`ServerStorage.GhostCharacters` now holds 15 ghost templates. They are **inert**: nothing spawns them yet, and no
+gameplay system reads the folder. They live apart from `NpcCharacters` on purpose, because
+`ShopSystem.CustomerConfig` picks customers from `NpcCharacters` and a ghost there could turn up as a customer.
+
+- **Ghosts:**
+  - Indonesian: Kuntilanak, KuntilanakMerah, KuntilanakPale, WeweGombel, Rangda, Genderuwo, Tuyul, Pocong,
+    PocongGrey, PocongStained.
+  - Other Southeast Asian and Chinese: Jiangshi, WhiteLady (Philippines), Tikbalang (Philippines), Manananggal
+    (Philippines), Krasue (Thailand).
+  - Sources and licences are listed in [CREDITS.md](CREDITS.md). Every model also carries its credit in the
+    `Source` attribute.
+- **Template shape** is the same as `NpcCharacters`, so existing NPC code can drive a ghost:
+  - one skinned MeshPart `Body` with a single 1024 texture (15k triangles or fewer);
+  - `HumanoidRootPart` 2.5 × 2.5 × 1.25, Humanoid (HipHeight 2.5) with an Animator;
+  - invisible proxies `Head`, `UpperTorso` and `LeftHand`, welded to the root;
+  - an `Animations` folder with Idle, Walk, Run, Jumpscare and Hit;
+  - attributes `Character`, `Role = "Ghost"`, `Mode`, `FloatStuds` and `Source`.
+- **Modes:**
+  - `humanoid` (10 ghosts) reuses the Monster_07 clips, retargeted onto each ghost.
+  - `pocong` (3) has its own hop cycle.
+  - `krasue` and `manananggal` float, with their own hover clips; the manananggal's wings flap. Their root sits lower
+    by `FloatStuds` (3.0 and 2.5), so the hover height comes from the clip.
+- **Content cleanup:** before rigging, blood was recoloured to grime on 8 models. The Wewe Gombel got a kemben and a
+  hip cloth. White Lady's low neckline was filled with dress colour, and the pink stains on her dress were
+  desaturated.
+- **Uploads (group 225192202):** 15 models and 75 animations, all `Approved`. The IDs are in
+  `assets/sketchfab_ghosts/manifest.json` (local tool folder, not in this repo).
+- **Tested in Play** (temporary floor, removed afterwards):
+  - All 15 load all 5 clips. Clip lengths match the source: humanoid Walk 1.47 s, Idle 6.4 s; pocong hop 0.73 s.
+  - All 15 face −Z like the other NPCs, with no T-pose.
+  - Walk and a frozen Jumpscare were photographed for all 15. With the root at normal Humanoid height, Krasue and
+    Manananggal hover.
+  - Not tested: a ghost driven by a real Humanoid moving through the map, because no system spawns them yet.
+- **Fixed on the way:**
+  - Nine ghosts had been exported at 24 fps, so their clips played 25 % slow and the feet slid. Their 45 clips were
+    re-timed to 30 fps and re-uploaded. The 45 old IDs are unused and listed in
+    `assets/sketchfab_ghosts/superseded_anims_24fps.json`.
+  - Rangda's FBX skeleton sat 90° off its mesh, so the rig was taken from the idle pose.
+  - Jiangshi's textures were unlinked in the FBX. Its robe, hat and talisman now take nearest-bone weights.
+- **Roblox drops bones that have no skin weight.** For example, Kuntilanak arrives with 20 bones instead of 65.
+  Animations still play, because the poses for missing bones are ignored. Because of this, the builder takes facing
+  from the hip bones rather than the toes.
+- **IP risk (Syu chose to use them all):**
+  - KuntilanakPale, WeweGombel and Rangda contain textures ripped from other games and films.
+  - Krasue may come from the game *Eyes*.
+  - Several are AI-generated (Meshy).
+  - Check these before publishing.
+- **Rebuild:** regenerate `assets/sketchfab_ghosts/ghost_builder.lua` with `tools/make_ghost_builder.py` and run it in
+  Studio Edit. It replaces any model of the same name in the folder.
+
 ## 2026-12-04 (Syu + Claude): feature and anomaly test of the 7 Sketchfab cars (Gameplay, no code change, not saved, not published)
 
 Cars: Riverside, Kiri, Fairheaven, Negotiator, Murphy, Milano, Urban. All seven are in

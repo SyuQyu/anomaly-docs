@@ -32,3 +32,55 @@ Credit lines to paste:
 Changes we made (CC BY asks for this to be stated): badges and their atlas material removed, number-plate texture
 dropped, all textures stripped and recoloured with Roblox materials, doors / hood / trunk cut into separate panels,
 wheels split into tyre and rim, rescaled.
+
+## Ghost NPC models (Sketchfab)
+
+Fifteen folklore ghosts are in Gameplay `ServerStorage.GhostCharacters`. Fourteen are licensed under
+[Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/), so credit is **required** wherever
+the game is presented. Kuntilanak uses the Sketchfab Free Standard licence, which does not require credit; it is listed
+anyway. Each template also carries its credit in its `Source` attribute.
+
+| In game | Source model | Author | Licence | URL | Uploaded mesh (group 225192202) |
+|---|---|---|---|---|---|
+| Kuntilanak | Kuntilanak | fdhlan21 | Free Standard | https://sketchfab.com/3d-models/fc7c59c2c7414e37b66698dd8cfe2236 | 90881776811439 |
+| KuntilanakMerah | Kuntilanak Merah (Scary) | fdhlan21 | CC BY 4.0 | https://sketchfab.com/3d-models/f403d41cda214c06ab6044d780463b7e | 90369730619848 |
+| KuntilanakPale | Kuntilanak_Indonesian ghost | udi_kreasindo3D | CC BY 4.0 | https://sketchfab.com/3d-models/747c8d863b344ee09505f0d0ccd679f8 | 119043627595307 |
+| WeweGombel | Wewe gombel - Indonesian ghost | udi_kreasindo3D | CC BY 4.0 | https://sketchfab.com/3d-models/a8cee601a6fe40f18c774262e3363461 | 139139969293780 |
+| Rangda | RANGDA | udi_kreasindo3D | CC BY 4.0 | https://sketchfab.com/3d-models/d0dd0e0e2e19480693c8e86f8b8053fe | 85180781830261 |
+| WhiteLady | White Lady (Phillippines) | 97burzummayhem | CC BY 4.0 | https://sketchfab.com/3d-models/361b63e37d1c487a9011db92b54ea31c | 131344032361958 |
+| Jiangshi | Chinese Zombie | KiezarLynne | CC BY 4.0 | https://sketchfab.com/3d-models/02a5a89531ec4959833190d707bbde19 | 81729109866796 |
+| Genderuwo | Genderuwo | alterego.visual | CC BY 4.0 | https://sketchfab.com/3d-models/c5c82cc4787e4e039230b9c5488f6e72 | 134158759995737 |
+| Tuyul | Tuyul | alterego.visual | CC BY 4.0 | https://sketchfab.com/3d-models/56561e49dc8f433e83bdf599de65b183 | 101355597417467 |
+| Tikbalang | Tikbalang | ronjonathanrivero | CC BY 4.0 | https://sketchfab.com/3d-models/8df96139d47e4be7a1d37693ab95a8b7 | 126906625559747 |
+| Pocong | Pocong (Scary) | fdhlan21 | CC BY 4.0 | https://sketchfab.com/3d-models/d67d45b786cb4b69b345aef43ea4f59b | 73386360927624 |
+| PocongGrey | Pocong | alterego.visual | CC BY 4.0 | https://sketchfab.com/3d-models/d84121c5b6084c72851113afbdbd5b99 | 129691955499490 |
+| PocongStained | pocong for game | PKU_PROJECT | CC BY 4.0 | https://sketchfab.com/3d-models/f553b9bde6b1464c91eec65a59c00af4 | 83870194473567 |
+| Krasue | Krasue | PixelDynamix | CC BY 4.0 | https://sketchfab.com/3d-models/a0042ecfa4ee43969ab19aa779a644ec | 102036144448624 |
+| Manananggal | Free Manananggal | reckdev27 | CC BY 4.0 | https://sketchfab.com/3d-models/8eee8d6d7eae418cbfb18e281ddc5cf5 | 84286276257162 |
+
+Attribution lines for the description or credits screen (CC BY models):
+
+- "Kuntilanak Merah (Scary)" by fdhlan21 is licensed under Creative Commons Attribution (CC BY 4.0)
+- "Kuntilanak_Indonesian ghost" by udi_kreasindo3D is licensed under Creative Commons Attribution (CC BY 4.0)
+- "Wewe gombel - Indonesian ghost" by udi_kreasindo3D is licensed under Creative Commons Attribution (CC BY 4.0)
+- "RANGDA" by udi_kreasindo3D is licensed under Creative Commons Attribution (CC BY 4.0)
+- "White Lady (Phillippines)" by 97burzummayhem is licensed under Creative Commons Attribution (CC BY 4.0)
+- "Chinese Zombie" by KiezarLynne is licensed under Creative Commons Attribution (CC BY 4.0)
+- "Genderuwo" by alterego.visual is licensed under Creative Commons Attribution (CC BY 4.0)
+- "Tuyul" by alterego.visual is licensed under Creative Commons Attribution (CC BY 4.0)
+- "Tikbalang" by ronjonathanrivero is licensed under Creative Commons Attribution (CC BY 4.0)
+- "Pocong (Scary)" by fdhlan21 is licensed under Creative Commons Attribution (CC BY 4.0)
+- "Pocong" by alterego.visual is licensed under Creative Commons Attribution (CC BY 4.0)
+- "pocong for game" by PKU_PROJECT is licensed under Creative Commons Attribution (CC BY 4.0)
+- "Krasue" by PixelDynamix is licensed under Creative Commons Attribution (CC BY 4.0)
+- "Free Manananggal" by reckdev27 is licensed under Creative Commons Attribution (CC BY 4.0)
+
+Changes we made: blood recoloured to grime on eight models, cloth added to Wewe Gombel and to White Lady's neckline,
+White Lady's dress stains desaturated, meshes decimated to 15k triangles, materials baked into one texture, rescaled,
+re-rigged to a Mixamo skeleton, and animated with our own retargeted and procedural clips.
+
+**IP risk, check before publishing:**
+- The three udi_kreasindo3D models (KuntilanakPale, WeweGombel, Rangda) contain textures ripped from other games and
+  films.
+- Krasue may come from the game *Eyes*.
+- Several models look AI-generated (Meshy rigs).

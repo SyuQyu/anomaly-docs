@@ -2,6 +2,18 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-04 (Aizu + Claude): First Night Orientation phase 8: hand-off to Endless / Night Shift, exactly once (Gameplay, not published, not saved)
+
+Details: [FIRST_NIGHT_TUTORIAL_HANDOFF.md](FIRST_NIGHT_TUTORIAL_HANDOFF.md) "Phase 8". No code change.
+
+- Tested in Play with `State.Mode = Endless`, me as a returning player and a stand-in trainee:
+  - **during the orientation:** no shift, bank still 0 (`BeginRun` not run), mode still Endless;
+  - **after it:** an Endless shift (level 1, 0/3 strikes), bank 250 (`BeginRun` ran then), HUD "ENDLESS NIGHT
+    LV 1", no Night Notice.
+  - Extra completion checks afterwards didn't start a second shift.
+- No script errors. There were unrelated "asset not found" warnings for an `Apple-Logo-Png-Download` image that
+  nothing in the game references.
+
 ## 2026-12-04 (Aizu + Claude): First Night Orientation phase 7: saving, resume, disconnect grace, late trainees (Gameplay, not published, not saved)
 
 Details: [FIRST_NIGHT_TUTORIAL_HANDOFF.md](FIRST_NIGHT_TUTORIAL_HANDOFF.md) "Phase 7".

@@ -1,11 +1,12 @@
 # First Night Orientation (mandatory tutorial): handoff
 
 Status (2026-12-04, Aizu + Claude):
-- **Phases 0–7 done.** Phases 0–5 were played solo end to end twice.
+- **Phases 0–8 done.** Phases 0–5 were played solo end to end twice.
 - Phase 6 (co-op) was tested with a Studio-only stand-in trainee, because the Studio tools can't start a second
   real client. A real 2–4 player test is still needed.
 - Phase 7 (save, restore, reset, disconnect grace, late trainees) was tested in the same way.
-- Phases 8–9 (Endless hand-off test, full test list) are next. Nothing published. Gameplay place only:
+- Phase 8 (hand-off to the selected mode, exactly once) was tested in Endless.
+- Phase 9 (the full test list, including real multi-client and device tests) is what's left. Nothing published. Gameplay place only:
 the Lobby copy of the profile scripts still has to be mirrored (see "Profile schema").
 Source brief: the owner's "MANDATORY FIRST NIGHT ORIENTATION" implementation prompt (tutorial version 1).
 
@@ -444,6 +445,36 @@ with the shared world actions, but can't earn milestones for anyone or take a tr
   - live DataStore saving across servers (Studio API access is off);
   - leaving during the evidence card or the CCTV.
 
+## Phase 8: hand-off to the selected mode
+
+- No code change was needed.
+  - `TutorialService` calls `ShiftService.Start` once, guarded by `shiftStarted`. Every later `CheckDone` (leaves,
+    grace timers) returns early.
+  - `ShiftService.Start` reads `State.Mode`, which `MatchSessionService` sets from the lobby match before any
+    character loads. The tutorial never touches it.
+  - `EconomyService.BeginRun()` is only called inside `ShiftService.Start`, so it runs after the orientation.
+  - `NEW_SHIFT_REMOTE` only starts a shift when one has ended, so a client can't start one during the orientation.
+
+### Tested in Play (Endless)
+
+- Setup: `State.Mode = Endless`, me as a returning player, plus a stand-in trainee.
+- **During the orientation:** gate `Tutorial`, no `State.Shift`, the workshop bank still 0 (not the Endless start
+  bank of 250), so `BeginRun` hadn't run. `Mode` stayed `Endless`.
+- **After the last trainee was gone:**
+  - gate `Trained`;
+  - shift `Mode = Endless`, number 1, level 1, strikes 0/3;
+  - bank 250 (`BeginRun` ran now);
+  - HUD "ENDLESS NIGHT LV 1 · CUSTOMER 0 · STRIKES 0/3"; the Night Notice stayed shut.
+- **Exactly once:** extra completion checks after the start (a stand-in added, left, dropped) didn't start anything
+  again. Still number 1, one fresh start published.
+- Night Shift: covered by the earlier runs (Shift 01, 3 customers, started once).
+- **Output:**
+  - no script errors;
+  - "Request asset was not found" warnings for an image named `Apple-Logo-Png-Download`. Nothing in PlayerGui,
+    Workspace or ReplicatedStorage references it, so it probably comes from Studio or a plugin.
+- **Not tested:** Endless with a real trainee finishing the whole orientation. The hand-off code is the same one
+  the Night Shift runs used.
+
 ## Not done / not tested yet
 
 - **Co-op:** built and tested with the stand-in (above); a real multi-client session is still needed.
@@ -451,8 +482,7 @@ with the shared world actions, but can't earn milestones for anyone or take a tr
   known limits:
   - a trainee who rejoins after the real shift started can't be put back into a tutorial;
   - a deferred trainee plays that shift unfinished and finishes next match.
-- **Endless (phase 8):** the code path is the same (`ShiftService.Start` reads `State.Mode`, so `BeginRun` happens
-  only after the tutorial), but it wasn't played.
+- **Endless:** the hand-off was tested with a stand-in trainee; a full trainee run in Endless wasn't.
 - **Persistence:** Studio API access is off, so ProfileStore ran in mock mode. Saving across sessions wasn't
   verified.
 - **Other:**

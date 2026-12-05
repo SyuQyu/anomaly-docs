@@ -2,7 +2,7 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
-## 2026-12-05 (Aizu + Claude): supply keeper animations published (Lobby, not saved, not published)
+## 2026-12-05 (Aizu + Claude): supply keeper animations published (Lobby, saved as version 239, not published)
 
 - The owner published the 5 R6 clips. Their IDs are now in `SupplyCounterConfig.ANIMATIONS`:
   - Idle 119331731900564

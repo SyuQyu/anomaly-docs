@@ -119,4 +119,5 @@ the judge.
 3. Live servers: the uploaded clips played in a Studio playtest. Not yet seen on a live server.
 4. The shelves behind the keeper are empty, and the keeper has no clothing. Either needs models or clothing from the
    Toolbox, which must go through the security gate.
-5. Saved 2026-12-05 as Lobby version 236 (Team Create, includes the smooth transitions). Not published.
+5. Saved 2026-12-05 as Lobby version 239 (Team Create, includes the smooth transitions and the animation IDs). Not
+   published.

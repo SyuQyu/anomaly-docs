@@ -2,6 +2,40 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-05 (Aizu + Claude): sound for the supply counter and the Lobby UI (Lobby, not saved, not published)
+
+- **Counter:**
+  - shutter roll up / roll down + metal slam;
+  - a whoosh on every camera move, typewriter ticks while the keeper's line types;
+  - cash register + coins on a buy, a box grab on TAKE, a thunk when refused.
+- **Lobby UI:**
+  - hover tick + typewriter click on every paint button, a whoosh when a paint panel opens;
+  - gacha: reel ticks, then a reveal thunk (metal clang for Epic / Legendary), and a thunk when a pull is
+    unaffordable.
+- **Where:**
+  - new `ReplicatedStorage.UISound` + `UISoundConfig`, started in `LobbyClient`;
+  - clips in `SoundService.UISounds` (SoundGroup `Interface`) and on `Workspace.SupplyBoard.Shutter`;
+  - names and timings in `SupplyCounterConfig.SOUNDS` / `DOOR_SOUND_FADE` / `SLAM_AT` / `TYPE_EVERY` /
+    `COINS_DELAY`;
+  - `GachaScreen` reel ticker.
+  - Tag `UISound` added to the RoleScreen tabs and the PromptHud prompt.
+  - `PaintUI` is untouched (byte-identical with Gameplay).
+  - Details in [SUPPLY_COUNTER_HANDOFF.md](SUPPLY_COUNTER_HANDOFF.md), "Sound".
+  - IDs in [ASSET_SECURITY_REPORT.md](ASSET_SECURITY_REPORT.md).
+  - Backup `ServerStorage.ScriptBackups.2026-12-05_BeforeSounds`.
+- **Tested (Studio playtest, `Sound.Played` logged):**
+  - walk-in: shutter open + whoosh + typing;
+  - SHOP: hover, click, whoosh; BUY with 0 coins: click + deny;
+  - a landed buy: register, then coins 0.15 s later;
+  - INVENTORY loadout change: take;
+  - LEAVE: whoosh, then shutter close, then slam 0.3 s later;
+  - gacha result (Epic): panel whoosh, reel ticks during the spin, rare reveal.
+  - No script errors.
+  - The landed buy and loadout were triggered by setting the attributes locally. The profile doesn't load in
+    Studio this session (API access off), so the server refused real purchases.
+- **Not tested:** how it sounds to a person (levels set from measured peaks only), phones, a live server
+  (garage-door clips are community uploads), several players at once.
+
 ## 2026-12-05 (Aizu + Claude): supply keeper animations published (Lobby, saved as version 239, not published)
 
 - The owner published the 5 R6 clips. Their IDs are now in `SupplyCounterConfig.ANIMATIONS`:

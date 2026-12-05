@@ -83,6 +83,34 @@ the judge.
   `CAMERA_MOVE`, `LEAVE_CAMERA`, `MENU_*`, `PANEL_*`, `TYPE_RATE`, `SWAY_*`, `HIDE_*`).
 - Input is ignored while a transition runs (`busy`), so double clicks can't break a move.
 
+## Sound (2026-12-05)
+
+Every sound is played by the client, so only that player hears it (`SoundService.RespectFilteringEnabled` is on).
+
+- **Counter:**
+  - Shutter: `Workspace.SupplyBoard.Shutter.OpenSound` / `CloseSound` (3D, roll-off 8–60), faded out when the
+    door stops. `SlamSound` lands at `SLAM_AT` (0.36) of the bounce close.
+  - A whoosh on every camera move.
+  - A typewriter key every `TYPE_EVERY` (2) letters of the keeper's line.
+  - Cash register + coins when a buy lands, a box grab when the loadout changes in INVENTORY.
+  - A dull thunk when the counter refuses (not enough coins, stack full, loadout full, none owned).
+- **The whole Lobby UI:**
+  - New `ReplicatedStorage.UISound` (+ `UISoundConfig`), started by `LobbyClient` next to PaintUI.
+  - Every `PaintButton` and `UISound`-tagged button gets a hover tick (mouse only, not on touch) and a typewriter
+    click. Every `PaintPanel` gets a soft whoosh when it opens.
+  - Tagged `UISound` (not paint buttons): RoleScreen Shop / Gacha tabs and the PromptHud prompt button.
+  - A button attribute `Sound` picks another clip by name; `Sound = "None"` mutes it.
+- **Gacha:** a ratchet tick each time a card passes the centre during the spin, then a wood thunk on the reveal
+  (a metal clang for Epic / Legendary). A thunk plays if you can't afford a pull.
+- **Clips:** `SoundService.UISounds`, all in SoundGroup `SoundService.Interface` (volume 0.8, one place to turn the
+  UI down).
+  - Each clip has its own `PlaybackRegion` and base speed (`Speed` attribute).
+  - `UISound.Play` adds ±5% pitch and drops repeats closer than 0.04 s.
+- IDs and creators: [ASSET_SECURITY_REPORT.md](ASSET_SECURITY_REPORT.md), "Lobby UI and supply counter audio".
+- `PaintUI` was **not** changed: it must stay byte-identical with Gameplay. The sounds live in the Lobby-only
+  `UISound` module.
+- Backup: `ServerStorage.ScriptBackups.2026-12-05_BeforeSounds`.
+
 ## Notes for whoever touches this next
 
 - The Lobby has no `PlayerModule` in `PlayerScripts`, so the counter freezes the player by setting `WalkSpeed`,
@@ -120,4 +148,6 @@ the judge.
 4. The shelves behind the keeper are empty, and the keeper has no clothing. Either needs models or clothing from the
    Toolbox, which must go through the security gate.
 5. Saved 2026-12-05 as Lobby version 239 (Team Create, includes the smooth transitions and the animation IDs). Not
-   published.
+   published. The sounds were added after that save and are not saved yet.
+6. Sounds: no one has listened to the mix yet. The levels were set from measured peaks. The garage-door clips are
+   community uploads (live permission unverified).

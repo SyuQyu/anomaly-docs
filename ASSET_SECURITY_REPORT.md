@@ -103,6 +103,31 @@ Audio cannot contain scripts.
 | Compressor / machine | 9112838931 | Pro Sound Effects | yes | licensed library |
 | Distant traffic | 9112784654 | Pro Sound Effects | yes | licensed library |
 
+## Lobby UI and supply counter audio (2026-12-05, Aizu + Claude)
+
+Audio only, so there are no scripts. Each clip was created as a `Sound` by ID through the MCP (no Toolbox model
+was inserted). Each loaded in Studio (`ContentProvider:PreloadAsync` success, `TimeLength` read). Regions were
+measured with an `AudioAnalyzer`. Live playback permission cannot be checked through the MCP.
+
+| Sound (Lobby) | ID | Name / creator | Loads | Live permission |
+|---|---|---|---|---|
+| `UISounds.Hover`, `.Type` | 9120300134 | Typewriter Key 2 / Pro Sound Effects | yes (0.54 s) | licensed library |
+| `UISounds.Click` | 9120300066 | Typewriter Key 1 / Pro Sound Effects | yes (0.99 s) | licensed library |
+| `UISounds.Open` | 9113840096 | Cloth Whooshes Pass Bys 3 / Pro Sound Effects | yes (2.41 s) | licensed library |
+| `UISounds.Whoosh` | 9113840530 | Cloth Whooshes Pass Bys 1 / Pro Sound Effects | yes (2.20 s) | licensed library |
+| `UISounds.Deny` | 9120490110 | Wall Switch Clicking Thunks 4 / Pro Sound Effects | yes (0.43 s) | licensed library |
+| `UISounds.Buy` | 9113728049 | Cash Register 2 / Pro Sound Effects | yes (1.72 s) | licensed library |
+| `UISounds.Coins` | 9117246569 | Pay Phone Dropping Quarters 5 / Pro Sound Effects | yes (1.66 s) | licensed library |
+| `UISounds.Take` | 9113562640 | Box Grab Department Store Type 8 / Pro Sound Effects | yes (0.49 s) | licensed library |
+| `UISounds.Tick` | 9116785204 | Metal Ratchet Small Ratchet Clicks 13 / Pro Sound Effects | yes (0.77 s) | licensed library |
+| `UISounds.Reveal` | 9114773735 | Hands Table 1 / Pro Sound Effects | yes (1.11 s) | licensed library |
+| `UISounds.RevealRare`, `Shutter.SlamSound` | 9120256662 | Trash Can Kick Metal 8 / Pro Sound Effects | yes (1.77 s) | licensed library |
+| `Shutter.OpenSound` | 117109460511300 | Garage Door Opening 3 / Zelgraz (verified creator filter) | yes (4.44 s) | **unverified** (community upload) |
+| `Shutter.CloseSound` | 98761099805810 | Garage Door Opening 2 / Zelgraz (verified creator filter) | yes (4.39 s) | **unverified** (community upload) |
+
+- The two garage-door clips are the only community uploads. If they are silent on a live server, swap them for Pro
+  Sound Effects "Boxcar Door" 9113561317 (loads, 7.15 s, roll from 1.9 s).
+
 ## Trash bag (2026-12-03, Syu + Claude)
 
 Same method as above. Candidates were inserted into `ServerStorage.AssetReview.TrashBag`, and no Play ran while they

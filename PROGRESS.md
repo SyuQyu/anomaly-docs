@@ -2,7 +2,7 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
-## 2026-12-05 (Aizu + Claude): supply counter transitions made smooth (Lobby, not saved, not published)
+## 2026-12-05 (Aizu + Claude): supply counter transitions made smooth (Lobby, saved as version 236, not published)
 
 - **What changed:** the hard camera cut is gone.
   - The camera now flies in from the player's view while the shutter rises.
@@ -24,7 +24,7 @@ Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLI
   - the player's head fully hidden at the counter.
 - **Found:** the MCP `execute_luau` also resets the camera to `Custom` (the console says so). It does not affect the
   game.
-- **Not tested:** phone frame rate, gamepad, two players at once. The Lobby is **not saved** since this change.
+- **Not tested:** phone frame rate, gamepad, two players at once. Saved as Lobby version 236.
 
 ## 2026-12-05 (Aizu + Claude): Lobby supply booth as a walk-up shop with an R6 shopkeeper (Lobby, saved as version 234, not published)
 

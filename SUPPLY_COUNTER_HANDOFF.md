@@ -148,6 +148,6 @@ Every sound is played by the client, so only that player hears it (`SoundService
 4. The shelves behind the keeper are empty, and the keeper has no clothing. Either needs models or clothing from the
    Toolbox, which must go through the security gate.
 5. Saved 2026-12-05 as Lobby version 239 (Team Create, includes the smooth transitions and the animation IDs). Not
-   published. The sounds were added after that save and are not saved yet.
+   published. The sounds were saved as version 241.
 6. Sounds: no one has listened to the mix yet. The levels were set from measured peaks. The garage-door clips are
    community uploads (live permission unverified).

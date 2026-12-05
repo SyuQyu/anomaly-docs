@@ -2,7 +2,7 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
-## 2026-12-05 (Aizu + Claude): sound for the supply counter and the Lobby UI (Lobby, not saved, not published)
+## 2026-12-05 (Aizu + Claude): sound for the supply counter and the Lobby UI (Lobby, saved as version 241, not published)
 
 - **Counter:**
   - shutter roll up / roll down + metal slam;

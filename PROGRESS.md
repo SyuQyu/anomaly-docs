@@ -2,7 +2,7 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
-## 2026-12-05 (Aizu + Claude): First Night Orientation: Lobby profile scripts mirrored (Lobby, not published, not saved)
+## 2026-12-05 (Aizu + Claude): First Night Orientation: Lobby profile scripts mirrored, both places saved (not published)
 
 - Copied the `Tutorial` profile additions into the Lobby's `ReplicatedStorage.PlayerData.PlayerDataConfig` and
   `ServerScriptService.PlayerData.PlayerDataService`.
@@ -15,7 +15,10 @@ Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLI
   - `DataDebug` "Tutorial" returned the new table, and "SetTutorial" with version 1 set the attribute to 1 (reset to 0
     afterwards);
   - only the usual Studio API-access warnings in the output.
-- **Not tested:** a real Lobby → Gameplay teleport with saved data. Save both places first.
+- **Saved** on 2026-12-05 (Team Create, not published): Gameplay version 467, Lobby version 227. These saves
+  include everything open in each place, including earlier unsaved work (the orientation phases and the ghost
+  templates in Gameplay).
+- **Not tested:** a real Lobby → Gameplay teleport with saved data.
 
 ## 2026-12-04 (Syu + Claude): 15 folklore ghost NPC templates from Sketchfab (Gameplay, inert templates, not saved, not published)
 

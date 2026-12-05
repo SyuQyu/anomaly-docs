@@ -2,6 +2,21 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-05 (Aizu + Claude): First Night Orientation: Lobby profile scripts mirrored (Lobby, not published, not saved)
+
+- Copied the `Tutorial` profile additions into the Lobby's `ReplicatedStorage.PlayerData.PlayerDataConfig` and
+  `ServerScriptService.PlayerData.PlayerDataService`.
+  - Before the change the Lobby copies matched the old Gameplay hashes (`0eaa31c3` / `47289689`), so the change was
+    only the tutorial additions.
+  - Both places now hash to `d129e0ec` / `c537139d`.
+  - Backup: Lobby `ServerStorage.ScriptBackups.2026-12-05_BeforeTutorialMirror`.
+- **Tested** (Lobby playtest, ProfileStore in mock mode):
+  - the profile loaded and `TutorialVersion = 0` was set;
+  - `DataDebug` "Tutorial" returned the new table, and "SetTutorial" with version 1 set the attribute to 1 (reset to 0
+    afterwards);
+  - only the usual Studio API-access warnings in the output.
+- **Not tested:** a real Lobby → Gameplay teleport with saved data. Save both places first.
+
 ## 2026-12-04 (Syu + Claude): 15 folklore ghost NPC templates from Sketchfab (Gameplay, inert templates, not saved, not published)
 
 `ServerStorage.GhostCharacters` now holds 15 ghost templates. They are **inert**: nothing spawns them yet, and no

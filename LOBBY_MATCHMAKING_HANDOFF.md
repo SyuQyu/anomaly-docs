@@ -96,11 +96,10 @@ Door hinge data is stored as attributes on each door model; the client door / li
 5. Untested: real disconnect + rejoin with 2 players on live servers; cross-server FIND A CAR on live.
 6. Save the Gameplay place (UI pass not saved yet as of this file).
 
-## 2026-12-04: profile contract change pending in the Lobby
+## 2026-12-04: profile contract change (mirrored 2026-12-05)
 
-- The Gameplay copies of `PlayerDataConfig` and `PlayerDataService` gained the `Tutorial` profile table (First Night
-  Orientation).
-- The Lobby copies have **not** been mirrored yet. Copy both from Gameplay and check the hashes: config `d129e0ec`,
-  service `c537139d` (FNV-1a, snippet in [FIRST_NIGHT_TUTORIAL_HANDOFF.md](FIRST_NIGHT_TUTORIAL_HANDOFF.md)).
-- Until then the Lobby keeps loading the profiles safely (it never removes the new key).
+- `PlayerDataConfig` and `PlayerDataService` gained the `Tutorial` profile table (First Night Orientation).
+- Mirrored into the Lobby on 2026-12-05. Both places now hash to config `d129e0ec`, service `c537139d` (FNV-1a,
+  snippet in [FIRST_NIGHT_TUTORIAL_HANDOFF.md](FIRST_NIGHT_TUTORIAL_HANDOFF.md)).
+- Lobby backup of the old copies: `ServerStorage.ScriptBackups.2026-12-05_BeforeTutorialMirror`.
 

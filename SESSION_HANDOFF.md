@@ -206,7 +206,7 @@ Notice, Case Files, Leave Shift) · Case file Q/E tabs, Up/Down cases · Repair:
    - All phases (0–9) are in and tested as far as Studio allows. The acceptance table is in the handoff.
    - Still needed: a real 2–4 client test (Studio Test → Clients and Servers), a real lobby rejoin, phone and
      gamepad, live saving.
-   - Mirror the profile scripts to the Lobby.
+   - Lobby profile scripts mirrored 2026-12-05 (hashes match); save the Lobby before a teleport test.
    - Test tip: `ServerStorage.DataDebug:Invoke("SetTutorial", player, {CompletedVersion = 1})` before the gate
      decides makes a returning player. `ServerStorage.TutorialDebug:Invoke("Info")` shows gate, step and
      milestones.

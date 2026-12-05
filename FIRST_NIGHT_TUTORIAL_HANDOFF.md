@@ -6,9 +6,8 @@ Status (2026-12-04, Aizu + Claude):
   real client. A real 2–4 player test is still needed.
 - Phase 7 (save, restore, reset, disconnect grace, late trainees) was tested in the same way.
 - Phase 8 (hand-off to the selected mode, exactly once) was tested in Endless.
-- Still needed: real multi-client sessions, a real lobby rejoin, phone and gamepad, live saving, and the Lobby
-  profile mirror. See "Final report". Nothing published. Gameplay place only:
-the Lobby copy of the profile scripts still has to be mirrored (see "Profile schema").
+- Still needed: real multi-client sessions, a real lobby rejoin, phone and gamepad, live saving. See "Final
+  report". Nothing published. The Lobby copy of the profile scripts was mirrored on 2026-12-05 (hashes match).
 Source brief: the owner's "MANDATORY FIRST NIGHT ORIENTATION" implementation prompt (tutorial version 1).
 
 Three things must be proven in Play before this feature counts as done:
@@ -102,7 +101,7 @@ The training job is a **flat tyre** (FIT THE WHEEL). Batteries and radiators are
 
 - `PlayerDataConfig` and `PlayerDataService` are **code-identical in Lobby and Gameplay** (the Lobby copy is
   authoritative; compare hashes after edits).
-  - The Lobby place is not open in Studio right now, so the Lobby copy has to be mirrored when it is.
+  - Lobby copy mirrored 2026-12-05: config `d129e0ec`, service `c537139d` in both places.
   - `Reconcile` only adds keys, so an old profile gets the new `Tutorial` table with `CompletedVersion = 0` and
     keeps everything else.
 - Existing Studio debug hooks: `ServerStorage.DataDebug` (profile data), `ShiftDebug`, `ShopFrontDebug`,
@@ -524,7 +523,7 @@ with the shared world actions, but can't earn milestones for anyone or take a tr
 - a lobby rejoin;
 - live DataStore saving (Studio API access is off, so ProfileStore ran in mock mode);
 - phone and touch, gamepad;
-- the Lobby copy of the profile scripts (not mirrored yet).
+- Lobby profile scripts: mirrored 2026-12-05 and loaded in a Lobby playtest; not played through a real teleport.
 
 **Existing systems reused:**
 - `ArrivalService`, `ShiftService` (serve split), `CustomerService`, `DialogueService`, `VehicleService` / physics
@@ -609,4 +608,5 @@ with the shared world actions, but can't earn milestones for anyone or take a tr
   - Phone and gamepad weren't tested (the evidence card selects RELEASE first on gamepad).
   - Pause menu and reset mid-step weren't tested.
   - The arrival route needs the shop open; a stuck car has no tutorial-specific recovery yet.
-- **Lobby place:** mirror `PlayerDataConfig` and `PlayerDataService`, then compare hashes.
+- **Lobby place:** profile scripts mirrored 2026-12-05 (hashes match). Save the Lobby place before an end-to-end
+  teleport test.

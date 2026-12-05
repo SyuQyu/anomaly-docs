@@ -6,12 +6,18 @@ The Lobby's supply booth (`Workspace.SupplyBoard`, the window under the SUPPLIES
 
 1. A player walks onto the yellow zone (or presses E, "Enter Shop", on the keeper).
 2. Their movement is frozen, the rolling shutter rolls up and the keeper waves.
-3. The camera cuts to a close-up of the keeper. A greeting line and three buttons appear: SHOP, LEAVE, INVENTORY.
-4. **SHOP:** the keeper points, the camera moves right, and a panel on the right lists every item with its price,
-   owned count and BUY button, plus the player's coins.
+3. While the shutter is still rising, the camera flies from the player's view into a close-up of the keeper
+   (about 1.2 s, eased, FOV 70 → 50). The greeting types itself out, and SHOP / LEAVE / INVENTORY rise in one after
+   another.
+4. **SHOP:** the buttons drop away, the keeper points, and the camera glides right. A panel slides in from off-screen
+   right, listing every item with its price, owned count and BUY button, plus the player's coins.
 5. **INVENTORY:** the same panel lists only owned items, with TAKE / TAKEN for the 3-slot loadout ("TAKING n/3").
-6. **BACK** returns to the close-up and the menu.
-7. **LEAVE:** the keeper waves goodbye, the camera and HUD return to the player, and the shutter closes.
+6. **BACK:** the panel slides out, the camera glides back, and "Anything else?" types in with the buttons.
+7. **LEAVE:** the keeper waves goodbye, and the camera flies back to exactly where the player's camera was while the
+   shutter rolls down (bounce). Control and the HUD come back when the camera arrives.
+
+While at the counter the camera has a slight handheld sway. The player's own character fades out when the camera
+passes near it, so it never blocks the close-up.
 
 Everything at the counter is **per player** (local): each player sees their own door, keeper animation and camera.
 Buying and the loadout still go through the existing server remotes (`BuyItem`, `SetLoadout`); the server stays
@@ -48,18 +54,46 @@ the judge.
 - Until then the live keeper stands still, but the shop itself works.
 - Priorities: Idle = Idle (loop), Talk = Movement (loop at the counter), Greet / Point / Bye = Action.
 
+## How the motion works
+
+- **Camera:** a render step bound just after the camera module (`Enum.RenderPriority.Camera + 1`, name
+  `CAMERA_STEP`) eases between shots with `TweenService:GetValue`.
+  - Each new shot starts from wherever the camera is, so interrupting a move stays smooth.
+  - The sway is blended in and out with the shots.
+  - It is unbound on LEAVE or respawn.
+- **Character fade:** `LocalTransparencyModifier` on the player's own parts, from the camera's distance to their head
+  (`HIDE_NEAR` / `HIDE_FAR`).
+- **UI:**
+  - the menu buttons slide and fade with a stagger;
+  - the line uses `MaxVisibleGraphemes` as a typewriter;
+  - the panel slides from just past the screen edge, measured at runtime so wide phones never show it early.
+  - The `PaintPanel` tag was removed from `CounterScreen.Content` and `.Panel` so PaintUI's open animation doesn't
+    fight these moves. The buttons keep `PaintButton` hover and press.
+- **Tuning:** every timing, easing, distance and the sway is in `SupplyCounterConfig` (`ENTER_CAMERA`,
+  `CAMERA_MOVE`, `LEAVE_CAMERA`, `MENU_*`, `PANEL_*`, `TYPE_RATE`, `SWAY_*`, `HIDE_*`).
+- Input is ignored while a transition runs (`busy`), so double clicks can't break a move.
+
 ## Notes for whoever touches this next
 
 - The Lobby has no `PlayerModule` in `PlayerScripts`, so the counter freezes the player by setting `WalkSpeed`,
   `JumpHeight` and `JumpPower` to 0 and restores the saved values on LEAVE. A respawn at the counter aborts cleanly.
-- **Testing tip:** the MCP `screen_capture` tool sets the camera back to `Custom` when it captures. A screenshot
-  of the close-up therefore shows the player's view even though the game is correct. To see the close-up, pass
-  `camera_position` / `look_at_position` from the `Close` marker. Tweened camera moves (SHOP) capture fine.
+- **Testing tip:** the MCP `screen_capture` and `execute_luau` tools set the camera back to `Custom` when they see
+  it changed (the console says "The execute_luau changed camera type. Resetting..."). Screenshots of the close-up
+  can therefore show the player's view although the game is correct. Check camera positions with a sampling loop
+  instead. The counter's render step still overrides the camera each frame, so the transitions themselves are
+  unaffected.
 - Keep the shutter's Edit state **closed**: the client reads its closed size and position at start.
 
 ## Tested (Studio playtest, 2026-12-05)
 
-- Walk-in opens the door and cuts to the close-up.
+- Walk-in opens the door and cuts to the close-up (first version). In the smooth version (also 2026-12-05), samples
+  taken every frame showed:
+  - entry: the camera eased in over about 1.2 s while the shutter rose; the typewriter ran; the buttons faded in
+    staggered; the player's head was hidden at the counter;
+  - SHOP: the camera glided to FOV 55 and the panel slid in;
+  - BACK: the panel slid out, the camera returned, and "Anything else?" typed in;
+  - LEAVE: the camera flew back, the shutter closed during the flight, then control, HUD and prompt returned;
+  - respawn in the middle of the entry flight recovered cleanly.
 - SHOP: the list, the point and the camera move work. Buying 150 + 80 took 1000 test coins to 770, the "Bought
   ENERGY DRINK." status line showed, and the owned counts updated.
 - INVENTORY: only owned items are listed; TAKE → TAKEN and "TAKING 1/3".

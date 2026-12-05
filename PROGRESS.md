@@ -2,6 +2,30 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-05 (Aizu + Claude): supply counter transitions made smooth (Lobby, not saved, not published)
+
+- **What changed:** the hard camera cut is gone.
+  - The camera now flies in from the player's view while the shutter rises.
+  - SHOP / INVENTORY / BACK glide between two framings while the panel slides in or out.
+  - LEAVE flies back to the player's exact view while the shutter rolls down.
+  - The menu buttons rise in with a stagger, and the keeper's line types itself out.
+  - There is a slight handheld sway, and the player's own character fades out when the camera passes close.
+- **Where:**
+  - `LobbyClient.SupplyCounter` was rewritten: a render-step camera driver plus UI motion, and input is locked
+    while a transition runs.
+  - `SupplyCounterConfig` gained `ENTER_CAMERA`, `LEAVE_CAMERA`, `MENU_*`, `PANEL_*`, `TYPE_RATE`, `SWAY_*` and
+    `HIDE_*`.
+  - The `PaintPanel` tag was removed from `CounterScreen.Content` and `.Panel`.
+  - The previous controller and config are backed up as `SupplyCounter_v1` / `SupplyCounterConfig_v1` in
+    `ServerStorage.ScriptBackups.2026-12-05_BeforeSupplyCounter`.
+- **Tested (Studio playtest, camera and UI sampled every frame):**
+  - entry, SHOP, BACK, LEAVE;
+  - respawn in the middle of the entry flight;
+  - the player's head fully hidden at the counter.
+- **Found:** the MCP `execute_luau` also resets the camera to `Custom` (the console says so). It does not affect the
+  game.
+- **Not tested:** phone frame rate, gamepad, two players at once. The Lobby is **not saved** since this change.
+
 ## 2026-12-05 (Aizu + Claude): Lobby supply booth as a walk-up shop with an R6 shopkeeper (Lobby, saved as version 234, not published)
 
 - **What:** walking onto the supply booth zone (or E, "Enter Shop") freezes the player and rolls the new shutter up.

@@ -2,7 +2,7 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
-## 2026-12-05 (Aizu + Claude): Lobby supply booth as a walk-up shop with an R6 shopkeeper (Lobby, not saved, not published)
+## 2026-12-05 (Aizu + Claude): Lobby supply booth as a walk-up shop with an R6 shopkeeper (Lobby, saved as version 234, not published)
 
 - **What:** walking onto the supply booth zone (or E, "Enter Shop") freezes the player and rolls the new shutter up.
   The keeper waves, and the camera cuts to a close-up with SHOP / LEAVE / INVENTORY.

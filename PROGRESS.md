@@ -2,6 +2,21 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-05 (Aizu + Claude): supply keeper animations published (Lobby, not saved, not published)
+
+- The owner published the 5 R6 clips. Their IDs are now in `SupplyCounterConfig.ANIMATIONS`:
+  - Idle 119331731900564
+  - Greet 84753255834569
+  - Talk 95446685202220
+  - Point 123855595710857
+  - Bye 87374234188843
+- `ServerStorage.RBX_ANIMSAVES.SupplyKeeper` holds the editor-loadable copies (merged into the entry the Animation
+  Editor made itself).
+- **Tested (Studio playtest):** every clip loaded from its asset ID with the expected length. Idle 4.0 s loops,
+  Greet 1.8 s, Talk 3.2 s loops, Point 1.6 s, Bye 1.4 s. Each played at its step: idle, walk-in, menu, SHOP, LEAVE.
+  No load errors.
+- **Not tested:** a live server.
+
 ## 2026-12-05 (Aizu + Claude): supply counter transitions made smooth (Lobby, saved as version 236, not published)
 
 - **What changed:** the hard camera cut is gone.

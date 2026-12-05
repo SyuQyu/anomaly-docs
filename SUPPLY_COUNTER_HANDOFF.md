@@ -42,17 +42,27 @@ the judge.
 - Backup of the earlier booth, `LobbyClient`, `SupplyScreen` and `Map.RollingDoor`:
   `ServerStorage.ScriptBackups.2026-12-05_BeforeSupplyCounter`.
 
-## Animations: the owner must publish them for live servers
+## Animations (published 2026-12-05)
 
-- The five clips are R6 `KeyframeSequence`s. Roblox's animation generator makes R15 only, so they were keyed by
-  hand.
-- **In Studio** the controller registers them on the fly (`KeyframeSequenceProvider:RegisterKeyframeSequence`), so
-  playtests work with no upload.
-- **On live servers** that doesn't work. The owner has to:
-  1. Open each clip in the Animation Editor on `SupplyKeeper` and publish it.
-  2. Put the five IDs into `SupplyCounterConfig.ANIMATIONS` (Idle, Greet, Talk, Point, Bye).
-- Until then the live keeper stands still, but the shop itself works.
-- Priorities: Idle = Idle (loop), Talk = Movement (loop at the counter), Greet / Point / Bye = Action.
+| Clip | Animation ID | Loops | Priority |
+| --- | --- | --- | --- |
+| Idle | 119331731900564 | yes | Idle |
+| Greet | 84753255834569 | no | Action |
+| Talk | 95446685202220 | yes | Movement |
+| Point | 123855595710857 | no | Action |
+| Bye | 87374234188843 | no | Action |
+
+- The IDs are in `SupplyCounterConfig.ANIMATIONS`. The owner published them from the Animation Editor.
+- Sources:
+  - the R6 `KeyframeSequence`s in `ReplicatedStorage.SupplyCounter.Keyframes`;
+  - copies the editor can load in `ServerStorage.RBX_ANIMSAVES.SupplyKeeper` (`SupplyKeeper_<Clip>`).
+- **To change a clip:**
+  1. Edit it in the Animation Editor.
+  2. Publish it again (overwrite the same asset, or put the new ID in the config).
+  3. Update the copy in `Keyframes` too.
+- If an ID is 0, Studio playtests fall back to `RegisterKeyframeSequence`; live servers then play nothing.
+- **Animation Editor gotcha:** it reads saves only from the `RBX_ANIMSAVES` ObjectValue it created itself for the
+  rig. Keep one `SupplyKeeper` entry there.
 
 ## How the motion works
 
@@ -106,7 +116,7 @@ the judge.
 
 1. Phones and gamepad: the gamepad focus selects SHOP and then BACK; nothing else is gamepad-specific yet.
 2. Two players at the counter at once (each should see only their own visit).
-3. The live keeper animations, which need the published IDs.
+3. Live servers: the uploaded clips played in a Studio playtest. Not yet seen on a live server.
 4. The shelves behind the keeper are empty, and the keeper has no clothing. Either needs models or clothing from the
    Toolbox, which must go through the security gate.
 5. Saved 2026-12-05 as Lobby version 236 (Team Create, includes the smooth transitions). Not published.

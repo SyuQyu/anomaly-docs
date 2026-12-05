@@ -31,6 +31,8 @@ Read in this order:
    head bob, jump off, how close-up cameras and build mode hand the camera over, tests.
 10. [FIRST_NIGHT_TUTORIAL_HANDOFF.md](FIRST_NIGHT_TUTORIAL_HANDOFF.md): mandatory First Night Orientation: startup
     audit, profile `Tutorial` data, shift gate, training flat-tyre job, CCTV demo, evidence drill, tests, what's next.
+11. [SUPPLY_COUNTER_HANDOFF.md](SUPPLY_COUNTER_HANDOFF.md): Lobby supply booth as a walk-up shop (rolling shutter, R6
+    shopkeeper clips, close-up camera, SHOP / LEAVE / INVENTORY), animation publishing, tests.
 
 Also here (added 2026-11-21):
 

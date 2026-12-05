@@ -103,3 +103,9 @@ Door hinge data is stored as attributes on each door model; the client door / li
   snippet in [FIRST_NIGHT_TUTORIAL_HANDOFF.md](FIRST_NIGHT_TUTORIAL_HANDOFF.md)).
 - Lobby backup of the old copies: `ServerStorage.ScriptBackups.2026-12-05_BeforeTutorialMirror`.
 
+## 2026-12-05: supply booth is now a walk-up counter
+
+- `Workspace.SupplyBoard` no longer opens `SupplyScreen` directly. It runs `LobbyClient.SupplyCounter`: rolling
+  shutter, R6 keeper, close-up camera, SHOP / LEAVE / INVENTORY.
+- Details: [SUPPLY_COUNTER_HANDOFF.md](SUPPLY_COUNTER_HANDOFF.md). The van panel's SUPPLIES button still opens
+  `SupplyScreen`.

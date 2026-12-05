@@ -2,6 +2,35 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-05 (Aizu + Claude): Lobby supply booth as a walk-up shop with an R6 shopkeeper (Lobby, not saved, not published)
+
+- **What:** walking onto the supply booth zone (or E, "Enter Shop") freezes the player and rolls the new shutter up.
+  The keeper waves, and the camera cuts to a close-up with SHOP / LEAVE / INVENTORY.
+  - SHOP moves the camera and shows the item list with BUY.
+  - INVENTORY shows owned items with TAKE / TAKEN.
+  - LEAVE waves goodbye, gives the camera back and closes the shutter.
+  - Handoff: [SUPPLY_COUNTER_HANDOFF.md](SUPPLY_COUNTER_HANDOFF.md).
+- **Changed:**
+  - `Workspace.SupplyBoard`: the `SupplyKeeper` is now R6, plus new `Shutter` and `CounterCameras`.
+  - New `ReplicatedStorage.SupplyCounter` (`SupplyCounterConfig`, 5 R6 `Keyframes`).
+  - New `StarterGui.CounterScreen`, cloned from `SupplyScreen` pieces.
+  - New `LobbyClient.SupplyCounter`. `LobbyClient` now starts it instead of `bindBoard` for the supply board.
+  - `ItemConfig` and the server are unchanged.
+- **Backup:** `ServerStorage.ScriptBackups.2026-12-05_BeforeSupplyCounter`.
+- **Owner action for live servers:** publish the 5 clips from the Animation Editor and fill
+  `SupplyCounterConfig.ANIMATIONS`. Until then they only play in Studio.
+- **Tested (Studio playtest):**
+  - walk-in, door, close-up;
+  - SHOP: buying took 1000 test coins to 770, with the status line and owned counts;
+  - INVENTORY: TAKE / TAKEN;
+  - BACK, LEAVE (camera, HUD, controls, shutter);
+  - E re-entry;
+  - respawn at the counter.
+- **Found while testing:** the MCP `screen_capture` tool switches the camera back to Custom, so close-up
+  screenshots look wrong although the game is right (see the handoff).
+- **Not tested:** phone, gamepad, two players at once, live animation IDs. The shelves are empty and the keeper
+  has no clothing yet (that needs Toolbox assets through the security gate).
+
 ## 2026-12-05 (Aizu + Claude): First Night Orientation: Lobby profile scripts mirrored, both places saved (not published)
 
 - Copied the `Tutorial` profile additions into the Lobby's `ReplicatedStorage.PlayerData.PlayerDataConfig` and

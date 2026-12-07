@@ -111,10 +111,16 @@ and them.
     `BodyMarks.Handprints`, `NightShared.WOUNDS.HANDPRINTS`.
   - Decals: Handprint Left/Right by Colbie988 (Creator Store, free), tinted near black. The source is on the template.
   - A scratch alone is still NOT an anomaly: NightSignService puts the same scratch on normal cars as a decoy (35 %).
-- **Ghost passenger (not tested in Play).** `PassengerShadow` has a new variant `GhostPassenger` (weight 3), alongside
+- **Ghost passenger (placement tested).** `PassengerShadow` has a new variant `GhostPassenger` (weight 3), alongside
   RearSeat 1 and OnlyOnCamera 2.
   - A humanoid or pocong ghost sits scaled into the back seat and follows the car.
   - It fades out when someone walks up.
+  - Fixed a giant ghost under the map. The ghost templates sit at Model scale 0.0375 and `ScaleTo` is absolute, so
+    `ScaleTo(factor)` blew them up about 21x, and the figure was not anchored, so it fell.
+  - The ghost is now anchored first, then scaled with `ScaleTo(GetScale() * fit)`, then lifted until its top is under
+    the roof. Backup: `2026-12-08_BeforeGhostScale`.
+  - Tested in Play with the same math on Sedan, Kiri and Estate, using WhiteLady, Genderuwo and Pocong. The ghosts came
+    out 4.3 to 6.1 studs tall, stayed inside the car and held still. Not tested: a spawn rolled by the director.
   - Backup: `2026-12-08_BeforeHandprints`.
 - **Trash bins** moved 1 stud off the wall, and their prompt needs line of sight (it showed through the wall).
 - **Retail shopping basket.** `ReplicatedStorage.Shop.RetailAssets.Basket` was six red boxes. It is now the shopping-basket

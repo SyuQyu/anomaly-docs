@@ -2,7 +2,29 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
-## 2026-12-07 (Aizu + Claude): Seven Sins passive skills, Phase 2: gameplay effects (Gameplay, not saved, not published)
+## 2026-12-07 (Aizu + Claude): Seven Sins passive skills, Phase 3: PASSIVE SKILLS list on the class screen (saved: Lobby v261, Gameplay v493, not published)
+
+- **Lobby `RoleScreen`:** for a Sin the detail panel grows into the empty space below it (300 → 448) and shows a
+  scrolling PASSIVE SKILLS list.
+  - Each skill shows its name, PASSIVE + UNLOCKED / UNLOCKS AT LV n, the description, the current value and the next
+    level's value.
+  - Gluttony's Fourth Pocket is an indented "LEVEL 2 UPGRADE" row.
+  - LEVEL 2 / LEVEL 3 lines say what unlocks and what improves.
+  - Locked classes show "LOCKED CLASS" and the values at unlock.
+  - Shop classes are unchanged.
+- **New instances** in `RoleScreen.Content.Right.Detail`: `Skills` (ScrollingFrame + Title), `SkillRow`,
+  `MilestoneRow`, colour / size / position attributes.
+- **Tested in Play:** all 7 Sins at LV 0/1/2/3/4/10 through the real cards, Clerk unchanged, close/reopen, the Gacha
+  screen still opens, no errors.
+  - Fixed during the test: the rarity line cut off "LOCKED CLASS" and "LV 10".
+- **Saved both places together** after checking the shared modules are identical (Lobby v261, Gameplay v493). The
+  Gameplay save also includes Syu's earlier unsaved customer-waiting work from today.
+- **Not tested:** a real gamepad scroll, real phones. On an iPhone 7-sized screen the whole class screen is tiny
+  (existing scaling), and this text is no exception.
+- **Still open (Phase 4):** 2–4 player tests, a full real shift, phones, gamepad.
+- Full details: [PASSIVE_SKILL_PROGRESSION_HANDOFF.md](PASSIVE_SKILL_PROGRESSION_HANDOFF.md).
+
+## 2026-12-07 (Aizu + Claude): Seven Sins passive skills, Phase 2: gameplay effects (Gameplay, saved in v493 with Phase 3, not published)
 
 All new passive skills now work in the Gameplay place, all automatic. Details, hooks and test numbers:
 [PASSIVE_SKILL_PROGRESSION_HANDOFF.md](PASSIVE_SKILL_PROGRESSION_HANDOFF.md).

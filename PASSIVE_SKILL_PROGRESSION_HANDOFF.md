@@ -2,9 +2,10 @@
 
 Started 2026-12-07 (Aizu + Claude).
 
-Status: **Phases 0–2 done (audit, skill data, gameplay effects), not saved, not published.** The owner accepted the
-five recommended defaults. Phase 3 (the PASSIVE SKILLS list on the Lobby class screen) is next. Lobby and Gameplay
-must be saved together at the end.
+Status: **Phases 0–3 done (audit, skill data, gameplay effects, class screen), saved 2026-12-07 as Lobby version 261
+and Gameplay version 493, not published.** The owner accepted the five recommended defaults. Phase 4 (wider testing:
+multiplayer, a real shift, phones, gamepad) is open. **Publish both places together**: `ClassConfig` changed in
+both.
 
 The goal: each Sin gets 2 (Rare/Epic) or 3 (Legendary) passive skills that unlock by class level, plus a PASSIVE
 SKILLS list on the Lobby class screen. Everything is automatic: no buttons, keys or cooldown UI.
@@ -89,6 +90,72 @@ Shelf Feeder's growing chance is our reading of "may be restocked", so the skill
   1.26); `ExtraSlots` 0, Gluttony 1.
 - No script in either place loops over `CLASSES` or `COPY`; only `ORDER` and `PRODUCTS`, which did not change.
 - Not tested yet: anything in Play (nothing reads the new data until Phases 2 and 3).
+
+## Phase 3: class screen (Lobby, 2026-12-07)
+
+### Layout
+
+`StarterGui.RoleScreen.Content.Right.Detail` for a Sin (shop classes are unchanged):
+
+- `Detail` grows from 300 to 448 px (attributes `ShopHeight` / `SinHeight`), filling the empty space below it in the
+  Right column (it now ends at 710, the column's bottom).
+- The single perk line `Bonus` is hidden. `StateText` ("LEGENDARY  LV 4") moves up into its place (attributes
+  `ShopY` 254 / `SinY` 200). `StateText.TextWrapped` is now off, so "LEGENDARY  LV 10" no longer wraps and gets cut.
+- New `Skills` ScrollingFrame under the card (26, 248, full width − 52, 176 tall), vertical list, the gacha-style
+  4 px scrollbar copied from the card row, `Selectable` on for gamepad.
+  - `Title` "PASSIVE SKILLS", with `Title.Locked` "LOCKED CLASS" on the right when the class isn't owned.
+  - Rows cloned from `Detail.SkillRow` (head: name + tag; description; NOW line; next-level line; a thin rule) and
+    `Detail.MilestoneRow` (title + text). Labels were cloned from the panel's own labels: Josefin Sans SemiBold 17
+    names, Josefin 15 descriptions, Special Elite 13–14 tags and values. Nothing is under 13.
+  - Colours are attributes on `Detail` (`OnText` E6E3DC, `DimText` A3A19C, `OffText` 6E6962, `ValueText` D9A93A).
+    Unlocked tags and reached milestones use the Sin's rarity ring colour (Rare 788C96, Epic 966EA0, Legendary
+    D9A93A).
+
+### What a row shows
+
+- **Unlocked skill:** NAME, "PASSIVE  UNLOCKED", the description, "NOW  <current value>", and "LV n  <value>" when the
+  next level improves it.
+- **Locked skill** (or any skill of a class you don't own): greyed name, "PASSIVE  UNLOCKS AT LV n", the description
+  and "LV n  <value at unlock>".
+- **Gluttony's Fourth Pocket** is an indented row under Extra Capacity with the tag "LEVEL 2 UPGRADE", so it doesn't
+  read as a new skill.
+- **Milestones** after the skills, for LV 2 and LV 3, built from `ClassConfig.LevelChanges`:
+  - Rare/Epic LV 2: "LEVEL 2 UPGRADE: Night Vision efficiency increased."
+  - Legendary LV 2: "LEVEL 2 UNLOCK: Evidence Log unlocked. Order Check efficiency increased."
+  - LV 3: "LEVEL 3 UNLOCK: Aftercare Audit unlocked. Order Check efficiency increased."
+  - Reached milestones are in the rarity colour, the rest grey.
+- **NEXT LEVEL box** (Middle column): for an owned Sin whose next level unlocks something, the line says e.g.
+  "Aftercare Audit unlocked."; otherwise the old perk line.
+- **Locked class:** `StateText` shows only the rarity, "LOCKED CLASS" is on the skills title, the card still says
+  LOCKED, and the 3D preview still follows the card.
+
+### Code (`LobbyClient.RoleScreen`)
+
+New `renderSkills` (called from `render`), `milestoneText`, `nextLevelLine`, `titleCase`, `lastUnlock`. All values and
+text come from `ClassConfig` (`Skills`, `SkillEffect`, `SkillValue`, `LevelChanges`, `COPY.Skills`). The list is
+rebuilt only when the class or shown level changes (`skillKey`, cleared on `Open`).
+
+### Phase 3 tests (Lobby Play, 2026-12-07)
+
+- Each of the 7 Sins was selected through the real card (focus + Enter) and shown at LV 0 (locked), 1, 2, 3, 4 and
+  10 by setting its XP; every row, tag, NOW / next value and milestone matched `ClassConfig`. No label under 13.
+  - Rare/Epic: one new skill at LV 3 only; LV 2 shows as an upgrade (Gluttony: "Fourth Pocket added to Extra
+    Capacity.").
+  - Legendary: skill 2 at LV 2, skill 3 at LV 3.
+- Screenshots: Pride LV 2 (top and scrolled to the bottom), Pride LV 10, locked Wrath.
+- Clerk: panel 300 px, perk line "Tips 10% bigger", no skill list.
+- Closing and reopening rebuilds the list (5 rows for Pride). The Gacha screen still opens. No script errors.
+- **Found and fixed during the test:** "LEGENDARY  LOCKED CLASS" and "LEGENDARY  LV 10" were cut off in the 256 px
+  label. Fixed by moving "LOCKED CLASS" to the skills title and turning off wrapping.
+- `ClassConfig` and the other shared modules: identical in both places before saving (3ed0fd70 etc.).
+
+### Not tested / known
+
+- **Phones:** in the Device Simulator (iPhone 7, landscape) the whole class screen is scaled to 0.32, so the old lore
+  text is about 5 px and the skill text 4–5 px. This is the existing `ScreenFit` scaling of the 1600 × 900 screen,
+  not something this phase changed, but the skill list makes it more noticeable. Worth a phone layout pass.
+- **Gamepad:** the list is `Selectable`, but scrolling it with a real controller was not tried.
+- The list shows about 1.5 skills at a time and scrolls.
 
 ## Phase 2: gameplay effects (Gameplay place, 2026-12-07)
 
@@ -275,4 +342,5 @@ from Endless.
 ## Backups
 
 `ServerStorage.ScriptBackups["2026-12-07_BeforePassiveSkillProgression"]` in both places: the old `ClassConfig`
-(52894d18) in both, plus in Gameplay the 13 scripts Phase 2 changed.
+(52894d18) in both; in Gameplay the 13 scripts Phase 2 changed; in the Lobby `RoleScreen` and `RoleScreen_Detail`
+(the old Detail frame).

@@ -2,6 +2,28 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-08 (Syu + Claude): CCTV figures are our ghosts and monsters; dialogue box grows with the line (Gameplay, not saved, not published)
+
+- **Black blocky CCTV figure:** CCTV kind `Figure` always cloned `AnomalyCctv.Figure` (a black R6 shadow), so the
+  tutorial CAM 03 figure and the `UnknownFigure` anomaly never showed our models.
+  - `CctvAnomalyController`: new `figureModel` clones `AnomalyCctv.Monsters[entry.Data.Monster]` (same pool as
+    jumpscares), stands it on the floor and plays its Idle; without a `Monster` it falls back to the shadow. The
+    floor placement from `face` moved into a shared local `ground`.
+  - `AnomalyCatalog.UnknownFigure` (both variants) sends `Monster = HorrorShared.PickFigure(kit.Rng())`.
+  - `TutorialService.stageFigure` picks one figure per server (`tutorialFigure`) so it does not change between
+    re-stages.
+  - `PassengerShadow` (Cam01, rear seat of a car) keeps the shadow on purpose: a standing ghost would go through the
+    roof.
+  - Tested in Play: Kuntilanak staged on Cam03 stood on the floor (bottom 0.05, floor 0.05) with an Animator; the
+    shadow fallback still rendered. Not checked by eye on the CCTV screen.
+- **Dialogue cut off:** `DialogueGui.Box` was a fixed 92 px, so only one line of `Line` showed. `Box.AutomaticSize`
+  = Y and `Line` = {1,0},{0,30} with AutomaticSize Y, so the box grows upward. Tested: a 3-line customer line shows
+  in full (screenshot).
+- **Dialogue repeating** is the `RepeatedDialogue` anomaly (Uncommon; the customer says the line twice more, the
+  `Stutter` variant stammers), not a bug.
+- Backup: `ServerStorage.ScriptBackups.2026-12-08_BeforeCctvGhostFigure` (CctvAnomalyController, AnomalyCatalog,
+  TutorialService, the old dialogue Box).
+
 ## 2026-12-08 (Aizu + Claude): Sin showcase T-pose fixed, name tags fixed size (Lobby saved v277, not published)
 
 - **Why the Sins stood in a T-pose:** the 7 uploaded animations hold no usable keyframes (read back as 0 keyframes;

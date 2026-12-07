@@ -2,6 +2,16 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-08 (Aizu + Claude): Greed, Lust, Sloth showcase animations live (Lobby saved v286, not published)
+
+- Checked each upload with `GetKeyframeSequenceAsync`; keyframe count, length and first pose match the fixed
+  `ShowcasePose`:
+  - Greed (`Regular`) 72895171736917: 17 keyframes, 6 s.
+  - Lust (`Medium`) 121342102330127: 11 keyframes, 8 s.
+  - Sloth (`NightOwl`) 71737315792386: 12 keyframes, 10 s, legs at 112° (the foot-fixed version).
+- Play test: six Sins play their tracks. Screenshot check: Sloth's legs rest on top of the floor.
+- Only Envy is left: it still needs a fresh upload and holds its pose until then.
+
 ## 2026-12-08 (Aizu + Claude): Wrath, Pride, Gluttony showcase animations live (Lobby saved v284, not published)
 
 - Checked each upload with `GetKeyframeSequenceAsync` and set `ShowcaseAnimation.AnimationId`:

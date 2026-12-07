@@ -36,10 +36,24 @@ Owner feedback: the tutorial was confusing and too wordy. Changes (Gameplay v508
   calls `TutorialGuide.Update(key, target)`, so it reuses the one objective resolution.
 - **Shorter text:** every `COPY.Hints` and owner radio line (`COPY.Lines`) is one short sentence; new tutorial hints
   `RepairWheel`, `VerifyWheel`, `Call`, `Decide`.
-- Tested by setting tutorial attributes on one client over a real shift car: every row state, gauge / scanner / jack
-  spotlights, pressing 1 clears it, Quarantine row, hidden after the tutorial. **Not tested as a full real run:**
-  `TutorialConfig.ENABLED` is `false` in the place (changed by someone during the session, no note in PROGRESS), so
-  the server skips the orientation. Turn it back on before the next full test. Not tested on a touch screen.
+- **Skip vote** (owner request: returning players shouldn't have to sit through it again):
+  - Button `MainHUD.TopLeft.SkipVote` (cloned from a tool slot) "SKIP TUTORIAL  0/2", key **K**
+    (`ShopClientConfig.TUTORIAL.SKIP_KEY`); voting again cancels ("CANCEL SKIP"). Shown while `TutorialActive`.
+  - Server: `TutorialAction` remote action `Skip` toggles the player's vote. State attributes
+    `TutorialSkipVotes` / `TutorialSkipNeeded`, player attribute `TutorialSkipVoted` (`TutorialConfig.SKIP`).
+  - Needs **every player in the server** (ghosts don't count), so a returning player can't skip it for a new one.
+    Leaving removes your vote and re-checks.
+  - On skip: every present unfinished trainee gets `PlayerDataService.CompleteTutorial` (they won't see it again),
+    notice `TutorialSkipped`, then the normal `launchShift(Trained)` (clean-up, Night Shift 01 once). Absent trainees
+    are only marked done for this match; their save is untouched.
+- `TutorialConfig.ENABLED` set back to `true` (it had been switched off during the session).
+- **Tested in Play (Gameplay v509):**
+  - Run 1: orientation started 11 s in (gate Tutorial, step list, skip 0/1). K -> 1/1 -> gate Trained, Night
+    Shift 01, profile `CompletedVersion = 1`, step list and button hidden.
+  - Run 2, real flow: shutters -> training car arrived (engine audible by measurement) -> Talk prompt -> "I'll take
+    a look" -> car parked -> J -> INSPECT with the gauge spotlight ("PRESS 1"), pressing 1 cleared it. Step list
+    advanced correctly at every step. Steps after INSPECT were checked earlier by setting client state only.
+  - Not tested: the vote with 2+ real players, touch screens, a full real run past INSPECT this session.
 
 ## Phase 0 audit: how the Gameplay place starts today
 

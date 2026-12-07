@@ -2,6 +2,19 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-08 (Aizu + Claude): Wrath, Pride, Gluttony showcase animations live (Lobby saved v284, not published)
+
+- Checked each upload with `GetKeyframeSequenceAsync` and set `ShowcaseAnimation.AnimationId`:
+  - Wrath 77183846910039: 39 keyframes.
+  - Pride (`Inspector`) 81025351603559: 14 keyframes.
+  - Gluttony 137627629972168: 29 keyframes.
+- Play test: all three tracks play looped (lengths 6, 8 and 7 s). The other four hold their pose.
+- Sloth 123012818837339 was not set: it is the version from before the foot fix (legs at 64°, feet under the
+  floor). It needs republishing.
+- The Animation Editor had made new empty saves for Lust (`Medium`) and Greed (`Regular`), so Load was greyed out.
+  Every save for all 7 rigs now holds the fixed `Showcase` (duplicate copies removed).
+- Still to come: Lust, Greed, Envy, and a new Sloth.
+
 ## 2026-12-08 (Aizu + Claude): Sin showcase feet no longer sink into the floor (Lobby saved v282, not published)
 
 - Measured the lowest foot of every `Workspace.RoleBoard.Showcase.<Rig>.ShowcasePose` across the loop (floor is

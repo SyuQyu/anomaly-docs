@@ -2,6 +2,64 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-08 (Syu + Claude): shift report shows the truth and the verdict; anomalous customers you let in escalate (Gameplay, not saved, not published)
+
+Asked for: the report never said which customer was the anomaly (row 01's CONDITION was nearly invisible, rows 02-03 said
+"Normal" but had anomaly notes), and letting an anomalous customer in should make strange things pile up around their car
+and them.
+
+- **Why the report was confusing:**
+  - `UITheme.Colors.Red` is `b8b7b2` (light grey, from the monochrome pass), so "red" text on the paper disappeared. That
+    hid row 01's condition and the reputation value.
+  - `Kit.Finding` wrote every event's finding into the current customer's spec. Ambient events (Apparition, BehindYou,
+    CameraFace, DoorPeek...) fired while a normal customer was in the shop got printed as that customer's notes.
+- **Report (`ShiftReportUI` + `ShiftController.renderReport`):**
+  - Columns: TRUTH (`ANOMALOUS` / `NORMAL`), YOUR CALL (`Held` / `Released` / `Refused`), new VERDICT (`RIGHT` / `WRONG`).
+    Template: `Paper.Header.Verdict` and `Paper.RowTemplate.Verdict` (cloned from Disposition), columns re-spaced inside
+    the same 712 px.
+  - Emphasis is now a style on the template, not a colour in code: `Paper.Styles.Alert` (inverted ink chip),
+    `Styles.Plain`, `Styles.AlertStat` (bold ink), `Styles.PlainStat`. `applyStyle` copies TextColor3, BackgroundColor3,
+    BackgroundTransparency and FontFace. ANOMALOUS and WRONG get the chip; reputation/unresolved get AlertStat.
+    `INK` / `RED` are gone from the controller.
+  - Notes: one line per anomalous customer ("Order 0001, Name (anomalous): ...", or "...: nobody noticed anything."), none
+    for normal customers. Ambient sightings go in one separate line: "Also tonight, not tied to any customer: ...".
+  - Copy in `ShiftShared.COPY.Report` (`Columns.Verdict`, `Verdicts`, `Notes.Unseen`, `Notes.Sightings`, new `Truths` and
+    `Choices` wording, `Choices.Declined`). The case file reads the same `Truths` / `Choices`.
+- **Server truth:** new `ShiftShared.RightCall(anomalous, choice)` (anomalous: anything but Release is right; normal:
+  only Release is right, so refusing a normal customer is wrong). `ShiftService` stores `Correct` on every log entry
+  (release/quarantine and refused at the counter); `publicLog` strips it until the shift ends, like `Truth`.
+- **`AnomalyDirector`:** a finding goes into the customer's report only when the event is customer-bound
+  (`Requires.Anomalous`, or fired by escalation) and the spec is anomalous. Everything else goes into `sightings`
+  (per shift, de-duplicated), read through `AnomalyDirector.Sightings()` into `shift.Sightings` at the end of the shift.
+- **Escalation (agreed with Syu):** `ShiftService`'s `Accepted` hook calls `AnomalyDirector.Escalate(context, customer)`
+  for an anomalous spec. Owned by the Director (`escalations[customer]`, a token per run). First step after 40 s, then
+  every interval x0.75, never under 12 s (`AnomalyConfig.DIRECTOR.ESCALATION`). Each step forces the events of its level
+  through the normal `run()` (same history, cleanup, OnEvent listeners, findings):
+  - L1 `UnrestCar` Lights: lights flash, 3 knocks from inside.
+  - L2 `UnrestCar` Handprints (`BodyMarks.Handprints` on a random corner) + `GlitchCustomer`.
+  - L3 `PassengerShadow` GhostPassenger + `UnrestCar` Circling (footsteps walk a circle around the car).
+  - L4+ `Lurker`. If a level's events are already active, it falls back to a random lower one.
+  - Stops on `ResolveCustomer` (release or quarantine), when the car is gone, and on `EndShift` / `BeginShift`.
+  - New catalog entry `UnrestCar` (last in `AnomalyCatalog`, `Triggers = { "Escalation" }` only, so it never fires on its
+    own). Tuning in `ESCALATION.UNREST`.
+- Backup: `ServerStorage.ScriptBackups.2026-12-08_BeforeReportTruthEscalation` (ShiftService, AnomalyDirector,
+  AnomalyConfig, AnomalyCatalog, ShiftShared, ShiftController, ShiftReportUI). All six scripts compile.
+- **Tested in Play (solo):**
+  - Escalation, using a temp Script with a Sedan clone in bay 1 and the player as a stand-in customer: L1 Lights at 41 s,
+    L2 Handprints + GlitchCustomer at 71 s (handprints seen on the door), L3 GhostPassenger + Circling at 94 s, L4 Lurker
+    at 115 s (it grabbed the player). Findings for all of them landed in the spec. After `ResolveCustomer`, no step fired
+    for 25 s.
+  - Report rendered from a fake ended shift (4 rows): ANOMALOUS and WRONG show as ink chips, notes only for the two
+    anomalous customers, the sightings line separate.
+- **Not tested:** a real natural shift (Accept at the counter -> escalation -> decide -> report), 2+ players, escalation
+  in endless mode (same code path).
+- **Seen, not fixed:**
+  - At the small Studio viewport (UIFit 0.72) a long Notes block loses its last lines: `TextFits` is false while
+    AutomaticSize stops short on long wrapped paragraphs. Short notes are fine. The "wrong calls" line was dropped
+    because the VERDICT column already says it.
+  - GhostPassenger under the test car spawned WhiteLady at Y -42 with a 73x116x27 bounding box (sent to the session
+    that owns PassengerShadow).
+
 ## 2026-12-08 (Syu + Claude): sideways wheels, floating NPCs, laptop lock, cleaning tools in the Q wheel, wheel coach, nut driver, handprints, ghost passenger, shopping basket (Gameplay, not saved, not published)
 
 - **Sideways wheels (fixed, tested).** On 16 of 21 car templates (all 7 Sketchfab cars, their Physics copies, and

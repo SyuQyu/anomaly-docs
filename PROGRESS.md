@@ -2,6 +2,12 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-07 (Aizu + Claude): Seven Deadly Sins class rework, Phase 0 audit (Gameplay read only, no change)
+
+- Audited the class, gacha, loadout and perk code in the Gameplay place.
+- Results, odds today, contract hashes and risks: [SEVEN_SINS_CLASS_HANDOFF.md](SEVEN_SINS_CLASS_HANDOFF.md).
+- **Not done:** the Lobby side (RoleScreen, GachaScreen, Lobby contract hashes). The Lobby was not open.
+
 ## 2026-12-05 (Aizu + Claude): sound for the supply counter and the Lobby UI (Lobby, saved as version 241, not published)
 
 - **Counter:**

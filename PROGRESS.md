@@ -48,8 +48,11 @@ Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLI
   - its tagline in Josefin Sans.
   `LobbyClient.SinShowcase` fills the text from `ClassConfig`.
 - **Checked in Play** by reading back all 7 tags and the sign; no errors.
-- **Not seen on screen:** Studio's 3D view rendered black for every capture. Details:
-  [CLASS_PREVIEW_MODELS_HANDOFF.md](CLASS_PREVIEW_MODELS_HANDOFF.md).
+- **Follow-up (v267):**
+  - Screenshots showed the bench tags running together, so the tags are narrower and Pride's sits higher; a
+    projection from the front found no overlaps.
+  - Envy and Lust now turn toward Pride.
+  - Details: [CLASS_PREVIEW_MODELS_HANDOFF.md](CLASS_PREVIEW_MODELS_HANDOFF.md).
 
 ## 2026-12-07 (Aizu + Claude): Class board moved to the Christmas tree, Seven Sins posed there (Lobby saved v265, not published)
 

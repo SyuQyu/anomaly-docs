@@ -116,8 +116,9 @@ there in the world.
   `LobbyClient.bindBoard` waits for that prompt, so deleting it would stop the pad from working.
 - `RoleBoard.Sign` (the CLASS banner) now hangs above the bench centre at (-72.3, 10, 76.0), facing the pad, in
   front of the tree's branches and above the name tags (Pride's tag tops out near y 7.3).
-- **Name tags:** each Sin has `Head.NameTag` (BillboardGui, 4.2 × 1.15 studs, 1.75 above the head, visible up to
-  70 studs, not lit, not always on top).
+- **Name tags:** each Sin has `Head.NameTag` (BillboardGui, 3.1 × 0.9 studs, 1.6 above the head and 2.6 for Pride
+  so the three bench tags don't run together, visible up to 70 studs, not lit, not always on top). Plate ZIndex 1,
+  text ZIndex 2.
   - The torn-paint plate from the Lobby buttons (79113488936779, 2B2B2D).
   - `Title`: the Sin's name in Special Elite, in its rarity colour (Rare 788C96, Epic 966EA0, Legendary D9A93A).
   - `Tagline`: e.g. "The inspector." in Josefin Sans, A3A19C.
@@ -157,7 +158,7 @@ All face the pad (+X). Copies of the `ClassPreviewModels` avatars with an `Anima
 
 ### R6 joint directions (Motor6D.Transform, degrees)
 
-- RootJoint and Neck: X+ leans / nods forward, Y rolls sideways, Z turns.
+- RootJoint and Neck: X+ leans / nods forward, Y rolls sideways, Z+ turns to the rig's right.
 - Shoulders: Z swings (right + forward, left − forward); right X+ moves the arm outward, left X+ inward.
 - Hips: like the shoulders (right Z+ forward, left Z− forward; right X+ out, left X− out).
 - Seated rigs are lifted 0.46 so they sit on the 2.0-high bench; floor sitters are lowered 1.46.
@@ -172,8 +173,13 @@ All face the pad (+X). Copies of the `ClassPreviewModels` avatars with an `Anima
 - Backups: `ServerStorage.ScriptBackups["2026-12-07_BeforeSinShowcase"]` (the whole old `RoleBoard` with the keeper,
   and the owner's `Zone`).
 - Saved as Lobby version 265; the sign move and name tags as version 266. Not published.
-- Name tags and sign checked in Play by reading them back (all 7 names and taglines right, sign reads CLASS, no
-  errors). Not seen on screen: Studio's 3D view rendered black for every capture at that point.
+- Name tags and sign checked in Play: all 7 names and taglines right, the sign reads CLASS, no errors.
+  - Screenshots (once the 3D view was back): readable plates and rarity-coloured names, the CLASS banner over the
+    tree.
+  - The first size made "WRATHPRIDEGREED" run together; fixed by narrowing the tags and raising Pride's. A
+    projection from the front then found no overlapping tags. Saved as Lobby version 267.
+- Envy's and Lust's turn direction was flipped so both face Pride (`RootJoint` Z+ turns a rig to its right).
+  Seen in a screenshot before the flip; the corrected turn was checked from the values only.
 
 ## Tests (Studio Play, 2026-12-07)
 

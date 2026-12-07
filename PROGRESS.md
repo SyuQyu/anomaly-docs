@@ -2,6 +2,21 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-07 (Aizu + Claude): Sin showcase animations refined (Lobby saved v270, not published)
+
+- All 7 `Showcase` KeyframeSequences rebuilt with per-joint keys (breathing, head looks, gestures, fidgets, overlapping
+  timing). Loops: Pride 8s, Greed 6s (rubs hands, glances at Pride), Wrath 6s (heavy breath, knee bounce, snaps a glare
+  at Pride with trembling fists), Gluttony 7s (reach, bite, chew), Lust 8s (hip sway, hair play, shy glance), Sloth 10s
+  (deep breath, nods off and jerks awake), Envy 7s (foot tap, glare at Pride, scoffs away).
+- Legs (and Pride's bench arm, Wrath's fists) are counter-rotated so they keep their world angle; the torso is shifted
+  so it pivots around the hips.
+- Editor copies now live in `ServerStorage.RBX_ANIMSAVES.<Rig>.Showcase` (where the Animation Editor keeps them; it had
+  already moved Envy's there, leaving Envy with no fallback pose). Runtime copy: `<Rig>.ShowcaseAnimation.Showcase`.
+  `AnimSaves` removed; `SinShowcase.holdPose` reads the runtime copy; `SinShowcaseConfig.SAVES` removed.
+- Tested in Play with `KeyframeSequenceProvider:RegisterKeyframeSequence`: all 7 play at full length, planted limbs
+  0.0 degrees drift. Final hip-pivot pass not re-measured in Play. Not checked by eye (no video taken).
+- Backup: `ServerStorage.ScriptBackups["2026-12-07_BeforeSinAnimRefine"]` (old sequences + both scripts).
+
 ## 2026-12-07 (Syu + Claude): monsters get Mixamo clips: Lurker roars and creeps, BackLot monster twitches (Gameplay, not saved, not published)
 
 - **New clips (Adobe Mixamo, retargeted in-house).** Mutant Roaring → `Roar`, Mutant Walking (in place) → `Creep`,

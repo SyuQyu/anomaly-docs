@@ -19,6 +19,28 @@ Three things must be proven in Play before this feature counts as done:
 
 The training job is a **flat tyre** (FIT THE WHEEL). Batteries and radiators are taught later, in real shifts.
 
+## Guidance pass: step list, tool spotlight, short text (2026-12-07, Aizu + Claude)
+
+Owner feedback: the tutorial was confusing and too wordy. Changes (Gameplay v508):
+
+- **Step list** `MainHUD.TopLeft.Steps` (cloned from `ShiftBox`, `Body.RowTemplate` cloned per row). Ten rows from
+  `TutorialConfig.CHECKLIST` (labels in `COPY.Checklist`): done rows are struck through and dimmed, the current row
+  is bright with `>`, later rows grey. Current = first unfinished row whose step has started or that holds the
+  player's own `TutorialTask` (Observe and Quarantine rows also use the player's milestones). Shown only while
+  `TutorialActive` and the player has a task.
+- **Tool spotlight** `MainHUD.Spotlight` (dark full-screen frame, ZIndex 0, so the HUD corners stay bright) and
+  `MainHUD.SpotPointer` (ring around the tool slot, bobbing arrow, "PRESS 1" / touch "TAP GAUGE" tag). Shown while the
+  objective needs a tool that isn't equipped: Inspect / Verify on a wheel = Gauge, on the hood = Scanner, Repair on
+  a wheel = Jack (`ShopClientConfig.TUTORIAL.SPOT_TOOLS`). Hidden during the wheel game. Tutorial only.
+- New client module `ShopClient.TutorialGuide` (started before `ShiftController`); `ShiftController.renderObjective`
+  calls `TutorialGuide.Update(key, target)`, so it reuses the one objective resolution.
+- **Shorter text:** every `COPY.Hints` and owner radio line (`COPY.Lines`) is one short sentence; new tutorial hints
+  `RepairWheel`, `VerifyWheel`, `Call`, `Decide`.
+- Tested by setting tutorial attributes on one client over a real shift car: every row state, gauge / scanner / jack
+  spotlights, pressing 1 clears it, Quarantine row, hidden after the tutorial. **Not tested as a full real run:**
+  `TutorialConfig.ENABLED` is `false` in the place (changed by someone during the session, no note in PROGRESS), so
+  the server skips the orientation. Turn it back on before the next full test. Not tested on a touch screen.
+
 ## Phase 0 audit: how the Gameplay place starts today
 
 ### Startup order (as of 2026-12-04)

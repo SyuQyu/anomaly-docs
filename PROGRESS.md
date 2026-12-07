@@ -2,6 +2,20 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-07 (Aizu + Claude): car engine audible again; tutorial step list, tool spotlight, short text (Gameplay saved v508, not published)
+
+- **Car sound:** the idle clip 9113001368 was nearly silent (measured loudness ~4 vs ~66 for the start clip). Every
+  `VehicleTemplates.*.Root.EngineSound` now plays the idle part (2.3-4.9 s) of 9125345260, the same engine as the
+  start/stop clips. `EngineStart`/`EngineStop` volume 0.08 -> 0.55, InverseTapered 25-200.
+  `ShopClientConfig.VEHICLE_AUDIO`: idle 0.55, drive 0.95, roll-off 25-200. Measured in Play: loudness ~46 from
+  arrival to the curb, revs while driving, stop clip at engine off. Not heard by ear.
+- **Tutorial:** step list on the left, dark screen + pointer on the tool to equip (gauge, scanner, jack), one-line
+  hints and radio lines. Details in FIRST_NIGHT_TUTORIAL_HANDOFF.md ("Guidance pass").
+- **Found:** `TutorialConfig.ENABLED` is `false` in the place right now, so new players skip the orientation. It was
+  true at the start of this session; not changed back (may be a teammate's test switch). Needs a decision.
+- Backups: `ServerStorage.ScriptBackups["2026-12-07_BeforeTutorialEasy"]` (ShopClientConfig, ShiftController,
+  ShopClient, TutorialConfig, MainHUD, VehicleAudio, one EngineSound).
+
 ## 2026-12-07 (Syu + Claude): Alt toggles the cursor; removed wheels lie on the floor (Gameplay, not saved, not published)
 
 - **Cursor lock toggle:** in first person the cursor was freed only while Alt was **held**, and no hint mentions Alt.

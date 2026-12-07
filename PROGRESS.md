@@ -2,6 +2,18 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-07 (Aizu + Claude): Sin animation IDs wired; name tag text scales with its plate (Lobby saved v275, not published)
+
+- `ShowcaseAnimation.AnimationId` set for all 7 (IDs in CLASS_PREVIEW_MODELS_HANDOFF.md). All are group-owned
+  Animations, but Studio still says "AnimationClip loaded is not valid" for each (still processing after upload), so
+  **none play yet**; re-check in Play later.
+- `SinShowcase.animate` now holds the rest pose first and only loads the track when `ContentProvider:PreloadAsync`
+  reports Success. Before, a failing ID left the rig in the default stance (the Animator resets joints while a
+  failed track is loaded). Tested: all 7 hold their poses with the failing IDs.
+- Name tags: `Title`/`Tagline` now `TextScaled`, so text no longer overflows the plate when zooming out. Tags stay
+  sized in studs. Screenshot from the street: no overlaps, text inside plates.
+- Not tested: the uploaded clips actually playing (blocked on Roblox processing), phones.
+
 ## 2026-12-07 (Syu + Claude): Apparition anomaly, a ghost far away that vanishes when looked at (Gameplay saved v503, not published)
 
 New anomaly `Apparition` in `ShopSystem.AnomalyCatalog` (Environmental, Uncommon, weight 3, cooldown 300 s, duration

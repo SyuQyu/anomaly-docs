@@ -118,7 +118,8 @@ there in the world.
   front of the tree's branches and above the name tags (Pride's tag tops out near y 7.3).
 - **Name tags:** each Sin has `Head.NameTag` (BillboardGui, 3.1 × 0.9 studs, 1.6 above the head and 2.6 for Pride
   so the three bench tags don't run together, visible up to 70 studs, not lit, not always on top). Plate ZIndex 1,
-  text ZIndex 2.
+  text ZIndex 2. `Title` and `Tagline` use `TextScaled`, so the text always fits its plate at any zoom (a fixed
+  pixel size was tried and made the tags pile up from a normal viewing distance).
   - The torn-paint plate from the Lobby buttons (79113488936779, 2B2B2D).
   - `Title`: the Sin's name in Special Elite, in its own colour, set on the instance: Pride 3FC8E8 (cyan blue), Greed D9A93A (gold), Wrath D8392E (red), Envy 2E8A4C (dark green), Gluttony E8821E (orange), Sloth 788C96, Lust 966EA0 (Lobby v268).
   - `Tagline`: e.g. "The inspector." in Josefin Sans, A3A19C.
@@ -130,7 +131,7 @@ there in the world.
 
 All face the pad (+X). Copies of the `ClassPreviewModels` avatars with an `Animator` and shadows on.
 
-| z | Sin | Pose (`AnimSaves.Showcase`, title attribute) | Idle movement |
+| z | Sin | Pose (`Showcase` sequence, title attribute) | Idle movement |
 | --- | --- | --- | --- |
 | 65.9 | Lust | standing, hip cocked, hand up to the hair (LustPose) | slow hip sway |
 | 68.6 | Gluttony | sitting on the floor, hand to mouth, hand on belly (GluttonyFeast) | eating, chewing nod |
@@ -140,21 +141,32 @@ All face the pad (+X). Copies of the `ClassPreviewModels` avatars with an `Anima
 | 83.2 | Sloth | sitting on the floor, slumped asleep, head down (SlothSnooze) | slow breathing |
 | 86.0 | Envy | standing, arms crossed, turned to glare at Pride (EnvyGlare) | foot tapping |
 
-### Animations (the owner uploads them)
+### Animations (uploaded 2026-12-07)
 
-- Each model has `AnimSaves` (ObjectValue) with a looping `KeyframeSequence` named `Showcase`: 3 keyframes (pose,
-  idle peak, pose), Cubic in/out, priority Action. Built from joint angles only, no third-party assets.
-- Each model has an empty `Animation` named `ShowcaseAnimation`.
-- **`LobbyClient.SinShowcase`** (new, started from `LobbyClient`):
-  - If `ShowcaseAnimation.AnimationId` is set, it plays it looped on the model's own `Animator` (client side).
-  - If not, it holds the first keyframe's pose by setting the joints' `Transform` once. So until the uploads exist,
-    the Sins are posed but still.
+| Rig | Sin | AnimationId | Loop |
+| --- | --- | --- | --- |
+| Inspector | Pride | 79409056386312 | 8 s |
+| Regular | Greed | 114367107137510 | 6 s |
+| Wrath | Wrath | 100441343554383 | 6 s |
+| Gluttony | Gluttony | 129491477788754 | 7 s |
+| Medium | Lust | 78736472773442 | 8 s |
+| NightOwl | Sloth | 116486552447867 | 10 s |
+| Envy | Envy | 85888398720287 | 7 s |
+
+- All seven are group-owned (group 225192202, same as the game), asset type Animation. Right after upload Studio
+  still answered "AnimationClip loaded is not valid" for every one (asset still processing / in review); they
+  should start playing once Roblox finishes. Re-check in Play.
+- Sequences: per-joint keys (breathing, head looks, gestures, fidgets, offset timing), priority Action, looped.
+  Legs and resting hands are counter-rotated to keep their world angle; the torso shifts so it pivots at the hips.
+  - Editor copy: `ServerStorage.RBX_ANIMSAVES.<Rig>.Showcase` (the Animation Editor keeps saves here and moves
+    rig-local `AnimSaves` here when a rig is opened).
+  - Runtime copy: `<Rig>.ShowcaseAnimation.Showcase` (replicated; the editor does not touch it).
+- **`LobbyClient.SinShowcase`:** sets the first keyframe's pose on the joints, then, if `AnimationId` is set, asks
+  `ContentProvider:PreloadAsync` for it and only loads and plays the track when the fetch succeeds. A loaded track
+  that fails still makes the Animator reset the joints every frame, so a failing ID must never be loaded.
 - Tunables: `ReplicatedStorage.UIAssets.SinShowcaseConfig` (names, fade 0.4 s).
-- **To upload:**
-  1. In the Lobby, open Animation Editor and select one of the models in `RoleBoard.Showcase`.
-  2. Load "Showcase", adjust if wanted, then Publish to Roblox. Publish under the game's owner (the group, if the
-     game is a group game), or it won't play.
-  3. Put the new ID into that model's `ShowcaseAnimation.AnimationId`, or send it to the AI to do.
+- To change one: edit it in the Animation Editor from `RBX_ANIMSAVES`, republish under the group, and replace the
+  ID (and copy the sequence into `ShowcaseAnimation` so the fallback pose matches).
 
 ### R6 joint directions (Motor6D.Transform, degrees)
 

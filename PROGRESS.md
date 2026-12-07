@@ -2,7 +2,7 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
-## 2026-12-07 (Syu + Claude): sheriffs and staff get the Mixamo clips; hired staff spawn again; staff walk through doors (Gameplay, not saved, not published)
+## 2026-12-07 (Syu + Claude): sheriffs and staff get the Mixamo clips; hired staff spawn again; staff walk through doors (Gameplay saved v497, not published)
 
 - **Sheriffs.** `Character_Sheriff_N` and `Character_Sheriff_N_01` now have the same 16-clip `Acts` folder as the
   civilians (32 uploads, all `Approved`). Their walk is the Mixamo walk, and `WalkReference` was re-measured from the

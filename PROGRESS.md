@@ -2,6 +2,41 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-07 (Syu + Claude): Apparition anomaly, a ghost far away that vanishes when looked at (Gameplay, not saved, not published)
+
+New anomaly `Apparition` in `ShopSystem.AnomalyCatalog` (Environmental, Uncommon, weight 3, cooldown 300 s, duration
+45 s, MinCustomer 2). It is harmless; its only job is to make you doubt what you saw.
+
+- **Standing** (weight 2): one of the 10 humanoid ghosts stands still at a spot.
+- **Crossing** (weight 1): a Pocong hops (6 studs/s), or a Krasue or Manananggal floats (3.5 studs/s), from one end of
+  a path to the other, then fades out.
+- **Vanishing:** the ghost fades out (0.35 s) and is destroyed when a player has stared at it for 1 s, or when a player
+  comes within 16 studs (the spot's `Near` attribute overrides this).
+  - "Stared at" means: within 120 studs, root facing within about 14° (dot 0.97), and a clear line from the player's
+    head.
+  - The line of sight passes through parts that are more than half transparent, so glass doesn't block it, but a
+    closed shutter does.
+  - All of this runs on the server from the root facing, the same signal `Kit.Watched` uses. There's no new remote.
+- **It never spawns in view:** a spot is skipped if someone is already within its `Near` distance or is staring at it.
+- **Spots are preplaced** in `Workspace.ShopSetup.Markers.Apparition`, and can be moved in Studio:
+  - `Stand`: Fence1 and Fence2 (across the road), Bay1End to Bay3End, and OfficeWindow (`Near = 5`, seen from the
+    cashier). The facing comes from each part's LookVector.
+  - `Cross`: Road and FenceLine, each with an A and a B end. The direction is picked at random.
+- **Templates:** ghosts are cloned straight from `ReplicatedStorage.Shop.AnomalyCctv.Monsters`, filtered by the
+  `Mode` attribute, so there's no second copy. `AnomalyDirector` gained `Kit.SpawnFrom(template, cframe)`, and
+  `Kit.Spawn` now calls it.
+- **Tested in Play:**
+  - Stare: WhiteLady faded 1.2 s after being looked at from 51 studs. Genderuwo at the office window, looked at from the
+    cashier through the open shutter, faded after 1.3 s.
+  - Approach: Rangda at the fence vanished at 14 studs.
+  - Crossing: PocongGrey hopped the FenceLine path at 6 studs/s with the hop clip and faded at the end. Krasue floats
+    with its lowest bone 4.4 studs up.
+  - No console errors.
+  - Not tested: the 45 s timeout cleanup through the real director thread, and multiplayer.
+- **Test note:** a temp test Script that calls `AnomalyDirector.Force` must stay alive until the event ends. Destroying
+  it kills the threads the event started (the poll loop), so the ghost never vanishes.
+- **Backup:** `ServerStorage.ScriptBackups.2026-12-07_BeforeApparition` (AnomalyCatalog, AnomalyDirector).
+
 ## 2026-12-07 (Syu + Claude): the 15 folklore ghosts join the jumpscare and CCTV pool (Gameplay, not saved, not published)
 
 The ghost templates are no longer inert. Every system that picked a monster for a scare now picks from monsters and

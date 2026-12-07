@@ -2,6 +2,20 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-08 (Aizu + Claude): Sin showcase feet no longer sink into the floor (Lobby saved v282, not published)
+
+- Measured the lowest foot of every `Workspace.RoleBoard.Showcase.<Rig>.ShowcasePose` across the loop (floor is
+  Y 0.01).
+- Sloth (`NightOwl`): legs were 64° forward on a floor sit, so feet were 1.2 studs under the floor. Legs are now
+  keyed at about 110° at every torso key, so the thighs lie on the floor.
+- Lust (`Medium`) and Envy: weight shifts pushed a foot 0.05-0.17 under the floor. The torso is lifted by that
+  amount at each key.
+- After the fix: lowest foot 0.03-0.05 for Lust, Envy and Sloth; Gluttony dips 0.05 at worst (left as is).
+  Greed, Pride and Wrath sit on seats and were not changed.
+- Every `RBX_ANIMSAVES` entry and rig `AnimSaves` holds the fixed `Showcase`. Backup:
+  `ServerStorage.ScriptBackups.2026-12-08_BeforeFootFix`.
+- Not tested: viewed in the Animation Editor or in Play. The animations still have to be republished.
+
 ## 2026-12-08 (Syu + Claude): lobby car rooms: auto 60 s countdown, PUBLIC / FRIENDS ONLY, room size 1-6 (Lobby + MatchConfig in both places, not saved, not published)
 
 Asked for: when the room host gets in, a 60 s countdown starts by itself; the host picks friends only or public; the

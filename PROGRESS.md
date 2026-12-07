@@ -2,7 +2,23 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+<<<<<<< HEAD
 ## 2026-12-08 (Syu + Claude): Alt cursor notices instead of a HUD plate (Gameplay, not saved, not published)
+=======
+## 2026-12-08 (Aizu + Claude): Sin showcase T-pose fixed, name tags fixed size (Lobby saved v276, not published)
+
+- **Why the Sins stood in a T-pose:** all 7 uploaded animations load but are **empty (0 keyframes)**
+  (`KeyframeSequenceProvider:GetKeyframeSequenceAsync` on each ID). Playing an empty clip makes the Animator reset
+  the joints. They need to be published again from the Animation Editor with the "Showcase" sequence loaded.
+- `SinShowcase.animate` now waits up to `SinShowcaseConfig.LOAD_TIMEOUT` (5 s) for the track to have a length; an
+  empty or broken clip is destroyed and the rest pose is kept. Tested: all 7 posed, 0 tracks with the empty IDs.
+- **Name tags:** fixed 128 x 38 px on screen (no longer grow or shrink with distance), visible up to 34 studs,
+  Pride's 3.4 studs above the head (others 1.7) so the bench tags don't stack. Checked at about 20 studs (no overlap,
+  plates visible) and up close (same 128 x 38).
+- Backup: `ServerStorage.ScriptBackups["2026-12-08_BeforeShowcaseFix"]` (script, config, all 7 tags).
+
+## 2026-12-08 (Syu + Claude): ALT CURSOR hint next to BUILD (Gameplay, not saved, not published)
+>>>>>>> 8e7d42e (Sin showcase: empty animations no longer T-pose, fixed-size name tags (Lobby))
 
 - An "ALT CURSOR" plate next to BUILD was tried first and removed (looked out of place). The Alt toggle now speaks
   through the existing top-centre notice (`MainHUD.TopCenter.Notice`, the same box as "Repair checked."):

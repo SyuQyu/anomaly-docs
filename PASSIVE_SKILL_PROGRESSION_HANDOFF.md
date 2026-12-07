@@ -2,9 +2,9 @@
 
 Started 2026-12-07 (Aizu + Claude).
 
-Status: **Phase 0 (audit) and Phase 1 (skill data in `ClassConfig`) done, not saved, not published.** The owner
-accepted the five recommended defaults. Phase 1 adds data and helpers only; no gameplay or UI behaviour has changed
-yet. Lobby and Gameplay must be saved together at the end.
+Status: **Phases 0–2 done (audit, skill data, gameplay effects), not saved, not published.** The owner accepted the
+five recommended defaults. Phase 3 (the PASSIVE SKILLS list on the Lobby class screen) is next. Lobby and Gameplay
+must be saved together at the end.
 
 The goal: each Sin gets 2 (Rare/Epic) or 3 (Legendary) passive skills that unlock by class level, plus a PASSIVE
 SKILLS list on the Lobby class screen. Everything is automatic: no buttons, keys or cooldown UI.
@@ -89,6 +89,97 @@ Shelf Feeder's growing chance is our reading of "may be restocked", so the skill
   1.26); `ExtraSlots` 0, Gluttony 1.
 - No script in either place loops over `CLASSES` or `COPY`; only `ORDER` and `PRODUCTS`, which did not change.
 - Not tested yet: anything in Play (nothing reads the new data until Phases 2 and 3).
+
+## Phase 2: gameplay effects (Gameplay place, 2026-12-07)
+
+Every new skill reads its unlock state and value from `ClassConfig.PlayerSkill(player, skillId)`, which uses the
+server-set `Class` / `ClassLevel` attributes. Team skills pick the highest-level holder on the server
+(`ItemService.skillHolder`), so several Greed, Gluttony or Envy players never stack.
+
+### Where each skill lives
+
+| Skill | Side | How |
+| --- | --- | --- |
+| Still Focus | own client | `ShopClient.ClassController.watchFocus`: a 0.5 s loop, only while the skill is unlocked. Still = moved ≤ 0.6 studs since the last check; after 2 s still, if no enabled `GeneratorPowered` light reaches the player (its own `Range`), the value is added to the night vision bonus. Moving clears it at the next check. |
+| Echo Link | server + client | `ItemService.grantEcho` → `linkEcho`: the highest-level Envy (with LV 3+) who just got an Echo picks the nearest other living player within 30 studs. That player gets `EchoLinkScale` (1 − value) and `EchoLinkUntil` (+30 s) plus a notice. Team cooldown 45 s; spent only when a target is found. `ClassController.apply` uses `min(RepairHold, Echo, EchoLink)` on `EchoHold` prompts, so nothing multiplies; minigame steps are untouched. Cleared where the Echo is cleared (`ProcedureService` hold success, `WorkshopService` tyre change). |
+| Phantom Signal | own client | `CctvAnomalyController.render`: when an entry is actually drawn on the feed being watched (a model was spawned, or the HideStock effect applied), `phantomSignal` plays `HorrorSounds.Wail` once per event id at the skill's volume. Nothing for other cameras or with CCTV closed. |
+| Fourth Pocket | server | `ItemService.onUse`: after a successful effect, if the item is in loadout slot 4, not excluded (Lucky Charm), and the server roll passes, `PlayerDataService.UseItem` is skipped. The effect still happens; no item is ever added. Notice `PocketSaved`. |
+| Shelf Feeder | server | `ProductInventoryService.OnSettled` (new hook at the end of `Settle`, which every paid retail sale uses) → `ItemService.feedShelf`: one roll per sale; on success, `ProductInventoryService.Feed(shelf, slot)` moves one unit from the backroom to the slot that sold, only if the shelf is placed, not locked, the product is unlocked, there is shelf room and backroom stock. 30 s per shelf. |
+| Wholesale Instinct | server | `ProductInventoryService.SetDiscount` handler in `ItemService`: `Order` asks for a saving before `EconomyService.Spend` (rounded, min $1, capped at the cost and at $10 Night / $25 Endless) and commits it only after `Spend` succeeds. Once per team per shift. Notice `Wholesale` to everyone. |
+| Retail Dividend | server | Same `OnSettled` hook → `payDividend`: adds `total × share` to a per-shift balance and deposits whole dollars ("Greed dividend") until $15 Night / $45 Endless. |
+| Evidence Log / Aftercare Audit | server + client | `WorkshopService`: `scanEvidence` / `gaugeEvidence` keep a server-only log per car and work order (first scan: battery, engine temp, oil pressure, electrical, fault code count; first PSI per wheel), reset when the order changes or the car is removed. Pride LV 2+ gets `reading.Evidence` (first values) with each scan; LV 3+ after the repair also gets the current values and a verdict (IMPROVED / NO CHANGE / NEEDS ATTENTION). The gauge reading remote got a 6th argument with the first PSI and, after the repair, the verdict. Plate and odometer are never logged. |
+| Threat Awareness | server + client | The Lurker loop in `AnomalyCatalog` calls `ItemService.Threatened(target, eventKey)` each tick: each other Wrath with the skill, alive and within range of the hunted player, gets notice `ThreatNearby` once per event (15 s cooldown). `ClassController` plays `HorrorSounds.Heartbeat` for it. |
+| Last Stand | server | The Lurker grab now waits `ItemService.GrabSeconds(victim)` = `PerkConfig.GRAB_SECONDS` (2.5, was hardcoded) minus the skill value. The grab itself is unchanged. |
+
+### Shift ledger
+
+`ShiftService.Info()` (new) returns the shift number and mode. `ItemService.currentLedger` resets the Wholesale flag
+and the dividend balance when the number changes. Before the first real shift (number 0, i.e. the tutorial) Wholesale
+and Retail Dividend do nothing.
+
+### Scripts changed (Gameplay)
+
+`ItemService`, `ProductInventoryService`, `ShiftService` (`Info`), `PerkConfig` (`GRAB_SECONDS`, `NOTICE_GAP`),
+`AnomalyCatalog` (two lines in the Lurker loop), `ProcedureService` and `WorkshopService` (Echo Link clearing; Pride
+log), `ReplicatedStorage.Shop.RepairShared` (2 attribute names), `ShiftShared` (scanner Evidence page text, gauge
+lines, 6 notices), `ShopClient.ClassController`, `CctvAnomalyController`, `ScannerController` (third page
+EVIDENCE for Pride when evidence is sent), `GaugeController`. Backups of all 13 are in the
+`2026-12-07_BeforePassiveSkillProgression` folder.
+
+### Phase 2 tests (one-player Studio Play, 2026-12-07)
+
+Server checks ran from temporary Scripts that existed only during the playtest. A real shift can only be started by
+the tutorial, so `ShiftService.Info` was stubbed inside the playtest for the ledger tests. Class and level were set
+on the player's attributes.
+
+- **Last Stand:** `GrabSeconds` Wrath LV 1/2 2.5, LV 3 2.4, LV 4 2.38, LV 10 2.26, Clerk 2.5. A real forced Lurker
+  grab on a LV 10 Wrath released after 2.27 s with walk speed back to 16.
+- **Wholesale Instinct** (Engine Oil, $160 order unless noted):
+  - LV 1 and Clerk: full price.
+  - LV 2: $3 off (a 2-unit $16 order earlier got the $1 minimum).
+  - LV 5: $4 off. LV 10: $6 off; the second order that shift paid full price.
+  - Endless LV 10 $6; with the cap set to 3 / 2 for the test, $3 / $2.
+  - Shift number 0: no discount.
+  - A refused order (not enough money) did not use it up; the next order still got $1 off $8.
+- **Retail Dividend** ($12 Spark Plug sales through `Settle`): LV 10 paid $1 on the 5th sale (fractions carried);
+  with a 50 % test value, $6 per sale; a test cap of 1 paid $1 then stopped; Clerk and shift 0 paid nothing.
+- **Shelf Feeder** (chance forced to 100 % / 0 %): one unit moved backroom → the same slot (shelf 3 → 3, backroom
+  5 → 4); the next sale within 30 s was not fed; LV 2 locked; chance 0 never fed; an empty backroom never fed.
+- **Fourth Pocket** (real item remote from the client, Gluttony with 4 slots): at 100 % a Flare in slot 4 dropped
+  twice and stayed at 4; at 0 % it was used (4 → 3); a Lucky Charm in slot 4 and a Pocket Watch in slot 1 were
+  always used.
+- **Echo Link (client):** with `EchoLinkScale` 0.978 a 2.00 s repair hold became 1.956 s, back to 2.00 at expiry.
+- **Still Focus:** in the lit garage no bonus (Brightness 0.315 at LV 10). Outside in the dark, still: 0.3577
+  (+9.5 %). Walking (real W key): back to 0.315 within 0.5 s; 2 s after stopping: 0.3577 again.
+- **Phantom Signal** (the real controller, a test camera event): one `Wail` at volume 0.56 (LV 10) for an anomaly
+  on the watched camera; nothing for another camera, for the same event drawn again, or with CCTV closed.
+- **Threat Awareness (client):** `ThreatNearby` played `Heartbeat` for Wrath and nothing for a Clerk. A Wrath who is
+  the Lurker's own target gets no cue.
+- **Pride:** the exact source of the new `WorkshopService` functions was copied into a test module and run on a
+  stand-in car. LV 1 nothing; LV 2 first readings; LV 3 after the repair IMPROVED, NEEDS ATTENTION with a low battery,
+  NO CHANGE for a tyre job; a new work order starts a new log; gauge first 12 PSI then repaired 32 → IMPROVED,
+  20 → NEEDS ATTENTION; LV 2 first value only; LV 1 and Clerk nothing.
+- **UI:** the scanner EVIDENCE LOG page (6 rows, before > after) fits (widest value 147 of 264 px; screenshot); the
+  gauge line "WAS 12.4 PSI: NEEDS ATTENTION" fits (154 of 206 px).
+- No script errors in the whole session.
+
+### Not tested yet
+
+- Anything needing two or more players: Envy picking the teammate and the 45 s team cooldown, Threat Awareness
+  triggered by the Lurker chasing someone else, several Greed / Gluttony / Envy at once.
+- Pride on a real car in a real shift (the code was run from its exact source, not inside the live scan).
+- Shelf Feeder and Retail Dividend from a real shopper checkout (tested through `Settle`, which both checkout
+  paths call), Wholesale through the terminal UI (tested through `Order`, which the remote calls).
+- Phantom Signal on a real CCTV anomaly; the Echo Link being spent on a real repair hold.
+- A full Night Shift / Endless run, phones, gamepad.
+
+### Known limits
+
+- Still Focus never triggers inside the lit garage while the power is on; it works outside or in a power cut (the
+  agreed darkness rule).
+- Repair holds are timed on the client, as for Mechanic and Echo; the server sets the Echo Link amount and expiry.
+- The older Lurker issue is unchanged: the grab restores the speed it saved, so a boost active at the grab can
+  come back for its remaining time.
 
 ## Phase 0 audit (2026-12-07, Studio Edit, before any change)
 
@@ -183,5 +274,5 @@ from Endless.
 
 ## Backups
 
-`ServerStorage.ScriptBackups["2026-12-07_BeforePassiveSkillProgression"]` in both places. So far it holds the old
-`ClassConfig` (52894d18); later phases add each script before they edit it.
+`ServerStorage.ScriptBackups["2026-12-07_BeforePassiveSkillProgression"]` in both places: the old `ClassConfig`
+(52894d18) in both, plus in Gameplay the 13 scripts Phase 2 changed.

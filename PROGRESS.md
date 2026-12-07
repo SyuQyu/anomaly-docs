@@ -2,6 +2,26 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-07 (Aizu + Claude): Seven Sins passive skills, Phase 2: gameplay effects (Gameplay, not saved, not published)
+
+All new passive skills now work in the Gameplay place, all automatic. Details, hooks and test numbers:
+[PASSIVE_SKILL_PROGRESSION_HANDOFF.md](PASSIVE_SKILL_PROGRESSION_HANDOFF.md).
+
+- **Server:** Fourth Pocket, Shelf Feeder, Wholesale Instinct, Retail Dividend, Echo Link (target pick), Threat
+  Awareness (trigger), Last Stand, Pride's evidence log.
+- **Client:** Still Focus, the Echo Link hold, Phantom Signal, the Threat Awareness sound, the scanner EVIDENCE LOG
+  page and the gauge line.
+- **New hooks:** `ProductInventoryService.OnSettled` / `SetDiscount` / `Feed`, `ShiftService.Info`,
+  `ItemService.Threatened` / `GrabSeconds`, `PerkConfig.GRAB_SECONDS` (the Lurker grab's 2.5 s is no longer
+  hardcoded).
+- **Team skills** use the highest-level holder, so nothing stacks.
+- **Tested in a one-player playtest:** every skill's values, caps, cooldowns and locked levels (temporary test scripts;
+  the shift number was stubbed because only the tutorial may start a shift). A real forced Lurker grab released a
+  LV 10 Wrath after 2.27 s. No script errors.
+- **Not tested:** anything needing 2+ players (Echo Link target, Threat Awareness trigger, several holders), Pride on
+  a real car in a shift, real shopper checkouts, a full shift, phones, gamepad.
+- **Backups:** the 13 changed scripts in `ScriptBackups["2026-12-07_BeforePassiveSkillProgression"]`.
+
 ## 2026-12-07 (Aizu + Claude): Seven Sins passive skills, Phase 1: skill data in ClassConfig (Lobby + Gameplay, not saved, not published)
 
 - `ReplicatedStorage.PlayerData.ClassConfig` gained a `Skills` list per Sin, skill text in `COPY.Skills`, UI labels,

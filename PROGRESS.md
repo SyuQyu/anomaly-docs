@@ -2,6 +2,20 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-08 (Syu + Claude): ALT CURSOR hint next to BUILD (Gameplay, not saved, not published)
+
+- New plate `MainHUD.BottomRight.Tools.Cursor` (cloned from `Build`, keycap "ALT", LayoutOrder 100), so players can
+  see that Alt frees and locks the first-person cursor. The label reads "CURSOR" while the cursor is locked and
+  "LOCK" while it is free (`ShiftShared.COPY.Hud.CursorFree/CursorLock`). Clicking the plate also toggles.
+- `FirstPersonCameraController` owns it (found through `FIRST_PERSON.CURSOR_HINT_PATH`): shown only with a keyboard,
+  in first person and with the Custom camera, so it hides in the van intro and cutscenes. Alt and the plate share
+  one `toggleCursor`.
+- Tested in Play: hidden during the intro, shown after it; Alt -> "LOCK" and the Modal cursor button appears, Alt
+  again -> "CURSOR" and the cursor locks. The tool row still fits inside `BottomRight` (screenshot checked). Not
+  tested: clicking the plate (MCP clicks do not land), phone and gamepad (plate hidden without a keyboard).
+- Backup: `ServerStorage.ScriptBackups.2026-12-08_BeforeCursorHint` (FirstPersonCameraController, ShopClientConfig,
+  ShiftShared).
+
 ## 2026-12-08 (Aizu + Claude): tool wheel redrawn as a torn-paint ring (Gameplay saved v519, not published)
 
 - Owner asked for the exact look of a reference radial menu, in the game's UI style. The wheel is now 8 rotated

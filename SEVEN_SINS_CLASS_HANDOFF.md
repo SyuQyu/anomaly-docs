@@ -2,7 +2,8 @@
 
 Started 2026-12-07 (Aizu + Claude).
 
-Status: **Phases 0–4 done in both places (not saved, not published).** Ready for the owner to save and publish **both**
+Status: **Phases 0–4 done in both places, saved 2026-12-07 (Lobby version 248, Gameplay version 473), not
+published.** Ready for the owner to save and publish **both**
 places together. Open items are at the end.
 
 > **Save and publish Lobby and Gameplay together.** The shared modules changed in both. A player who loads into a

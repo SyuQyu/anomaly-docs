@@ -2,7 +2,7 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
-## 2026-12-07 (Aizu + Claude): Seven Deadly Sins, Phase 4: class collection UI (Lobby + contract text, not saved, not published)
+## 2026-12-07 (Aizu + Claude): Seven Deadly Sins, Phase 4: class collection UI (Lobby + contract text; Lobby saved as v248, Gameplay as v473, not published)
 
 - **Collection row:** `RoleScreen.Content.Right.Grid` is now a horizontal ScrollingFrame (510 × 216, gap 11,
   gacha-style 4 px scrollbar), so all 7 Sins fit in one scroll row.
@@ -28,7 +28,7 @@ Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLI
   - a full shift.
 - **Both places must be saved and published together.**
 
-## 2026-12-07 (Aizu + Claude): Seven Deadly Sins, Phase 3: gameplay perks (Lobby + Gameplay, not saved, not published)
+## 2026-12-07 (Aizu + Claude): Seven Deadly Sins, Phase 3: gameplay perks (Lobby + Gameplay, saved with Phase 4, not published)
 
 - **Greed:** a capped bonus for each correct quarantine: 10 + 1/level per Greed player, at most 50 per Night Shift
   and 150 per Endless Night (`CoinPickupService`).
@@ -54,7 +54,7 @@ Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLI
   - a real x10 Lobby pull and the odds rows.
 - **Not tested:** Envy with a real teammate, two or more players, a full shift, phone, gamepad.
 
-## 2026-12-07 (Aizu + Claude): Seven Deadly Sins, Phases 1–2: class data and gacha pool (Lobby + Gameplay, not saved, not published)
+## 2026-12-07 (Aizu + Claude): Seven Deadly Sins, Phases 1–2: class data and gacha pool (Lobby + Gameplay, saved with Phase 4, not published)
 
 - **`ClassConfig`** (identical in both places, hash 9ae89838):
   - new Envy (Rare), Gluttony (Epic), Wrath (Legendary);

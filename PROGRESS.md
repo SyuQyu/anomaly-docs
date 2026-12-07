@@ -2,6 +2,45 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-07 (Aizu + Claude): Seven Sins preview characters on the class screen pedestal (Lobby, saved version 256, not published)
+
+Selecting a Sin card on the class screen now shows that Sin as a full R6 character on the left pedestal, with a
+small idle. Locked Sins can be inspected too. The four shop classes still show the player's own avatar. Full details:
+[CLASS_PREVIEW_MODELS_HANDOFF.md](CLASS_PREVIEW_MODELS_HANDOFF.md).
+
+- **Models:** `ReplicatedStorage.UIAssets.ClassPreviewModels` holds seven R6 avatars named by class ID, each
+  dressed only in Roblox marketplace items through a `HumanoidDescription`. At the owner's request there is no
+  custom geometry; two earlier custom-built Pride versions were dropped and kept in backups. 9 to 11 parts each.
+  - Wrath was redone once: the welding mask hid the face and read as a mechanic. It is now an angry 3D face, buzz
+    cut, red torn leather jacket, heavy chain and spiked shoulder pads.
+- **Security:** all 41 items are in [ASSET_SECURITY_REPORT.md](ASSET_SECURITY_REPORT.md) as STATIC ASSET. The walk
+  of all 515 descendants found 0 scripts and 0 PackageLinks. Roblox's default `Animate` from the rig builder was
+  removed. Deviation: the candidates were not held in `AssetReview`, and Play was run while choosing them; the full
+  inspection was done on the saved models afterwards.
+- **Config:** `ReplicatedStorage.UIAssets.ClassPreviewConfig` (new) has the framing, the fade, a 30 fps idle cap, and
+  each Sin's pose and idle sine waves on the R6 joints. There are no animation uploads.
+- **`LobbyClient.RoleScreen`:**
+  - `render` ends with `showPreview(selected)`. A Sin goes into a WorldModel in `Left.Avatar`, framed at one fixed
+    height so all seven share a scale.
+  - The avatar fallback is unchanged. Every change fades in.
+  - One throttled `RenderStepped` drives the idle; it is disconnected on change and on close.
+  - The WorldModel and Camera are created once at runtime, because a Camera saved in the GUI never reaches the
+    client.
+  - The models are preloaded on start.
+  - `RoleCaption` follows the preview ("PRIDE  LV 1" / "WRATH  LOCKED"), never WEARING for a preview.
+- **Tested in Play:**
+  - All 11 cards by mouse; tab switching both ways; 10 fast clicks (one model, one camera afterwards); 3
+    close/reopen cycles (nothing left over).
+  - Opening while wearing Pride, Wrath, Lust (screenshots) and Clerk; Enter on a focused card.
+  - Device Simulator iPhone 7 (666×374): readable on the pedestal. The Gacha screen still opens. No new console
+    errors.
+- **Not tested:** a real gamepad (simulated ButtonA did nothing; same `Activated` path as Enter), real phones,
+  several players.
+- **Known:** the avatar fallback still floats a little with big hats and copies the walking pose (existing
+  behaviour). With no class worn, reopening shows the last selected card, even if it is a Sin.
+- **Backups:** `ServerStorage.ScriptBackups["2026-12-07_BeforeClassPreview"]`: RoleScreen, the Left frame, and the
+  rejected Pride and Wrath versions.
+
 ## 2026-12-07 (Syu + Claude): customers wait like people (Mixamo clips, watching the bay, fear reactions), Mixamo walk, briefing jitter fix (Gameplay, not saved, not published)
 
 Customers who leave their car now do things while they wait, instead of sitting frozen on a chair.

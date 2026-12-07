@@ -35,6 +35,8 @@ Read in this order:
     shopkeeper clips, close-up camera, SHOP / LEAVE / INVENTORY), animation publishing, tests.
 12. [SEVEN_SINS_CLASS_HANDOFF.md](SEVEN_SINS_CLASS_HANDOFF.md): the exclusive gacha classes as the Seven Deadly Sins
     (ID mapping, rarity, odds, perks, caps, tests, phase status).
+13. [CLASS_PREVIEW_MODELS_HANDOFF.md](CLASS_PREVIEW_MODELS_HANDOFF.md): the Seven Sins as R6 preview characters on the
+    class screen pedestal (marketplace items per Sin, pose and idle config, viewport integration, tests).
 
 Also here (added 2026-11-21):
 

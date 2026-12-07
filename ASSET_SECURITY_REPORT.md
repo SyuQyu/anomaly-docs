@@ -103,6 +103,85 @@ Audio cannot contain scripts.
 | Compressor / machine | 9112838931 | Pro Sound Effects | yes | licensed library |
 | Distant traffic | 9112784654 | Pro Sound Effects | yes | licensed library |
 
+## Class preview avatar items (2026-12-07, Aizu + Claude)
+
+Lobby place 111351856377896. These are Roblox avatar marketplace items (faces, accessories, classic clothing), not
+Toolbox models. They dress the seven Sin preview avatars in `ReplicatedStorage.UIAssets.ClassPreviewModels`; see
+[CLASS_PREVIEW_MODELS_HANDOFF.md](CLASS_PREVIEW_MODELS_HANDOFF.md).
+
+**Method:**
+
+- Each item was loaded through a `HumanoidDescription` and `Players:CreateHumanoidModelFromDescription(..., R6)`.
+  Nothing was inserted from the Toolbox. Names, creators and asset types come from
+  `MarketplaceService:GetProductInfo`.
+- **Deviation from the gate:** the candidates were not held in `ServerStorage.AssetReview`. Play was run while
+  choosing between them (test copies built on the server in Play, shown in the class screen). The full inspection
+  below was done afterwards, on the saved models, in Edit.
+- Recursive walk of all 515 descendants of the seven saved models:
+  - classes: Accessory 21, AccessoryDescription 21, Attachment 154, BodyColors 7, BodyPartDescription 42, Decal 13,
+    Humanoid 7, HumanoidDescription 7, Motor6D 42, Pants 7, Part 70, Shirt 7, SpecialMesh 28, Status 7,
+    StringValue 19, Vector3Value 42, Weld 21;
+  - **scripts: 0 Script / 0 LocalScript / 0 ModuleScript; PackageLink: 0.**
+- The rig builder added Roblox's own default `Animate` LocalScript to each avatar. It was deleted before saving.
+  No catalog item brought a script.
+- The only value objects and attributes are Roblox's standard avatar-scaling data on each accessory handle:
+  `OriginalSize`, `OriginalPosition`, `AvatarPartScaleType`, `RBXRefinementScale`.
+- 55 external content references (SpecialMesh meshes and textures, face decals, shirt and pants templates), all
+  loaded through the catalog items above. Every item rendered in Play.
+- **Limits:** the items are owned by their creators and can be changed, taken off sale or moderated later. Several
+  Roblox-made faces and the Golden Crown are off sale but still load. No ownership is needed to display them.
+
+| Item | ID | Creator | Type | Used on | Decision |
+|---|---|---|---|---|---|
+| Sad Zombie (face) | 7131361 | Roblox | Face | Sloth | **STATIC ASSET** |
+| Dark Hood | 7491687596 | tapwat4r | Hat | Sloth | **STATIC ASSET** |
+| Aviator Goggles | 12308093858 | Urbanshade: Hadal Division | Face accessory | Sloth | **STATIC ASSET** |
+| Olive green jacket | 74055344196789 | katakory128 | Shirt | Sloth | **STATIC ASSET** |
+| dark grey cargo pants | 17217402523 | Chasm UGC | Pants | Sloth | **STATIC ASSET** |
+| Stare (face) | 8560971 | Roblox | Face | Envy | **STATIC ASSET** |
+| White Cracked Mask | 73711484903977 | Magical & Stylized UGC | Face accessory | Envy | **STATIC ASSET** |
+| Messy Black Hair | 5064651922 | Kiouhei | Hair | Envy | **STATIC ASSET** |
+| Black Left Shoulder Pad | 14254754272 | The Lightforge | Shoulder | Envy | **STATIC ASSET** |
+| Original Green Mechanic Jumpsuit | 10497498921 | True Villain! | Shirt | Envy | **STATIC ASSET** |
+| Dark Green Cargo Pants | 120191945120447 | Stormycoreme | Pants | Envy | **STATIC ASSET** |
+| Hmmm... (face) | 7076076 | Roblox | Face | Lust | **STATIC ASSET** |
+| Wavy Long Black Hair | 133190795440518 | Hair Haven | Hair | Lust | **STATIC ASSET** |
+| Layered Pendant Necklace | 7290247829 | Ayzria | Neck | Lust | **STATIC ASSET** |
+| Black Turtleneck High Collar | 115466614969439 | Manjushaka | Neck | Lust | **STATIC ASSET** |
+| Burgundy Long Trench Coat Black Shirt Tie | 11864906112 | idea.exe | Shirt | Lust | **STATIC ASSET** |
+| Black Dress Pants | 16604905528 | Vineyard Group | Pants | Lust | **STATIC ASSET** |
+| Chubs (face) | 7076110 | Roblox | Face | Gluttony | **STATIC ASSET** |
+| Distressed Knit Beanie | 12092086350 | GENK | Hat | Gluttony | **STATIC ASSET** |
+| Big Black Backpack | 9120660502 | dvdko | Back | Gluttony | **STATIC ASSET** |
+| Mechanic's Tool Belt | 11891988050 | Blox Studiо | Waist | Gluttony | **STATIC ASSET** |
+| Black Utility Vest w Accessories | 6726929330 | Tiger ® | Shirt | Gluttony | **STATIC ASSET** |
+| Work Pants + Brown Boots | 110607811535531 | Guardia del $eriecito | Pants | Gluttony | **STATIC ASSET** |
+| I Am Not Amused (face) | 7131886 | Roblox | Face | Pride | **STATIC ASSET** |
+| Golden Crown | 1081300 | Roblox | Hat | Pride | **STATIC ASSET** |
+| Slicked Back Black Hair Realistic Hairline | 13743108491 | DawsonDelRey | Hair | Pride | **STATIC ASSET** |
+| Fancy Golden Monocle | 5618226026 | tarabyte | Face accessory | Pride | **STATIC ASSET** |
+| Federal Agent Suit Black Tie | 15501862708 | [US] Exchange Service | Shirt | Pride | **STATIC ASSET** |
+| Black suit pants | 16419869728 | Bobelgomy | Pants | Pride | **STATIC ASSET** |
+| Slickfang (face) | 7317765 | Roblox | Face | Greed | **STATIC ASSET** |
+| Flat Cap | 122399223678023 | Crooner | Hat | Greed | **STATIC ASSET** |
+| double gold money chain | 136348472295789 | WhoseTrade | Neck | Greed | **STATIC ASSET** |
+| Money Bag (Hip) | 120344523337646 | Vinsulla. | Waist | Greed | **STATIC ASSET** |
+| Suit vest w/ sleeves rolled up | 6848851663 | Vostorne | Shirt | Greed | **STATIC ASSET** |
+| dark cargo pants | 98963273737500 | naow | Pants | Greed | **STATIC ASSET** |
+| Very Angry 3D Face | 107800089738008 | Dremer's UGC Store | Face accessory | Wrath | **STATIC ASSET** |
+| Black Buzz Cut Hair | 15280407842 | Buzz Cut Boutique | Hair | Wrath | **STATIC ASSET** |
+| Heavy Black Chain | 95265754187551 | za'am ha'el | Neck | Wrath | **STATIC ASSET** |
+| Punk Spike Shoulder Pads | 8267356834 | Reverse_Polarity | Shoulder | Wrath | **STATIC ASSET** |
+| red torn tattered jacket | 107000751055070 | lETERNITYl | Shirt | Wrath | **STATIC ASSET** |
+| [-] Dark RedTag Jeans w/ Work Boots | 108815392922897 | Leaf Outfitters | Pants | Wrath | **STATIC ASSET** |
+
+Test copies of candidates that were not chosen were deleted before the Lobby was saved (version 256).
+
+The old Wrath kept as a backup, `ServerStorage.ScriptBackups["2026-12-07_BeforeClassPreview"].Wrath_WeldingMask`,
+still holds catalog items: Sinister face 8329686 (Roblox), Welding Mask 10832141 (Roblox), Black Firefighter Bunker
+Jacket 6580043476 (Code 99 Emergency Service Clothing), and the same jeans 108815392922897. Same walk: 0 scripts
+(its `Animate` was removed), no PackageLink. **STATIC ASSET**. ServerStorage never reaches clients.
+
 ## Lobby UI and supply counter audio (2026-12-05, Aizu + Claude)
 
 Audio only, so there are no scripts. Each clip was created as a `Sound` by ID through the MCP (no Toolbox model

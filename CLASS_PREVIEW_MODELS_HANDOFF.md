@@ -1,0 +1,143 @@
+# Class preview models: the Seven Sins on the class screen pedestal
+
+Status: **done in the Lobby, saved 2026-12-07 (Lobby version 256), not published.** Gameplay is unchanged.
+
+When a player selects a Seven Sins card on the class screen (`StarterGui.RoleScreen`), the left pedestal shows that
+Sin as a full R6 character. The four shop classes (Mechanic, Diagnostic, Security, Clerk) still show the player's own
+avatar. The preview follows the **selected** card, not the worn class, so locked Sins can be inspected too. It never
+equips anything.
+
+Related: [SEVEN_SINS_CLASS_HANDOFF.md](SEVEN_SINS_CLASS_HANDOFF.md) (the classes themselves),
+[UI_DESIGN_SYSTEM.md](UI_DESIGN_SYSTEM.md).
+
+## Where things live (Lobby place 111351856377896)
+
+| Path | What |
+|---|---|
+| `ReplicatedStorage.UIAssets.ClassPreviewModels` | Seven R6 Models named by internal class ID: `NightOwl`, `Envy`, `Medium`, `Gluttony`, `Inspector`, `Regular`, `Wrath`. |
+| `ReplicatedStorage.UIAssets.ClassPreviewConfig` | All tuning: framing, fade, idle frame rate, and each Sin's pose and idle motion. |
+| `StarterPlayer.StarterPlayerScripts.LobbyClient.RoleScreen` | The only script changed. |
+| `StarterGui.RoleScreen.Content.Left.Avatar` | The existing ViewportFrame (unchanged; still uses its `Turn`, `FieldOfView`, `Distance` attributes). |
+
+The models are in ReplicatedStorage so the client can clone them. They are never put in Workspace.
+
+## How the models are built
+
+Each Sin is a **standard Roblox R6 avatar dressed only in Roblox marketplace items** (the owner asked for this; no
+custom geometry). It was made in Edit with `Players:CreateHumanoidModelFromDescription(description, R6)`. The
+`HumanoidDescription` stays inside each model's Humanoid, so the item list can be read or changed later.
+
+After creation each model was cleaned:
+
+- Roblox's default `Animate` LocalScript (added by the rig builder) and the `Animator` were removed. **No catalog
+  item contained a script.**
+- Only `HumanoidRootPart` is anchored. Accessories hang on their `AccessoryWeld`s, which only solve inside a
+  WorldModel. Anchoring every part froze the accessories where they were spawned.
+- No collision, query, touch or shadows; name and health display off; `EvaluateStateMachine` off.
+- `PrimaryPart = HumanoidRootPart` with `PivotOffset (0, -3, 0)`, so the pivot is at the feet. The rig builder puts
+  the pivot on the head by default.
+
+| ID | Sin | Parts | Face | Items |
+|---|---|---|---|---|
+| NightOwl | Sloth (Rare) | 9 | Sad Zombie 7131361 | Dark Hood 7491687596, Aviator Goggles 12308093858, olive jacket shirt 74055344196789, dark grey cargo pants 17217402523 |
+| Envy | Envy (Rare) | 10 | Stare 8560971 | White Cracked Mask 73711484903977, Messy Black Hair 5064651922, Black Left Shoulder Pad 14254754272, green mechanic jumpsuit 10497498921, dark green cargo pants 120191945120447 |
+| Medium | Lust (Epic) | 10 | Hmmm... 7076076 | Wavy Long Black Hair 133190795440518, Layered Pendant Necklace 7290247829, Black Turtleneck High Collar 115466614969439, burgundy trench coat 11864906112, black dress pants 16604905528 |
+| Gluttony | Gluttony (Epic) | 10 | Chubs 7076110 | Distressed Knit Beanie 12092086350, Big Black Backpack 9120660502, Mechanic's Tool Belt 11891988050, black utility vest 6726929330, work pants with boots 110607811535531 |
+| Inspector | Pride (Legendary) | 10 | I Am Not Amused 7131886 | Golden Crown 1081300, Slicked Back Black Hair 13743108491, Fancy Golden Monocle 5618226026, black suit and tie 15501862708, black suit pants 16419869728 |
+| Regular | Greed (Legendary) | 10 | Slickfang 7317765 | Flat Cap 122399223678023, double gold money chain 136348472295789, Money Bag (Hip) 120344523337646, suit vest with rolled sleeves 6848851663, dark cargo pants 98963273737500 |
+| Wrath | Wrath (Legendary) | 11 | none (decal removed) | Very Angry 3D Face 107800089738008, Black Buzz Cut 15280407842, Heavy Black Chain 95265754187551, Punk Spike Shoulder Pads 8267356834, red torn leather jacket 107000751055070, work jeans with boots 108815392922897 |
+
+Faces are classic Roblox faces (made by Roblox). Wrath has no classic face: its head's default `face` decal was
+deleted so only the 3D angry face shows. Skin tones differ per Sin (stored in the description's body colours).
+
+### Changing a Sin's items
+
+Build a new model in Edit with the same recipe, then replace the library entry:
+
+1. Copy the old model's `HumanoidDescription`, change the fields, and call
+   `Players:CreateHumanoidModelFromDescription(desc, Enum.HumanoidRigType.R6)`.
+2. Delete any `LuaSourceContainer` (only `Animate` should exist) and the `Animator`. Reject the item if anything else
+   is a script.
+3. Unanchor everything except `HumanoidRootPart`, and turn off collision and shadows.
+4. Set `PrimaryPart` and the `PivotOffset (0, -3, 0)`, `PivotTo(CFrame.new())`, name it by the class ID, and parent it
+   to `ClassPreviewModels`.
+5. Check it in Play. Clothing and accessories take a moment to load the first time they are shown.
+
+## Viewport integration (`LobbyClient.RoleScreen`)
+
+- `render()` ends with `showPreview(selected)`. The preview key is the class ID when `ClassPreviewConfig.MODELS` and
+  the library both have it, otherwise `"Avatar"`. Nothing is rebuilt when the key is unchanged.
+- **Sin:** the model is cloned into a WorldModel inside `Avatar`, turned by `π − Turn`, and framed with a fixed
+  height (`FRAME_HEIGHT 6.2`, `LOOK_HEIGHT 0.47`, `CAMERA_RISE 0.05`, distance from the viewport's `Distance`). All
+  seven share one scale, so hats and crowns do not shrink a character.
+- **Avatar fallback:** the same clone-and-frame code as before (bounding-box framing), parented to the viewport.
+- The viewport fades in over `FADE_TIME 0.15` on every change.
+- The WorldModel and Camera are created at runtime once and reused. A Camera saved in the GUI never reaches the
+  client, which was tested: the WorldModel saved in StarterGui also did not appear in PlayerGui.
+- `RoleCaption` under the pedestal follows the preview. An owned Sin shows "PRIDE  LV 1", a locked one
+  "WRATH  LOCKED". Shop classes still show the worn class as before. It never says WEARING for a preview.
+- `Close()` calls `clearPreview()`: it disconnects the idle loop and destroys the model.
+- On `Start`, all seven models are preloaded in the background (`ContentProvider:PreloadAsync`), so clothing does
+  not pop in.
+
+### Pose and idle
+
+There are no animation uploads. `ClassPreviewConfig.MODELS[id]` holds:
+
+- `Pose`: degrees per R6 Motor6D (`Neck`, `Left Shoulder`, `Right Shoulder`, ...), applied as `Motor6D.Transform`.
+  R6 axes: Neck X = nod (positive = chin down), Z = turn; Shoulder Z = swing (right +forward, left +back), Shoulder X =
+  sideways.
+- `Idle`: a list of `{ Joint, Axis, Amount, Period, Phase }` sine waves added on top of the pose.
+
+| Sin | Pose | Idle |
+|---|---|---|
+| Sloth | Head drooped, shoulders slumped forward | Slow nodding |
+| Envy | Head tilted | Slow head tilt |
+| Lust | Glancing aside | Slow look around |
+| Gluttony | Arms out | Heavy breathing |
+| Pride | Chin up, arms back | Small head turn |
+| Greed | Head down, one arm forward | Quick "counting" arm tick |
+| Wrath | Head down, arms tense | Fast shoulder tension |
+
+One `RenderStepped` connection drives the active model, throttled to `FRAME_RATE 30`. It only exists while a Sin is
+on screen and the class screen is open.
+
+## Tests (Studio Play, 2026-12-07)
+
+Checked by logging the viewport's contents after each step, plus screenshots where noted.
+
+- All 11 cards by mouse: each Sin showed its own model with matching detail panel and caption; the four shop classes
+  showed the player's avatar (cloned once, not on every click).
+- Shop ↔ Gacha tab switching in both directions; scrolling to the last Sin.
+- 10 fast clicks with no pauses: exactly one model and one Camera afterwards, viewport fully faded in.
+- 3 close / reopen cycles: the WorldModel is empty after each close, and no Sin model exists outside the library.
+- Opening while wearing Pride, Wrath, Lust (screenshots) and Clerk (avatar fallback): opens on that card with WEARING
+  and "NAME  LV 1".
+- Equipping a class while the screen is open does not change the previewed card.
+- The idle runs (the Neck transform changes between samples).
+- Keyboard: focusing a card through GuiService and pressing Enter switched the preview.
+- Device Simulator, iPhone 7 (666×374, the smallest phone in the list): Pride readable on the pedestal (screenshot).
+- The Gacha screen still opens. No new console errors in any run.
+
+## Not tested
+
+- A real gamepad. Simulated ButtonA did not activate the focused card (the test tool cannot send gamepad input). The
+  gamepad uses the same `Activated` path as Enter.
+- Real phones and tablets, portrait orientation, several players in the lobby.
+
+## Known limitations
+
+- **Avatar fallback (unchanged, existing behaviour):** the player's avatar is copied in whatever pose it is in
+  (mid-walk if they walked in) and framed by its bounding box, so big hats or accessories make it float above the
+  pedestal.
+- With no class worn, reopening the screen lands on the last selected card; if that is a Sin, its model shows rather
+  than the player's avatar. This follows the "preview matches the selected card" rule.
+- R6 has no elbows, so poses are shoulder, neck and head only.
+- Catalog items belong to their creators. If one is taken off sale or deleted it may stop loading; rebuild that Sin
+  with another item.
+
+## Backups
+
+`ServerStorage.ScriptBackups["2026-12-07_BeforeClassPreview"]`: `RoleScreen` (before this work), `RoleScreen_Left`
+(the Left frame), and three rejected Pride and Wrath versions (`Inspector_Blocky`, `Inspector_R6Parts`,
+`Wrath_WeldingMask`).

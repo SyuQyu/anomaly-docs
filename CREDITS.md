@@ -87,17 +87,17 @@ re-rigged to a Mixamo skeleton, and animated with our own retargeted and procedu
 
 ## NPC animations (Adobe Mixamo)
 
-Twelve Mixamo clips are retargeted in-house onto the 26 civilian characters and the 2 sheriffs in Gameplay
+Thirteen Mixamo clips are retargeted in-house onto the 26 civilian characters and the 2 sheriffs in Gameplay
 `ServerStorage.NpcCharacters`, and the staff templates (Mechanic, Security) carry copies. The Mixamo walk is their
 default walk, and the van owner in the intro cutscene uses it too. Mixamo animations are royalty-free for use in games, and
 credit is not required. The licence does forbid redistributing the raw FBX files on their own, so keep
 `assets/mixamo_clips/raw/` out of any public repository.
 
-- **Clips:** Bored, Crouching Idle, Head Nod Yes, Looking Around, Running, Scared, Shrugging, Talking On A Cell Phone,
-  Talking, Terrified, Texting and Walking.
+- **Clips:** Bored, Crouching Idle, Head Nod Yes, Looking Around, Running, Scared, Shrugging, Sitting Idle, Talking On A Cell
+  Phone, Talking, Terrified, Texting and Walking.
 - **Monster clips:** Mutant Roaring, Mutant Walking, Zombie Idle (Upright Twitching) and Zombie Reaction Hit (Stumble
   Back), retargeted onto the six monsters and killers (`Roar`, `Creep`, `Twitch`, `Stumble`). Raw files in
   `assets/mixamo_clips/raw_monster/`, same redistribution rule.
-- **Uploads:** each clip is uploaded per character to group 225192202. Four of them also have an upper-body seated
-  version.
+- **Uploads:** each clip is uploaded per character to group 225192202. Five of them also have an upper-body seated
+  version (Sitting Idle is seated only, as `SitRest`).
 - **Animation ids:** listed in `assets/mixamo_clips/manifest.json` (local tool folder, not in this repo).

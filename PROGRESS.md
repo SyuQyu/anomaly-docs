@@ -2,6 +2,42 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-07 (Syu + Claude): sit and stand with E; tutorial no longer sticks at VERIFY; seated customers rest their hands (Gameplay, not saved, not published)
+
+- **Seats (press E):** players sat by touching a waiting-room chair and could not get up, because first person turns
+  jump off (`FIRST_PERSON.DISABLE_JUMP`).
+  - Seats tagged `PlayerSeat` (`ShiftShared.SEAT_TAG`) carry a preplaced `SeatPromptPoint.SeatPrompt` (style Custom,
+    E, no hold, 6 studs), set 3 studs up and 2 in front of the seat so it stays on screen while seated.
+  - Tagged: `Office.Waiting.Chair1..3` (CanTouch now false, so touching no longer sits you) and the template seats of
+    `DecorTemplates.WaitingChair` and `Sofa`, so build-mode clones get it too. Garage benches stay `Disabled`.
+  - Server `ShopSystem.SeatService` owns sitting: E sits you if the seat is free, not `Reserved` and you are not
+    already seated; E again on your own seat stands you up (removes the SeatWeld). Customers still use `seat:Sit`.
+  - Client `ShopClient.SeatController` owns the prompt text and visibility: "Sit" on free seats, "Stand up" only for
+    the person sitting, hidden on taken or reserved seats and while you sit elsewhere (van included). Wording in
+    `ShiftShared.COPY.Prompts.Sit/Stand/Seat`.
+  - Tested in Play: sit and stand on `Chair1`, `Chair2` and a cloned `WaitingChair`, the other chairs hide while
+    seated, "Stand up" sits mid-screen when looking forward from the seat. Not tested: two players on one seat.
+- **Tutorial stuck at VERIFY (multiplayer):** one player verified, called and released the training car, while
+  another trainee had not done the Verify gauge check. The scenario waited for `allHave("Verify")` forever, and that
+  trainee's objective became "Plug the scanner in again" with no car.
+  - `TutorialService.runScenario` now runs the job steps through `runJob` / `jobStep`. Once the training car is
+    served, every job step stops waiting and the scenario jumps to Observe. `setStep("Observe")` runs
+    `checkDeferred`, so a trainee who missed a milestone the car took with it is marked Deferred ("You'll finish this
+    next time. Help the crew."), as the existing design intended.
+  - Tested: the step order with stubs (served at Inspect, Repair or Verify jumps to Observe; not served still waits
+    at Verify), and a Play run reaching the Open step with no errors. Not tested: a real 2-player run.
+- **Seated customers' arms (SitRest):** Mixamo "Sitting Idle" retargeted to all 28 civilians and sheriffs, upper
+  body only, uploaded as `SitRest` (28 approved, ids in `assets/mixamo_clips/manifest.json`) and added to each
+  `NpcCharacters.<char>.Acts`. `CustomerService.setupAnimation` loads it and plays it while seated
+  (`CustomerWaitConfig.SEATED_REST_PRIORITY` Action2); seated acts are now forced to Action3 (`ACT_PRIORITY`) so
+  they still win. Tested on placed clones: hands moved from beside the hips to the lap. Not tested with a real
+  customer in the waiting room.
+- `TutorialConfig.ENABLED` is `true` again (the `false` Aizu found was our test switch). The old
+  `TutorialConfig_Original` copy (older than v508) was moved out of ReplicatedStorage into the backup folder below.
+- **Backups:** `ServerStorage.ScriptBackups.2026-12-07_BeforeSeatPrompts` (ShopServer, ShopClient, ShiftShared,
+  TutorialService, the stale TutorialConfig copy) and `2026-12-07_BeforeSitRest` (CustomerService,
+  CustomerWaitService, CustomerWaitConfig).
+
 ## 2026-12-07 (Aizu + Claude): car engine audible again; tutorial step list, tool spotlight, short text (Gameplay saved v508, not published)
 
 - **Car sound:** the idle clip 9113001368 was nearly silent (measured loudness ~4 vs ~66 for the start clip). Every

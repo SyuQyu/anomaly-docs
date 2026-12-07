@@ -2,6 +2,26 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-07 (Syu + Claude): the 15 folklore ghosts join the jumpscare and CCTV pool (Gameplay, not saved, not published)
+
+The ghost templates are no longer inert. Every system that picked a monster for a scare now picks from monsters and
+ghosts together.
+
+- **Moved:** all 15 ghosts went from `ServerStorage.GhostCharacters` to `ReplicatedStorage.Shop.AnomalyCctv.Monsters`,
+  next to the 6 monsters (21 figures). The empty `GhostCharacters` folder was deleted; no script referenced it.
+  `assets/sketchfab_ghosts/ghost_builder.lua` now builds into the new folder.
+- **One picker:** `HorrorShared.PickFigure(rng)` picks a ghost half the time (`GHOST_SHARE = 0.5`) and a monster
+  otherwise. `HorrorService`, the NightRider anomaly in `AnomalyDefinitions`, and BehindYou plus the CCTV figure in
+  `AnomalyCatalog` all call it. The local `MONSTERS` copy in `AnomalyCatalog` is gone.
+- **First-scare fix:** the first scare of a figure used to play with no motion, because its Jumpscare clip had not
+  loaded yet (track `Length` 0; this also hit the monsters before). `HorrorController` now preloads the clips named in
+  `HorrorShared.PRELOAD_CLIPS` (Jumpscare, Idle) for every figure with `ContentProvider:PreloadAsync` at start.
+- **Tested in Play:** 8 s after joining, all 21 figures' Jumpscare tracks had a length 0.15 s after `Play` (ghosts
+  1.5-1.87 s, monsters 1.73-2.07 s). Earlier: all 15 ghost heads land 2.6 studs in front of the camera on a Face scare.
+- **Backup:** `ServerStorage.ScriptBackups.2026-12-07_BeforeGhostPool` (AnomalyCatalog, AnomalyDefinitions,
+  HorrorService, HorrorShared, HorrorController).
+- **Next:** an "Apparition" anomaly where a ghost stands far away and vanishes when stared at or approached.
+
 ## 2026-12-07 (Aizu + Claude): Sin showcase animations refined (Lobby saved v270, not published)
 
 - All 7 `Showcase` KeyframeSequences rebuilt with per-joint keys (breathing, head looks, gestures, fidgets, overlapping

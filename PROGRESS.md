@@ -2,6 +2,27 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-07 (Aizu + Claude): tool wheel (hold Q) and 3D held tools (Gameplay saved v517, not published)
+
+- **Tool wheel:** `StarterGui.ToolWheelUI` (made in Studio): dimmed background with a Modal catcher (frees the
+  cursor in first person), 8 torn-paint segments around a round hub with the tool name, category (gold) and hint,
+  diamond marks around the edge. Slots: Gauge, Scanner, Jack, Wrench, 3 empty, Hands. 3D icons are ViewportFrames of
+  the tool models. Hold **Q**, point, release to equip; click/tap a segment; tap the bottom-right plate to open it on
+  touch; thumbstick selects on gamepad. Number keys 1-4 and D-pad cycling still work. New
+  `ShopClient.ToolWheelController`; settings `ShopClientConfig.TOOL_WHEEL`; copy in `ToolShared.COPY`.
+- **Bottom right:** the four tool slots were replaced by one `Tools.ToolPlate` ("Q  TOOLS" + icon of the current
+  tool). Build stays. `ToolController` no longer styles slots and has `ToolController.Equip(name)`. The tutorial
+  spotlight now points at the plate.
+- **Held models:** `ReplicatedStorage.Shop.ToolModels` (Gauge, Scanner, Wrench from the Toolbox, Jack our own; see
+  ASSET_SECURITY_REPORT.md, one candidate jack was a **backdoor** and was deleted). `ToolService` welds the model to
+  the right hand (`HeldTool`, everyone sees it; offsets in the `Grip` attribute). `ShopClient.HeldToolView` shows
+  a first-person copy in front of the camera (`View` attribute, walking bob) only while in first person.
+- Tested in solo Play: Q opens only when the HUD is up (not in the van intro); hover on the scanner showed
+  SCANNER / DIAGNOSTICS; release equipped it; Hands put the tool away; 1/3/4 keys; hand weld 0.3 studs from the
+  hand and hidden in your own first-person view; first-person views of all four tools checked in screenshots. No
+  errors. Not checked: the third-person grip by eye (only by position), phones, gamepad, other players.
+- Backups: `ServerStorage.ScriptBackups["2026-12-07_BeforeToolWheel"]`.
+
 ## 2026-12-07 (Aizu + Claude): tutorial back on + skip vote (Gameplay saved v511, not published)
 
 - `TutorialConfig.ENABLED = true` again (owner's decision).

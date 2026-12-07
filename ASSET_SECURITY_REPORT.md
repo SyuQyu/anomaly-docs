@@ -103,6 +103,45 @@ Audio cannot contain scripts.
 | Compressor / machine | 9112838931 | Pro Sound Effects | yes | licensed library |
 | Distant traffic | 9112784654 | Pro Sound Effects | yes | licensed library |
 
+## Hand tool models (2026-12-07, Aizu + Claude)
+
+For the held-tool models and the tool wheel icons. Gameplay place. Same method as above: every candidate inserted only
+into `ServerStorage.AssetReview.HandTools`, no Play while anything was under review, a recursive walk of every
+descendant (classes, every LuaSourceContainer with path and readability, PackageLink, value objects, string
+attributes, external content IDs), sources read statically only, and the insert tool's script flag recorded.
+
+### Used (production copies in `ReplicatedStorage.Shop.ToolModels`)
+
+| Tool | Asset | ID / URL | Creator | Descendants | Scripts | Dependencies | Decision |
+|---|---|---|---|---|---|---|---|
+| Scanner | Hondata FlashPRO Mini OBDII | [135119466521927](https://create.roblox.com/store/asset/135119466521927) | dre6755 | 4 (MeshPart, SurfaceAppearance, Camera, Model) | 0 / 0 / 0, insert flag clean | mesh 118407895970760; maps 104979568838730, 99883190184624, 128672444774709, 126902985063379; no PackageLink | **APPROVED FOR TESTING** |
+| Gauge | Multimeter | [71612144461638](https://create.roblox.com/store/asset/71612144461638) | idk stuf | 3 (MeshPart, 2 Model) | 0 / 0 / 0, insert flag clean | mesh 114343888937690, texture 122860766332188; no PackageLink | **APPROVED FOR TESTING** |
+| Wrench | Wrench | [13627131687](https://create.roblox.com/store/asset/13627131687) | xXDECEBALXx | 2 (MeshPart, Model) | 0 / 0 / 0, insert flag clean | mesh 13627131531; no PackageLink | **APPROVED FOR TESTING** |
+| Jack | our own `RepairTemplates.CarJack` | - | Jothem Studio | 12 Parts + 4 Sounds (sounds removed in the copy) | 0 | none | own asset |
+
+- Our copies: the Camera was removed, every part is unanchored, no collision / query / touch, massless, welded to a
+  `Handle`, scaled to hand size, attributes `Grip` / `View` (our offsets) and `SourceAssetId` / `SourceCreator`.
+  Walked again after building: **0 scripts**. All behaviour is in our scripts (`ToolService`, `HeldToolView`,
+  `ToolWheelController`).
+- Note: the scanner's texture shows a real product brand ("FLASHPRO"). Consider a retexture before release.
+
+### Rejected (deleted from the place)
+
+| Asset | ID | Creator | Finding | Decision |
+|---|---|---|---|---|
+| Car Jack Park Cars Hydraulic Lift Tire | 91100598642813 | Gearfr9834 | **Backdoor.** Description says "No scripts", but it holds a Script `Hi.Jack.Runtime` and a LocalScript `ScreenBuilder` (35 KB) that build a fake "Roblox Studio Recovery" screen telling the developer to paste a Command Bar snippet: `HttpService.HttpEnabled = true`, `HttpService:GetAsync("https:/...")`, `require(tonumber(id))`. Remote code execution through social engineering. Also a RemoteFunction, ScreenGui and 400+ UI objects. | **REJECTED — suspicious or executable third-party content found** |
+| Dosimeter | 14871307302 | Hamzah2549 | Tool with 2 Scripts (`CompassEffect`, `CompassScript`) | **REJECTED — suspicious or executable third-party content found** |
+| Scissor Jack | 125819828589900 | cube3D | 3 ModuleScripts (`DSL`, `Runtime`, `Generator`, ProceduralModel generator) | **REJECTED — suspicious or executable third-party content found** |
+| Pressure Gauge | 124190938677048 | Quantum Innovative Corporation | 2 Scripts (`SpinPartScript`, `RandomValueJitter`) | **REJECTED — suspicious or executable third-party content found** |
+| 1970's multimeter | 14799334232 | Sadra_Washington | Insert tool flagged scripts, the walk found 0 | **REJECTED — incomplete security inspection** |
+| Tire Iron | 252353442 | Underdogger | Same mismatch | **REJECTED — incomplete security inspection** |
+| Tire Jack | 252355539 | Underdogger | Same mismatch | **REJECTED — incomplete security inspection** |
+| Car Jack | 2274887047 | bartman900 | Same mismatch (58 parts) | **REJECTED — incomplete security inspection** |
+| Spanner/Wrench | 8467636587 | Oskarster | Same mismatch (45 MeshParts) | **REJECTED — incomplete security inspection** |
+
+Static but not used (deleted): Wrench Made in blender 14054018803 (MKCleo), Pressure Gauge! 1186213426 (Phosphorost, a
+9-stud wall dial). A place-wide search after deleting found none of the rejected scripts left. Nothing was run.
+
 ## Class preview avatar items (2026-12-07, Aizu + Claude)
 
 Lobby place 111351856377896. These are Roblox avatar marketplace items (faces, accessories, classic clothing), not

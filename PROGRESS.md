@@ -2,6 +2,18 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-08 (Aizu + Claude): Animation Editor Load fixed for the Sin rigs (Lobby saved, not published)
+
+- The owner could Load only Envy in the Animation Editor. When a rig is opened the editor makes its own
+  `RBX_ANIMSAVES.<Rig>` entry and a rig `AnimSaves` (Value = that entry) and reads those, so the entries made by us
+  looked empty. Envy also had two "Showcase" saves; the editor loaded the old 3-keyframe one, so the new Envy upload
+  82708664612913 is the old stiff loop (checked: 3 keyframes), not the refined one.
+- Every `RBX_ANIMSAVES` entry pointing at a Showcase rig, and every rig `AnimSaves`, now holds the refined
+  `Showcase` (copy of `<Rig>.ShowcasePose`: Envy 18, Sloth 12, Wrath 39, Pride 14, Gluttony 29, Greed 17, Lust 11
+  keyframes). Old saves replaced (originals are in `ScriptBackups.2026-12-07_BeforeSinAnimRefine`).
+- Envy's new ID was not put in. Next: owner reselects each rig, Loads "Showcase" (timeline should show many keys),
+  publishes, sends the IDs.
+
 ## 2026-12-08 (Syu + Claude): CCTV figures are our ghosts and monsters; dialogue box grows with the line (Gameplay, not saved, not published)
 
 - **Black blocky CCTV figure:** CCTV kind `Figure` always cloned `AnomalyCctv.Figure` (a black R6 shadow), so the

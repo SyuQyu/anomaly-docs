@@ -37,6 +37,8 @@ Read in this order:
     (ID mapping, rarity, odds, perks, caps, tests, phase status).
 13. [CLASS_PREVIEW_MODELS_HANDOFF.md](CLASS_PREVIEW_MODELS_HANDOFF.md): the Seven Sins as R6 preview characters on the
     class screen pedestal (marketplace items per Sin, pose and idle config, viewport integration, tests).
+14. [PASSIVE_SKILL_PROGRESSION_HANDOFF.md](PASSIVE_SKILL_PROGRESSION_HANDOFF.md): level-based passive skills for the
+    Seven Sins (unlock schedule, Phase 0 audit of every hook, open decisions).
 
 Also here (added 2026-11-21):
 

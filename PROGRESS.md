@@ -2,6 +2,17 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-07 (Aizu + Claude): Seven Sins passive skill progression, Phase 0 audit (no change made)
+
+Audit only, no script or instance changed. Full notes and open decisions:
+[PASSIVE_SKILL_PROGRESSION_HANDOFF.md](PASSIVE_SKILL_PROGRESSION_HANDOFF.md).
+
+- Contract modules are identical in Lobby and Gameplay (`ClassConfig` 52894d18, `PlayerDataService` 95736ba6).
+- Every new skill has an existing server or client hook. The only code that needs a small structural change is the
+  Lurker grab, whose 2.5 s is hardcoded in `AnomalyCatalog`.
+- Waiting on the owner: how Sloth's "darkness" is defined, Pride's skills having no numeric scaling, Greed's
+  rounding, the Lucky Charm and Fourth Pocket, and the Echo Link target.
+
 ## 2026-12-07 (Aizu + Claude): Seven Sins preview characters on the class screen pedestal (Lobby, saved version 256, not published)
 
 Selecting a Sin card on the class screen now shows that Sin as a full R6 character on the left pedestal, with a

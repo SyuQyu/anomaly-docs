@@ -116,7 +116,9 @@ there in the world.
   `LobbyClient.bindBoard` waits for that prompt, so deleting it would stop the pad from working.
 - `RoleBoard.Sign` (the CLASS banner) now hangs above the bench centre at (-72.3, 10, 76.0), facing the pad, in
   front of the tree's branches and above the name tags (Pride's tag tops out near y 7.3).
-- **Name tags:** each Sin has `Head.NameTag` (BillboardGui, 3.1 × 0.9 studs, 1.6 above the head and 2.6 for Pride
+- **Name tags (2026-12-08):** fixed 128 x 38 px on screen, visible up to 34 studs, Pride 3.4 studs above the head and
+  the rest 1.7. Earlier version below.
+- **Name tags (first version):** each Sin has `Head.NameTag` (BillboardGui, 3.1 × 0.9 studs, 1.6 above the head and 2.6 for Pride
   so the three bench tags don't run together, visible up to 70 studs, not lit, not always on top). Plate ZIndex 1,
   text ZIndex 2. `Title` and `Tagline` use `TextScaled`, so the text always fits its plate at any zoom (a fixed
   pixel size was tried and made the tags pile up from a normal viewing distance).
@@ -160,10 +162,18 @@ All face the pad (+X). Copies of the `ClassPreviewModels` avatars with an `Anima
   Legs and resting hands are counter-rotated to keep their world angle; the torso shifts so it pivots at the hips.
   - Editor copy: `ServerStorage.RBX_ANIMSAVES.<Rig>.Showcase` (the Animation Editor keeps saves here and moves
     rig-local `AnimSaves` here when a rig is opened).
-  - Runtime copy: `<Rig>.ShowcaseAnimation.Showcase` (replicated; the editor does not touch it).
+  - Runtime copy: `<Rig>.ShowcasePose` (replicated; the editor does not touch it). Never inside the Animation object.
 - **`LobbyClient.SinShowcase`:** sets the first keyframe's pose on the joints, then, if `AnimationId` is set, asks
-  `ContentProvider:PreloadAsync` for it and only loads and plays the track when the fetch succeeds. A loaded track
-  that fails still makes the Animator reset the joints every frame, so a failing ID must never be loaded.
+  `ContentProvider:PreloadAsync` for it, loads the track and waits up to `LOAD_TIMEOUT` for it to have a length. An
+  empty or broken clip is destroyed and the pose is kept (a loaded broken track makes the Animator reset the joints).
+- **2026-12-08: the 7 IDs above are broken uploads** (the Animation object was published, not the sequence). How to
+  publish correctly, per rig:
+  1. Animation Editor > select the rig in `RoleBoard.Showcase` > `...` > Load > `Showcase`. The timeline must show
+     keyframes and play.
+  2. `...` > Publish to Roblox, owner = the group. (Or right-click `ServerStorage.RBX_ANIMSAVES.<Rig>.Showcase`, the
+     KeyframeSequence, > Save to Roblox.)
+  3. Put the new ID in `<Rig>.ShowcaseAnimation.AnimationId`. Check: `KeyframeSequenceProvider:GetKeyframeSequenceAsync`
+     on the ID must return keyframes.
 - Tunables: `ReplicatedStorage.UIAssets.SinShowcaseConfig` (names, fade 0.4 s).
 - To change one: edit it in the Animation Editor from `RBX_ANIMSAVES`, republish under the group, and replace the
   ID (and copy the sequence into `ShowcaseAnimation` so the fallback pose matches).

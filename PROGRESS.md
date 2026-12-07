@@ -2,11 +2,14 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
-## 2026-12-08 (Aizu + Claude): Sin showcase T-pose fixed, name tags fixed size (Lobby saved v276, not published)
+## 2026-12-08 (Aizu + Claude): Sin showcase T-pose fixed, name tags fixed size (Lobby saved v277, not published)
 
-- **Why the Sins stood in a T-pose:** all 7 uploaded animations load but are **empty (0 keyframes)**
-  (`KeyframeSequenceProvider:GetKeyframeSequenceAsync` on each ID). Playing an empty clip makes the Animator reset
-  the joints. They need to be published again from the Animation Editor with the "Showcase" sequence loaded.
+- **Why the Sins stood in a T-pose:** the 7 uploaded animations hold no usable keyframes (read back as 0 keyframes;
+  Syu's entry below found why: the uploads are the `ShowcaseAnimation` Animation object with the sequence inside it,
+  not the KeyframeSequence). Loading such a clip makes the Animator reset the joints. They must be published again.
+- **Caused by our layout:** the runtime pose copy was a child of `ShowcaseAnimation`, so publishing that object looked
+  right. It now lives at `<Rig>.ShowcasePose` (`SinShowcaseConfig.POSE`), and `ShowcaseAnimation` has no children.
+  Publish `ServerStorage.RBX_ANIMSAVES.<Rig>.Showcase` (the KeyframeSequence) instead.
 - `SinShowcase.animate` now waits up to `SinShowcaseConfig.LOAD_TIMEOUT` (5 s) for the track to have a length; an
   empty or broken clip is destroyed and the rest pose is kept. Tested: all 7 posed, 0 tracks with the empty IDs.
 - **Name tags:** fixed 128 x 38 px on screen (no longer grow or shrink with distance), visible up to 34 studs,

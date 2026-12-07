@@ -30,9 +30,11 @@ Universe 10777476810. Studio ids change every session: call `list_roblox_studios
 1. Lobby: three vans parked in the garage bays are the rooms (`Workspace.LobbyCars/CAR 01..03`).
 2. A player gets in with the van's **Get in** prompt, **QUICK PLAY** (fullest public van) or **FIND A CAR**
    (open vans on other lobby servers → teleport to that lobby server, seated on arrival).
-3. First player in = host. Seats 1–4 free; 5–6 open only if the host owns `MatchConfig.BIG_CAR_PASS_ID`
-   (still `0` = no pass yet). Host can START early or set the van to friends only.
-4. Countdown 20 s (5 s when full / on START) → one group teleport to a reserved Gameplay server.
+3. First player in = host. The host picks the room size (`SIZE`, 1-4 free; 5-6 only if the host owns
+   `MatchConfig.BIG_CAR_PASS_ID`, still `0` = no pass yet) and PUBLIC / FRIENDS ONLY (server checks the host's
+   friends). Since 2026-12-08, see PROGRESS.
+4. Countdown starts when the host gets in: 60 s (`COUNTDOWN_SECONDS`), 5 s on START; it keeps running if the
+   host leaves and others stay → one group teleport to a reserved Gameplay server.
 5. Gameplay admits only players on that match's roster; everyone else is kicked with an `ANOM-RJxx` code.
 6. A player who drops gets a **REJOIN** offer in the lobby for 10 min while the match server is alive.
    **Leave Shift** in the pause menu returns to the lobby and gives up the rejoin.

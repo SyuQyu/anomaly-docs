@@ -2,6 +2,46 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-08 (Syu + Claude): lobby car rooms: auto 60 s countdown, PUBLIC / FRIENDS ONLY, room size 1-6 (Lobby + MatchConfig in both places, not saved, not published)
+
+Asked for: when the room host gets in, a 60 s countdown starts by itself; the host picks friends only or public; the
+host picks 1-4 players for free, 5-6 with Robux. Decided with Syu: 5-6 stays the **VIP Car game pass** (no developer
+product, no ProcessReceipt change). The pass is still not created: `MatchConfig.BIG_CAR_PASS_ID = 0`, so 5-6 stay
+locked until Syu makes the pass and sets the id (price is Syu's call).
+- **Contract `ReplicatedStorage.Matchmaking.MatchConfig` (Lobby + Gameplay, hash `46230200` in both):**
+  `COUNTDOWN_SECONDS` 20 -> 60 (it was unused since 12-03), new `CAR_MIN_SEATS = 1`. Not a VERSION bump.
+- **`ServerScriptService.Matchmaking.CarService` (Lobby):**
+  - The first player in (host) starts a `COUNTDOWN_SECONDS` countdown. START still cuts it to
+    `FULL_COUNTDOWN_SECONDS` (5 s). This replaces the 12-03 "wait for the host's START" rule.
+  - New `car.size` (the host's choice, default 4). `capacity = clamp(size, CAR_MIN_SEATS, CarCapacity(host owns pass))`.
+    New host-only action `CycleSize`: size + 1, wraps back to the current crew count (never below it) past the host's
+    limit (4, or 6 with the pass). Buying the pass in the van sets the size to 6. New van attribute `SizeLimit`.
+  - `TogglePrivate` unchanged: friends only = only the host's Roblox friends can join (checked on the server in
+    `addMember` for the prompt, the floor zone, QUICK PLAY and FIND A CAR; QUICK PLAY and the directory skip private
+    vans).
+  - **Host leaves, others stay:** the next member becomes host, the countdown keeps running, privacy is kept (now
+    checked against the new host's friends), the size is clamped to the new host's limit (members over it get
+    `SeatsLocked`).
+  - **Van empties:** countdown cancelled, back to Open, Public, size 4, mode Night Shift.
+  - **Departure fails** (`abortDeparture`) with members still in: a new 60 s countdown starts.
+- **UI (`StarterGui.LobbyHud.CarPanel.Body`):** `Actions.PrivateButton` ("OPEN TO ALL") removed; new row
+  `RoomActions` (cloned from `ModeActions`, LayoutOrder 9) with `PrivacyButton` ("PUBLIC" / "FRIENDS ONLY") and
+  `SizeButton` ("SIZE  n"), inactive for guests; `VipActions` moved to LayoutOrder 10. Status line counts down:
+  host "Leaving in 42s. START goes now.", guests "Leaving in 42s." VIP hint shows while the host's limit is 4.
+- **Van sign:** count is crew/size (e.g. `1/2`); status gets "  -  PUBLIC" or "  -  FRIENDS ONLY" once there is a
+  host (`LEAVING IN 42s  -  FRIENDS ONLY`). The "VIP" seat badge only shows on seats 5-6 (seats closed by a smaller
+  size have no badge).
+- Copy in `LobbyCopy` (`Sign.PublicSuffix`, `Hud.Countdown/HostCountdown/Waiting/Privacy/Size/VipHint`; removed
+  `HostWaiting`, `PrivateOn/Off`).
+- Backups: `ServerStorage.ScriptBackups.2026-12-08_BeforeCarRoomRework` (Lobby: CarService, MatchConfig, LobbyCopy,
+  LobbyClient, CarPanel; Gameplay: MatchConfig). All four scripts compile.
+- **Tested in Lobby Play (solo):** QUICK PLAY -> Countdown with 58 s left, panel "Leaving in 59s..."; SIZE cycled
+  1, 2, 3, 4, 1 (no pass); friends only -> sign `1/1` "LEAVING IN 49s  -  FRIENDS ONLY"; badges only on seats 5-6;
+  START -> 4.4 s left; GET OUT -> Open, 0/4, Public, no host.
+- **Not tested:** a second player (a non-friend refused by friends only, host hand-over keeping the countdown), the
+  pass path (no pass id), a real departure after 60 s (would teleport to the saved Gameplay version).
+- Neither place saved. Save both (MatchConfig changed in Gameplay too) before an end-to-end test.
+
 ## 2026-12-08 (Aizu + Claude): Animation Editor Load fixed for the Sin rigs (Lobby saved, not published)
 
 - The owner could Load only Envy in the Animation Editor. When a rig is opened the editor makes its own

@@ -26,9 +26,12 @@ Customers who leave their car now do things while they wait, instead of sitting 
   - Skips customers marked `Still` (A4) and tutorial customers. Reloads the clips when A3 swaps the `Look`.
   - `CustomerService.sitDown` was split into `walkToSeat` / `seatOn`; new `returnToSeat`; `standUp(c, true)` keeps the
     chair reserved.
-- **Track loading.** Some first loads of a new animation never load (Length stays 0). The service now loads the clips
-  when the customer sits down, reloads a clip that is still at Length 0 three seconds later, and reloads again after
-  a play that never loaded.
+- **Track loading.** Some first loads of a new animation never load (Length stays 0). The service loads the clips when
+  the customer sits down. On every loop pass, and before and after each play, it reloads any clip still at Length 0
+  three seconds after its last load, so a fear clip is ready before it is needed.
+- **Fixed: the waiting customer ignored world anomalies.** Idle events carry the current job's customer in
+  `Context.Customer`, so the "skip the anomaly's own customer" rule skipped exactly the customer who was waiting. A
+  customer now counts as the source only when the anomaly `Requires.Customer`.
 - **Mixamo walk for every civilian.** All 26 civilian templates and the intro `VanOwner` now walk with the Mixamo
   walk (`Animations.Walk` = their `Acts.WalkAlt`). Each template's `WalkReference` was re-measured from the clip
   (4.63 to 5.65). Run is still the pack run. Sheriffs, monsters and killers are unchanged.
@@ -47,8 +50,12 @@ Customers who leave their car now do things while they wait, instead of sitting 
   - Seated SitTexting, SitLook and SitPhone played in the real flow; on the client the legs stay seated while the
     arms animate (screenshot).
   - No script errors.
-- **Not tested:** fear reactions (no anomaly event fired near a customer during the test), and calling a customer back
-  while they are watching at the bay (the harness could not trigger that prompt; `Stop` runs first in `callBack`).
+- **Fear reactions tested in Play** (events forced through `AnomalyDirector.Force` from a temporary Script):
+  PowerFailure made a seated customer play SitScared and go back to texting. DeadFeed (Threat, 47 studs away) made
+  them stand, play Terrified and sit back down. FalseAlarm (78 studs) and MovingTool (34 studs) were out of range and
+  correctly got no reaction.
+- **Not tested:** calling a customer back while they are watching at the bay (the harness could not trigger that
+  prompt; `Stop` runs first in `callBack`).
 - **Backups:** `ServerStorage.ScriptBackups["2026-12-07_BeforeWaitBehaviour"]`.
 
 ## 2026-12-07 (Aizu + Claude): Seven Deadly Sins, Phase 4: class collection UI (Lobby + contract text; Lobby saved as v248, Gameplay as v473, not published)

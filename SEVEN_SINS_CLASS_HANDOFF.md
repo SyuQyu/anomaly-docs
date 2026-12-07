@@ -2,11 +2,12 @@
 
 Started 2026-12-07 (Aizu + Claude).
 
-Status: **Phases 0–3 done in both places (not saved, not published).** Phase 4 (class collection UI) is not started.
+Status: **Phases 0–4 done in both places (not saved, not published).** Ready for the owner to save and publish **both**
+places together. Open items are at the end.
 
-> **Do not publish either place until Phase 4 is done.** The Lobby class collection still lays out 4 cards per row,
-> so the 7 Sins overflow it. Both places must be saved and published together: the shared modules changed in
-> both.
+> **Save and publish Lobby and Gameplay together.** The shared modules changed in both. A player who loads into a
+> place with the old `ClassConfig` loses ownership of Envy, Gluttony and Wrath, because the profile cleanup keeps
+> only the classes it knows.
 
 ## Roster and data mapping
 
@@ -88,6 +89,46 @@ Status: **Phases 0–3 done in both places (not saved, not published).** Phase 4
 
 New notices (`ShiftShared.COPY.Notices`): `CoinGreed`, `Echo`, `Adrenaline`. New constants: `RepairShared.ECHO_UNTIL_ATTRIBUTE`, `ECHO_HOLD_ATTRIBUTE`.
 
+## Lobby UI (Phase 4)
+
+### Class collection layout
+
+`StarterGui.RoleScreen.Content.Right.Grid` is now a horizontal **ScrollingFrame** (was a Frame + UIGridLayout):
+
+| Setting | Value |
+| --- | --- |
+| Size | 510 × 216 (was 200, so the 1.05 hover grow is not clipped) |
+| Layout | UIListLayout, horizontal, gap 11 (was 14) |
+| Padding | 4 left / 4 right / 6 top |
+| Scrollbar | 4 px, colour 6E6962 at 0.2 transparency, copied from the gacha odds list |
+| Canvas | `AutomaticCanvasSize` X |
+
+- The 4 shop cards still fit exactly (510 / 510), so the Shop tab has no scrollbar. The 7 Sins scroll.
+- The grid's `SelectionGroup` is on, so gamepad selection scrolls a card into view on its own.
+- `RoleScreen.scrollTo` centres the selected card when the screen opens (it opens on the worn class) and when the tab
+  changes.
+
+### Rarity, ownership and text
+
+- **Rarity rings:** Sin cards and the detail card use the gacha screen's rarity colours.
+  - Rare 788C96, Epic 966EA0, Legendary D9A93A.
+  - Attributes `RareRing` / `EpicRing` / `LegendaryRing` were copied from `GachaScreen…ReelCard` onto
+    `CardTemplate`.
+  - Locked Sins show their ring at 0.55 transparency (`LockedRingTransparency`), the same as the gacha reel.
+  - The card label (LOCKED / OWNED / WEARING) is unchanged. Shop classes keep their old ring colours.
+- **Detail rarity line:** the detail panel's bottom line reads e.g. "LEGENDARY  LV 4" for Sins. That label
+  (`Detail.StateText`) was widened to the perk text's width, 256 px.
+- **Shorter perk lines** (`ClassConfig`, identical in both places, hash 52894d18), so they fit on one line:
+  - Envy "Echo: next hold %d%% shorter"
+  - Gluttony "4 supply slots instead of 3"
+  - Pride "Reads %d%% faster, order check"
+  - Greed "Tips %d%% bigger, anomaly bonus"
+  - Wrath "Runs %d%% faster when hunted"
+  - Every Sin's rarity line, perk lines and card name were measured against the real label at LV 10; all fit.
+- **Gacha screen:** no layout change was needed.
+  - The reel, results and odds rows already read the Sin names and rarities.
+  - The Legendary result keeps the existing frame; the reveal sound is the metal clang.
+
 ## Gacha odds (Phase 2)
 
 | Tier | Reward | Chance |
@@ -168,6 +209,33 @@ The perks were called on the live server through a temporary test script that on
   - phone and gamepad;
   - Robux receipts.
 - **Gamepad note (existing gap):** the item hotbar has no gamepad binding, only keys and tap / click.
+
+### Phase 4 tests (Lobby playtest, 2026-12-07)
+
+- **Before the change:** the Gacha tab showed only Sloth / Envy / Lust / Gluttony.
+- **After:**
+  - All 7 Sins are in one scroll row. It opened scrolled to the worn Wrath (the 7th card), counting "4/7".
+  - The rings show rarity: gold Pride / Greed / Wrath (Greed dimmed as locked), purple Gluttony.
+  - The detail line reads "LEGENDARY  LV 1"; screenshot checked.
+- **Gamepad:** selecting Sloth scrolled to 2, selecting Wrath scrolled back to 211.
+- **Shop tab:** 4 cards, canvas 510 = window 510, no scroll.
+- **Real x10 pull:** results showed PRIDE as a Legendary duplicate (+300 XP) with the Legendary frame; the reel
+  showed WRATH / LUST / ENVY cards.
+
+## Open items
+
+1. **Sin emblems:** the prompt suggests one per Sin (clock, cracked mirror, eye, mouth, crown, coin, fist). They
+   are not made: they need image assets (drawn, or uploaded by the owner). Today each Sin is told apart by its name,
+   tagline, lore and rarity ring.
+2. **Not tested yet:**
+   - Envy getting a charge from a real teammate, and spending it on a real repair hold;
+   - 2–4 players at once, several Greed or Wrath players;
+   - a full Night Shift and Endless run;
+   - a real phone (the screens scale with `ScreenFit`; touch scrolling of the row is standard but not tried);
+   - Robux receipts.
+3. **Item hotbar on gamepad:** no gamepad binding (this was missing before this work).
+4. **The odds display rounds to one decimal**, so the three Legendary Sins show 1.7 % each (5.1 % total on screen).
+   The real chance is 1.667 % each.
 
 ## Backups
 

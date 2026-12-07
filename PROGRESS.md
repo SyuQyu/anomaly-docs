@@ -2,6 +2,32 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-07 (Aizu + Claude): Seven Deadly Sins, Phase 4: class collection UI (Lobby + contract text, not saved, not published)
+
+- **Collection row:** `RoleScreen.Content.Right.Grid` is now a horizontal ScrollingFrame (510 × 216, gap 11,
+  gacha-style 4 px scrollbar), so all 7 Sins fit in one scroll row.
+  - The 4 shop cards still fit without scrolling.
+  - It opens scrolled to the worn class; gamepad selection scrolls on its own.
+- **Rarity and ownership:**
+  - Sin rings use the gacha rarity colours (`CardTemplate` attributes copied from the reel card), dimmed when
+    locked.
+  - The detail line shows rarity + level ("LEGENDARY  LV 4"); that label was widened to 256 px.
+- **Text:** shorter perk lines for Envy / Gluttony / Pride / Greed / Wrath. `ClassConfig` is 52894d18 in both
+  places.
+- **Tested in a Lobby playtest:**
+  - all 7 cards, scrolling, the gamepad scroll;
+  - the shop tab, with no scroll;
+  - every Sin line measured at LV 10;
+  - a real x10 pull's results screen.
+  - Details in [SEVEN_SINS_CLASS_HANDOFF.md](SEVEN_SINS_CLASS_HANDOFF.md).
+- **Open:**
+  - Sin emblems (need art);
+  - multiplayer;
+  - a real phone;
+  - Envy with a real teammate;
+  - a full shift.
+- **Both places must be saved and published together.**
+
 ## 2026-12-07 (Aizu + Claude): Seven Deadly Sins, Phase 3: gameplay perks (Lobby + Gameplay, not saved, not published)
 
 - **Greed:** a capped bonus for each correct quarantine: 10 + 1/level per Greed player, at most 50 per Night Shift

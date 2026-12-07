@@ -2,6 +2,73 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-08 (Syu + Claude): sideways wheels, floating NPCs, laptop lock, cleaning tools in the Q wheel, wheel coach, nut driver, handprints, ghost passenger, shopping basket (Gameplay, not saved, not published)
+
+- **Sideways wheels (fixed, tested).** On 16 of 21 car templates (all 7 Sketchfab cars, their Physics copies, and
+  SaloonPhysics), each wheel model's `WorldPivot` sat 90° off its `Hub_<key>` attachment. The 5 older cars were at 0°.
+  `VehicleService.mount` does `wheel:PivotTo(hub)`, so a wheel turned 90° sideways whenever it was mounted: at spawn
+  (non-physics), on a flat, and on refit.
+  - Fix is data only: wheel `WorldPivot` = its hub (templates) and the matching pivot on the 7 spare sets in
+    `RepairAssets.Wheels`.
+  - Old pivots: `ScriptBackups.2026-12-08_BeforeWheelPivots` (CFrameValues).
+  - Tested in Play from a temp Script on Kiri, Riverside, Murphy, Sedan and Urban: every tire's axle sits 0° from
+    `Root.RightVector` after Spawn, SetFlat and Remove + FitWheel (before the fix: 90°). Screenshot of a mounted Kiri
+    shows the rims facing out.
+- **Floating "sitting" NPCs (fixed, measured).** The NPC rigs ignore the Hips translation in the Mixamo clips: the
+  hips stay at standing height, so any clip that lowers the hips lifts the feet instead.
+  - Measured with the root anchored over a test floor:
+    - `Crouch` holds the feet 2.1–2.3 studs up for the whole clip.
+    - `Terrified` reaches about 1.3 studs; `Scared` reaches 1.5 studs in its first 2 s.
+    - `Reach`, `Idle`, `SitScared` and the other watch acts stay on the floor (0.01 studs).
+  - `CustomerWaitConfig`: `Crouch` is removed from `WATCH_ACTS`, and standing fear reactions play `SitScared`
+    (upper body only).
+  - `StaffActConfig`: the mechanic's flat-tyre work is `Reach` instead of `Crouch`, and the mechanic's fear clips are
+    `SitScared`.
+  - Backup: `2026-12-08_BeforeFloatFix`.
+  - Not tested: a customer or mechanic doing these acts in a real shift.
+  - Real fix for later: re-export `Crouch`, `Scared` and `Terrified` so the clips work with locked hips.
+- **Laptop lock + lit screen (tested in Play, 1 player).**
+  - New `ShopSystem.LaptopService` (started from ShopServer) owns the `LaptopUser` attribute on the laptop's
+    `ScreenAnchor`. The prompt is off and the `ScreenGlow` SurfaceGui is on while someone uses the laptop.
+  - `LaptopController` asks through the prompt and gives the laptop back through the `LaptopRelease` remote.
+  - `ShiftShared.LAPTOP` holds the names.
+  - Tested: triggering sets the user, turns the prompt off and the glow on. SHUT DOWN releases it. `LoadCharacter`
+    while using it releases it too.
+  - Not tested: a second player seeing the lit screen and the hidden prompt.
+- **Cleaning tools in the Q wheel (tested in Play).**
+  - Slot 5 `Carried` shows the broom or oil kit you picked up (icons in `ReplicatedStorage.Shop.CleaningIcons`), under
+    the category CLEANING.
+  - The `HandsOnly` player attribute (`ToolShared.HANDS_ATTRIBUTE`) stows the cleaning tool; `ToolService` and
+    `MaintenanceService` keep the attributes in step.
+  - Tested: with the broom picked up, the wheel shows BROOM / CLEANING. The SelectRemote sequence Hands → Carried →
+    Wrench → Carried equips and stows correctly.
+  - Picking with the mouse inside the wheel worked but registered late under MCP.
+- **Wheel minigame coach + nut driver (not tested in Play).**
+  - `RepairUI.Coach` (a FinishButton-style plate) shows a "PRESS [KEY] ACTION" line per stage. The copy lives in
+    `RepairShared.COPY.Wheel.Stages.*.Coach/CoachTouch/CoachGamepad`.
+  - `RepairAssets.Wrench` is now a red-handled nut driver, which also replaces the "wrench" wording in the hints.
+  - Backup: `2026-12-08_BeforeWheelCoach`.
+- **Wounds anomaly is easier to spot (not tested in Play).**
+  - The car also gets dark handprints around the dent: template `ServerStorage.AnomalyTemplates.CarHandprints`,
+    `BodyMarks.Handprints`, `NightShared.WOUNDS.HANDPRINTS`.
+  - Decals: Handprint Left/Right by Colbie988 (Creator Store, free), tinted near black. The source is on the template.
+  - A scratch alone is still NOT an anomaly: NightSignService puts the same scratch on normal cars as a decoy (35 %).
+- **Ghost passenger (not tested in Play).** `PassengerShadow` has a new variant `GhostPassenger` (weight 3), alongside
+  RearSeat 1 and OnlyOnCamera 2.
+  - A humanoid or pocong ghost sits scaled into the back seat and follows the car.
+  - It fades out when someone walks up.
+  - Backup: `2026-12-08_BeforeHandprints`.
+- **Trash bins** moved 1 stud off the wall, and their prompt needs line of sight (it showed through the wall).
+- **Retail shopping basket.** `ReplicatedStorage.Shop.RetailAssets.Basket` was six red boxes. It is now the shopping-basket
+  mesh 16827312584 by whatsupumana (Creator Store, free; no scripts), rescaled to 1 stud tall and recoloured dark red
+  with a metal handle.
+  - The invisible `Base` (PrimaryPart, `Grip`) is unchanged, so `RetailCustomerService` places it and fills it exactly
+    as before.
+  - Old basket: `2026-12-08_BeforeBasket`.
+  - Checked in Edit with a screenshot; not seen on a shopper in Play.
+- **Shared Studio:** four sessions use the same Gameplay Studio. Check `get_studio_state` before `start_stop_play`,
+  and never stop a Play you did not start.
+
 ## 2026-12-08 (Syu + Claude): ceiling jumpscare is now a water puddle you clean, then a look-up cutscene (Gameplay, not saved, not published)
 
 Asked for: the CeilingDrip monster hung upside down in plain view in the middle of the workshop. Now only water drips
@@ -171,7 +238,7 @@ locked until Syu makes the pass and sets the id (price is Syu's call).
 - Envy's new ID was not put in. Next: owner reselects each rig, Loads "Showcase" (timeline should show many keys),
   publishes, sends the IDs.
 
-## 2026-12-08 (Syu + Claude): CCTV figures are our ghosts and monsters; dialogue box grows with the line (Gameplay, not saved, not published)
+## 2026-12-08 (Syu + Claude): CCTV figures are our ghosts and monsters; dialogue box grows with the line (Gameplay, saved v523, not published)
 
 - **Black blocky CCTV figure:** CCTV kind `Figure` always cloned `AnomalyCctv.Figure` (a black R6 shadow), so the
   tutorial CAM 03 figure and the `UnknownFigure` anomaly never showed our models.
@@ -208,7 +275,7 @@ locked until Syu makes the pass and sets the id (price is Syu's call).
   plates visible) and up close (same 128 x 38).
 - Backup: `ServerStorage.ScriptBackups["2026-12-08_BeforeShowcaseFix"]` (script, config, all 7 tags).
 
-## 2026-12-08 (Syu + Claude): Alt cursor notices instead of a HUD plate (Gameplay, not saved, not published)
+## 2026-12-08 (Syu + Claude): Alt cursor notices instead of a HUD plate (Gameplay, saved v523, not published)
 
 - An "ALT CURSOR" plate next to BUILD was tried first and removed (looked out of place). The Alt toggle now speaks
   through the existing top-centre notice (`MainHUD.TopCenter.Notice`, the same box as "Repair checked."):

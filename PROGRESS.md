@@ -2,6 +2,25 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-07 (Syu + Claude): Alt toggles the cursor; removed wheels lie on the floor (Gameplay, not saved, not published)
+
+- **Cursor lock toggle:** in first person the cursor was freed only while Alt was **held**, and no hint mentions Alt.
+  - `FirstPersonCameraController`: Alt (`FIRST_PERSON.CURSOR_KEYS`) is now a toggle. One press frees the cursor
+    (shows the Modal `FirstPersonUI.Cursor` button), the next press locks it again.
+  - Losing window focus no longer resets it.
+  - The cursor stays locked by default after the briefing (`LockFirstPerson`, MouseBehavior `LockCenter`).
+  - Not done: a hint that tells players about Alt.
+- **Floating removed wheel:** `VehicleService.RemoveWheel` lays the wheel flat (axle up) but set its height from half
+  the tire **diameter** (about 1.5), so it floated about 1 stud above the floor.
+  - It now places the wheel, measures the lowest visible part (new local `lowestPoint`), and drops it onto the floor,
+    so it works for every wheel model.
+  - Tested in Play: Estate, Sedan and Roadster, all 4 wheels each, removed wheel bottom 0.00 on a floor at 0.
+- **Lobby car "floating" (reported from the live game):** in Studio all three `LobbyCars` vans sit flush (wheel bottom
+  y 0.06, floor 0.04) in Edit and Play, and no script moves them. The live game may run an older publish; check
+  again after the next publish.
+- **Backup:** `ServerStorage.ScriptBackups.2026-12-07_BeforeCursorAndWheelFix` (FirstPersonCameraController,
+  VehicleService).
+
 ## 2026-12-07 (Aizu + Claude): Sin animation IDs wired; name tag text scales with its plate (Lobby saved v275, not published)
 
 - `ShowcaseAnimation.AnimationId` set for all 7 (IDs in CLASS_PREVIEW_MODELS_HANDOFF.md). All are group-owned

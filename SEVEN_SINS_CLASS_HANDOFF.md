@@ -2,30 +2,91 @@
 
 Started 2026-12-07 (Aizu + Claude).
 
-Status: **Phases 0–2 done in both places (not saved, not published).** Phase 3 (gameplay perks) and Phase 4 (class
-collection UI) are not started.
+Status: **Phases 0–3 done in both places (not saved, not published).** Phase 4 (class collection UI) is not started.
 
-> **Do not publish either place until Phases 3–4 are done.** Envy, Gluttony and Wrath can already be pulled but have
-> no gameplay effect yet. Greed lost its double anomaly coins; its capped coin bonus comes in Phase 3. The Lobby
-> collection still lays out 4 cards per row, so the 7 Sins overflow it.
+> **Do not publish either place until Phase 4 is done.** The Lobby class collection still lays out 4 cards per row,
+> so the 7 Sins overflow it. Both places must be saved and published together: the shared modules changed in
+> both.
 
 ## Roster and data mapping
 
 | Internal ID (kept forever) | Shown as | Rarity | Gacha weight in tier | Chance | Perk |
 | --- | --- | --- | --- | --- | --- |
 | `NightOwl` | SLOTH, the night owl | Rare | 3 / 10 | 9 % | Night vision, own client only (unchanged) |
-| `Envy` (new) | ENVY, the copycat | Rare | 3 / 10 | 9 % | Echo charge after a teammate's repair: next hold 3 % shorter (+0.2 %/level, 4.8 % at LV 10), expires after 45 s *(Phase 3)* |
+| `Envy` (new) | ENVY, the copycat | Rare | 3 / 10 | 9 % | Echo charge after a teammate's repair: next hold 3 % shorter (+0.2 %/level, 4.8 % at LV 10), expires after 45 s |
 | `Medium` | LUST, the medium | Epic | 2 / 5 | 6 % | Whisper (unchanged) |
-| `Gluttony` (new) | GLUTTONY, the quartermaster | Epic | 2 / 5 | 6 % | 4th supply slot while worn *(Phase 3)* |
+| `Gluttony` (new) | GLUTTONY, the quartermaster | Epic | 2 / 5 | 6 % | 4th supply slot while worn |
 | `Inspector` | PRIDE, the inspector | **Legendary** (was Epic) | 1 / 3 | 1.667 % | Order check + lowest wheel + reads 10 % faster (+2 %/level) (unchanged) |
-| `Regular` | GREED, the regular | Legendary | 1 / 3 | 1.667 % | Team tips +10 % (+1 %/level, 19 % at LV 10), was 25 % + 3 %/level. Bonus coins for each correct quarantine: 10 + 1/level, capped at 50 per Night Shift and 150 per Endless Night *(Phase 3)* |
-| `Wrath` (new) | WRATH, the warden | Legendary | 1 / 3 | 1.667 % | Adrenaline: +8 % speed (+0.2 %/level) for 3 s (+0.1 s/level) when a threat hunts them, 75 s cooldown, range 35 *(Phase 3)* |
+| `Regular` | GREED, the regular | Legendary | 1 / 3 | 1.667 % | Team tips +10 % (+1 %/level, 19 % at LV 10), was 25 % + 3 %/level. Bonus coins for each correct quarantine: 10 + 1/level, capped at 50 per Night Shift and 150 per Endless Night |
+| `Wrath` (new) | WRATH, the warden | Legendary | 1 / 3 | 1.667 % | Adrenaline: +8 % speed (+0.2 %/level) for 3 s (+0.1 s/level) when a threat hunts them, 75 s cooldown, range 35 |
 
 - The perk numbers live in `ClassConfig.CLASSES.<id>` (`Base`, `PerLevel`, `Perk = {...}`).
 - New helpers: `ClassConfig.Perk(id)`, `ClassConfig.ExtraSlots(id)`.
 - `ClassConfig.ORDER` (the card order): Mechanic, Diagnostic, Security, Clerk, NightOwl, Envy, Medium, Gluttony,
   Inspector, Regular, Wrath.
 - The four shop classes are unchanged: prices, products, perks.
+
+## Gameplay perks (Phase 3)
+
+| Sin | How it works | Where |
+| --- | --- | --- |
+| Sloth | Unchanged: `Lighting.NightVision` is switched on only on the owner's client | `ShopClient.ClassController` |
+| Envy | See "How Envy works" below | Server: `ItemService.grantEcho`; client: `ClassController.apply` |
+| Lust | Unchanged: the whisper notice | `ItemService.onAnomaly` |
+| Gluttony | See "How Gluttony works" below | `PlayerDataService`, Lobby supply screens, `ShopClient.ItemController` |
+| Pride | Unchanged: ORDER CHECK row, gauge LOWEST line, `ReadTime` | `WorkshopService` |
+| Greed | See "How Greed works" below | `CoinPickupService.RewardAnomaly` / `GreedBonus`; `ShiftService` passes the mode |
+| Wrath | See "How Wrath works" below | `AnomalyCatalog` (Lurker loop) calls `ItemService.Hunted` |
+
+### How Envy works
+
+- **Getting a charge:** when a **different** player finishes a repair, every Envy player gets one charge,
+  `Player.EchoUntil` = server time + 45 s. Repairs counted:
+  - `ProcedureService.OnFinished`: procedures, and the Jump Pack;
+  - new `WorkshopService.OnRepaired`: the tyre swap.
+- **Stacking:** a new repair only refreshes the expiry; the charge never stacks.
+- **Which prompts it shortens:** only repair-hold prompts, marked `EchoHold` by `ProcedureService.Refresh` (plain
+  hold steps) and `WorkshopService.Refresh` (tyre change, not pressure checks).
+- **How much:** the hold is scaled by `min(RepairHold, Echo)`. Envy can't also be a Mechanic, so the stronger bonus
+  is used and nothing multiplies. Minigame steps have no hold, so they are untouched.
+- **Spending it:** the charge is cleared by the server only after a hold succeeds (`ProcedureService.Advance`
+  returned true, or a tyre change started).
+
+### How Gluttony works
+
+- **Slot count:** `ItemConfig.LoadoutSize(classId)` = 3 + `ClassConfig.ExtraSlots`, capped by
+  `ItemConfig.MAX_LOADOUT` 4.
+- **Server checks:** `PlayerDataService` uses it in `sanitize`, `onSetLoadout` and the debug `GiveItem`.
+- **Changing class:** `fitLoadout` drops the extra entries whenever the class changes (`SetClass`, `BuyClass`, a
+  class receipt, the debug `SetClass`). Items stay in the inventory.
+- **Lobby screens:** `SupplyScreen` (4 slot rows built, the 4th shown only for Gluttony; panel 240 → 256 px),
+  `SupplyCounter`, and the van-panel "TAKING n/m" line.
+- **In the shift:** `ItemController` builds 4 slots, and the 4th only shows when the loadout has 4 entries. Key 8 was
+  added to `ItemConfig.KEYS`.
+
+### How Greed works
+
+- **Bonus:** each correct quarantine of an anomalous car still gives every player 25. A Greed player gets
+  10 + 1/level more, logged as reason "Greed" and shown as `CoinGreed`.
+- **Cap:** the bonus is limited per player per shift: 50 on a Night Shift, 150 on an Endless Night. The ledger
+  resets in `CoinPickupService.Begin`.
+- **What it doesn't touch:** Lucky Charm, pickups, shift rewards. Tips use the existing best-of-team `Tip`
+  multiplier.
+
+### How Wrath works
+
+- **Trigger:** each Lurker loop tick, if its nearest target is a Wrath player within `Perk.Range` 35, the Lurker
+  calls `ItemService.Hunted(player, event.Key)`.
+- **Server checks:** once per event, a 75 s cooldown, alive, and not grabbed.
+- **Boost:** +8 % (+0.2 %/level) for 3 s (+0.1 s/level).
+- **Speed boosts:** they now share one helper in `ItemService` (`boostSpeed` / `settleSpeed`). The strongest active
+  boost wins, so the Energy Drink (×1.3) and Wrath never multiply.
+  - It compares speeds within `PerkConfig.SPEED_TOLERANCE` 0.01. The old exact `==` check never matched after a
+    boost, because `WalkSpeed` is stored at lower precision, so speed could stay boosted. This fix also applies to
+    the Energy Drink.
+  - A drink while grabbed (speed 0) is now refused instead of saving 0 as the base speed.
+
+New notices (`ShiftShared.COPY.Notices`): `CoinGreed`, `Echo`, `Adrenaline`. New constants: `RepairShared.ECHO_UNTIL_ATTRIBUTE`, `ECHO_HOLD_ATTRIBUTE`.
 
 ## Gacha odds (Phase 2)
 
@@ -66,8 +127,47 @@ collection UI) are not started.
   - A new Sin is granted on the first pull and gives +300 XP on the second.
   - Pity at 39 gave a Legendary and reset pity.
   - The equipped class never changed.
-- **Not tested yet:** a real pull in a Lobby playtest (the profile does not load in Studio without API access);
-  Robux receipts; anything in a shift.
+- **Contract after Phase 3** (identical in both places): `ItemConfig` bde19388, `PlayerDataService` 95736ba6
+  (`PlayerDataConfig`, `ClassConfig`, `GachaConfig`, `CoinConfig` unchanged since Phase 2).
+
+### Phase 3 tests (Studio playtests, 2026-12-07)
+
+The perks were called on the live server through a temporary test script that only existed during the playtest.
+
+- **Greed:**
+  - Clerk: 25 per correct quarantine.
+  - Greed LV 1 on a Night Shift, 7 quarantines: 35 ×5, then 25 (cap 50).
+  - Endless, 17 quarantines: 35 ×15, then 25 (cap 150).
+  - Greed LV 10: 44, 44, 37, 25 (cap 50 reached).
+  - Tip multiplier: Greed LV 10 1.19, Clerk LV 10 1.46.
+- **Gluttony:**
+  - In the shift: 4 slots with keys 5–8; key 8 used the Flare in slot 4.
+  - Switching to Clerk dropped slot 4, the Flare stayed in the inventory, and the hotbar went back to 3.
+  - A 3-slot class can't get a 4th item.
+  - A forced use of an item outside the loadout was refused by the server.
+  - Lobby supply screen: "TAKING 4/4" with 4 rows, nothing clipped; as Clerk "3/3", and the server refused a
+    4-item `SetLoadout`.
+  - Data cleanup: 5 saved → 4 for Gluttony, 3 otherwise; duplicates and unknown IDs removed.
+- **Envy** (client, test prompt): a repair hold went from 2.00 to 1.94 s (3 %) while charged, back to 2.00 at
+  expiry. A non-repair prompt was unchanged.
+- **Wrath:**
+  - Direct call: 16 → 17.28 for 3 s, then 16. Same event refused, cooldown refused.
+  - Energy Drink then Wrath: 20.80 (×1.3, no stacking), back to 16 after 20 s.
+  - A forced Lurker chase triggered once at 34.9 studs: 3 s boost, then the grab (speed 0) released back to 16.
+- **Sloth:** night vision on the owner's client only (off on the server); badge "SLOTH  LV 1".
+- **Real Lobby pull** (profile loaded this session):
+  - x10 for 3600 coins, coins add up;
+  - Envy and Lust granted new, an owned Gluttony gave XP;
+  - odds rows show Sloth / Envy 9.0 %, Lust / Gluttony 6.0 %, Pride / Greed / Wrath 1.7 % each.
+- **Not tested:**
+  - Envy getting a charge from a real teammate's repair (needs two players), and the charge being spent on a
+    real repair hold;
+  - Lust's whisper and Pride's hints (code unchanged);
+  - two or four players at once;
+  - a full Night Shift / Endless run;
+  - phone and gamepad;
+  - Robux receipts.
+- **Gamepad note (existing gap):** the item hotbar has no gamepad binding, only keys and tap / click.
 
 ## Backups
 

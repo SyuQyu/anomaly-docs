@@ -2,6 +2,32 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-07 (Aizu + Claude): Seven Deadly Sins, Phase 3: gameplay perks (Lobby + Gameplay, not saved, not published)
+
+- **Greed:** a capped bonus for each correct quarantine: 10 + 1/level per Greed player, at most 50 per Night Shift
+  and 150 per Endless Night (`CoinPickupService`).
+- **Gluttony:** a 4th supply slot while worn.
+  - Shared contract: `ItemConfig.LoadoutSize`, `MAX_LOADOUT`, key 8; `PlayerDataService.fitLoadout` on every class
+    change.
+  - Lobby screens: `SupplyScreen` (panel 256 px), `SupplyCounter`, the van-panel line.
+  - In the shift: the `ItemController` hotbar.
+- **Envy:** a teammate's finished repair gives a 45 s Echo charge. It shortens the next repair hold by 3 %
+  (+0.2 %/level) and is spent only when that hold succeeds.
+- **Wrath:** the Lurker's chase loop triggers `ItemService.Hunted`: +8 % speed for 3 s, once per event, 75 s
+  cooldown.
+- **Speed boosts:** they now share one helper; the strongest wins (no stacking with the Energy Drink).
+- **Bug fixed:** a boost could leave the player boosted, because the exact `==` speed check never matched after a
+  boost (`WalkSpeed` is stored at lower precision). This also fixes the Energy Drink.
+- **Contract:** identical in both places (`ItemConfig` bde19388, `PlayerDataService` 95736ba6).
+- **Tested in Studio playtests** (numbers in [SEVEN_SINS_CLASS_HANDOFF.md](SEVEN_SINS_CLASS_HANDOFF.md)):
+  - Greed caps at LV 1 and LV 10;
+  - Gluttony in the hotbar, key 8, class switch, server refusals, Lobby screen;
+  - Envy hold scaling and expiry;
+  - Wrath direct, with the drink, and on a real Lurker chase and grab;
+  - Sloth;
+  - a real x10 Lobby pull and the odds rows.
+- **Not tested:** Envy with a real teammate, two or more players, a full shift, phone, gamepad.
+
 ## 2026-12-07 (Aizu + Claude): Seven Deadly Sins, Phases 1–2: class data and gacha pool (Lobby + Gameplay, not saved, not published)
 
 - **`ClassConfig`** (identical in both places, hash 9ae89838):

@@ -2,6 +2,45 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-08 (Syu + Claude): DoorPeek anomaly, a ghost leans out of the office doorway next to the laptop (Gameplay, not saved, not published)
+
+Asked for: while someone is at the office laptop, a ghost peeks out from the door frame edge beside the laptop
+cabinet, holds, and slips back.
+- **New event `DoorPeek`** in `ShopSystem.AnomalyCatalog` (Environmental, Uncommon, weight 3, cooldown 240 s, duration
+  15 s, MinCustomer 2). Triggers: new `LaptopUse`, plus `IdleWorkshop`, `EnvironmentalTrigger`, `RandomOpportunity`.
+  `Requires.Check` only passes when a player stands within `Range` (7) of the laptop marker and nobody is on the
+  hidden side of the wall (within 30 studs, behind the wall plane 2 studs in front of `Hide`).
+- **Figure:** `HorrorShared.PickFigure` (ghosts and monsters), re-rolled up to 8 times to skip Krasue/Manananggal and
+  anything wider than 5 studs. Put on the floor from its bounding box (same idea as `ground` in
+  `CctvAnomalyController`), root anchored, Idle plays through `Kit.SpawnFrom`.
+- **Motion:** spawns upright behind the wall at `Hide`, slides 0.8 s to `Peek` while leaning 22° sideways
+  (`Peek.Lean` attribute, tilt about the feet toward `Peek`'s RightVector) and turning to face the player at the
+  laptop; holds 1.4-2.2 s; slides back in 0.25 s and is destroyed. If someone walks within 4 studs of its head or
+  steps onto the hidden side, it ducks back early (`Interaction` = "Ducked away when approached").
+- **Preplaced markers** `Workspace.ShopSetup.Markers.DoorPeek` (invisible, no collide/query/touch, copied from the
+  Apparition stand style): `Hide` (-106.6, 0.05, 38.6), `Peek` (-106.6, 0.05, 40.3) with `Lean = 22`, `Laptop`
+  (-101, 0.05, 39.8) with `Range = 7`. All face +X (into the office). Move them in Studio to retune.
+- **`LaptopUse` trigger:** `AnomalyDirector.Start` now listens to `ProximityPromptService.PromptTriggered`; a prompt
+  whose ancestor has an `AnomalyTrigger` string attribute fires `Trigger(<that>, context with Player)`. The laptop
+  model `Workspace.ShopSetup.Office.OrderDesk.Laptop` has `AnomalyTrigger = "LaptopUse"`. `AnomalyConfig.DIRECTOR.
+  TRIGGER_CHANCE.LaptopUse = 0.5`. Tutorial still blocks it (`Trigger` checks `TutorialHooks`).
+- New local helpers in AnomalyCatalog: `doorPeekMarkers`, `doorPeekBlocked`, `doorPeekTarget`, `doorPeekTemplate`,
+  `slideModel` (NumberValue proxy tween, destroyed after).
+- **Tested in Play** (forced from a temp Script, door leaf hidden on the client only for the photo): Jiangshi leaned
+  out past the frame edge, head, shoulder and one arm visible, talisman facing the laptop spot (screenshot).
+  Full run: out, hold, back, destroyed after 2.5 s, Interaction "Slipped back behind the doorway". With the player
+  on the hidden side it ducked back early. No console errors. All three scripts compile.
+- **Not tested:** the real `LaptopUse` path from pressing E on the laptop (MCP cannot fire prompts), multiplayer, the
+  door being open during a natural run (the office door is an auto `SwingDoor`; with nobody near it, it is closed
+  and the peek is behind a closed door). The other session reworking the laptop (LaptopService / SurfaceGui) must keep
+  the laptop's prompt under the `Laptop` model, or move the `AnomalyTrigger` attribute, or `LaptopUse` stops firing
+  (the idle triggers still work).
+- **Found on the way:** a ghost cloned for the first time is invisible until its texture has streamed (the mesh
+  draws only its shadow for several seconds in Edit and Play; HTTP 502 on some ghost textures in the log). A short
+  scare like this one can play while still invisible. Fix idea: preload the figures' `Body` MeshParts in
+  `HorrorController` next to `PRELOAD_CLIPS`.
+- Backup: `ServerStorage.ScriptBackups.2026-12-08_BeforeDoorPeek` (AnomalyCatalog, AnomalyDirector, AnomalyConfig).
+
 ## 2026-12-08 (Aizu + Claude): Envy showcase animation live, all seven Sins animate (Lobby saved v287, not published)
 
 - Envy 134485816146010: 18 keyframes, 7 s, first torso pose matches the foot-fixed `ShowcasePose`. Set on

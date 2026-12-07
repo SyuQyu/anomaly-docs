@@ -2,6 +2,37 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-07 (Syu + Claude): monsters get Mixamo clips: Lurker roars and creeps, BackLot monster twitches (Gameplay, not saved, not published)
+
+- **New clips (Adobe Mixamo, retargeted in-house).** Mutant Roaring → `Roar`, Mutant Walking (in place) → `Creep`,
+  Zombie Idle upright twitching → `Twitch`, Zombie Reaction Hit stumble back → `Stumble`. Uploaded for all six
+  monsters (Monster_06/07/08, Killer_08/09/10): 24 uploads, all `Approved`.
+  - They sit in a new `Acts` folder on each `NpcCharacters` monster and on `AnomalyTemplates.Lurker` and
+    `BackLotMonster`, with a `CreepReference` attribute (3.52 to 6.37, measured from the clip) for the walk rate.
+- **`AnomalyDirector` Kit:**
+  - `Kit.Animate` also loads `Acts`.
+  - `Kit.Play(model, name, looped)` can set looping and returns the track.
+  - New `Kit.Gait(model, name)` swaps the moving clip and scales its rate by `<name>Reference` (cap 1.8).
+  - New `Kit.Halt(model)` stops the moving clip.
+- **Lurker (`AnomalyCatalog`):**
+  - On spawn it stands and roars for 2 s (`LURKER_ROAR_SECONDS`) before it chases. This adds 2 s before the chase starts.
+  - Stalker (speed 9) moves with `Creep`, played at 1.8x, so the feet slide a little. Rusher keeps the pack Run.
+  - The countermeasure stops the walk and plays `Stumble`.
+  - A grab stops the walk before `Jumpscare`.
+- **BackLotWatcher:**
+  - Plays `Twitch` at the fence.
+  - When the bays stay shut, it roars for 2.5 s (`BACKLOT_LEAVE_SECONDS`) and then disappears. When it gets in, it
+    disappears straight away as before.
+- **Tested in Play (forced from a temporary Script):**
+  - Stalker: roar, then Creep at 9 studs/s, 1.8x. The repel played `Stumble` and then Idle.
+  - Rusher: roar, Run, grabbed the player, `Jumpscare`.
+  - BackLot: `Twitch`. With the bays shut through `ShopFrontDebug` it roared and was gone 13 s later.
+  - No script errors.
+- **Not retested:** the `Kit.Halt` before `Jumpscare` (one line, compile-checked). Killers and Monster_07 have the
+  clips but nothing plays them yet. The client-side scares in `HorrorController` and the CCTV monsters are unchanged.
+- **Tools:** `retarget.py` reads `RAW_DIR` (default `raw`), and `upload_clips.py` knows the four monster names.
+- **Backups:** `ServerStorage.ScriptBackups["2026-12-07_BeforeMonsterActs"]` (AnomalyDirector, AnomalyCatalog).
+
 ## 2026-12-07 (Aizu + Claude): Sin name tag colours (Lobby saved v268, not published)
 
 - The name tags by the tree now use a colour per Sin instead of the rarity colour: Pride cyan blue 3FC8E8, Wrath red

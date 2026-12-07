@@ -39,6 +39,18 @@ Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLI
 - **Backups:** `ServerStorage.ScriptBackups["2026-12-07_BeforeStaffActs"]` (StaffService, CustomerLooks,
   CustomerConfig, the old walks with their old WalkReference).
 
+## 2026-12-07 (Aizu + Claude): CLASS sign moved to the tree, name tags over the Sins (Lobby saved v266, not published)
+
+- **Sign:** `RoleBoard.Sign` (CLASS banner) now hangs above the bench centre at (-72.3, 10, 76.0), facing the pad.
+- **Name tags:** each Sin in `RoleBoard.Showcase` has `Head.NameTag`, a BillboardGui with:
+  - the torn-paint Lobby plate;
+  - the Sin's name in Special Elite, in its rarity colour;
+  - its tagline in Josefin Sans.
+  `LobbyClient.SinShowcase` fills the text from `ClassConfig`.
+- **Checked in Play** by reading back all 7 tags and the sign; no errors.
+- **Not seen on screen:** Studio's 3D view rendered black for every capture. Details:
+  [CLASS_PREVIEW_MODELS_HANDOFF.md](CLASS_PREVIEW_MODELS_HANDOFF.md).
+
 ## 2026-12-07 (Aizu + Claude): Class board moved to the Christmas tree, Seven Sins posed there (Lobby saved v265, not published)
 
 - **Class pad:** the owner's pad in front of the bench by the tree is now `RoleBoard.Zone` and opens the class screen

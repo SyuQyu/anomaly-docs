@@ -114,7 +114,14 @@ there in the world.
 - `RoleBoard.RoleKeeper` (the R15 figure by the old pad) and the old pad were removed.
 - The class prompt was kept and moved to `RoleBoard.Zone.Trigger.PromptAttachment.RolePrompt` (still disabled).
   `LobbyClient.bindBoard` waits for that prompt, so deleting it would stop the pad from working.
-- `RoleBoard.Sign` (the CLASS banner) is still at the old spot; moving it is the owner's call.
+- `RoleBoard.Sign` (the CLASS banner) now hangs above the bench centre at (-72.3, 10, 76.0), facing the pad, in
+  front of the tree's branches and above the name tags (Pride's tag tops out near y 7.3).
+- **Name tags:** each Sin has `Head.NameTag` (BillboardGui, 4.2 × 1.15 studs, 1.75 above the head, visible up to
+  70 studs, not lit, not always on top).
+  - The torn-paint plate from the Lobby buttons (79113488936779, 2B2B2D).
+  - `Title`: the Sin's name in Special Elite, in its rarity colour (Rare 788C96, Epic 966EA0, Legendary D9A93A).
+  - `Tagline`: e.g. "The inspector." in Josefin Sans, A3A19C.
+  - `SinShowcase` refills both texts from `ClassConfig.COPY.Classes` at start, so they follow any rename.
 - The four `Seat` parts in the bench (`Workspace.Map.Garage.Seat` by the tree) were set `Disabled`, because the Sins
   occupy them.
 
@@ -164,7 +171,9 @@ All face the pad (+X). Copies of the `ClassPreviewModels` avatars with an `Anima
 - Not tested: the uploaded animations (none yet), phones.
 - Backups: `ServerStorage.ScriptBackups["2026-12-07_BeforeSinShowcase"]` (the whole old `RoleBoard` with the keeper,
   and the owner's `Zone`).
-- Saved as Lobby version 265, not published.
+- Saved as Lobby version 265; the sign move and name tags as version 266. Not published.
+- Name tags and sign checked in Play by reading them back (all 7 names and taglines right, sign reads CLASS, no
+  errors). Not seen on screen: Studio's 3D view rendered black for every capture at that point.
 
 ## Tests (Studio Play, 2026-12-07)
 

@@ -9,7 +9,7 @@ places together. Open items are at the end.
 > **Update 2026-12-07:** each Sin now has 2 (Rare/Epic) or 3 (Legendary) passive skills unlocked by class level, and
 > the class screen lists them. The perks in the table below are each Sin's skill 1 and work as before. See
 > [PASSIVE_SKILL_PROGRESSION_HANDOFF.md](PASSIVE_SKILL_PROGRESSION_HANDOFF.md). `ClassConfig` is now 3ed0fd70 in both
-> places (Lobby version 261, Gameplay version 493).
+> places (Lobby version 261, Gameplay version 494).
 
 > **Save and publish Lobby and Gameplay together.** The shared modules changed in both. A player who loads into a
 > place with the old `ClassConfig` loses ownership of Envy, Gluttony and Wrath, because the profile cleanup keeps

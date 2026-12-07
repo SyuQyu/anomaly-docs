@@ -2,6 +2,28 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-07 (Aizu + Claude): Seven Sins passive skills, Phase 4: testing and balancing (Gameplay saved v494, Lobby v261, not published)
+
+- **Multiplayer rules** were tested from the exact `ItemService` source with stand-in players (Studio only runs one
+  player here):
+  - Echo Link picks the nearest living teammate within 30 studs, once per repair, 45 s team cooldown, highest-level
+    Envy as source.
+  - Threat Awareness cues each nearby Wrath once per chase, with the range for their level.
+  - Greed and Gluttony team skills use the highest level and never stack.
+- **Fixed:** with two Envy players the link could go to the other Envy, who already had a stronger Echo. Players who
+  just got an Echo are now skipped.
+- **Regression in Play:**
+  - Every class multiplier at LV 1 / 10.
+  - Greed quarantine coins (35 ×5 then 25 at the Night cap; Endless cap 150).
+  - Adrenaline; Mechanic + Echo Link (no stacking).
+  - Real Gacha x1 / x10 with +300 XP duplicates, wearing a class through the real remote, the class screen with real
+    XP. No errors.
+- **Balance:** Wholesale and Retail Dividend come out very small at the requested numbers ($1–6 a shift); Last
+  Stand and Fourth Pocket are small by design. Tunable in `ClassConfig` (both places).
+- **Not tested:** 2–4 real players live, a full shift, a live shopper checkout, Pride on a real car, real phones,
+  gamepad.
+- Details: [PASSIVE_SKILL_PROGRESSION_HANDOFF.md](PASSIVE_SKILL_PROGRESSION_HANDOFF.md).
+
 ## 2026-12-07 (Aizu + Claude): Seven Sins passive skills, Phase 3: PASSIVE SKILLS list on the class screen (saved: Lobby v261, Gameplay v493, not published)
 
 - **Lobby `RoleScreen`:** for a Sin the detail panel grows into the empty space below it (300 → 448) and shows a

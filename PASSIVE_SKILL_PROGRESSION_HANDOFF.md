@@ -2,10 +2,9 @@
 
 Started 2026-12-07 (Aizu + Claude).
 
-Status: **Phases 0–3 done (audit, skill data, gameplay effects, class screen), saved 2026-12-07 as Lobby version 261
-and Gameplay version 493, not published.** The owner accepted the five recommended defaults. Phase 4 (wider testing:
-multiplayer, a real shift, phones, gamepad) is open. **Publish both places together**: `ClassConfig` changed in
-both.
+Status: **Phases 0–4 done, saved 2026-12-07 as Lobby version 261 and Gameplay version 494, not published.** The
+owner accepted the five recommended defaults. What still needs real players or devices is listed under "Phase 4" and
+"Not tested yet". **Publish both places together**: `ClassConfig` changed in both.
 
 The goal: each Sin gets 2 (Rare/Epic) or 3 (Legendary) passive skills that unlock by class level, plus a PASSIVE
 SKILLS list on the Lobby class screen. Everything is automatic: no buttons, keys or cooldown UI.
@@ -90,6 +89,74 @@ Shelf Feeder's growing chance is our reading of "may be restocked", so the skill
   1.26); `ExtraSlots` 0, Gluttony 1.
 - No script in either place loops over `CLASSES` or `COPY`; only `ORDER` and `PRODUCTS`, which did not change.
 - Not tested yet: anything in Play (nothing reads the new data until Phases 2 and 3).
+
+## Phase 4: testing and balancing (2026-12-07)
+
+### Multiplayer rules (logic test with stand-in players)
+
+Studio playtests here run with one player, so the team rules were tested by copying the exact source of
+`skillHolder`, `aliveRoot`, `linkEcho`, `grantEcho` and `ItemService.Threatened` into a temporary module (deleted
+afterwards). The only edit was the "is a real Player" check, which stand-in players can't pass. Each stand-in had
+a real character model with a Humanoid at a set position.
+
+- **Echo Link:**
+  - One Envy LV 3 with teammates at 10 and 50 studs: the one at 10 got the link (1.5 %).
+  - Again at once: Echo refreshed, no link (45 s team cooldown).
+  - Envy LV 2: Echo only. The Envy finishing the repair themselves: nothing.
+  - Nobody within 30: no link and the cooldown is not used up; someone walking in then gets it.
+  - A dead teammate is skipped.
+- **Fixed in this phase:** with two Envy players (LV 3 and LV 10) the link went to the other Envy, who had just
+  received their own, stronger Echo, so it was wasted. `grantEcho` now passes the players it just charged, and
+  `linkEcho` skips them.
+  - Retested: the LV 10 Envy is the source and the non-Envy teammate gets 2.2 %; with only Envy players nearby
+    nothing is linked. The finisher can still receive it.
+- **Threat Awareness:**
+  - Wrath LV 2 at 30 studs: one cue. Same chase again, or a new chase within 15 s: none.
+  - LV 2 at 40 studs: none (range 35); LV 10 at 40: cue (range 43).
+  - Two Wraths near: one cue each, once.
+  - The Lurker's target is a Wrath: only the other Wrath is cued.
+  - Dead Wrath, Wrath LV 1, Clerk: none.
+- **Team holders:**
+  - Greed LV 2 + LV 10: Wholesale and Dividend use LV 10. Greed LV 1 + Clerk: no holder.
+  - Gluttony LV 3 / 10 / 2: Shelf Feeder uses LV 10.
+
+### Regression (Play)
+
+- **Gameplay, multipliers at LV 1 / LV 10:**
+  - Mechanic 0.90 / 0.72, Diagnostic 0.85 / 0.58, Security 0.90 / 0.63, Clerk tips 1.10 / 1.46.
+  - Pride 0.90 / 0.72, Greed tips 1.10 / 1.19, Sloth 1.25 / 1.70, Lust 1.30 / 1.93, Envy 0.97 / 0.952,
+    Wrath 1.08 / 1.098.
+  - Loadout size: Gluttony 4, Clerk 3.
+- **Greed quarantine bonus** (class equipped through `DataDebug`):
+  - Night Shift: 35 ×5 then 25 (cap 50). Endless: 35 ×15 then 25 (cap 150). Clerk: 25.
+- **Adrenaline:** 16 → 17.28, the same chase refused, back to 16 after 3 s.
+- **Mechanic + Echo Link:** the hold stayed at the Mechanic's 1.800 s (strongest wins, nothing stacks).
+- **Lobby:**
+  - Real Gacha pulls: x1 (−400) and two x10 (−3600 each, plus coin rewards).
+  - Five Sins granted new. The duplicates (Sloth, Pride, Envy) each gave +300 XP, which is LV 2.
+  - Wearing Pride through the real `SetClass` remote works.
+  - The class screen showed Pride LV 2 from the real XP with Evidence Log unlocked. No errors.
+- `ClassConfig` still 3ed0fd70 in both places. Gameplay saved as version 494 (Echo Link fix); the Lobby had no
+  new changes (still 261).
+
+### Balance notes
+
+- **Wholesale Instinct and Retail Dividend are very small:** about $1–6 off one order a shift, and about $1 per $50–100
+  of sales. They follow the requested numbers and caps. If they feel like nothing in play, raising the percentages in
+  `ClassConfig` is a one-line change, but it must be made in both places.
+- **Last Stand** takes 0.10–0.24 s off a 2.5 s grab (4–10 %); **Fourth Pocket** is 5–9 %. Both are deliberately small.
+- **Still Focus** only works outside the lit garage or in a power cut, so it is a situational skill.
+- **Shelf Feeder** (50–85 % per sale, 1 unit, 30 s per shelf) saves restock walks but only moves stock the team already
+  bought.
+
+### Not tested yet (needs real players or devices)
+
+- 2–4 real players: Echo Link and Threat Awareness from a live repair and a live Lurker chase (the logic was tested
+  from its exact source).
+- A full Night Shift and Endless run; Pride on a real car; a real shopper checkout. A live checkout needs a running
+  shift and the till dialogue, which could not be driven here; both checkout paths call the tested `Settle`.
+- Real phones (the class screen is tiny on small phones, an existing scaling issue) and a real gamepad.
+- Robux pulls (unchanged code).
 
 ## Phase 3: class screen (Lobby, 2026-12-07)
 

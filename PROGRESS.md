@@ -2,7 +2,7 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
-## 2026-12-07 (Syu + Claude): Apparition anomaly, a ghost far away that vanishes when looked at (Gameplay, not saved, not published)
+## 2026-12-07 (Syu + Claude): Apparition anomaly, a ghost far away that vanishes when looked at (Gameplay saved v503, not published)
 
 New anomaly `Apparition` in `ShopSystem.AnomalyCatalog` (Environmental, Uncommon, weight 3, cooldown 300 s, duration
 45 s, MinCustomer 2). It is harmless; its only job is to make you doubt what you saw.
@@ -37,7 +37,7 @@ New anomaly `Apparition` in `ShopSystem.AnomalyCatalog` (Environmental, Uncommon
   it kills the threads the event started (the poll loop), so the ghost never vanishes.
 - **Backup:** `ServerStorage.ScriptBackups.2026-12-07_BeforeApparition` (AnomalyCatalog, AnomalyDirector).
 
-## 2026-12-07 (Syu + Claude): the 15 folklore ghosts join the jumpscare and CCTV pool (Gameplay, not saved, not published)
+## 2026-12-07 (Syu + Claude): the 15 folklore ghosts join the jumpscare and CCTV pool (Gameplay saved v503, not published)
 
 The ghost templates are no longer inert. Every system that picked a monster for a scare now picks from monsters and
 ghosts together.

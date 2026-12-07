@@ -84,3 +84,16 @@ re-rigged to a Mixamo skeleton, and animated with our own retargeted and procedu
   films.
 - Krasue may come from the game *Eyes*.
 - Several models look AI-generated (Meshy rigs).
+
+## NPC animations (Adobe Mixamo)
+
+Twelve Mixamo clips are retargeted in-house onto the 26 civilian characters in Gameplay `ServerStorage.NpcCharacters`.
+The van owner in the intro cutscene uses one of them too. Mixamo animations are royalty-free for use in games, and
+credit is not required. The licence does forbid redistributing the raw FBX files on their own, so keep
+`assets/mixamo_clips/raw/` out of any public repository.
+
+- **Clips:** Bored, Crouching Idle, Head Nod Yes, Looking Around, Running, Scared, Shrugging, Talking On A Cell Phone,
+  Talking, Terrified, Texting and Walking.
+- **Uploads:** each clip is uploaded per character to group 225192202. Four of them also have an upper-body seated
+  version.
+- **Animation ids:** listed in `assets/mixamo_clips/manifest.json` (local tool folder, not in this repo).

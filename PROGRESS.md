@@ -2,6 +2,48 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-07 (Syu + Claude): customers wait like people (Mixamo clips, watching the bay, fear reactions) + briefing jitter fix (Gameplay, not saved, not published)
+
+Customers who leave their car now do things while they wait, instead of sitting frozen on a chair.
+
+- **New clips (Adobe Mixamo, retargeted in-house).** All 26 `ServerStorage.NpcCharacters` templates have a new `Acts`
+  folder with 16 Animations: Bored, Crouch, LookAround, Nod, Phone, Shrug, Talk, Texting, Scared, Terrified, WalkAlt,
+  RunAlt, plus four upper-body seated versions (SitTexting, SitPhone, SitLook, SitScared). 416 uploads, all
+  `Approved`. Credit and licence notes are in [CREDITS.md](CREDITS.md).
+  - Acts is a separate folder on purpose: `setupAnimation` loads every child of `Animations` as a looped track.
+  - Seated clips key only the spine, arms and head (the Hips pose has weight 0) at priority Action2, so the legs keep
+    the Sit pose underneath.
+- **`ShopSystem.CustomerWaitService` (new) + `CustomerWaitConfig` (new, all tuning).** `CustomerService.waitAgain`
+  calls `Begin`; `callBack` and `Remove` call `Stop`.
+  - Seated: plays SitTexting / SitPhone / SitLook now and then.
+  - Watching: sometimes (40 %, 30 s cooldown) stands up, walks to a free spot beside their car in its bay, faces the
+    nearest player (or the car), and cycles Bored / LookAround / Crouch / Texting / Phone / Shrug, plus Nod and Talk
+    when a player is close. Then walks back to the same chair. The spot is raycast to the floor and rejected if it
+    is blocked or a player stands there.
+  - Fear: listens to `AnomalyDirector.OnEvent`. Threat events make customers within 70 studs stand up and play
+    Terrified; Audio, Environmental and Workshop events play Scared (SitScared while seated). CCTV-only events are
+    ignored, and so is the customer who is the anomaly.
+  - Skips customers marked `Still` (A4) and tutorial customers. Reloads the clips when A3 swaps the `Look`.
+  - `CustomerService.sitDown` was split into `walkToSeat` / `seatOn`; new `returnToSeat`; `standUp(c, true)` keeps the
+    chair reserved.
+- **Track loading.** Some first loads of a new animation never load (Length stays 0). The service now loads the clips
+  when the customer sits down, reloads a clip that is still at Length 0 three seconds later, and reloads again after
+  a play that never loaded.
+- **Intro van owner walk.** `ServerStorage.CustomerTemplates.VanOwner` uses the Mixamo walk (WalkReference 5.39). The
+  other customers still use their pack walk and run styles.
+- **Briefing notes jitter fixed.** `ShopClient.UIFit` bounced between two scales (0.786 and 0.821) because the text
+  re-wrapped at each size. It now ignores changes within a hysteresis band and refuses to return to the scale it just
+  left when only the content changed. This is used by all 8 fitted panels; tested: the briefing settles in one step.
+- **Tested in Play:**
+  - A customer sat, rose about 36 s later, walked beside the Bay 1 car, played Shrug, Phone, LookAround, Bored and
+    Texting while facing the player, then went back to the chair and repeated.
+  - Seated SitTexting, SitLook and SitPhone played in the real flow; on the client the legs stay seated while the
+    arms animate (screenshot).
+  - No script errors.
+- **Not tested:** fear reactions (no anomaly event fired near a customer during the test), and calling a customer back
+  while they are watching at the bay (the harness could not trigger that prompt; `Stop` runs first in `callBack`).
+- **Backups:** `ServerStorage.ScriptBackups["2026-12-07_BeforeWaitBehaviour"]`.
+
 ## 2026-12-07 (Aizu + Claude): Seven Deadly Sins, Phase 4: class collection UI (Lobby + contract text; Lobby saved as v248, Gameplay as v473, not published)
 
 - **Collection row:** `RoleScreen.Content.Right.Grid` is now a horizontal ScrollingFrame (510 × 216, gap 11,

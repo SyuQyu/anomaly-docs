@@ -102,6 +102,70 @@ There are no animation uploads. `ClassPreviewConfig.MODELS[id]` holds:
 One `RenderStepped` connection drives the active model, throttled to `FRAME_RATE 30`. It only exists while a Sin is
 on screen and the class screen is open.
 
+## The Sins by the Christmas tree (Lobby world, 2026-12-07)
+
+The class board moved to the Christmas tree, where the owner placed a bench, and the seven Sins now sit and stand
+there in the world.
+
+### Class pad
+
+- The owner's new pad (`Workspace.Zone`, 5 × 7.5, at -68.6, 76.2 in front of the bench) is now
+  `Workspace.RoleBoard.Zone`. Walking onto it opens the class screen; walking off closes it (tested in Play).
+- `RoleBoard.RoleKeeper` (the R15 figure by the old pad) and the old pad were removed.
+- The class prompt was kept and moved to `RoleBoard.Zone.Trigger.PromptAttachment.RolePrompt` (still disabled).
+  `LobbyClient.bindBoard` waits for that prompt, so deleting it would stop the pad from working.
+- `RoleBoard.Sign` (the CLASS banner) is still at the old spot; moving it is the owner's call.
+- The four `Seat` parts in the bench (`Workspace.Map.Garage.Seat` by the tree) were set `Disabled`, because the Sins
+  occupy them.
+
+### Layout (`Workspace.RoleBoard.Showcase`, models named by class ID, attribute `Sin`)
+
+All face the pad (+X). Copies of the `ClassPreviewModels` avatars with an `Animator` and shadows on.
+
+| z | Sin | Pose (`AnimSaves.Showcase`, title attribute) | Idle movement |
+| --- | --- | --- | --- |
+| 65.9 | Lust | standing, hip cocked, hand up to the hair (LustPose) | slow hip sway |
+| 68.6 | Gluttony | sitting on the floor, hand to mouth, hand on belly (GluttonyFeast) | eating, chewing nod |
+| 71.96 | Greed | seat 1, leaning in, hands rubbing, looking up slyly (GreedScheme) | hands rub |
+| 76.01 | Pride | bench centre, leaning back, chin up, knees apart, arm along the backrest (PrideThrone) | breathing, head surveys |
+| 80.06 | Wrath | seat 4, on the edge, fists on knees, glaring (WrathSeethe) | heavy breathing, tense arms |
+| 83.2 | Sloth | sitting on the floor, slumped asleep, head down (SlothSnooze) | slow breathing |
+| 86.0 | Envy | standing, arms crossed, turned to glare at Pride (EnvyGlare) | foot tapping |
+
+### Animations (the owner uploads them)
+
+- Each model has `AnimSaves` (ObjectValue) with a looping `KeyframeSequence` named `Showcase`: 3 keyframes (pose,
+  idle peak, pose), Cubic in/out, priority Action. Built from joint angles only, no third-party assets.
+- Each model has an empty `Animation` named `ShowcaseAnimation`.
+- **`LobbyClient.SinShowcase`** (new, started from `LobbyClient`):
+  - If `ShowcaseAnimation.AnimationId` is set, it plays it looped on the model's own `Animator` (client side).
+  - If not, it holds the first keyframe's pose by setting the joints' `Transform` once. So until the uploads exist,
+    the Sins are posed but still.
+- Tunables: `ReplicatedStorage.UIAssets.SinShowcaseConfig` (names, fade 0.4 s).
+- **To upload:**
+  1. In the Lobby, open Animation Editor and select one of the models in `RoleBoard.Showcase`.
+  2. Load "Showcase", adjust if wanted, then Publish to Roblox. Publish under the game's owner (the group, if the
+     game is a group game), or it won't play.
+  3. Put the new ID into that model's `ShowcaseAnimation.AnimationId`, or send it to the AI to do.
+
+### R6 joint directions (Motor6D.Transform, degrees)
+
+- RootJoint and Neck: X+ leans / nods forward, Y rolls sideways, Z turns.
+- Shoulders: Z swings (right + forward, left − forward); right X+ moves the arm outward, left X+ inward.
+- Hips: like the shoulders (right Z+ forward, left Z− forward; right X+ out, left X− out).
+- Seated rigs are lifted 0.46 so they sit on the 2.0-high bench; floor sitters are lowered 1.46.
+
+### Tests
+
+- Play: all seven posed from their keyframes (joint values read back), no errors. The pad opens and closes the
+  class screen.
+- A screenshot from the street showed the group by the tree; close-up captures of the final poses came back black
+  (Studio's 3D view), so **the final arm poses of Envy, Greed, Gluttony and Pride were not checked by eye yet**.
+- Not tested: the uploaded animations (none yet), phones.
+- Backups: `ServerStorage.ScriptBackups["2026-12-07_BeforeSinShowcase"]` (the whole old `RoleBoard` with the keeper,
+  and the owner's `Zone`).
+- Saved as Lobby version 265, not published.
+
 ## Tests (Studio Play, 2026-12-07)
 
 Checked by logging the viewport's contents after each step, plus screenshots where noted.

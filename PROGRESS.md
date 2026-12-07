@@ -39,6 +39,25 @@ Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLI
 - **Backups:** `ServerStorage.ScriptBackups["2026-12-07_BeforeStaffActs"]` (StaffService, CustomerLooks,
   CustomerConfig, the old walks with their old WalkReference).
 
+## 2026-12-07 (Aizu + Claude): Class board moved to the Christmas tree, Seven Sins posed there (Lobby saved v265, not published)
+
+- **Class pad:** the owner's pad in front of the bench by the tree is now `RoleBoard.Zone` and opens the class screen
+  (tested).
+  - The old pad and `RoleKeeper` were removed; the class prompt was kept on the new pad, because `LobbyClient`
+    waits for it.
+  - The CLASS sign is still at the old spot.
+- **The seven Sins** are in `RoleBoard.Showcase`:
+  - Pride on the bench centre like a throne, with Greed (seat 1) and Wrath (seat 4) either side.
+  - Gluttony and Sloth sitting on the floor.
+  - Lust and Envy standing at the ends.
+  - The bench's 4 `Seat` parts are disabled.
+- **Animations for the owner to upload:** each model has a looping `KeyframeSequence` in `AnimSaves` and an empty
+  `ShowcaseAnimation`.
+  - New `LobbyClient.SinShowcase` plays the uploaded animation; until then it holds each pose.
+  - Config: `UIAssets.SinShowcaseConfig`.
+- **Not checked by eye yet:** the final arm poses (close-up screenshots came back black). Upload steps and joint
+  notes: [CLASS_PREVIEW_MODELS_HANDOFF.md](CLASS_PREVIEW_MODELS_HANDOFF.md).
+
 ## 2026-12-07 (Aizu + Claude): Seven Sins passive skills, Phase 4: testing and balancing (Gameplay saved v494, Lobby v261, not published)
 
 - **Multiplayer rules** were tested from the exact `ItemService` source with stand-in players (Studio only runs one

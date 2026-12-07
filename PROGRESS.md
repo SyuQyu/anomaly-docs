@@ -11,7 +11,7 @@ Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLI
 - Tested solo in Play: skip worked (Shift 01, profile saved as complete); a real run up to INSPECT showed the step
   list and gauge spotlight working on the real server state. Not tested with 2+ players or on touch.
 
-## 2026-12-07 (Syu + Claude): sit and stand with E; tutorial no longer sticks at VERIFY; seated customers rest their hands (Gameplay, not saved, not published)
+## 2026-12-07 (Syu + Claude): sit and stand with E; tutorial no longer sticks at VERIFY; seated customers rest their hands (Gameplay saved v512, not published)
 
 - **Seats (press E):** players sat by touching a waiting-room chair and could not get up, because first person turns
   jump off (`FIRST_PERSON.DISABLE_JUMP`).

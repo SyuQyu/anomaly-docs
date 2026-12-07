@@ -2,7 +2,7 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
-## 2026-12-07 (Syu + Claude): customers wait like people (Mixamo clips, watching the bay, fear reactions) + briefing jitter fix (Gameplay, not saved, not published)
+## 2026-12-07 (Syu + Claude): customers wait like people (Mixamo clips, watching the bay, fear reactions), Mixamo walk, briefing jitter fix (Gameplay, not saved, not published)
 
 Customers who leave their car now do things while they wait, instead of sitting frozen on a chair.
 
@@ -29,8 +29,15 @@ Customers who leave their car now do things while they wait, instead of sitting 
 - **Track loading.** Some first loads of a new animation never load (Length stays 0). The service now loads the clips
   when the customer sits down, reloads a clip that is still at Length 0 three seconds later, and reloads again after
   a play that never loaded.
-- **Intro van owner walk.** `ServerStorage.CustomerTemplates.VanOwner` uses the Mixamo walk (WalkReference 5.39). The
-  other customers still use their pack walk and run styles.
+- **Mixamo walk for every civilian.** All 26 civilian templates and the intro `VanOwner` now walk with the Mixamo
+  walk (`Animations.Walk` = their `Acts.WalkAlt`). Each template's `WalkReference` was re-measured from the clip
+  (4.63 to 5.65). Run is still the pack run. Sheriffs, monsters and killers are unchanged.
+  - `CustomerConfig.WALK_PACE` went from 2.6 to 1.25. With the old pace every civilian would hit the 8 studs/s cap and
+    play the walk at about 1.5x. Walk speeds now land at 6.5 to 7.1, close to before. Staff use `STAFF_WALK_PACE` and
+    are unaffected.
+  - Tested in Play: a customer walked at 6.6 studs/s with the clip at 1.22x, so the feet match the ground.
+  - Backups: `ServerStorage.ScriptBackups["2026-12-07_BeforeMixamoWalk"]` (old Walk animations with their old
+    WalkReference, and CustomerConfig).
 - **Briefing notes jitter fixed.** `ShopClient.UIFit` bounced between two scales (0.786 and 0.821) because the text
   re-wrapped at each size. It now ignores changes within a hysteresis band and refuses to return to the scale it just
   left when only the content changed. This is used by all 8 fitted panels; tested: the briefing settles in one step.

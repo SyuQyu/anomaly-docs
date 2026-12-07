@@ -47,7 +47,7 @@ Owner feedback: the tutorial was confusing and too wordy. Changes (Gameplay v508
     notice `TutorialSkipped`, then the normal `launchShift(Trained)` (clean-up, Night Shift 01 once). Absent trainees
     are only marked done for this match; their save is untouched.
 - `TutorialConfig.ENABLED` set back to `true` (it had been switched off during the session).
-- **Tested in Play (Gameplay v509):**
+- **Tested in Play (Gameplay v511):**
   - Run 1: orientation started 11 s in (gate Tutorial, step list, skip 0/1). K -> 1/1 -> gate Trained, Night
     Shift 01, profile `CompletedVersion = 1`, step list and button hidden.
   - Run 2, real flow: shutters -> training car arrived (engine audible by measurement) -> Talk prompt -> "I'll take

@@ -2,7 +2,7 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
-## 2026-12-07 (Aizu + Claude): tutorial back on + skip vote (Gameplay saved v509, not published)
+## 2026-12-07 (Aizu + Claude): tutorial back on + skip vote (Gameplay saved v511, not published)
 
 - `TutorialConfig.ENABLED = true` again (owner's decision).
 - New skip vote: "SKIP TUTORIAL 0/N" button under the step list, key K. Every player in the server must vote; then

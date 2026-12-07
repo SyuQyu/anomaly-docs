@@ -2,6 +2,14 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-07 (Aizu + Claude): Sin name tag colours (Lobby saved v268, not published)
+
+- The name tags by the tree now use a colour per Sin instead of the rarity colour: Pride cyan blue 3FC8E8, Wrath red
+  D8392E, Envy dark green 2E8A4C, Gluttony orange E8821E. Greed (gold), Sloth and Lust are unchanged.
+- Set directly on each `RoleBoard.Showcase.<Class>.Head.NameTag.Title.TextColor3`; `SinShowcase` does not touch colour.
+- Checked in an Edit-mode screenshot: all seven names readable. Red and dark green have the lowest contrast on the plate
+  (about 3:1), which is fine for large title text.
+
 ## 2026-12-07 (Syu + Claude): sheriffs and staff get the Mixamo clips; hired staff spawn again; staff walk through doors (Gameplay saved v497, not published)
 
 - **Sheriffs.** `Character_Sheriff_N` and `Character_Sheriff_N_01` now have the same 16-clip `Acts` folder as the

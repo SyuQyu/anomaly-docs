@@ -120,7 +120,7 @@ there in the world.
   so the three bench tags don't run together, visible up to 70 studs, not lit, not always on top). Plate ZIndex 1,
   text ZIndex 2.
   - The torn-paint plate from the Lobby buttons (79113488936779, 2B2B2D).
-  - `Title`: the Sin's name in Special Elite, in its rarity colour (Rare 788C96, Epic 966EA0, Legendary D9A93A).
+  - `Title`: the Sin's name in Special Elite, in its own colour, set on the instance: Pride 3FC8E8 (cyan blue), Greed D9A93A (gold), Wrath D8392E (red), Envy 2E8A4C (dark green), Gluttony E8821E (orange), Sloth 788C96, Lust 966EA0 (Lobby v268).
   - `Tagline`: e.g. "The inspector." in Josefin Sans, A3A19C.
   - `SinShowcase` refills both texts from `ClassConfig.COPY.Classes` at start, so they follow any rename.
 - The four `Seat` parts in the bench (`Workspace.Map.Garage.Seat` by the tree) were set `Disabled`, because the Sins

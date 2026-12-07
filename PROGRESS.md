@@ -2,19 +2,34 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
-## 2026-12-08 (Syu + Claude): ALT CURSOR hint next to BUILD (Gameplay, not saved, not published)
+## 2026-12-08 (Syu + Claude): Alt cursor notices instead of a HUD plate (Gameplay, not saved, not published)
 
-- New plate `MainHUD.BottomRight.Tools.Cursor` (cloned from `Build`, keycap "ALT", LayoutOrder 100), so players can
-  see that Alt frees and locks the first-person cursor. The label reads "CURSOR" while the cursor is locked and
-  "LOCK" while it is free (`ShiftShared.COPY.Hud.CursorFree/CursorLock`). Clicking the plate also toggles.
-- `FirstPersonCameraController` owns it (found through `FIRST_PERSON.CURSOR_HINT_PATH`): shown only with a keyboard,
-  in first person and with the Custom camera, so it hides in the van intro and cutscenes. Alt and the plate share
-  one `toggleCursor`.
-- Tested in Play: hidden during the intro, shown after it; Alt -> "LOCK" and the Modal cursor button appears, Alt
-  again -> "CURSOR" and the cursor locks. The tool row still fits inside `BottomRight` (screenshot checked). Not
-  tested: clicking the plate (MCP clicks do not land), phone and gamepad (plate hidden without a keyboard).
+- An "ALT CURSOR" plate next to BUILD was tried first and removed (looked out of place). The Alt toggle now speaks
+  through the existing top-centre notice (`MainHUD.TopCenter.Notice`, the same box as "Repair checked."):
+  - once per session, 2 s after the van intro ends (`IntroPhase` Done, Custom camera, keyboard, first person):
+    "Press ALT to free your mouse cursor." (`ShiftShared.COPY.Notices.CursorHint`);
+  - on every Alt press: "Cursor free. Press ALT to lock it again." / "Cursor locked. Press ALT to free it."
+    (`CursorFree` / `CursorLocked`).
+- Code: `FirstPersonCameraController` (`hintCursor`, `toggleCursor`, `introPending` mirrors ArrivalController's van
+  check; `FIRST_PERSON.CURSOR_HINT_DELAY = 2`). New `RepairController.Notice(key, ...)` shows a local notice and
+  returns false while the HUD is hidden, so the first hint is retried instead of being lost under the intro.
+- Why players thought Alt "did not lock": in first person Roblox still draws the arrow at screen centre while the
+  mouse is locked (`MouseIconEnabled` stays true, and Modal menus rely on it), so locked looked unlocked. The lock
+  notice now says which state you are in. Hiding the arrow / a crosshair dot is not done.
+- Tested in Play: hint appears 1.5 s after the intro, Alt -> free notice + Modal cursor button, Alt -> locked notice,
+  `MouseBehavior` LockCenter. Not tested: phone/gamepad (no notices without a keyboard).
 - Backup: `ServerStorage.ScriptBackups.2026-12-08_BeforeCursorHint` (FirstPersonCameraController, ShopClientConfig,
-  ShiftShared).
+  ShiftShared, RepairController).
+
+## 2026-12-08 (Syu + Claude): why the Lobby Sin showcase animations never play
+
+- All 7 `RoleBoard.Showcase.*.ShowcaseAnimation` IDs (CLASS_PREVIEW_MODELS_HANDOFF.md) are Approved and Active, owned by
+  the group, but the uploaded file's root is the `Animation` instance `ShowcaseAnimation` with the KeyframeSequence
+  as its child (checked with `GetObjects`: root=Animation, child Showcase, 39 keyframes for Wrath). Roblox needs the
+  KeyframeSequence itself as the root, so every load fails with "AnimationClip loaded is not valid". It is not
+  processing and will not fix itself.
+- Fix: publish each `ShowcaseAnimation.Showcase` (or `RBX_ANIMSAVES.<Rig>.Showcase`) KeyframeSequence itself
+  (Animation Editor > Publish to Roblox, group owner) and replace the 7 IDs. Not done yet.
 
 ## 2026-12-08 (Aizu + Claude): tool wheel redrawn as a torn-paint ring (Gameplay saved v519, not published)
 

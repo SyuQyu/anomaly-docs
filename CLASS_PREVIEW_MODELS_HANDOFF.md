@@ -147,17 +147,16 @@ All face the pad (+X). Copies of the `ClassPreviewModels` avatars with an `Anima
 
 | Rig | Sin | AnimationId | Loop |
 | --- | --- | --- | --- |
-| Inspector | Pride | 79409056386312 | 8 s |
-| Regular | Greed | 114367107137510 | 6 s |
-| Wrath | Wrath | 100441343554383 | 6 s |
-| Gluttony | Gluttony | 129491477788754 | 7 s |
-| Medium | Lust | 78736472773442 | 8 s |
-| NightOwl | Sloth | 116486552447867 | 10 s |
-| Envy | Envy | 85888398720287 | 7 s |
+| Inspector | Pride | 81025351603559 | 8 s |
+| Regular | Greed | 72895171736917 | 6 s |
+| Wrath | Wrath | 77183846910039 | 6 s |
+| Gluttony | Gluttony | 137627629972168 | 7 s |
+| Medium | Lust | 121342102330127 | 8 s |
+| NightOwl | Sloth | 71737315792386 | 10 s |
+| Envy | Envy | 134485816146010 | 7 s |
 
-- All seven are group-owned (group 225192202, same as the game), asset type Animation. Right after upload Studio
-  still answered "AnimationClip loaded is not valid" for every one (asset still processing / in review); they
-  should start playing once Roblox finishes. Re-check in Play.
+- All seven are group-owned and were republished from the refined, foot-fixed `Showcase` (Lobby v287). Each
+  was checked with `GetKeyframeSequenceAsync` against `<Rig>.ShowcasePose`, and all seven play looped in Play.
 - Sequences: per-joint keys (breathing, head looks, gestures, fidgets, offset timing), priority Action, looped.
   Legs and resting hands are counter-rotated to keep their world angle; the torso shifts so it pivots at the hips.
   - Editor copy: `ServerStorage.RBX_ANIMSAVES.<Rig>.Showcase` (the Animation Editor keeps saves here and moves

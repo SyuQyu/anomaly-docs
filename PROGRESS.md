@@ -2,6 +2,14 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-08 (Aizu + Claude): Envy showcase animation live, all seven Sins animate (Lobby saved v287, not published)
+
+- Envy 134485816146010: 18 keyframes, 7 s, first torso pose matches the foot-fixed `ShowcasePose`. Set on
+  `Workspace.RoleBoard.Showcase.Envy.ShowcaseAnimation`.
+- Play test: all seven tracks load and play looped (Pride 8 s, Greed 6, Wrath 6, Gluttony 7, Lust 8, Sloth 10,
+  Envy 7).
+- The ID table in [CLASS_PREVIEW_MODELS_HANDOFF.md](CLASS_PREVIEW_MODELS_HANDOFF.md) now lists the new IDs.
+
 ## 2026-12-08 (Aizu + Claude): Greed, Lust, Sloth showcase animations live (Lobby saved v286, not published)
 
 - Checked each upload with `GetKeyframeSequenceAsync`; keyframe count, length and first pose match the fixed

@@ -2,6 +2,39 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-08 (Syu + Claude): ceiling jumpscare is now a water puddle you clean, then a look-up cutscene (Gameplay, not saved, not published)
+
+Asked for: the CeilingDrip monster hung upside down in plain view in the middle of the workshop. Now only water drips
+and a growing puddle show; cleaning the puddle plays a short look-up cutscene with the monster, then the jumpscare.
+- **`AnomalyCatalog` CeilingDrip (Overhead):** same spot search (`NightShared.DRIP.SPOTS`, headroom and empty hang box),
+  plus a down ray from the hang point that must land on the floor (not on a car, within `FLOOR_BELOW` of the player's
+  floor). It spawns a maintenance task `Drip` on that floor point and parents a clone of `ReplicatedStorage.Shop.CeilingDrip`
+  (drops now grey, `Drip` loop, `Moan` every 20-40 s) into the task model at the ceiling. No monster is created and
+  nothing is sent to clients at this point. `job.OnDone` calls `HorrorService.Drip(player, hang)`.
+- **`MaintenanceService`:** new kind `Drip` (`MaintenanceConfig.TYPES.Drip`: broom, $6, 7 strokes, `Anomaly = true` so
+  the random spawner skips it). `Spawn(kind, spot, at)` takes an optional floor point. New stage `Mop`: broom strokes
+  shrink the puddle (`MopShrink`); the puddle grows from `GrowFrom` to full over `GrowSeconds` until the first stroke.
+  At 100% it sets stage `Mopped` (the cleaning view closes), pays, and runs `job.OnDone(player)`. `MaintenanceDebug`
+  (ServerStorage, server only) gained `Rack` and `Trigger` actions because MCP cannot press ProximityPrompts.
+- **`HorrorService.Drip(player, position)`:** fires only to the player who cleaned it (was every client, on spawn).
+- **`HorrorController.ceilingDrip(position, monster)`:** locks movement, places the picked monster upside down at the
+  hang point facing the player (out of view while looking at the floor), tilts the camera up from the head
+  (`DRIP.LOOK_SECONDS`), holds `STARE_SECONDS`, removes it and plays the existing `Ceiling` jumpscare, then gives the
+  camera and walk speed back. The old "look up within 12 studs" check is gone.
+- **Cleaning UI / objective:** `CleaningController` accepts mode `Mop` (scrub sound + broom swing); copy `TitleMop`,
+  `HintMop(Pad)`, `MopAction`, `PuddleObject` in `MaintenanceConfig.COPY`; objective key `Puddle` ("MOP UP THE WATER")
+  in `ShiftShared` and `ObjectiveState.CLEAN_KEYS`.
+- **New template `ServerStorage.CleaningAssets.WaterPuddle`:** `Water` part (Glass, grey, sphere SpecialMesh so it is an
+  oval), `CleanPrompt`, `DropPoint.Splash` emitter. Water only, no red anywhere.
+- Backup: `ServerStorage.ScriptBackups.2026-12-08_BeforeCeilingPuddle` (all 9 scripts + the CeilingDrip part). All edited
+  scripts compile.
+- **Tested in Play (forced via `AnomalyDebug`, broom via `MaintenanceDebug`):** puddle appears under the drip, grows,
+  ceiling is empty (no camera models); Trigger opens the MOP UP panel; 7 strokes shrink it, "Cleaned up. +$6.00";
+  camera tilts up (LookVector.Y -0.31 -> 0.80), monster visible upside down, then the Ceiling jumpscare; camera back to
+  Custom, WalkSpeed 16, task removed, no errors. Run 3 times.
+- **Not tested:** pressing the real prompts (rack and puddle) by hand, a natural roll of the anomaly, a second player
+  (others should see the puddle and drips but not the cutscene), the 900 s expiry of an uncleaned puddle.
+
 ## 2026-12-08 (Syu + Claude): DoorPeek anomaly, a ghost leans out of the office doorway next to the laptop (Gameplay, not saved, not published)
 
 Asked for: while someone is at the office laptop, a ghost peeks out from the door frame edge beside the laptop

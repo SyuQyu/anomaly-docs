@@ -1,6 +1,10 @@
 # Role gacha, lobby item shop, Endless Night: agreed design (2026-11-24, Syu + Claude)
 
-Status: **design agreed with the owner, not built yet.** Build order below. Update this file as parts land.
+Status: **built** (see the build order below).
+
+> **2026-12-07:** the exclusive classes are now the Seven Deadly Sins. Three were added (Envy, Gluttony, Wrath),
+> Inspector moved to Legendary, and The Regular's perk was rebalanced. The role tables and odds below are the
+> original design. For the current roster and odds see [SEVEN_SINS_CLASS_HANDOFF.md](SEVEN_SINS_CLASS_HANDOFF.md).
 Decisions the owner made: gacha costs coins **and** Robux; all four exclusive roles; all four item groups;
 Endless Night ends on **3 strikes**.
 

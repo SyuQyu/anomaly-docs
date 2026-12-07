@@ -2,6 +2,26 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-07 (Aizu + Claude): Seven Deadly Sins, Phases 1–2: class data and gacha pool (Lobby + Gameplay, not saved, not published)
+
+- **`ClassConfig`** (identical in both places, hash 9ae89838):
+  - new Envy (Rare), Gluttony (Epic), Wrath (Legendary);
+  - Inspector moved to Legendary;
+  - display names now the Sins: Sloth / Lust / Pride / Greed for NightOwl / Medium / Inspector / Regular. The
+    internal IDs are unchanged, so ownership and XP carry over.
+  - Greed tips cut to 10 % + 1 %/level, and its double anomaly coins removed (the capped bonus comes in Phase 3);
+  - new `Perk` tables and the helpers `Perk` / `ExtraSlots`.
+- **`GachaConfig`** (identical, hash 7c10c320): Rare Sloth 3 / Envy 3, Epic Lust 2 / Gluttony 2, Legendary
+  Pride / Greed / Wrath 1 each. Rates, costs, pity and products unchanged.
+- **Tested:**
+  - profile cleanup on legacy and bad data;
+  - 100,000-pull simulation (all within 2.21 standard errors);
+  - new and duplicate rewards for all 7 Sins through the real server code;
+  - pity.
+  - Details in [SEVEN_SINS_CLASS_HANDOFF.md](SEVEN_SINS_CLASS_HANDOFF.md).
+- **Do not publish yet:** the new Sins have no gameplay effect until Phase 3, and the Lobby collection overflows
+  until Phase 4.
+
 ## 2026-12-07 (Aizu + Claude): Seven Deadly Sins class rework, Phase 0 audit (Gameplay read only, no change)
 
 - Audited the class, gacha, loadout and perk code in the Gameplay place.

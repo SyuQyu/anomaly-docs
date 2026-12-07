@@ -1,11 +1,88 @@
 # Seven Deadly Sins class rework
 
-Started 2026-12-07 (Aizu + Claude). Status: **Phase 0 audit only. Nothing in Studio has changed.**
+Started 2026-12-07 (Aizu + Claude).
 
-## Phase 0 audit (Gameplay place 82609083848662, read only)
+Status: **Phases 0–2 done in both places (not saved, not published).** Phase 3 (gameplay perks) and Phase 4 (class
+collection UI) are not started.
 
-The Lobby place (111351856377896) was not open, so its screens and its copies of the contract modules are still to
-be checked.
+> **Do not publish either place until Phases 3–4 are done.** Envy, Gluttony and Wrath can already be pulled but have
+> no gameplay effect yet. Greed lost its double anomaly coins; its capped coin bonus comes in Phase 3. The Lobby
+> collection still lays out 4 cards per row, so the 7 Sins overflow it.
+
+## Roster and data mapping
+
+| Internal ID (kept forever) | Shown as | Rarity | Gacha weight in tier | Chance | Perk |
+| --- | --- | --- | --- | --- | --- |
+| `NightOwl` | SLOTH, the night owl | Rare | 3 / 10 | 9 % | Night vision, own client only (unchanged) |
+| `Envy` (new) | ENVY, the copycat | Rare | 3 / 10 | 9 % | Echo charge after a teammate's repair: next hold 3 % shorter (+0.2 %/level, 4.8 % at LV 10), expires after 45 s *(Phase 3)* |
+| `Medium` | LUST, the medium | Epic | 2 / 5 | 6 % | Whisper (unchanged) |
+| `Gluttony` (new) | GLUTTONY, the quartermaster | Epic | 2 / 5 | 6 % | 4th supply slot while worn *(Phase 3)* |
+| `Inspector` | PRIDE, the inspector | **Legendary** (was Epic) | 1 / 3 | 1.667 % | Order check + lowest wheel + reads 10 % faster (+2 %/level) (unchanged) |
+| `Regular` | GREED, the regular | Legendary | 1 / 3 | 1.667 % | Team tips +10 % (+1 %/level, 19 % at LV 10), was 25 % + 3 %/level. Bonus coins for each correct quarantine: 10 + 1/level, capped at 50 per Night Shift and 150 per Endless Night *(Phase 3)* |
+| `Wrath` (new) | WRATH, the warden | Legendary | 1 / 3 | 1.667 % | Adrenaline: +8 % speed (+0.2 %/level) for 3 s (+0.1 s/level) when a threat hunts them, 75 s cooldown, range 35 *(Phase 3)* |
+
+- The perk numbers live in `ClassConfig.CLASSES.<id>` (`Base`, `PerLevel`, `Perk = {...}`).
+- New helpers: `ClassConfig.Perk(id)`, `ClassConfig.ExtraSlots(id)`.
+- `ClassConfig.ORDER` (the card order): Mechanic, Diagnostic, Security, Clerk, NightOwl, Envy, Medium, Gluttony,
+  Inspector, Regular, Wrath.
+- The four shop classes are unchanged: prices, products, perks.
+
+## Gacha odds (Phase 2)
+
+| Tier | Reward | Chance |
+| --- | --- | --- |
+| Common 50 % | 150 coins | 14.286 % |
+| | Tire Patch, Diagnostic Chip, Jump Pack, Energy Drink, Flare | 7.143 % each |
+| Rare 30 % | Sloth, Envy | 9 % each |
+| | 500 coins, Salt Pouch, Pocket Watch, Lucky Charm | 3 % each |
+| Epic 15 % | Lust, Gluttony | 6 % each |
+| | 1500 coins | 3 % |
+| Legendary 5 % | Pride, Greed, Wrath | 1.667 % each |
+
+- The listed chances add up to 100 %.
+- Unchanged: costs (400 / 3600), Robux products, pity 40, duplicate +300 XP, rate limit.
+- The gacha screen's odds list is built from these weights when it opens, so it no longer shows The Regular at 5 %.
+- **With pity on**, the long-run Legendary rate is about 5.8 % (the 40-pull guarantee adds the rest).
+
+## Tests run (Studio Edit, 2026-12-07)
+
+- **Contract:** `ClassConfig` 9ae89838 and `GachaConfig` 7c10c320 are identical in Lobby and Gameplay.
+  `PlayerDataConfig`, `ItemConfig`, `CoinConfig` and `PlayerDataService` were not changed (still 3e461990 /
+  11591500 / 78841868 / 16b8bcb0 in both).
+- **Every class has config and text:** all 11 have data, text and a working Detail format at LV 1 and LV 10.
+- **Profile cleanup (the real `sanitize`, run on a throwaway copy of `PlayerDataService` that was then deleted):**
+  - All four legacy classes owned with XP and Inspector equipped: all ownership, XP and the equipped class kept.
+  - Night Owl only: kept.
+  - The three new Sins owned with XP: kept.
+  - Unknown class, non-boolean ownership, NaN / infinite / negative XP: removed or zeroed.
+  - A missing class table: rebuilt empty.
+- **Odds simulation, 100,000 pulls, seed 20261207:**
+  - Without pity, every reward is within 2.21 standard errors of its listed chance.
+  - With pity, the rarity split was 49.7 / 29.7 / 14.8 / 5.8 %; pity fired 772 times and the longest run without
+    a Legendary was 39.
+  - A forced Legendary split 33.5 / 33.5 / 33.1 % between Pride, Greed and Wrath.
+- **Duplicates (the real `grantPulls`):**
+  - For each of the 7 Sins: a legacy owner gets +300 XP and is not granted the class again.
+  - A new Sin is granted on the first pull and gives +300 XP on the second.
+  - Pity at 39 gave a Legendary and reset pity.
+  - The equipped class never changed.
+- **Not tested yet:** a real pull in a Lobby playtest (the profile does not load in Studio without API access);
+  Robux receipts; anything in a shift.
+
+## Backups
+
+`ServerStorage.ScriptBackups.2026-12-07_BeforeSevenSins` in both places:
+- **Lobby:** the 6 contract modules, `RoleScreen`, `GachaScreen`, `SupplyScreen`, `SupplyCounter` and their
+  ScreenGuis.
+- **Gameplay:** the 6 contract modules, `ClassController`, `ItemController`, `ItemService`, `PerkConfig`,
+  `CoinPickupService`, `ShiftService`, `ProcedureService`, `WorkshopService`, `AnomalyCatalog`, and
+  `MainHUD.BottomRight.Items`.
+
+## Phase 0 audit (2026-12-07, before any change)
+
+Both places were open for the Lobby part: the contract modules were byte-identical, the gacha odds list is a
+ScrollingFrame filled from the weights, and the class collection (`RoleScreen.Content.Right.Grid`, 510 × 200, cells
+117 × 196, gap 14) fits exactly one row of 4 cards.
 
 ### Contract modules (Gameplay hashes, FNV-1a 32 of `Source`)
 

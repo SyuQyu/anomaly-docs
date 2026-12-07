@@ -33,6 +33,8 @@ Read in this order:
     audit, profile `Tutorial` data, shift gate, training flat-tyre job, CCTV demo, evidence drill, tests, what's next.
 11. [SUPPLY_COUNTER_HANDOFF.md](SUPPLY_COUNTER_HANDOFF.md): Lobby supply booth as a walk-up shop (rolling shutter, R6
     shopkeeper clips, close-up camera, SHOP / LEAVE / INVENTORY), animation publishing, tests.
+12. [SEVEN_SINS_CLASS_HANDOFF.md](SEVEN_SINS_CLASS_HANDOFF.md): the exclusive gacha classes as the Seven Deadly Sins
+    (ID mapping, rarity, odds, perks, caps, tests, phase status).
 
 Also here (added 2026-11-21):
 

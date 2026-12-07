@@ -17,7 +17,7 @@ Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLI
   0.0 degrees drift. Final hip-pivot pass not re-measured in Play. Not checked by eye (no video taken).
 - Backup: `ServerStorage.ScriptBackups["2026-12-07_BeforeSinAnimRefine"]` (old sequences + both scripts).
 
-## 2026-12-07 (Syu + Claude): monsters get Mixamo clips: Lurker roars and creeps, BackLot monster twitches (Gameplay, not saved, not published)
+## 2026-12-07 (Syu + Claude): monsters get Mixamo clips: Lurker roars and creeps, BackLot monster twitches (Gameplay saved v499, not published)
 
 - **New clips (Adobe Mixamo, retargeted in-house).** Mutant Roaring → `Roar`, Mutant Walking (in place) → `Creep`,
   Zombie Idle upright twitching → `Twitch`, Zombie Reaction Hit stumble back → `Stumble`. Uploaded for all six

@@ -2,6 +2,21 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-07 (Aizu + Claude): Seven Sins passive skills, Phase 1: skill data in ClassConfig (Lobby + Gameplay, not saved, not published)
+
+- `ReplicatedStorage.PlayerData.ClassConfig` gained a `Skills` list per Sin, skill text in `COPY.Skills`, UI labels,
+  and helpers (`SkillUnlocked`, `SkillValue`, `PlayerSkill`, `NextUnlock`, `LevelChanges`, `SkillEffect`).
+  Identical in both places: 3ed0fd70, 440 lines. All old fields and helpers unchanged.
+- The existing perk of each Sin is its skill 1 and still uses `Fraction`, so nothing is calculated twice. New skills
+  use `min(Base + PerLevel (L - Unlock), Max)`. Full table:
+  [PASSIVE_SKILL_PROGRESSION_HANDOFF.md](PASSIVE_SKILL_PROGRESSION_HANDOFF.md).
+- The owner accepted the five audit defaults (darkness rule, no fake scaling for Pride's new skills, Greed rounding,
+  no Lucky Charm in Fourth Pocket, Echo Link nearest teammate within 30).
+- Tested in Edit: all 7 Sins at LV 0/1/2/3/4/10, XP edges, `PlayerSkill`, shop classes unchanged. Nothing reads
+  the new data yet, so there is no gameplay change and nothing to test in Play.
+- Backups: `ServerStorage.ScriptBackups["2026-12-07_BeforePassiveSkillProgression"]` (old `ClassConfig`) in both.
+- **Save both places together.** Gameplay currently also holds Syu's unsaved customer-waiting work.
+
 ## 2026-12-07 (Aizu + Claude): Seven Sins passive skill progression, Phase 0 audit (no change made)
 
 Audit only, no script or instance changed. Full notes and open decisions:

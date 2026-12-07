@@ -2,8 +2,9 @@
 
 Started 2026-12-07 (Aizu + Claude).
 
-Status: **Phase 0 (audit) only. No script or instance has been changed yet.** Phases 1–4 wait for the owner's
-answers to the open decisions at the end.
+Status: **Phase 0 (audit) and Phase 1 (skill data in `ClassConfig`) done, not saved, not published.** The owner
+accepted the five recommended defaults. Phase 1 adds data and helpers only; no gameplay or UI behaviour has changed
+yet. Lobby and Gameplay must be saved together at the end.
 
 The goal: each Sin gets 2 (Rare/Epic) or 3 (Legendary) passive skills that unlock by class level, plus a PASSIVE
 SKILLS list on the Lobby class screen. Everything is automatic: no buttons, keys or cooldown UI.
@@ -16,6 +17,78 @@ SKILLS list on the Lobby class screen. Everything is automatic: no buttons, keys
 | Rare / Epic (Sloth, Envy, Lust, Gluttony) | Skill 1 | Skill 1 upgrade only | Skill 2 unlocks | both improve |
 
 A new skill starts at its base value on the level it unlocks and improves from the next level.
+
+## Phase 1: skill data (2026-12-07)
+
+`ReplicatedStorage.PlayerData.ClassConfig` is now **3ed0fd70, 440 lines, identical in Lobby and Gameplay**. Nothing
+existing was renamed or removed: `Base`, `PerLevel`, `Perk`, `Perk()`, `ExtraSlots()`, `LevelFor`, `Fraction`,
+`Multiplier`, `ForPlayer`, `Best` and every `COPY` key are unchanged. Shop classes have no `Skills`.
+
+### Data shape
+
+Each Sin in `CLASSES` has a `Skills` list:
+
+- `{ Id, Unlock, Primary = true, Show, Extra }`: the existing perk. Its value is still `ClassConfig.Fraction`
+  (`Base + PerLevel (L-1)`), so there is one calculation path and nothing applies twice.
+- `{ Id, Unlock, Base, PerLevel, Max, Show, ... }`: a new skill. Value = `min(Base + PerLevel (L - Unlock), Max)`.
+- Gluttony's Extra Capacity has `Upgrade = { Id = "FourthPocket", ... }`, an upgrade of skill 1, not a skill.
+- Extra fields per skill (cooldowns, ranges, sound names, the Lucky Charm exclusion) sit on the same entry.
+
+Text is in `COPY.Skills[skillId]` (`Name`, `Text` = the requested description, `Effect` = the value line) plus UI
+labels (`SkillsTitle`, `ClassLocked`, `UnlocksAt`, `LevelUnlock`, `LevelUpgrade`, …).
+
+### Helpers
+
+| Helper | Returns |
+| --- | --- |
+| `Skills(id)` | the list, or nil for shop classes |
+| `FindSkill(id, skillId)` | the entry (and its parent for an upgrade) |
+| `SkillUnlocked(id, skillId, level)` | level ≥ Unlock |
+| `SkillValue(id, skillId, level)` | current value, nil while locked or for skills with no number |
+| `PlayerSkill(player, skillId)` | entry, value, level from the server-set `Class` / `ClassLevel`; nil while locked |
+| `NextUnlock(id, level)` | the next level that unlocks a skill or upgrade |
+| `LevelChanges(id, level)` | `Unlocked`, `Upgraded`, `Improved` at that level (for "LEVEL 3 UNLOCK" lines) |
+| `SkillEffect(id, skillId, level)` | the formatted value line; for a locked skill, its value at the unlock level |
+
+### Values
+
+| Sin | Skill | Unlock | LV 1 | LV 2 | LV 3 | LV 10 | Notes |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Sloth | Night Vision | 1 | 25 % | 30 % | 35 % | 70 % | existing |
+| | Still Focus | 3 | – | – | +6 % | +9.5 % | +0.5 %/L; still 2 s; checked every 0.5 s |
+| Envy | Echo | 1 | 3 % | 3.2 % | 3.4 % | 4.8 % | existing, 45 s |
+| | Echo Link | 3 | – | – | 1.5 % | 2.2 % | +0.1 %/L; 30 s; range 30; team cooldown 45 s |
+| Lust | Whisper | 1 | 30 % | 37 % | 44 % | 93 % | existing (farther range) |
+| | Phantom Signal | 3 | – | – | 45 % vol | 80 % vol | +5 %/L; sound `HorrorSounds.Wail` |
+| Gluttony | Extra Capacity | 1 | 4 slots | 4 | 4 | 4 | existing |
+| | └ Fourth Pocket (upgrade) | 2 | – | 5 % | 5.5 % | 9 % | +0.5 %/L; Lucky Charm excluded |
+| | Shelf Feeder | 3 | – | – | 50 % | 85 % | +5 %/L chance; 1 unit; 30 s per shelf |
+| Pride | Order Check | 1 | 10 % | 12 % | 14 % | 28 % | existing (reads faster) |
+| | Evidence Log | 2 | – | on | on | on | no numeric scaling (owner decision) |
+| | Aftercare Audit | 3 | – | – | on | on | no numeric scaling |
+| Greed | Cut of the Deal | 1 | 10 % / +10 | 11 % / +11 | 12 % / +12 | 19 % / +19 | existing (tips / quarantine coins) |
+| | Wholesale Instinct | 2 | – | 2 % | 2.25 % | 4 % | +0.25 %/L; min $1; cap $10 Night / $25 Endless |
+| | Retail Dividend | 3 | – | – | 1 % | 2 % | +0.15 %/L (capped at 2 %); cap $15 / $45 |
+| Wrath | Adrenaline | 1 | 8 % 3 s | 8.2 % 3.1 s | 8.4 % 3.2 s | 9.8 % 3.9 s | existing |
+| | Threat Awareness | 2 | – | 35 studs | 36 | 43 | +1 stud/L; 15 s cooldown; sound `HorrorSounds.Heartbeat` |
+| | Last Stand | 3 | – | – | 0.10 s | 0.24 s | +0.02 s/L off the 2.5 s grab |
+
+Shelf Feeder's growing chance is our reading of "may be restocked", so the skill keeps improving like the others.
+
+### Phase 1 tests (Studio Edit, a fresh copy of the module)
+
+- Every Sin at LV 0, 1, 2, 3, 4 and 10: unlock state, value line and level changes printed and checked.
+  - Rare / Epic: no new skill at LV 2 (Gluttony gets the Fourth Pocket upgrade, listed as an upgrade); skill 2 at
+    LV 3.
+  - Legendary: skill 2 at LV 2, skill 3 at LV 3.
+  - From LV 4 every skill with a number is listed as improved each level; Pride's two new skills are not (no number).
+- `PlayerSkill` on a stand-in with attributes: Wrath LV 3 Last Stand 0.1; Wrath LV 2 locked; Gluttony LV 2 Fourth
+  Pocket 0.05; Pride LV 2 Evidence Log unlocked with no value; Clerk, no class and LV 0 all nil.
+- XP edges: 149 → LV 1, 150 → 2, 374 → 2, 375 → 3, 674 → 3, 675 → 4, 4,049 → 9, 4,050 → 10.
+- Shop classes: no skills; `Multiplier` at LV 5 unchanged (Mechanic 0.82, Diagnostic 0.73, Security 0.78, Clerk
+  1.26); `ExtraSlots` 0, Gluttony 1.
+- No script in either place loops over `CLASSES` or `COPY`; only `ORDER` and `PRODUCTS`, which did not change.
+- Not tested yet: anything in Play (nothing reads the new data until Phases 2 and 3).
 
 ## Phase 0 audit (2026-12-07, Studio Edit, before any change)
 
@@ -40,7 +113,7 @@ A new skill starts at its base value on the level it unlocks and improves from t
 
 - `MAX_LEVEL` 10. `XpForLevel(L) = 150 + 75 (L-1)`. `LevelFor(xp)` walks the thresholds; at LV 10 it returns
   `10, 0, 0` and extra XP is kept but does nothing.
-- Cumulative XP to reach a level: LV 2 = 150, LV 3 = 375, LV 4 = 675, LV 10 = 4,725.
+- Cumulative XP to reach a level: LV 2 = 150, LV 3 = 375, LV 4 = 675, LV 10 = 4,050.
 - `Fraction(id, L) = Base + PerLevel (L-1)`; `Multiplier` turns it into `1 - f` (Reduce) or `1 + f` (Increase).
 - In Gameplay, `PlayerDataService` sets the player attributes `Class` and `ClassLevel` from the profile. Every perk
   reads those; the client never supplies a level.
@@ -94,7 +167,7 @@ from Endless.
 - Plan: for Sins, grow `Detail` into the empty space (300 → 448) and put a vertical scrolling skill list where `Lore`
   and `Bonus` are, rows cloned from a template made in Studio. Shop classes keep today's layout.
 
-## Open decisions (owner)
+## Decisions (owner accepted all five defaults, 2026-12-07)
 
 1. **Still Focus "darkness".** Recommended: dark = the shop power is out, or no `GeneratorPowered` light within its
    own `Range` of the player. Checked on the Sloth player's client only while they stand still, at most twice a second.
@@ -110,5 +183,5 @@ from Endless.
 
 ## Backups
 
-None yet (no change made). Phase 1 will create `ServerStorage.ScriptBackups["2026-12-07_BeforePassiveSkillProgression"]`
-in both places.
+`ServerStorage.ScriptBackups["2026-12-07_BeforePassiveSkillProgression"]` in both places. So far it holds the old
+`ClassConfig` (52894d18); later phases add each script before they edit it.

@@ -2,6 +2,43 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-07 (Syu + Claude): sheriffs and staff get the Mixamo clips; hired staff spawn again; staff walk through doors (Gameplay, not saved, not published)
+
+- **Sheriffs.** `Character_Sheriff_N` and `Character_Sheriff_N_01` now have the same 16-clip `Acts` folder as the
+  civilians (32 uploads, all `Approved`). Their walk is the Mixamo walk, and `WalkReference` was re-measured from the
+  clip: 5.71 and 5.46.
+- **Staff templates.** `ServerStorage.StaffTemplates.Mechanic` (Male_42) and `Security` (Sheriff_N) got the same `Acts`
+  plus `Reach`, the Mixamo walk and the new `WalkReference` (4.99 / 5.71).
+- **Bug fixed: hired staff never spawned.** `StaffService.spawnNpc` called `math.clamp(x, 6.5, 6)`, because
+  `WALK_SPEED_MIN` (6.5) was above `STAFF_WALK_SPEED_MAX` (6). That throws, so buying a Mechanic or Security did
+  nothing. `CustomerLooks.WalkSpeed` takes an optional minimum, and staff now use `STAFF_WALK_PACE = 1.15`,
+  `STAFF_WALK_SPEED_MIN = 5.5`, `STAFF_WALK_SPEED_MAX = 6.5`. Mechanic walks 5.7 studs/s, Security 6.5.
+- **`ShopSystem.StaffActConfig` (new, all tuning) + `StaffService`:**
+  - Mechanic at home: Bored / LookAround / Texting / Phone now and then.
+  - Mechanic at work: Crouch on a flat tyre, Reach on anything else, for the whole job; it resumes after a fright.
+  - Security: LookAround at each patrol stop and after responding, Bored at the CCTV desk.
+  - Fear (`AnomalyDirector.OnEvent`): the Mechanic plays Terrified for Threat and Scared for Audio / Environmental /
+    Workshop events in range. Security only glances round (LookAround), never for Threat. Not while walking.
+  - Every walk stops the current act first. Clips still at Length 0 are reloaded, like the customer service.
+- **Staff walk through door leaves.** The office door swings away from whoever comes through, so after Security left
+  the office westward the open leaf blocked his turn north and he stood still for good. Pathfinding ignores the leaf.
+  New collision groups `DoorLeaf` (the leaf of both `SwingDoor` doors) and `StaffNpc` (staff template parts) don't
+  collide. Players and customers still collide with doors. `StaffService` also recomputes a path (up to 3 times)
+  when a waypoint is not reached.
+- **Tested in Play (hired through `EconomyService.SetStaff`):**
+  - Both staff spawn; the Mechanic cycles idle clips at home; Security patrols all 5 stops through the office door,
+    plays LookAround at stops and Bored at the desk.
+  - A real FlatTire job: the Mechanic walked to the wheel, crouched for 45 s, the car came out `Repaired`, and he
+    walked home.
+  - PowerFailure: Mechanic Scared, Security LookAround, both back to normal.
+  - No script errors.
+- **Not tested:** Reach on a real DeadBattery job (the clip loads, 1.0 s), a Threat fright on the Mechanic, staff in
+  a multiplayer server. Screen captures came out black in this run, so poses were checked by track data, not by eye.
+- **Seen in passing:** one customer clip (Male_34 Phone) returned HTTP 502 from asset delivery; the reload pass
+  retries it.
+- **Backups:** `ServerStorage.ScriptBackups["2026-12-07_BeforeStaffActs"]` (StaffService, CustomerLooks,
+  CustomerConfig, the old walks with their old WalkReference).
+
 ## 2026-12-07 (Aizu + Claude): Seven Sins passive skills, Phase 4: testing and balancing (Gameplay saved v494, Lobby v261, not published)
 
 - **Multiplayer rules** were tested from the exact `ItemService` source with stand-in players (Studio only runs one

@@ -87,8 +87,9 @@ re-rigged to a Mixamo skeleton, and animated with our own retargeted and procedu
 
 ## NPC animations (Adobe Mixamo)
 
-Twelve Mixamo clips are retargeted in-house onto the 26 civilian characters in Gameplay `ServerStorage.NpcCharacters`.
-The Mixamo walk is their default walk, and the van owner in the intro cutscene uses it too. Mixamo animations are royalty-free for use in games, and
+Twelve Mixamo clips are retargeted in-house onto the 26 civilian characters and the 2 sheriffs in Gameplay
+`ServerStorage.NpcCharacters`, and the staff templates (Mechanic, Security) carry copies. The Mixamo walk is their
+default walk, and the van owner in the intro cutscene uses it too. Mixamo animations are royalty-free for use in games, and
 credit is not required. The licence does forbid redistributing the raw FBX files on their own, so keep
 `assets/mixamo_clips/raw/` out of any public repository.
 

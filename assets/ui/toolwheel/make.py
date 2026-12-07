@@ -29,17 +29,21 @@ fill = np.clip(m / 2.0, 0, 1)
 from PIL import ImageFilter
 nz = Image.fromarray(((rng.normal(0, 1, m.shape) * 40 + 128).clip(0, 255)).astype(np.uint8)).filter(ImageFilter.GaussianBlur(3))
 grain = 0.86 + 0.14 * (np.asarray(nz, dtype=np.float64) - 128) / 40
-fill_a = fill * grain
-w = 5.0
-line = np.clip(1 - np.abs(m - 1.5) / w, 0, 1) ** 1.3
-line = line * (0.8 + 0.2 * np.clip(rng.normal(0, 1, m.shape), -1, 1))
-def save(alpha, name, size):
+fill_a = fill
+w = 6.0
+line = np.clip(1.25 - np.abs(m - 2.0) / w, 0, 1)
+line = np.clip(line * (0.9 + 0.1 * np.clip(rng.normal(0, 1, m.shape), -1, 1)), 0, 1)
+def save(alpha, name, size, shade=None):
     a = (np.clip(alpha, 0, 1) * 255).astype(np.uint8)
-    img = Image.new("RGBA", (S, S), (255, 255, 255, 0))
+    if shade is None:
+        img = Image.new("RGBA", (S, S), (255, 255, 255, 0))
+    else:
+        g = (np.clip(shade, 0, 1) * 255).astype(np.uint8)
+        img = Image.merge("RGBA", [Image.fromarray(g)] * 3 + [Image.fromarray(a)])
     img.putalpha(Image.fromarray(a))
     img = img.resize((size, size), Image.LANCZOS)
     img.save(os.path.join(out, name))
-save(fill_a, "wedge_fill.png", 1024)
+save(fill_a, "wedge_fill.png", 1024, np.clip(grain, 0.7, 1.0))
 save(line, "wedge_line.png", 1024)
 
 T = 512

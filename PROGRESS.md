@@ -2,6 +2,20 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-08 (Aizu + Claude): tool wheel redrawn as a torn-paint ring (Gameplay saved v519, not published)
+
+- Owner asked for the exact look of a reference radial menu, in the game's UI style. The wheel is now 8 rotated
+  wedge images forming a ring (rough torn edges, thin light outline), a round hub with a thick dark ring, thin inner
+  line, gold quatrefoil ornament, tool name (Special Elite) and gold category, and four-point stars at the rim and seams.
+- Our own art, generated with `assets/ui/toolwheel/make.py` (in this repo) and uploaded to Roblox:
+  wedge fill 87108027047210, wedge outline 115055377401501, star 135940521986212, ornament 126545862353741
+  (first wedge pair 126122138145995 / 109707484258081 is unused: its grain made the wedges see-through).
+- Hover: the wedge turns warm brown (UIGradient, outer edge lighter) with a bright outline and the icon pops; the
+  equipped wedge is slightly lighter. Clicking/tapping the dim background picks by angle (rotated images can't be
+  buttons). `ToolWheelUI` DisplayOrder 60 so tutorial cards don't cover it.
+- Tested in Play: hover scanner -> SCANNER / DIAGNOSTICS with the brown wedge; releasing Q equipped it; a click on
+  the wrench wedge equipped it and closed the wheel. No errors. Not tested on touch or gamepad.
+
 ## 2026-12-07 (Aizu + Claude): tool wheel (hold Q) and 3D held tools (Gameplay saved v517, not published)
 
 - **Tool wheel:** `StarterGui.ToolWheelUI` (made in Studio): dimmed background with a Modal catcher (frees the

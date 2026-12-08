@@ -2,6 +2,36 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-08 (Syu + Claude): Skip Tutorial and first-night checklist clear of the phone joystick (Gameplay, not saved, not published)
+
+Feedback: on phones the Skip Tutorial button and the bottom of the checklist sat on the touch thumbstick ring.
+
+**`StarterGui.MainHUD.TopLeft`**
+
+- New preplaced `Head` frame (LayoutOrder 1): transparent, AutomaticSize XY, horizontal UIListLayout with padding 8, centred vertically.
+- `ShiftBox` (LayoutOrder 1) and `SkipVote` (LayoutOrder 2) moved into `Head`, so Skip now sits next to the clock. `Steps` is LayoutOrder 2.
+
+**Scripts**
+
+- `ShopClient.ShiftController.render`: path changed to `topLeft.Head.ShiftBox` (4 lines).
+- `ShopClient.TutorialGuide`:
+  - `skipButton` now comes from `TopLeft.Head`.
+  - When `UserInputService.PreferredInput` is Touch, `renderSteps` shows only `TUTORIAL.TOUCH_STEP_ROWS = 6` rows: the one before the current step, then the next ones, clamped to the end of the list.
+  - Re-renders when PreferredInput changes. Keyboard/mouse still shows all 10 rows.
+
+**Tested in Play**
+
+- Galaxy A06 landscape: the thumbstick ring is at y 245–319. Skip is at y 85–107 and the checklist ends at y 222, showing rows 1–6. Screenshot checked.
+- PC: Skip next to the clock, all 10 rows. Shift label reads ORIENTATION / 23:40, and there are no errors.
+- The sliding row window was not tested past step 1, since that needs tutorial progress.
+- Tapping Skip was not tested: synthetic touch in the MCP doesn't drive buttons. The button and its handler are unchanged.
+
+**Other notes**
+
+- `multi_edit` with `replace_all` reported success but changed nothing in ShiftController. The first Play run caught it (`ShiftBox is not a valid member`). Lines are now edited one by one and verified by reading the source back.
+- Seen in output, not mine: `ClockController` line 25 infinite-yields on `WaitingProps.WallClock:WaitForChild("Face")`.
+- Backup: `ServerStorage.ScriptBackups.2026-12-08_BeforeSkipVoteMove` (ShiftController, TutorialGuide, the old TopLeft).
+
 ## 2026-12-08 (Syu + Claude): customer dialogue no longer cut off; phone HUD scales down (Gameplay, not saved, not published)
 
 Feedback "Dialog masih kepotong", and "scalingnya di ui hp adjust juga".

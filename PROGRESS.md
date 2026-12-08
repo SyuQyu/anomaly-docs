@@ -2,6 +2,41 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-08 (Syu + Claude): customer dialogue no longer cut off; phone HUD scales down (Gameplay, not saved, not published)
+
+Feedback "Dialog masih kepotong", and "scalingnya di ui hp adjust juga".
+
+**Dialogue (`StarterGui.DialogueGui`)**
+
+- New `Stack` frame (bottom centre, AutomaticSize Y, vertical UIListLayout, padding 18, UIScale `Fit`). `Choices` (LayoutOrder 1) and `Box` (LayoutOrder 2) now live inside it, so the choices always sit above the line and can never overlap it.
+- `Choices.OptionTemplate`: AutomaticSize Y; `Label` wraps (TextWrapped, no TextTruncate), `Key` fixed 40x44. Long options now take two lines instead of "How long has this…".
+- `DisplayOrder` 10 → 27, so the choices draw above MainHUD (25) and WorkOrderUI (26). Before, the tutorial checklist covered them.
+- `ShopClient.DialogueController.Start` reads `Stack.Box` / `Stack.Choices`. `refit()` sets `Stack.Fit.Scale` from screen height (HUD_REFERENCE_HEIGHT), then shrinks further if the stack is taller than the room above it (top margin `DIALOGUE_TOP_MARGIN = 8`). Runs on gui and stack AbsoluteSize changes.
+
+**Phone HUD (`ShopClient.ShiftController.fitScale`, `ShopClientConfig`)**
+
+- `HUD_MIN_SCALE` 0.75 → 0.55, new `HUD_REFERENCE_WIDTH = 1200`. MainHUD corners scale by min(height/640, width/1200), clamped 0.55–1.
+- PC is unchanged (1526x546 → 0.85 as before). ScannerController's gauge also uses HUD_MIN_SCALE, so it gets the lower floor on phones too.
+- Why: on Galaxy A06 in Play the HUD area is 705x280. At 0.75 the TopLeft step list ran to y 287 and Skip Tutorial sat at y 293–323, off screen, and the list covered BottomLeft. At 0.55 the Skip button ends at y 241.
+
+**Tested (Play, worst case: 88-char line + 4 options)**
+
+- Galaxy A06 landscape: fit 0.63, all 4 options fit (`TextFits` true), nothing off screen.
+- Galaxy A06 portrait: fit 1, all fit.
+- PC 1526x546: fit 0.85, single-line options.
+- MainHUD on A06 after the change: measured and screenshotted.
+
+**Not tested**
+
+- A real customer conversation. Tested with the real remotes fired from a temp server call.
+- iPhone after the final change.
+- MainHUD in portrait. Width-based scaling helps, but TopLeft and TopCenter still crowd each other at 358 px wide. Locking `StarterGui.ScreenOrientation` to LandscapeSensor is an open question for the owner.
+
+**Other notes**
+
+- On A06 the Skip Tutorial plate sits over the touch thumbstick ring.
+- Backups: `ServerStorage.ScriptBackups.2026-12-08_BeforeDialogueFit` (gui + controller), `2026-12-08_BeforeHudPhoneFit` (ShiftController, ShopClientConfig, DialogueController).
+
 ## 2026-12-08 (Syu + Claude): wheel minigame tested end to end; coach plate and nut driver fixed (Gameplay, not saved, not published)
 
 - **Full run in Play.** A Sedan was spawned at Bay1 with a flat FL tyre and `RepairService.PlayWheel` was started. The

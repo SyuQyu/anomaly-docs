@@ -35,7 +35,7 @@ All three now use `SHIFT_START_MINUTES`:
 
 **Other notes**
 
-- `Workspace.WallClock` is a second WallClock model (Rim + Face only, no dial) at the root of Workspace, about 10 studs above the real one. Nothing references it, so it looks like a stray copy. It was left in place for the owner to decide.
+- Deleted at the owner's request: `Workspace.WallClock`, a second WallClock model (Rim + Face only, no dial) at the root of Workspace, about 10 studs above the real one. Nothing referenced it. A copy is in the backup folder below as `Workspace_WallClock_Stray`.
 - The `ClockController` infinite yield on `WallClock.Face` from the last entry did not appear this run.
 - Backup: `ServerStorage.ScriptBackups.2026-12-08_BeforeClockStart`.
 

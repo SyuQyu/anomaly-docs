@@ -33,6 +33,27 @@ Changes we made (CC BY asks for this to be stated): badges and their atlas mater
 dropped, all textures stripped and recoloured with Roblox materials, doors / hood / trunk cut into separate panels,
 wheels split into tyre and rim, rescaled.
 
+### Recovery truck (CC BY 4.0)
+
+| In game | Source model | URL | Uploaded mesh (group 225192202) |
+|---|---|---|---|
+| TowTruck (`ServerStorage.VehicleTemplates.TowTruck`) | Lightbody '90 MD Tow Truck | https://sketchfab.com/3d-models/5cba208001c64e8ea164f89e4dde91e7 | 108551614186741 |
+
+- "Lightbody '90 MD" by Daniel Zhabotinsky is licensed under Creative Commons Attribution (CC BY 4.0)
+
+Changes: badges and number plates removed, textures dropped and parts recoloured by material, parts merged into
+eight body meshes plus four wheels, rescaled (x1.38) and rotated to face -Z. Prep script:
+`assets/vehicles/sketchfab_prep_towtruck.py`.
+
+### Lockdown sounds (`ReplicatedStorage.Shop.LockdownSounds`)
+
+| Sound | ID | Name | Creator |
+|---|---|---|---|
+| Pound | 9114147946 | Door Pound 1 (SFX) | ProSoundEffects (Roblox library) |
+| Knock | 9114141162 | Door Knock 6 (SFX) | ProSoundEffects (Roblox library) |
+| Steps | rbxasset://sounds/action_footsteps_plastic.mp3 | built-in footsteps | Roblox |
+| Whisper | 9126213995 | clone of `HorrorSounds.Whisper` | already in the game |
+
 ## Ghost NPC models (Sketchfab)
 
 Fifteen folklore ghosts are in Gameplay `ServerStorage.GhostCharacters`. Fourteen are licensed under

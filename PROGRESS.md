@@ -2,6 +2,75 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-08 (Syu + Claude): quarantine lockdown and recovery truck (Gameplay, not saved, not published)
+
+Owner request: when a customer is quarantined, the crew must get into the office, drop the window shutter and lock the
+office door. The customer then rages outside. If it is an anomaly it also speaks gibberish, vanishes, teleports behind
+someone, and gives a jumpscare to whoever opens up too early. At the end it is gone, and a tow truck takes the car away.
+Owner decision: **every** quarantine starts the lockdown. A normal customer only yells, pounds and walks off.
+
+**Flow**
+
+1. `CustomerService.leave` with the Quarantine choice calls `hooks.Lockdown(customer, kit)`.
+   - The kit exposes Model, Root, Humanoid, GoTo and Say.
+   - ShiftService passes this hook only for non-training cars.
+2. `LockdownService.Run` (State `Lockdown`):
+   - Gather: everyone inside the `Markers.Areas.Office` box. Player attribute `LockdownInside`, State `LockdownOutside`.
+   - Shutter: the Window group closed.
+   - Door: the office door locked.
+   - After 75 s it forces the window shut and the door locked (notice `LockdownForced`).
+3. Hold:
+   - Anomaly: about 32 s of acts. The first act is always gibberish speech; the rest are weighted Speak / Pound /
+     Vanish (to a random `Apparition.Stand` marker) / Behind (teleports behind a player inside, at most twice).
+   - Opening the window or unlocking the door during Hold fires `Horror` "Face" with a random ghost at that player, and
+     the customer says "there you are", then fades.
+   - Outsiders who were locked out get the scare at seal time.
+   - Normal customer: three angry lines with pounding, then walks to the exit.
+4. Fading footsteps, then the "quiet" notice, then 6 s of silence.
+5. Tow phase:
+   - `TowService.Tow(car)`: the recovery truck drives the arrival path, reverses in front of the car, and lifts the car's
+     front onto the boom (7 degrees tilt).
+   - The car is parented to the truck, the truck drives out, and both are removed.
+6. `LockdownService.Finish()` unlocks the door, clears the attributes and shows notice `LockdownOver`. The bay is
+   released and the shift continues. The window stays down; the existing "Open" objective guides reopening.
+
+**Where**
+
+- New: `ShopSystem.LockdownService`, `LockdownConfig`, `TowService`, `TowConfig`.
+- Edited:
+  - `ShiftShared.LOCKDOWN` (attributes, phases, `DOOR_PATH`, objective keys), plus `COPY.ObjectiveWords/ObjectiveHints`
+    `Lock*` and `COPY.Notices` `Lockdown*`.
+  - `ShopFrontService.OnToggled/IsOpenNow/Force`, `DoorService.SetLocked/OnToggled`.
+  - `CustomerService.leave`, `ShiftService.serveCar`, client `ObjectiveState`. The lockdown branch is checked before the
+    tutorial one.
+- Assets:
+  - `ServerStorage.VehicleTemplates.TowTruck`, mesh 108551614186741 (credits in CREDITS.md).
+  - `ReplicatedStorage.Shop.LockdownSounds`.
+- Backups: `ServerStorage.ScriptBackups.2026-12-08_BeforeQuarantineLockdown`.
+
+**Tested (Play, temp server scripts, removed afterwards)**
+
+- Tow on a Kiri parked in Bay 1: arrival, reverse-in, hitch, exit. Both removed, `Tow` returned true.
+  - Fixed during testing: path parts vs CFrames, and the truck/car ride height.
+  - Hitch pose checked visually.
+- Anomalous lockdown:
+  - Gather, then Door, then Hold.
+  - The HUD showed "LOCKDOWN · STAY INSIDE".
+  - Gibberish lines were spoken.
+  - Behind-teleport and Vanish both moved the customer.
+  - Tow, then Finish: door unlocked, attributes cleared.
+  - No new console errors.
+- Normal lockdown: three angry lines, pounding, walked off, door unlocked.
+- The "Face" jumpscare displays on the client.
+
+**Not tested**
+
+- Early-open trigger from a real prompt press: synthetic E did not reach the door prompt.
+- The full chain from a real shift's Quarantine decision (ShiftService is only started by the tutorial).
+- Multiplayer gather with more than one player.
+- Physics-template cars being towed.
+- `ServerStorage.CarImport.TowTruckImport` is a staging import that can be deleted once the owner confirms.
+
 ## 2026-12-08 (Syu + Claude): orientation shows who the crew is waiting for, plus a vote to continue without them (Gameplay, not saved, not published)
 
 Owner decision: keep the shared co-op orientation, but stop the blind waiting.

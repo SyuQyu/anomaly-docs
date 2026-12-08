@@ -2,6 +2,43 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-08 (Syu + Claude): in-world clocks start at 23:40 during orientation (Gameplay, not saved, not published)
+
+Feedback: "Jam nya belum diubah". I read this as the clocks not matching the HUD.
+
+**The problem**
+
+Before a shift exists, which is the whole First Night Orientation, the HUD shows 23:40 (`WorkOrderConfig.SHIFT_START_MINUTES`). Three other clocks fell back to midnight:
+
+- the waiting-room wall clock showed 12:00 and ticked from there;
+- the laptop taskbar showed 12:00 AM;
+- the CCTV stamp showed 00:00.
+
+**The fix**
+
+All three now use `SHIFT_START_MINUTES`:
+
+- `ServerScriptService.ShopSystem.WaitingRoomService.Start` anchors the clock at `SHIFT_START_MINUTES * 60` (was 0) and requires WorkOrderConfig.
+- `ShopClient.LaptopController.clockText` falls back to `SHIFT_START_MINUTES` when there is no shift (was 0).
+- `ShopClient.CCTVController.clockParts` does the same (was 0).
+- Once a shift starts, `ShiftService` re-anchors with `SyncMinutes(…, true)` exactly as before.
+
+**Tested in Play**
+
+- During orientation `ClockAnchorSeconds` = 85200.
+- Wall clock hands read hour 350°, minute 240°, which is 11:40.
+- No errors in output.
+
+**Not tested**
+
+- The laptop and CCTV text on screen: it needs the laptop or cameras opened. Each is a one-line fallback change, and both compile.
+
+**Other notes**
+
+- `Workspace.WallClock` is a second WallClock model (Rim + Face only, no dial) at the root of Workspace, about 10 studs above the real one. Nothing references it, so it looks like a stray copy. It was left in place for the owner to decide.
+- The `ClockController` infinite yield on `WallClock.Face` from the last entry did not appear this run.
+- Backup: `ServerStorage.ScriptBackups.2026-12-08_BeforeClockStart`.
+
 ## 2026-12-08 (Syu + Claude): Skip Tutorial and first-night checklist clear of the phone joystick (Gameplay, not saved, not published)
 
 Feedback: on phones the Skip Tutorial button and the bottom of the checklist sat on the touch thumbstick ring.

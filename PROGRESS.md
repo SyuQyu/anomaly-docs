@@ -2,6 +2,67 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-08 (Syu + Claude): DoorPeek at four spots, the door creaks ajar, ghosts preloaded (Gameplay, not saved, not published)
+
+Owner request: fix the two DoorPeek problems, and add more places where a ghost can peek.
+
+**Fixes**
+
+- **Closed door.** The office door closed itself whenever nobody stood next to it, so the peek happened behind a shut
+  door.
+  - New `DoorService.Hold(model, amount, toward)` creaks a door part-way open (`DoorConfig.HOLD_SECONDS = 1.2`). It
+    swings away from the ghost and returns a release function.
+  - While a door is held, anomaly entities near it no longer swing it wide; players, customers and staff still do.
+  - A locked door can't be held, and locking a door clears any hold.
+- **Invisible ghost.** `HorrorController.preloadFigures` now also preloads every MeshPart, SurfaceAppearance and Decal of
+  the figures in `AnomalyCctv.Monsters`. This helps every scare that uses them. In this session's tests the ghosts were
+  textured the first time they appeared.
+
+**Spots** (`Workspace.ShopSetup.Markers.DoorPeek.<Spot>`, each with `Hide`, `Peek` and `Watch` parts)
+
+| Spot | Where | Door |
+|---|---|---|
+| Office | the old one, at the laptop (`Laptop` renamed to `Watch`, Range 7) | OfficeDoor, ajar 0.35 |
+| BackDoor | between the leaves of the back double door (Watch Range 22) | BackDoor, ajar 0.45 |
+| Bay3Edge | outside, around the solid wall at the edge of bay 3's gate | none, `Peek.Glow.PeekLight` |
+| Bay1Edge | outside, around the wall at the edge of bay 1's gate | none, `Peek.Glow.PeekLight` |
+
+- Folder attributes: `Place` (used in the shift-report finding) and `Ajar`.
+- An optional `Door` ObjectValue links a spot to its door.
+- `Peek` holds `Lean`; negative values lean the other way.
+- The bay spots have a preplaced dim PointLight (disabled) that switches on only while the figure is out. Without it
+  the figure was a black shape at night.
+
+**Logic** (`AnomalyCatalog`)
+
+- `doorPeekSpots`, `doorPeekSeen` and `doorPeekTarget` pick a spot with a player in `Watch` range who has line of sight
+  to the leaning head.
+- The line-of-sight check sees through parts at 0.95 transparency or more, such as the zone boxes. A closed bay shutter
+  blocks its spot.
+- LaptopUse still prefers the player at the laptop. `context.Spot` can force a spot (used for testing).
+- Finding text: "Something leaned out from <Place>, stared at whoever was watching, and slid back."
+- Evidence records `{ Place = spot }`. Signal: "Something peeking around a doorway".
+
+**Tested (Play, forced through `AnomalyDirector.Force` from a temp Script; bay shutters forced open)**
+
+- All four spots ran, with screenshots from the player's eye:
+  - Office: Pocong behind the door frame, with the door about 31 degrees open.
+  - Back door: the leaves ajar, with a small figure between them.
+  - Both bay edges: a lit figure at the gate rail.
+- Afterwards the door went back to closed, the lights were off, and `AnomalyEntities` was empty. No console errors.
+- Found and fixed during testing:
+  - The ghost's own root swung the held door fully open.
+  - The line-of-sight ray hit the invisible `Areas.Interior` box.
+  - The bay gate's shutter rail at z 118.9 / 53.1 is the real edge of the opening.
+
+**Not tested**
+
+- A natural trigger (pressing E on the laptop, idle triggers).
+- Multiplayer.
+- How the figures look on a phone.
+
+Backup: `ServerStorage.ScriptBackups.2026-12-08_BeforeDoorPeekSpots`.
+
 ## 2026-12-08 (Syu + Claude): quarantine lockdown and recovery truck (Gameplay, not saved, not published)
 
 Owner request: when a customer is quarantined, the crew must get into the office, drop the window shutter and lock the

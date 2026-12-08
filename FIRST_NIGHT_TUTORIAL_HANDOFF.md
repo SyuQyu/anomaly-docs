@@ -37,7 +37,7 @@ Owner feedback: the tutorial was confusing and too wordy. Changes (Gameplay v508
 - **Shorter text:** every `COPY.Hints` and owner radio line (`COPY.Lines`) is one short sentence; new tutorial hints
   `RepairWheel`, `VerifyWheel`, `Call`, `Decide`.
 - **Skip vote** (owner request: returning players shouldn't have to sit through it again):
-  - Button `MainHUD.TopLeft.SkipVote` (cloned from a tool slot) "SKIP TUTORIAL  0/2", key **K**
+  - Button `MainHUD.TopLeft.Head.SkipVote` (moved next to the clock on 2026-12-08, was `TopLeft.SkipVote`; cloned from a tool slot) "SKIP TUTORIAL  0/2", key **K**
     (`ShopClientConfig.TUTORIAL.SKIP_KEY`); voting again cancels ("CANCEL SKIP"). Shown while `TutorialActive`.
   - Server: `TutorialAction` remote action `Skip` toggles the player's vote. State attributes
     `TutorialSkipVotes` / `TutorialSkipNeeded`, player attribute `TutorialSkipVoted` (`TutorialConfig.SKIP`).
@@ -46,6 +46,37 @@ Owner feedback: the tutorial was confusing and too wordy. Changes (Gameplay v508
   - On skip: every present unfinished trainee gets `PlayerDataService.CompleteTutorial` (they won't see it again),
     notice `TutorialSkipped`, then the normal `launchShift(Trained)` (clean-up, Night Shift 01 once). Absent trainees
     are only marked done for this match; their save is untouched.
+- **Waiting info + continue vote** (2026-12-08, owner request: co-op orientation felt like waiting around with no idea why):
+  - Server owner: `TutorialService.publishWait`, which runs at the end of every `refreshTasks`, on join/leave, and once
+    `CONTINUE_AFTER` has passed. It writes JSON to State `TutorialWait`:
+    `{List = {{Id, Name, Task}}, Open, Votes, Needed}`.
+  - Who blocks: present, unfinished trainees missing the step's keys in `TutorialConfig.WAIT.STEPS`:
+    - Order: Order. It only counts once the car is parked.
+    - Inspect: Talk, Gauge.
+    - Repair: just the current tyre holder.
+    - Verify: Verify.
+    - Observe: Observe, Quarantine.
+  - The wait only shows when at least one player present is not blocking (a finished trainee or a mentor).
+  - Ghost names come from `COPY.Wait.Ghost`. `Task` is a `COPY.Checklist` key.
+  - Vote: after `WAIT.CONTINUE_AFTER` (60 s) on one step, `Open` = true, except on Repair (`WAIT.NO_VOTE`).
+    - Voters are every present player who isn't blocking. `TutorialAction("Continue")` toggles your vote; player
+      attribute `TutorialContinueVoted` is nil for blockers.
+    - It needs a majority (`voters // 2 + 1`).
+    - When it passes, `continueWithout` grants the blockers the step's keys and sets `Waived` on their record, then
+      saves. Blockers get notice `TrainingWaived`; voters get `CrewContinued`. Real players then go through
+      `complete`, and the run ends with `CheckDone`. At Observe, that can start the shift.
+    - Votes and the timer reset on every step change, and when the wait clears.
+  - Client: `TutorialGuide.renderWait`.
+    - UI is preplaced at `MainHUD.TopCenter.Waiting`: `Plate` (a Notice clone) and `Continue` (a SkipVote clone,
+      key **V**, `ShopClientConfig.TUTORIAL.CONTINUE_KEY`).
+    - Blockers read "The crew is waiting for you: …" and get no button. Everyone else reads
+      "Waiting for Name (Task), …" and gets the button once it's open.
+    - Over each real blocker's Head there is a clone of `ReplicatedStorage.Shop.UIAssets.WaitTag` (BillboardGui,
+      AlwaysOnTop, "CREW IS WAITING"), parented to PlayerGui and rebuilt on every render.
+  - Tested (one client plus a ghost): at Order the plate showed "Waiting for Trainee 2 (Read the order)". The button
+    appeared about 60 s later as "CONTINUE WITHOUT TRAINEE 2  0/1". Pressing V granted the ghost Order and the step
+    moved to Inspect. No errors.
+  - Not tested: the blocker's own view, the head tag, and multiple voters. These need a second real client.
 - `TutorialConfig.ENABLED` set back to `true` (it had been switched off during the session).
 - **Tested in Play (Gameplay v511):**
   - Run 1: orientation started 11 s in (gate Tutorial, step list, skip 0/1). K -> 1/1 -> gate Trained, Night

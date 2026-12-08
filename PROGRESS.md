@@ -2,6 +2,40 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-08 (Syu + Claude): orientation shows who the crew is waiting for, plus a vote to continue without them (Gameplay, not saved, not published)
+
+Owner decision: keep the shared co-op orientation, but stop the blind waiting.
+
+**What it does**
+
+- While a group-gated step waits on someone, everyone else sees "Waiting for Budi (Check the tires)" under the objective, and a "CREW IS WAITING" tag over Budi's head.
+- Budi sees "The crew is waiting for you: Check the tires".
+- After 60 s on that step, a "CONTINUE WITHOUT BUDI  0/1" button appears (key V). Voters are the players who aren't blocking, and a majority passes it.
+- Budi's part of that step is then counted as done, and everyone moves on.
+- The Repair step only shows who has the tyre, with no vote, because the car still has to be fixed.
+
+**Where**
+
+- `TutorialService`: `blockers` / `publishWait` / `continueWithout`, action `Continue`, State `TutorialWait`.
+- `TutorialConfig.WAIT` and `COPY.Wait`, plus notices `TrainingWaived` / `CrewContinued`.
+- `ShopClientConfig.TUTORIAL.WAITING / WAIT_TAG / CONTINUE_KEY / CONTINUE_ACTION`.
+- `TutorialGuide.renderWait`.
+- Preplaced UI: `MainHUD.TopCenter.Waiting` (`Plate` + `Continue`) and `ReplicatedStorage.Shop.UIAssets.WaitTag`.
+- Full detail: [FIRST_NIGHT_TUTORIAL_HANDOFF.md](FIRST_NIGHT_TUTORIAL_HANDOFF.md), "Waiting info + continue vote".
+
+**Tested (Play, me plus a ghost trainee)**
+
+- At ORDER the plate appeared once I had read the order.
+- The vote opened at about 60 s.
+- A real V keypress passed it: the ghost got Order and the step went to INSPECT. No errors.
+
+**Not tested**
+
+- The blocker's own view, the head tag, majority with more than one voter, and the vote at Observe ending the tutorial. These need 2+ real clients.
+- Phone layout of the new plate. It sits in TopCenter, so it scales with the HUD fit.
+
+Backup: `ServerStorage.ScriptBackups.2026-12-08_BeforeTutorialWait`.
+
 ## 2026-12-08 (Syu + Claude): in-world clocks start at 23:40 during orientation (Gameplay, not saved, not published)
 
 Feedback: "Jam nya belum diubah". I read this as the clocks not matching the HUD.

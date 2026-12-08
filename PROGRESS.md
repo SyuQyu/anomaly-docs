@@ -30,7 +30,7 @@ Feedback "Dialog masih kepotong", and "scalingnya di ui hp adjust juga".
 
 - A real customer conversation. Tested with the real remotes fired from a temp server call.
 - iPhone after the final change.
-- MainHUD in portrait. Width-based scaling helps, but TopLeft and TopCenter still crowd each other at 358 px wide. Locking `StarterGui.ScreenOrientation` to LandscapeSensor is an open question for the owner.
+- Portrait no longer applies: the owner chose landscape only, so `StarterGui.ScreenOrientation` is now `LandscapeSensor` (was `Sensor`). No script overrides it.
 
 **Other notes**
 

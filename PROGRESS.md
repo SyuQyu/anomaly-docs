@@ -32,7 +32,10 @@ Owner decision: keep the shared co-op orientation, but stop the blind waiting.
 **Not tested**
 
 - The blocker's own view, the head tag, majority with more than one voter, and the vote at Observe ending the tutorial. These need 2+ real clients.
-- Phone layout of the new plate. It sits in TopCenter, so it scales with the HUD fit.
+- Phone layout, checked afterwards on Galaxy A06 landscape with a forced worst case (two blockers, one with a 20-char name, vote open):
+  - At first the plate was one 450 px line, its text didn't fit and its left edge touched the checklist.
+  - Fix: `Waiting.Plate.Label` now has TextWrapped plus a UISizeConstraint (max width 500 design px).
+  - It now wraps to two lines at x 212–489, y 116–150, with the button at y 154–176. Text fits and nothing overlaps the checklist or the joystick. Screenshot checked.
 
 Backup: `ServerStorage.ScriptBackups.2026-12-08_BeforeTutorialWait`.
 

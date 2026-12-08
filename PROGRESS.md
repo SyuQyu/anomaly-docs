@@ -2,6 +2,25 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-08 (Syu + Claude): customers wait until the shop is clean (Gameplay, not saved, not published)
+
+- Discord feedback: customers kept arriving in the middle of a cleaning job. The next car customer now waits until
+  every cleaning task is done.
+- `ShiftService.run` (normal and endless) calls `waitForCleanShop()` after the arrival gap. If
+  `MaintenanceService.Pending()` is true, it sends the notice `CleanBeforeCustomer` ("Clean up the shop. The next
+  customer comes in once it's clean.") and waits on `MaintenanceService.WaitUntilClear(ShiftConfig.CLEAN_HOLD_MAX)`.
+  - This waits on an event, not a poll: `remove()` wakes the waiting threads when the last task is gone.
+  - `CLEAN_HOLD_MAX = 180` s is a safety cap, so an ignored mess can't stall the shift (tasks expire after 900 s).
+  - A customer already in the shop is not affected, and neither are retail shoppers or the tutorial car.
+- Backup: `ScriptBackups.2026-12-08_BeforeCleanHold` (ShiftService, MaintenanceService, ShiftConfig, ShiftShared).
+- Tested in Play:
+  - With one sweep mess and the shop open, no car came in for 12 s and the notice showed 4 s after opening.
+  - After sweeping and collecting the mess, the first car spawned 0.0 s after the last task cleared.
+  - In an earlier run the mess spawner put out 3 tasks while customers were held.
+- Not tested: the 180 s cap running out; endless mode.
+- Watch in playtests: messes spawn every 55–95 s (max 3), so players may spend a lot of time cleaning between cars.
+  If that drags, raise `SPAWN_GAP_*` or only count messes older than a few seconds.
+
 ## 2026-12-08 (Syu + Claude): shift report shows the truth and the verdict; anomalous customers you let in escalate (Gameplay, not saved, not published)
 
 Asked for: the report never said which customer was the anomaly (row 01's CONDITION was nearly invisible, rows 02-03 said

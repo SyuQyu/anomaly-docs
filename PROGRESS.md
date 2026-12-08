@@ -2,6 +2,22 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-08 (Syu + Claude): nut driver points out of the nut (Gameplay, not saved, not published)
+
+- Discord feedback: the screwdriver looked backwards ("Screwdriver kebalik").
+- Cause: `RepairAssets.Wrench` is now a nut driver built along its X axis (socket at 0, handle at about 1.5 studs).
+  `RepairWheelController.stepNuts` still posed it like the old lever wrench: X ran along the handle direction across
+  the wheel face, so the driver lay flat on the rim.
+- Fix: the X axis is now the hub's `LookVector`, which points out of the car.
+  - Seated: `CFrame.fromMatrix(socketAt, outward, right)`, so the driver turns around the axle as you turn it.
+  - Floating: `fromMatrix(float, outward, sideways)`; the old 25° tilt is removed.
+- Backup: `ScriptBackups.2026-12-08_BeforeNutDriverPose`.
+- Checked:
+  - Compiles.
+  - An Edit preview on the Sedan's front-left wheel shows the socket on the nut and the handle pointing at the player.
+  - On all 84 `Hub_*` attachments in `VehicleTemplates`, `LookVector` points out of the car.
+- Not tested: the full wheel minigame in Play, which is also the first real look at the wheel coach.
+
 ## 2026-12-08 (Syu + Claude): customers wait until the shop is clean (Gameplay, not saved, not published)
 
 - Discord feedback: customers kept arriving in the middle of a cleaning job. The next car customer now waits until

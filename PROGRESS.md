@@ -2,6 +2,34 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-08 (Syu + Claude): wheel minigame tested end to end; coach plate and nut driver fixed (Gameplay, not saved, not published)
+
+- **Full run in Play.** A Sedan was spawned at Bay1 with a flat FL tyre and `RepairService.PlayWheel` was started. The
+  stages were driven through `RepairAction`: Jack, then Align, then Nuts, then Lower. The session ended with `won=true`
+  (first run).
+  - For Align and Turn, the test sends `at` slightly ahead of the server clock, so the server rejects the real
+    controller's own sends while the real controller still draws everything.
+- **Bug: coach plate (and the Lower plate) blown off screen.** `RepairUI.Coach` and `RepairUI.FinishButton` had their
+  background images (`Grain` and `Frame`, scale size 1×1) inside the horizontal `UIListLayout`.
+  - With `AutomaticSize X` the coach grew to 4549 px, and "PRESS SPACE IN RHYT…" was cut off at the right edge.
+  - FinishButton's "PRESS SPACE TO LOWER THE CAR" sat to the right of an empty box.
+  - Fix: the three labels and the layout now live in a child `Row` (a transparent Frame with `AutomaticSize X` and 18 px
+    side padding). Both plates have `AutomaticSize X`.
+  - `RepairWheelController` reads `Coach.Row.*` and `FinishButton.Row.*`.
+  - Checked: the coach is 519–631 px and centred in Play on Jack and Nuts; FinishButton is 389 px in Edit.
+  - A sweep of StarterGui found no other horizontal list with a full-size child.
+- **Nut driver tilt.** A driver pointing straight at the head-on wheel camera showed up as a black disc (the handle end)
+  over the nut.
+  - It now leans `ShopClientConfig.NUT_DRIVER_TILT = 35`° toward the bottom-right of the screen: the axis is the hub's
+    `LookVector` blended with the camera's right-minus-up direction, projected onto the wheel plane.
+  - It still spins with the turn direction.
+  - Play screenshot: the socket is on the marked nut, the shaft and red handle run to the bottom right, and the other
+    nuts stay visible.
+- Backups: `ScriptBackups.2026-12-08_BeforeNutDriverPose` (RepairWheelController, `RepairUI_Coach`,
+  `RepairUI_FinishButton`).
+- Not tested: phone and gamepad layouts, the helper (second player) view, and FinishButton in Play after the Row
+  change (checked in Edit only).
+
 ## 2026-12-08 (Syu + Claude): nut driver points out of the nut (Gameplay, not saved, not published)
 
 - Discord feedback: the screwdriver looked backwards ("Screwdriver kebalik").

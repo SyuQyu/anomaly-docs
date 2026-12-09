@@ -2,6 +2,43 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-09 (Syu + Claude): rear-seat passenger ghost sits instead of T-posing (Gameplay, not saved, not published)
+
+Owner report: the ghost in the back seat of a customer's car stood in a T-pose.
+- **Cause:** `PassengerShadow` / `GhostPassenger` called `Kit.Gait(figure, "Idle")`. That registers Idle as the
+  moving track, so `Kit.Animate`'s `Running` handler stopped it at speed 0 and no track played, leaving the
+  skinned mesh in its rest pose.
+- **Fix: a static seated pose** (`AnomalyCatalog.poseSeated`), no animation track:
+  - Bone rest CFrames are turned in figure space from `AnomalyConfig.PASSENGER.POSE`. Hips, thighs, knees and neck
+    use a pitch angle. Arms use `Aim` (point the bone at a figure-space direction), because the ghosts' rest poses
+    differ (Genderuwo's arms stayed almost straight out with a relative turn and poked through the door).
+  - The figure is scaled to fit `Headroom` (minus `ROOF_GAP`) above the cushion and `Footroom` below it, then the
+    hips are placed on the seat point.
+  - `ridePassenger` welds the figure to `car.Root` (WeldConstraint, Massless, no collide/touch, unanchored) and turns
+    the Humanoid state machine off, so it follows `VehicleService.DriveAlong` without PivotTo every tick.
+  - Pocong (no leg bones) is filtered out by `PASSENGER.MODES = {"humanoid"}`; Tuyul is in `PASSENGER.SKIP`
+    (its crouched rest pose sinks into the seat).
+- **Seat markers:** new `RearSeat` Attachment under `Root` of all 21 `ServerStorage.VehicleTemplates` that have a rear
+  seat (11 models + their `*Physics` copies; TowTruck has none). Attributes `Headroom` / `Footroom` are designer
+  editable. Roadster has `Headroom = 2.4` (coupe roof); Riverside 3.0 / 1.6; the rest 2.8 / 1.8. Cars without the
+  marker fall back to `PASSENGER.FALLBACK`.
+- **RearSeat variant:** new `ServerStorage.AnomalyTemplates.ShadowFigureSeated` (ShadowFigure posed seated, joints
+  off, `SeatWeld` WeldConstraints, pivot on the seat point).
+- **OnlyOnCamera variant:** new `ReplicatedStorage.Shop.AnomalyCctv.FigureSeated`; the event sends
+  `Template = "FigureSeated"` and `CctvAnomalyController.figureModel` clones it (falls back to `Figure`).
+- Backup: `ServerStorage.ScriptBackups.2026-12-09_BeforeSeatedPassenger` (AnomalyCatalog, AnomalyConfig,
+  CctvAnomalyController).
+
+Tested:
+- Edit, X-ray side views: Kuntilanak in all 11 car models, seated on the rear cushion, head under the roof. 18
+  humanoid ghosts posed in Riverside: hands rest on the lap, none reach the door.
+- Play, normal shift flow (tutorial skipped with the Skip vote, shop opened with the `ShopFrontDebug` hook, events
+  forced with `AnomalyDirector.Force`): GhostPassenger in a black Riverside (Genderuwo) and a white Urban
+  (Kuntilanak); RearSeat in Riverside. The Urban was driven with `DriveAlong`: the figure's offset to the car did not
+  move (drift under 0.0001 studs) while driving and after parking. Walking within 9 studs made it vanish.
+Not tested: the `FigureSeated` model on the actual CCTV feed (the event is staged with the right template, but
+nobody watched Cam01); paint colours other than black and white (paint does not change geometry).
+
 ## 2026-12-09 (Syu + Claude): horror feel rework, window peek, crew banners (Gameplay, not saved, not published)
 
 Owner request: jumpscares and ambience did not feel scary. Based on two research passes (jumpscare craft, and the

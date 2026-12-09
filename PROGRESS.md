@@ -2,6 +2,60 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-09 (Pandu + Claude): realistic models for the tycoon decor (Gameplay, not saved, not published)
+
+Asked: the tycoon item models looked bad; replace them with better, realistic free models, keeping everything scripts
+read.
+
+- **Swapped visuals in `ReplicatedStorage.Shop.DecorTemplates` (18 templates):**
+
+  | Template | New model |
+  |---|---|
+  | `Sofa` | leather couch |
+  | `WaitingChair` | plastic chair |
+  | `OfficeDesk` | wood office desk |
+  | `SmallTable`, `EquipmentTable` | metal folding table |
+  | `StorageShelf` | metal shelf |
+  | `Cabinet` | filing cabinet |
+  | `Crate` | wooden crate |
+  | `OilDrum` | red metal drum |
+  | `Plant` | bamboo pot |
+  | `TrashBin` | metal can |
+  | `Painting` | framed seascape |
+  | `DeskLamp` | desk lamp |
+  | `CeilingLamp` | industrial pendant |
+  | `WallLight` | bunker cage light |
+  | `CctvMonitor` | CRT TV |
+  | `ToolChest` | red roll cab |
+  | `IndustrialLight` | yellow tripod twin LED |
+
+  Sources and gate results are in
+  [ASSET_SECURITY_REPORT.md](ASSET_SECURITY_REPORT.md#tycoon-decor-models-2026-12-09-pandu--claude).
+- **Contract kept:**
+  - The invisible `Base` (PrimaryPart), PivotOffset and every attribute (`ItemId`, `Supports`).
+  - Seats, `SeatPromptPoint`s, lights, `CctvMonitor.Screen` with its `Feed` SurfaceGui and `PromptPoint`.
+  - Collision on/off per item.
+- **What changed in the templates:**
+  - Visuals are fitted to the Base: bottom on the floor, wall items flush to the wall, and the ceiling lamp hung from
+    the top. For `Supports` items the visual top equals the Base top (checked: 0.000 diff).
+  - Where the new model's proportions differ, only Base X/Z changed (Y and centre kept). For example, `Sofa` is now
+    6.6 x 3.2 and `Crate` 3.9 x 3.2.
+  - Sofa and chair seats were moved to the new cushion heights.
+  - The `CctvMonitor.Screen` is resized onto the CRT glass.
+- **Not changed:**
+  - Shelves (already meshes), `LiftTemplate`, `StaffTemplates`, `RenovationTemplates` (LED tube lamps and pegboards).
+  - Text items (WallPoster, WorkshopSign, NeonSign, WarningSign), `FloorMat`, `TireDisplay`, `BatteryStand`.
+  - `ToolRack`, `WallClock`, `HydraulicJack`, `Workbench`, and `OldRadio` (no clean candidate passed the gate).
+  - Tools and the countermeasure have no 3D template.
+- **Verified in Play:**
+  - All 18 swapped items were placed through the real `DecorAction` "Place" remote: floor, wall (`Painting`,
+    `WallLight`), ceiling (`CeilingLamp`), and Surface (`DeskLamp` on the new desk, `CctvMonitor` on the new table).
+  - SeatService made 2 `SeatPrompt`s on the sofa and 1 on the chair.
+  - The CCTV monitor shows `CctvPrompt` "Watch cameras" with the Feed enabled, and every lamp light is on.
+  - Console: no script errors. The only warning, a `203785492` asset-type warning, is not from these templates.
+- **Not tested:** sitting a real customer NPC on the new seats, and the CCTV feed picture itself.
+- **Backup:** `ServerStorage.TemplateBackups.TycoonModelsBefore_2026-12-09` (DecorTemplates + RenovationTemplates).
+
 ## 2026-12-09 (Syu + Claude): BehindYou CCTV figure no longer stands inside doors and walls
 
 - **Report:** on the night-vision office camera a ghost stood half inside the closed office door. DoorPeek was already

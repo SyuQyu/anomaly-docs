@@ -121,6 +121,75 @@ folder was deleted.
   - Walked again: 0 scripts.
 - `AssetReview.Flashlight` (all three candidates) deleted after recording.
 
+## Tycoon decor models (2026-12-09, Pandu + Claude)
+
+Replaces the block-built decor in `ReplicatedStorage.Shop.DecorTemplates`. Gameplay place. Every candidate was
+inserted only into `ServerStorage.AssetReview.Tycoon`, then walked descendant by descendant:
+- counts by class;
+- every script, with its path, length and `require`/`loadstring`/`HttpService`/`MarketplaceService`/`string.char` hits;
+- `PackageLink`s;
+- value objects and attributes;
+- mesh, texture and SurfaceAppearance ids.
+
+No third-party code was run. Any script, or any mismatch between the insert tool's "has scripts" flag and the walk,
+rejected the asset.
+
+**Play while under review:** other sessions held Studio in Play several times while candidates sat in the review
+folder. Round 3 was walked read-only in the Play Server DataModel (same ServerStorage content). Scripts in
+ServerStorage do not run, and no candidate was ever under Workspace or ReplicatedStorage.
+
+| Asset | ID | Creator | Descendants | Scripts | Used for | Decision |
+|---|---|---|---|---|---|---|
+| Realistic Autoservice Props Pack | [130967743753364](https://create.roblox.com/store/asset/130967743753364) | NyrexBLX | 176 (103 MeshPart, 72 SurfaceAppearance, Model) | 0 | `ToolChest` (Toolchest parts), `IndustrialLight` (Work Light Stand + Led Work Light.003) | **STATIC ASSET** |
+| Old Couch | [9639517553](https://create.roblox.com/store/asset/9639517553) | Yl5gg | 4 (MeshPart, 2 Seat, SurfaceAppearance) | 0 | `Sofa` | **STATIC ASSET** |
+| Bunker light | [128240327263707](https://create.roblox.com/store/asset/128240327263707) | lemec_2509 | 3 (MeshPart, Part, SpotLight) | 0 | `WallLight` | **STATIC ASSET** |
+| Realistic wooden crate | [8419520099](https://create.roblox.com/store/asset/8419520099) | TicTacimabigmac | 2 | 0 | `Crate` | **STATIC ASSET** |
+| File Cabinets 3 (Mesh) | [4141567668](https://create.roblox.com/store/asset/4141567668) | bearduckmonkey | 1 | 0 | `Cabinet` | **STATIC ASSET** |
+| Barrel Metal | [14452389275](https://create.roblox.com/store/asset/14452389275) | JSCHRISP | 2 | 0 | `OilDrum` | **STATIC ASSET** |
+| Chinese Bamboo Flower Plant Pot | [86998905812806](https://create.roblox.com/store/asset/86998905812806) | staticleelee | 18 (7 MeshPart, 7 Model, 4 SurfaceAppearance; `RBX_AI_GENERATED` attributes) | 0 | `Plant` | **STATIC ASSET** |
+| Trash can | [7492027100](https://create.roblox.com/store/asset/7492027100) | TacoMcRocco | 2 (Part + SpecialMesh) | 0 | `TrashBin` | **STATIC ASSET** |
+| Old Retro CRT TV | [12156451086](https://create.roblox.com/store/asset/12156451086) | Dani's Productions | 13 (9 MeshPart, 3 SurfaceAppearance) | 0 | `CctvMonitor` | **STATIC ASSET** |
+| Painting | [12495678950](https://create.roblox.com/store/asset/12495678950) | ITyopL | 9 (7 Part, Decal 3153100811) | 0 | `Painting` | **STATIC ASSET** |
+| Desk lamp | [14124602261](https://create.roblox.com/store/asset/14124602261) | dynos6765 | 6 (MeshPart, Part, SpecialMesh, PointLight, Camera) | 0 | `DeskLamp` | **STATIC ASSET** |
+| Industrial pendant ("Model") | [12868067874](https://create.roblox.com/store/asset/12868067874) | Crimson924 | 5 (3 MeshPart, SpotLight) | 0 | `CeilingLamp` | **STATIC ASSET** |
+| Metal Shelf | [15036301289](https://create.roblox.com/store/asset/15036301289) | Thetijdmjd | 2 | 0 | `StorageShelf` | **STATIC ASSET** |
+| Metal Table | [12470604445](https://create.roblox.com/store/asset/12470604445) | xhauntedfr | 30 (25 Part, 5 Model) | 0 | `EquipmentTable`, `SmallTable` | **STATIC ASSET** |
+| Office Desk | [6953148218](https://create.roblox.com/store/asset/6953148218) | Paradoxcited | 13 (12 Part) | 0 | `OfficeDesk` | **STATIC ASSET** |
+| Plastic Chair | [18606560823](https://create.roblox.com/store/asset/18606560823) | vlokxn | 1 (MeshPart) | 0 | `WaitingChair` | **STATIC ASSET** |
+| Rusted Metal Shelf | [14379014554](https://create.roblox.com/store/asset/14379014554) | zzz_1551 | 1 | 0 | not used, deleted | **STATIC ASSET** |
+| Plastic Chair | 107536184269322 | Content Deleted - 158552482 | 410 | Script `Runtime`, LocalScript `ScreenBuilder` | none | **REJECTED — suspicious or executable third-party content found** (fake "Roblox Studio Recovery" GUI; attributes hold an `HttpService:GetAsync` + `require(tonumber(id))` command-bar lure) |
+| Wet Floor Sign | 130408424592329 | Gearbyte4131 | 411 | same `Runtime` + `ScreenBuilder` pair | none | **REJECTED — suspicious or executable third-party content found** |
+| Gun Locker | 72379164010280 | XxEmmaHunterxX202070 | 14 | Script `CoreSkyboxSystem` (calls `require`) | none | **REJECTED — suspicious or executable third-party content found** |
+| Warehouse Shelf | 110606431019161 | AquaVenom6590 | 5 | Script `Constant`, ModuleScript `TextureConfiguration` (both `require`) | none | **REJECTED — suspicious or executable third-party content found** |
+| CRT monitor | 89472673274552 | Pliksp0754 | 7 | Script `qPerfectionWeld`; attributes spell MarketplaceService / PromptPurchase | none | **REJECTED — suspicious or executable third-party content found** |
+| Trash can | 105936122837346 | Gearsto6481 | 179 | Script `CoreValidation` (`require`) + 5 LocalScripts (`string.char`) | none | **REJECTED — suspicious or executable third-party content found** |
+| Clock (Mesh) | 98915878816009 | XxMichael_StarryxX65 | 24 | 2 Scripts `PoseTexture`, 2 ModuleScripts `TextureConfiguration` (`require`) | none | **REJECTED — suspicious or executable third-party content found** |
+| Potted Plant | 84077809042208 | EaglePixel202025 | 40 | Script `Constant`, ModuleScript `TextureConfiguration` (`require`) | none | **REJECTED — suspicious or executable third-party content found** |
+| Folding Chair | 720605235 | JayRSwoosh | 9 | Script `Seat.OperationScript` (3017 chars) | none | **REJECTED — suspicious or executable third-party content found** |
+| Pegboard | 124633148706136 | cube3D | 20 | ProceduralModel with ModuleScripts `DSL`, `Runtime`, `Generator` (`require`) | none | **REJECTED — suspicious or executable third-party content found** |
+| Wall Clock | 116789605263815 | User727116306 | 15 | Script `Script` (893 chars) | none | **REJECTED — suspicious or executable third-party content found** |
+| Picture | 12939886335 | Puppet_S3S | 5 | 0 found, insert tool flagged scripts | none | **REJECTED — incomplete security inspection** |
+| Industrial Sconce M783 | 8397037141 | AliskaSelesneva | 9 | 0 found, flagged | none | **REJECTED — incomplete security inspection** |
+| Office Desk | 367499679 | strangeweegee105 | 62 | 0 found, flagged | none | **REJECTED — incomplete security inspection** |
+| Clock | 1458859072 | CanadianPancake613 | 8 | 0 found, flagged | none | **REJECTED — incomplete security inspection** |
+| Wet Floor Sign | 16077627106 | SillyGoofyDumb | 19 | 0 found, flagged | none | **REJECTED — incomplete security inspection** |
+| Table | 839550130 | ShortenedWire | 10 | 0 found, flagged | none | **REJECTED — incomplete security inspection** |
+
+- The Autoservice pack failed in the insert tool ("loadCachedAssetAsync returned nil"). It was loaded with
+  `game:GetObjects` into the review folder instead, so the insert tool's script flag is not available for it. The
+  walk found 0 scripts.
+- **Production copies:** only BaseParts went into the templates (with SurfaceAppearance, SpecialMesh and Decal
+  children). Lights, Cameras, joints, Seats and every non-visual child were stripped. All parts are Anchored, with
+  CanQuery/CanTouch off.
+- The couch mesh carried two Seats as its own children. They were removed, so `Sofa` keeps only its own
+  `CustomerSeatL/R`.
+- Walked again after the swap: 0 scripts in `DecorTemplates`. A place-wide search found none of the rejected script
+  names left.
+- `AssetReview.Tycoon` (every candidate) was deleted after recording.
+- Backup of the old templates: `ServerStorage.TemplateBackups.TycoonModelsBefore_2026-12-09`.
+- Tested in Play after the review folder was deleted: all 18 swapped items were placed through the real
+  `DecorAction` "Place" remote and spawned from the new templates. The candidates themselves never ran in Play.
+
 ## Shelf products, router, waiting-room radio, oil kit (2026-12-09, Aizu + Claude)
 
 Replaces the block-built props. Gameplay place. Every candidate was inserted only into

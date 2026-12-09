@@ -2,6 +2,35 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-09 (Aizu + Claude): shopper basket hangs from the hand and swings (Gameplay saved v573, not published)
+
+- **Bug:** `ensureBasket` welded the basket rigidly at a pose worked out from the body, not the hand, so it floated
+  beside the leg.
+- **New template** `ReplicatedStorage.Shop.RetailAssets.Basket`, built from the team's basket mesh
+  (`Workspace.Bucket`, 2 MeshParts + SurfaceAppearance, 0 scripts), scaled to 1.35 studs long:
+  - `Shell` and `Handle` are welded to an invisible `Base` (PrimaryPart, density 0.1).
+  - `Base.Grip` sits at the top of the handle.
+  - `Base.Swing` is a BallSocketConstraint: cone 35°, twist ±15°.
+  - `Base.Upright` is an AlignOrientation: responsiveness 9, max torque 60.
+  - `Base.HandGrip` and `Base.Facing` are attachments that the code moves onto the shopper.
+- **`RetailCustomerService`:**
+  - `ensureBasket` puts `HandGrip` in the left hand at `HAND_OFFSET`, puts `Facing` on the root, places the basket so
+    `Grip` meets the hand, and turns on `Swing` and `Upright`. The basket then hangs from the hand, sways as the
+    shopper walks and turns, and settles upright facing their way.
+  - `ClearCarried` also removes both attachments.
+  - Items sit in 3 columns along the basket's length and 2 rows across. Long items are turned to lie lengthwise.
+  - These shopper rigs have no `LeftGripAttachment` or `RootAttachment`, which is why the template carries its own.
+- New keys in `RetailCustomerConfig`: `BASKET_HAND`, `BASKET_HAND_GRIP`, `BASKET_FACE`, `BASKET_HOLD`,
+  `BASKET_ROW_GAP`, `BASKET_LAYER_HEIGHT`. `HAND_OFFSET` is now (0, -0.35, 0).
+- Backup: `ServerStorage.ScriptBackups.2026-12-09_BeforeBasketSwing` (old template, service, config).
+- **Tested in Play (`RetailDebug` Spawn):**
+  - The basket appears when the first item is taken.
+  - The gap between the hand and the handle stays at 0.00.
+  - It tilts up to 12° and lags up to 34° in yaw when the shopper turns or starts walking, then settles to 0°.
+  - It replicates to the client.
+- **Not checked:** a clean screenshot from the player's view. The source model `Workspace.Bucket` is still in
+  Workspace.
+
 ## 2026-12-09 (Pandu + Claude): car tyres spin; closing the shutter turns the outside lights off and sends the waiting customer away (Gameplay, not published)
 
 - **Tyres spin**

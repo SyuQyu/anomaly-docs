@@ -14,8 +14,8 @@ Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLI
   - `Box` was resized to the new router, `PromptPoint` is just in front of it, and `Led` sits on its front edge.
   - Names the anomaly needs are unchanged: `Router`, `RouterPrompt`, `Led`. The `Source` attribute was updated.
 - Backups in `ServerStorage.ScriptBackups.2026-12-09_BeforeJackRouter`: the old Router (and `Body_Old`), the old Jack,
-  and copies of the user's two source models. The source models are still in Workspace; the user hasn't been asked
-  about deleting them yet.
+  and copies of the user's two source models. At the user's request, `Workspace.CarJack` and `Workspace.Router` were
+  then deleted from Workspace (Gameplay v648); the backup copies stay.
 - Tested in solo Play:
   - The server-held jack sits upright under the hand, facing forward.
   - The first-person view was checked by screenshot.

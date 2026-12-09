@@ -2,6 +2,50 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-09 (Syu + Claude): car lift now raises the car for tire jobs (Gameplay, not saved, not published)
+
+- **Before:** the bay lift ($500, GARAGE tab) was a static model. Its arms sat at 4.8 studs, through the car body.
+  The server skipped the jack, but `RepairWheelController.toolReady` still asked for the jack, so the "no jack" perk
+  never worked from the client.
+- **Template** `ServerStorage.LiftTemplate`:
+  - The four arm carriages (`Car_lift_weight_l/r`) now rest on the floor (arm tips 0.52 above it) and carry the
+    attribute `Carriage`.
+  - The arms are angled 35° toward the middle of the bay.
+  - Both post pairs moved from ±6.6 to ±3.5 along the car. At ±6.6 a post stood right in front of the front wheel
+    and blocked the tire camera.
+  - The jack's four sounds (`PumpSound`, `ClunkSound`, `LowerSound`, `ClangSound`) were copied onto
+    `Car_lift_panel_LOD1`.
+- **Config** (`TycoonConfig.LIFTS`): `RaiseHeight` 2.4, `PadGap` 0.15, `CarriageAttribute`. The description now says
+  the lift raises the whole car.
+- **Code:**
+  - `LiftService.Pose(car, key, level)` moves the carriages up and, once the pads reach the body, raises the whole car
+    with the new `VehicleService.SetRaised`. Levels at or below 0 still go through `SetLevel`, so a flat car's lean is
+    unchanged.
+  - `LiftService.Sound(car, name)` returns that bay lift's sound.
+  - `RepairService`:
+    - In a bay with a lift (`lift.hoist`) no `CarJack` is cloned, and pump/lower drive `LiftService.Pose`.
+    - The wheel start payload sends `lift = true`.
+    - `StopCar` snaps a raised car and its arms back down.
+  - `RepairWheelController`: with `lift`, the Jack and Lower stages need no tool. The panel uses the new
+    `RepairShared.COPY.Wheel.LiftStepNames` / `LiftStages` ("Raise the lift", "Lower the lift").
+- **Tested** (solo Studio Play, a Saloon placed in Bay 1 by a temp script, lift bought through `LiftService.Buy`):
+  - The panel showed "Raise the lift" and "NO TOOL NEEDED".
+  - Six Space presses raised the car from 2.20 to 4.60, with the pad tops (3.08) under the body bottom (3.11). The FL
+    wheel came off and step 2 opened.
+  - `RepairService.StopCar` brought the car back to 2.20 and the arms back to the floor.
+  - A car in Bay 2 (no lift) still got the `CarJack` and "Use the jack [3]".
+  - No errors.
+- **Not tested:**
+  - Finishing align, nuts and "Lower the lift" by hand. The lowering uses the same `moveLift` → `Pose` path that
+    `StopCar` exercised.
+  - Cancelling before the wheel comes off.
+  - A flat-tyre car (negative start level).
+  - The helper (second player).
+  - Phone.
+  - A real customer car driven into the bay.
+- **Backup:** `ServerStorage.ScriptBackups.2026-12-09_BeforeLiftRaise` (LiftService, RepairService, VehicleService,
+  TycoonConfig, RepairShared, RepairWheelController, LiftTemplate).
+
 ## 2026-12-09 (Aizu + Claude): New CCTV camera model, pan seen by every player (Gameplay, saved v591, not published)
 
 - **Model:** all six cameras in `Workspace.ShopSetup.CCTVCameras` (Cam01–Cam06) now use the team's camera model (four

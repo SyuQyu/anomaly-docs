@@ -20,7 +20,10 @@ Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLI
     later.
   - The purchase isn't offered when it would be wasted. Detect shows "No customer car" when there's no car, and
     Jumpscare shows "Nobody else is here" or "still resetting".
-- **Jumpscare:** every other player with a character gets `HorrorService.Scare(victim, "Face")`.
+- **Jumpscare:** every other player with a character gets `HorrorService.Scare(victim, kind)`.
+  - Per victim, the figure is random (monster or ghost, `HorrorShared.PickFigure`) and so is the style, from
+    `PerkConfig.SCARE_KINDS` = Face, Grab, Ceiling. Tested in Play: Grab and Ceiling (Jiangshi) both play with no
+    errors.
   - There's an 8 s server-wide cooldown.
   - The buyer sees "Everyone else just got a scare. N left."
   - The victims see "<name> pulled a prank on everyone" after 1.6 s.

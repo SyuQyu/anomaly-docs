@@ -30,6 +30,15 @@ follow the `RulesService` pattern.
   - Clock hands were checked on the client: Backward makes them count down.
   - Every move spot was overlap-tested and sits on its surface.
   - The console was clean.
+- **Renovation checked in Play:**
+  - Outside Endless Night, `RenovationService.Buy` refuses with "Only during Endless Night."
+  - In a run, buying Level 2 and then Level 3 charges 600 and then 1200, and clones both templates.
+  - A fourth buy is refused.
+  - Pegboard fixes:
+    - `Pegboard2` was moved down 2.1, so it now sits under the Bay 2 load scale sign.
+    - `Pegboard1` was sitting behind the Bay 1 load scale sign, the shelves and the cable. It now hangs on the west
+      wall at z 104, by the work lamp.
+    - The old pivots are kept in each model's `WasPivot` attribute.
 - **Also fixed:**
   - `ArrivalService.park` no longer waits up to `BAY_WAIT` for the lobby bay when `SPAWN_BAY` is set.
   - `Markers.Intro.Wander` moved +4 z, so after the shift to bay 1 it is not inside the office wall.

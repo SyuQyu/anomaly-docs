@@ -27,6 +27,14 @@ Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLI
   - Backup: `LobbyClient_BeforeKeeperIdle` in the same backup folder.
   - Tested in solo Play: the track loads and plays, the arm moves, the seller is visible behind the counter, and there
     are no new errors.
+- Follow-up, also on 2026-12-09, at the user's request: the gacha opens with E on the seller instead of the walk-in pad.
+  - The yellow `Zone` pad was moved to the backup folder as `GachaZone_Removed`.
+  - `GachaPrompt` is now **enabled** (board prompts were turned off on 2026-11-25 when the pads came in). The Role and
+    Supply boards keep their pads and disabled prompts.
+  - No code change: `bindBoard` already wires `prompt.Triggered`, and it skips the pad when there is no `Zone`.
+  - Walking away no longer closes the gacha screen. CLOSE does.
+  - Tested in solo Play: walking past no longer opens it, the custom "E Gacha" prompt shows, and E opens the gacha
+    screen. No new errors. Saved as Lobby v332.
 
 ## 2026-12-09 (Aizu + Claude): held wrench is now the red nut driver (Gameplay v644, not published)
 

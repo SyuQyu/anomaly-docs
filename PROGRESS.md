@@ -2,6 +2,29 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-09 (Syu + Claude): hired staff no longer carry into Endless runs (Gameplay, not saved, not published)
+
+- **Bug:**
+  - `EconomyService.BeginRun` resets the workshop, which sets the staff to none, but `StaffService.sync` only ever
+    spawned NPCs.
+  - A Mechanic from the host's saved workshop kept working in the run for free (`PayWages` saw no staff).
+  - A carried-over guard just walked around, because `securityScan` found no level.
+- **Fix** (`ServerScriptService.ShopSystem.StaffService`):
+  - New `dismiss(role)`: `sync` removes the Mechanic when `Staff.Mechanic` is off and Security when its level is 0.
+    Dismissing Security also clears `tracked`/`tries`.
+  - `doMechanic` stops a job when its NPC is gone. The car gets `MechanicSkipped` and the "MechanicStopped" notice
+    instead of a free repair.
+  - `sync` already runs on `EconomyService.Changed`, which `BeginRun` fires through `publish`.
+- **Tested** (solo Studio Play, temp script):
+  - `SetStaff` Mechanic + Security spawned 2 NPCs.
+  - `BeginRun` left 0 NPCs (run staff: none).
+  - Hiring a Mechanic again inside the run spawned 1.
+  - No script errors. The animation HTTP 502 lines in the log were Roblox asset delivery being down.
+- **Not tested:**
+  - A run starting while the Mechanic is mid-job.
+  - Wages at the end of a real Endless shift.
+- **Backup:** `ServerStorage.ScriptBackups.2026-12-09_BeforeStaffRunFix.StaffService`.
+
 ## 2026-12-09 (Syu + Claude): car lift now raises the car for tire jobs (Gameplay, not saved, not published)
 
 - **Before:** the bay lift ($500, GARAGE tab) was a static model. Its arms sat at 4.8 studs, through the car body.

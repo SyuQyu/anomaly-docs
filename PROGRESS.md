@@ -20,7 +20,13 @@ Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLI
   - Walking onto the pad opens the gacha screen.
   - The prompt reads "Gacha / Classes, coins, supplies".
   - No new errors.
-- Not done: the seller stands still. His ANMU idle animation (80205676268015) is not played in the Lobby.
+- Follow-up, also on 2026-12-09: the seller now plays his ANMU idle animation (80205676268015), looped.
+  - `LobbyClient.bindBoard` calls a new `playKeeperIdle(board)`. It plays any `Animation` named `IdleAnimation`
+    inside a board's keeper, and boards without one are unaffected.
+  - Only the keeper's root is anchored, so the R6 limbs animate.
+  - Backup: `LobbyClient_BeforeKeeperIdle` in the same backup folder.
+  - Tested in solo Play: the track loads and plays, the arm moves, the seller is visible behind the counter, and there
+    are no new errors.
 
 ## 2026-12-09 (Aizu + Claude): held wrench is now the red nut driver (Gameplay v644, not published)
 

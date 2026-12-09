@@ -34,6 +34,12 @@ asking to buy first.
   replaces it. Row moved to `ServerStorage.ScriptBackups.2026-12-09_BeforeRemoveVipButton` with the old LobbyClient
   and LobbyCopy; its code and `Copy.Hud.VipButton` removed. `VipHint` stays. Tested in Play: panel builds, no
   VipActions, size row still works.
+- **Layout pass (same day):** `Actions` and `SizeActions` layouts use `HorizontalFlex = Fill`, so START / GET OUT
+  split the row evenly (both base 100 px) and the six size buttons stretch to the panel edge like the MODE and PUBLIC
+  rows. `SizeActions.Caption` keeps 46 px through a `UIFlexItem` (FlexMode None), text 14. The `Lock` "VIP" tag moved
+  inside each button's top-right corner instead of hanging under it. Backup `2026-12-09_BeforeSizeLayout` (CarPanel).
+  Measured in Play: host START 173 / GET OUT 173 px; with START hidden (guest) GET OUT fills the row. Screenshot
+  checked on desktop; phones not checked.
 - Place not saved.
 
 ## 2026-12-09 (Syu + Claude): tow truck stays on the road, drives smoothly, towed car on real physics (Gameplay, not saved, not published)

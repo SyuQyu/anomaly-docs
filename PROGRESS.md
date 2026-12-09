@@ -2,6 +2,54 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-09 (Pandu + Claude): closing a shutter offers QUARANTINE straight away, no call-back needed (Gameplay, not saved, not published)
+
+Asked: once you know the car is an anomaly, you should be able to drop the shutter right away, and closing it should
+bring up the QUARANTINE stamp without calling the customer back to the window first.
+
+- **When it counts as "spotted":** the server does not decide this. Gating it on `spec.Anomalous` or
+  `AnomalyManifest` would leak the hidden truth (the stamp would only appear for real anomalies). The player's own
+  shutter close is the call. It works for any non-training customer who accepted the job and is waiting for the
+  call-back (`customer.Waiting`).
+- **Flow:** the customer waits ("Call to the window"). A player closes **any** shutter on the panel (Window or Bays).
+  That player gets the stamp straight away in **shutter mode**:
+  - prompt "Shutters down. Hold {Customer}'s car?";
+  - RELEASE greyed out with "shutters are down" (the server also refuses Release in this mode);
+  - QUARANTINE works as before: the customer stands up, `leave(Quarantine)`, settle, then the lockdown. With the
+    window already shut, the lockdown goes straight to the Door phase;
+  - "Not yet" leaves the customer seated and puts the Call-back prompt and the watch back. Another close offers it
+    again.
+  - Other players can still take the decision over through the customer's Decide prompt (`Handoff` keeps the mode).
+- **Reach:** the decision is anchored to both the customer's root and the panel button pressed, so the player at the
+  panel (about 48 studs from the waiting chairs, more than `DECISION_REACH` 45) can stamp it.
+- **Shutter lock:** `ShutterLocked` while a car drives through now applies only to `ShopFrontConfig.PASS_LOCKED`
+  (`Bays`). The Window is never locked by a passing car.
+- **Where:**
+  - `CustomerService`: `waitAgain` split into `armWait`. New `holdWaiting`, `shutterQuarantine` and
+    `stopShutterWatch` (`ShopFrontService.OnToggled`, stopped on call-back, decision and `Remove`). Training
+    customers get no watch.
+  - `DecisionService`: `Ask(..., mode)`; the anchor may be a list; Release is refused in `DECISION_SHUTTER_MODE`;
+    `OpenRemote` carries the mode.
+  - `ShopFrontService`: `passLocked`, `Anchor(id)`.
+  - `ShopFrontConfig.PASS_LOCKED`.
+  - `ShiftShared.DECISION_SHUTTER_MODE` plus `COPY.Decision.PromptShutter` and `ReleaseShutter`.
+  - `ShopClient.DecisionController` (shutter mode render).
+- **Backup:** `ServerStorage.ScriptBackups.2026-12-09_BeforeShutterQuarantine` (the 6 scripts above).
+- **Tested in Play** (real shift after a K skip vote; shutters opened with `ShopFrontDebug`, closed with the real
+  panel prompt):
+  - Customer 1 (anomalous, the Director escalated EB 8307 GA): Talk, Accept, waiting. Window closed: stamp opened in
+    shutter mode with RELEASE greyed, customer prompt changed to Decide. QUARANTINE: order `Quarantined`, ShiftLog
+    `Choice = Quarantine`, lockdown started at Door, then tow, `Lockdown` cleared.
+  - Customer 2 (normal, no escalation): window closed, then "Not yet": still seated, prompt back to "Call to the
+    window", no log row. Opening the window did not open the stamp; closing it again did (the watch re-arms).
+  - A Release fired straight from the client in shutter mode was refused.
+  - The order was set to Verified with a temp Script (not a real repair). Then the normal call-back: "is at the
+    counter", RELEASE active, paid 237, ShiftLog `Release`.
+  - No errors from these scripts.
+- **Not tested:** the tutorial training car (reasoned: no watch on `Training`, and DecisionService still refuses
+  Quarantine on training); multiplayer handoff in shutter mode; a phone tap; the Bays button as the trigger (same
+  code path as Window); Window closing while a car is passing (reasoned from `PASS_LOCKED`).
+
 ## 2026-12-09 (Syu + Claude): blackboard lists tonight's anomaly signs (Gameplay, not saved, not published)
 
 Owner request: the chalkboard in the garage (`Workspace.Garage.Papan`) only had maths doodles; it should show what

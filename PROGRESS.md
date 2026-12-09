@@ -2,6 +2,44 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-09 (Aizu + Claude): block-built props replaced with reviewed Creator Store meshes (Gameplay saved v567, not published)
+
+- **Shelf products** `ReplicatedStorage.Shop.RetailAssets.Products`:
+  - The six products got new meshes:
+    - EngineOil: a worn oil jug.
+    - Coolant: a jug.
+    - SparkPlugs: a cardboard box.
+    - OilFilter: a pleated filter.
+    - HeadlightBulb: a bulb.
+    - WiperBlades: a wiper.
+  - Each one keeps its invisible `Base` (PrimaryPart) and its bottom pivot. The mesh is in a child Model `Visual`,
+    scaled to the old height. `Base` and the `Width` / `Height` / `Depth` attributes were resized to match.
+  - The shelf render, the restock preview and the shopper carry code need no change.
+- **Router** `Workspace.ShopSetup.Router`:
+  - The router mesh `Body` sits on a new diamond-plate `Shelf` and `Bracket` under the wall plate.
+  - `Box` is invisible and still holds `RouterPrompt`. `Led` (Ok/Hacked colours) moved onto the router's front.
+    The old antennas were removed.
+- **Radios**:
+  - `WaitingProps.Radio`: a wooden radio mesh `Shell` was added. `Body` (sounds and prompt) and `Dial` (its light)
+    are invisible. `Grille` and `Knob` were removed.
+  - `DecorTemplates.OldRadio` got the same mesh.
+- **Oil kit**:
+  - `CleaningAssets.OilKit.Handle` and `CleaningRack.OilKitSlot1` are now a metal bucket (Part + SpecialMesh).
+  - The slot sits on the floor where the old bag was. The `Spout` attachment was kept.
+- **Security:** IDs, rejects and findings are in [ASSET_SECURITY_REPORT.md](ASSET_SECURITY_REPORT.md). One rejected
+  radio (109800927572699) had the same backdoor shape as the car jack. 0 scripts are in any changed model.
+- **Backup:** `ServerStorage.ScriptBackups.2026-12-09_BeforePropSwap`.
+- **Tested in Play (Studio, solo):**
+  - The shelves stock all six new products.
+  - The router has its prompt and LED.
+  - The radio music plays, with its dial light on.
+  - The oil-kit slot is visible.
+  - No errors in the output.
+- **Not tested:**
+  - The router reset during a hack anomaly.
+  - Holding the bucket as the oil kit: the hand position may need a `Grip` tweak.
+  - Placing an Old Radio from the build menu.
+
 ## 2026-12-09 (Syu + Claude): sweeping, mopping and the oil spill are press E a few times (Gameplay, not saved, not published)
 
 Asked for: the oil kit floated in the air while pouring and the pour did nothing; the oil prompt was not the custom

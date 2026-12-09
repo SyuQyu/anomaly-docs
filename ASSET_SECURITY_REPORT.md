@@ -103,6 +103,58 @@ Audio cannot contain scripts.
 | Compressor / machine | 9112838931 | Pro Sound Effects | yes | licensed library |
 | Distant traffic | 9112784654 | Pro Sound Effects | yes | licensed library |
 
+## Shelf products, router, waiting-room radio, oil kit (2026-12-09, Aizu + Claude)
+
+Replaces the block-built props. Gameplay place. Every candidate was inserted only into
+`ServerStorage.AssetReview.PropSwap`, with no Play while anything was under review. Each got a recursive walk of
+every descendant (classes, every LuaSourceContainer with its path, PackageLink, value objects, attributes, external
+content IDs), and the insert tool's script flag was recorded. Nothing was run. The review folder was deleted
+afterwards.
+
+### Used
+
+| Where | Asset | ID / URL | Creator | Descendants | Scripts | Dependencies | Decision |
+|---|---|---|---|---|---|---|---|
+| `Products.EngineOil` | Motor Oil Bottle Mesh | [12854787798](https://create.roblox.com/store/asset/12854787798) | Toolman1333337 | 1 MeshPart | 0, insert flag clean | mesh 12854782320, texture 12854782559 | **STATIC ASSET** |
+| `Products.Coolant` | bleach | [18739598611](https://create.roblox.com/store/asset/18739598611) | a_1qua | 3 (Tool, MeshPart, Attachment) | 0, insert flag clean | mesh 472447329, texture 472447343; only the MeshPart is used | **STATIC ASSET** |
+| `Products.SparkPlugs` | Small Cardboard Box | [4971442457](https://create.roblox.com/store/asset/4971442457) | Czzuk | 1 MeshPart | 0, insert flag clean | mesh 2530850466, texture 2563598695 | **STATIC ASSET** |
+| `Products.OilFilter` | Oil filter | [114574703400948](https://create.roblox.com/store/asset/114574703400948) | Allexis_ru | 4 (MeshPart, SurfaceAppearance, 2 Model) | 0, insert flag clean | mesh 78248038627480, colour map 109115129143808 | **STATIC ASSET** |
+| `Products.HeadlightBulb` | Light Bulb | [1241619528](https://create.roblox.com/store/asset/1241619528) | Xysanth | 5 (3 MeshPart, PointLight, Model) | 0, insert flag clean | meshes 1241601677, 1241602063; PointLight dropped, Neon part set to Glass | **STATIC ASSET** |
+| `Products.WiperBlades` | Wind shield Cleaner | [1085055904](https://create.roblox.com/store/asset/1085055904) | dyllev | 21 (18 Part, 3 Model) | 0, insert flag clean | none | **STATIC ASSET** |
+| `ShopSetup.Router.Body` | Wifi Router | [5684526020](https://create.roblox.com/store/asset/5684526020) | marsmeloalown | 2 (MeshPart, Weld) | 0, insert flag clean | mesh 5684454314; Weld dropped | **STATIC ASSET** |
+| `WaitingProps.Radio.Shell`, `DecorTemplates.OldRadio.Shell` | Vintage Radio | [128362687936997](https://create.roblox.com/store/asset/128362687936997) | crptkol | 4 (MeshPart, Camera, 2 Model) | 0, insert flag clean | mesh 73022466843914, texture 99189004004908; attribute `RBX_ReimportId` only | **STATIC ASSET** |
+| `CleaningAssets.OilKit.Handle`, `CleaningRack.OilKitSlot1` | bucket (prop) | [167950180](https://create.roblox.com/store/asset/167950180) | moderndemon84 | 2 (Part, SpecialMesh) | 0, insert flag clean | mesh 25078175, texture 77954097 | **STATIC ASSET** |
+
+- Only the BaseParts and their meshes, SurfaceAppearances and decals were copied. Cameras, Welds, Tools and lights
+  were dropped. Every copy is anchored, with no collision, query or touch. A walk of every changed model after
+  building found **0 scripts**.
+- Each copy has a `Source` attribute (or `SourceAssetId` / `SourceCreator` / `SourceURL` on the oil kit).
+
+### Rejected (deleted from the place)
+
+| Asset | ID | Creator | Finding | Decision |
+|---|---|---|---|---|
+| 1970s Old Radio Vintage Retro Radios Mesh Model | 109800927572699 | Content Deleted - 158552482 | **Same backdoor shape as the car jack above.** Description says "No scripts". It holds a Script `Meshes/OldRadio.Runtime` and a LocalScript `ScreenBuilder` (35 KB) inside an InputBinding, plus a RemoteFunction, a ScreenGui, about 400 UI objects and about 47 attributes with random letter names. Sources not read; deleted unrun. | **REJECTED — suspicious or executable third-party content found** |
+| ATOM X-Series Wireless WiFi Routers | 137339870717142 | ATOM Technologies Inc. Of Relcot | 19 Scripts (`Power`, `Operate` and a readme Script), 115 BoolValues | **REJECTED — suspicious or executable third-party content found** |
+| Wifi Router | 13830825283 | crastydude4634 | Script `Weld` | **REJECTED — suspicious or executable third-party content found** |
+| Windshield Wiper | 130752944541862 | cube3D | 3 ModuleScripts (`DSL`, `Runtime`, `Generator`, ProceduralModel generator) | **REJECTED — suspicious or executable third-party content found** |
+| Antifreeze | 13885576170 | XNDUIW Group | Insert tool flagged scripts, the walk found 0 | **REJECTED — incomplete security inspection** |
+| spark plug | 71067309593936 | dsryti3 | Same mismatch | **REJECTED — incomplete security inspection** |
+| Spark Plug | 18172997060 | MonkeyDohKami | Same mismatch | **REJECTED — incomplete security inspection** |
+| Spark Plug | 8851810674 | LapperOP | Same mismatch | **REJECTED — incomplete security inspection** |
+| Spark plug | 280547564 | CrewAutoLive | Same mismatch | **REJECTED — incomplete security inspection** |
+| Oil filter | 18184090015 | MonkeyDohKami | Same mismatch | **REJECTED — incomplete security inspection** |
+| Oil Filter | 5559286648 | ifyouaremethaniamyou | Same mismatch | **REJECTED — incomplete security inspection** |
+| WiFi Router | 732570860 | EliteLemonGames | Same mismatch | **REJECTED — incomplete security inspection** |
+| Windshield wipers | 768994943 | BarleySnoww | Same mismatch | **REJECTED — incomplete security inspection** |
+| Bucket | 90317123492081 | Solvyra | Same mismatch | **REJECTED — incomplete security inspection** |
+
+- Static but not used (deleted): Motor Oil 3355493121 (Ben123654), Wifi Router 12636212883 (Fluffed_Spongy, has a
+  cartoon logo), Small Cardboard Box 10770406825 (Nissalia).
+- Observation, not a rule change: every "flagged, walk found 0" candidate in this batch contains a
+  `UnionOperation`, and none of the clean ones do. The flag may be reacting to unions. They stay rejected under the
+  gate until that is confirmed.
+
 ## Hand tool models (2026-12-07, Aizu + Claude)
 
 For the held-tool models and the tool wheel icons. Gameplay place. Same method as above: every candidate inserted only

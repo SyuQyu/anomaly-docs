@@ -2,6 +2,51 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-09 (Aizu + Claude): New CCTV camera model, pan seen by every player (Gameplay, saved v591, not published)
+
+- **Model:** all six cameras in `Workspace.ShopSetup.CCTVCameras` (Cam01–Cam06) now use the team's camera model (four
+  MeshParts with SurfaceAppearance, meshes 10462858958/59/61/29).
+  - Each rig is a Model (`ModelStreamingMode` Atomic, anchored, no collide/touch/query) with four parts:
+    - `Mount`: the wall bracket. It stays still.
+    - `Neck` (`Swivel = "Yaw"`): turns left and right.
+    - `Hinge` and `Housing` (`Swivel = "Head"`): turn left and right and tilt.
+  - Each mount sits on the wall the old plate was on (raycast). The head's rest direction is the marker's old look
+    direction.
+- **Markers** (`ShopSetup.Markers.CCTV.CamXX`):
+  - Each marker moved to just in front of its lens, about 1 stud from where it was. The look direction, attributes and
+    order are unchanged.
+  - New attributes: `Pivot` (world hinge point) and `LensOffset` (lens in the head frame).
+  - The server-written `AimYaw` / `AimPitch` attributes hold the shared pan.
+- **Shared pan:**
+  - `CCTVController` sends the pan with `Remotes.CctvAim` at most every 0.1 s, when it changed by 0.5° or more, and
+    once more when you switch camera or close.
+  - `ShopSystem.CctvAimService` (new, started in `ShopServer`) checks the marker, rate-limits (0.05 s), clamps to
+    `PanYaw`/`PanPitch` (default 40/18) and writes the attributes.
+  - New client `ShopClient.CctvRigController` (started in `ShopClient`) moves `Neck`/`Head` parts with `BulkMoveTo`. It
+    eases them (response 7) only while a camera is moving, then disconnects Heartbeat.
+    - The viewer's own camera follows their input directly (`SetLocal`).
+    - Rest offsets are cached per rig model, so streaming out and back in is handled.
+  - Opening a camera now starts from its shared pan, so the view matches where the camera is pointing.
+- **View math:** when the marker has `Pivot`, the CCTV view turns around the same hinge as the head (world-up yaw,
+  then pitch) from `LensOffset`. Markers without it keep the old math.
+- **Config:** `ReplicatedStorage.Shop.CctvShared` (new) holds the remote and attribute names, limits, send rate and
+  swivel speed.
+- **Tested** (solo Studio Play):
+  - Firing `CctvAim` (30, −10) set the attributes, and the client head turned exactly −30° yaw and the pitch changed
+    by +20° between −10 and +10.
+  - (99, 99) was clamped to 40 / 18. (0, 0) returned to rest, matching the marker look exactly.
+  - The neck turns with the yaw. At rest each view point equals its marker, 0.05 in front of the lens and outside the
+    housing.
+  - Screenshots show the rig on the wall and the panned head. No errors.
+- **Not tested:**
+  - Opening CCTV through the laptop and panning with keys. The `sendAim` path in `CCTVController` didn't run, because
+    the laptop UI couldn't be driven here.
+  - A second player watching the head move.
+  - How the six views look after the ~1 stud marker move.
+  - The camera anomalies placed relative to markers (`AnomalyCatalog` raycasts from marker positions).
+- **Backup:** `ServerStorage.ScriptBackups.2026-12-09_BeforeCctvRig` (old CCTVCameras, markers, CCTVController,
+  ShopClient, ShopClientConfig, ShopServer, and the source model `CCTV_SourceModel` moved out of Workspace).
+
 ## 2026-12-09 (Pandu + Claude): Paid perks Jumpscare Everyone + Detect Anomaly (Gameplay, saved v589, not published)
 
 - **Developer products, pay per use** (Open Cloud, universe 10777476810, both on sale):

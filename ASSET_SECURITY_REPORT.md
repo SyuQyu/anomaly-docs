@@ -102,6 +102,14 @@ Audio cannot contain scripts.
 | Outdoor bed | 9112777807 | Pro Sound Effects | yes | licensed library |
 | Compressor / machine | 9112838931 | Pro Sound Effects | yes | licensed library |
 | Distant traffic | 9112784654 | Pro Sound Effects | yes | licensed library |
+| Prank scream (`PrankScream`) | 9043346594 | APMOfficial | yes | licensed library |
+| Prank hit (`PrankHit`, no longer layered on Prank) | 9041752524 | APMOfficial | yes | licensed library |
+| Scare sting (`Sting`, `PrankSting`) | 1837950656 | Roblox library | yes | licensed library |
+| Scare boom (`Boom`, low hit on every jumpscare) | 9125484367 | Pro Sound Effects ("Deep Hits Big Reverberant Booms Rumbling Tail 2") | yes (4.4 s) | licensed library |
+
+- `Boom` (2026-12-09, Syu + Claude) was inserted into `ServerStorage.AssetReview` first: 0 descendants, a plain
+  Sound, `PreloadAsync` status Success. It was then moved to `ReplicatedStorage.Shop.HorrorSounds.Boom`
+  (SoundGroup `Horror`, Volume 0.9).
 
 ## Carried flashlight (2026-12-09, Syu + Claude)
 

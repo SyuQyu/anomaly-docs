@@ -2,6 +2,63 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-09 (Syu + Claude): horror feel rework, window peek, crew banners (Gameplay, not saved, not published)
+
+Owner request: jumpscares and ambience did not feel scary. Based on two research passes (jumpscare craft, and the
+ambience of viral anomaly games such as Exit 8 and I'm on Observation Duty).
+- **Jumpscare timeline** (`HorrorShared.KINDS`, `HorrorController.Play`):
+  - The white flash is gone, and so is Prank's visible lunge: the figure is simply there, about 1.2 studs away.
+  - A preplaced `ReplicatedStorage.Shop.ScareLight` (PointLight) is cloned onto the figure's head so its face reads
+    in the dark.
+  - The hit stacks: `Lighting.HitGrade` (new ColorCorrection, contrast 0.5, saturation -0.7, red tint), an FOV punch
+    of 14-18 over 0.05 s that eases back over 0.5 s, and the ambience ducked to 10%.
+  - The figure holds for 0.55-0.65 s, then the screen cuts to black (`Veil`) for 0.7-1 s and fades back over 1.6 s,
+    while the ambience comes back over 2 s.
+  - Sound is one stinger plus a low `Boom` (Pro Sound Effects 9125484367). The extra `Cut` glitch sound and the
+    `PrankHit`/`PrankSting` layers were dropped.
+  - `POP_SECONDS` went from 0.12 to 0.08.
+- **Build-up** (`KINDS.*.Build`) on Box, Bin and Prank: a random 0.6-1.8 s (Prank 1.5-3.5 s) of ambience ducking to
+  10% and lights flickering within 40 studs before the figure appears. Under and Ceiling keep their own build-up.
+- **Shop grade:** `Lighting.ColorCorrection` saturation went from 0.1 to -0.15, with tint E9F2EC (slightly green
+  fluorescent).
+- **Flickering tube:** while a shift is running (`State.Shift` exists and has not ended), the client picks one random
+  light in `ShopSetup` and stutters it 2-5 times every 4-14 s. Restores respect generator power. A new tube is picked
+  each shift.
+- **Window peek (new scare):**
+  - Trigger: the player looks at the office window (`Workspace.ShopSetup.Markers.PeekWindows.Office`, invisible
+    marker 10 x 3.4 studs under the shutter) for 1.2 s during a shift. The client then sends `WindowLook` on the
+    `Horror` remote, at most once per 25 s.
+  - Server checks (`HorrorService.onWindowLook`):
+    - throttle of 3 s per player;
+    - the marker belongs to the `PeekWindows` folder;
+    - the player is within 22 studs;
+    - `WindowShutter` is open;
+    - `HorrorService.Ready` (`MIN_GAP`, at least 2 customers);
+    - a 35% roll.
+  - On success the server fires `Window` back. The client hangs the figure upside down from the top of the opening,
+    on the far side and in front of the player. It creeps down over 0.7 s with a whisper, stares for 1.3 s, then
+    yanks up in 0.12 s with a hit and a shake.
+  - Tunables: `HorrorShared.WINDOW`. A new window means adding one marker Part with a `Shutter` attribute.
+- **Crew list banners (Gameplay `CrewController`):** the banner colour is now the background, with grain over it at
+  0.55, so the dark grain no longer swallows the colour. The Lobby `PlayerListUI` and the wardrobe got the same fix.
+- Backups: `ServerStorage.ScriptBackups.2026-12-09_BeforeHorrorFeel` (HorrorShared, HorrorController, HorrorService).
+- **Tested in Play (one client):**
+  - Prank fired from the server: ambience reached 0.10 before the pop. The figure appeared 1.2 studs away with
+    ScareLight on, HitGrade on, and FOV 54 at the hit. The veil was black about 1 s later. Afterwards FOV was back to
+    70, ambience to 1 and the grade off.
+  - Window peek fired from the server with the shutter forced open: the figure hangs upside down in the opening,
+    lit.
+  - Gaze path: with a fake client-side shift, looking at the window sent `WindowLook:Office` to the server.
+  - No errors from these scripts.
+- **Not tested:**
+  - The server gate for the window during a real shift (needs at least 2 customers).
+  - The flickering tube by eye.
+  - Box and Bin build-up in a real shift.
+  - 2+ players.
+  - Phones.
+  - Studio photos of the jumpscare frame: `screen_capture` is slower than the 0.6 s hold, so that was checked by
+    values.
+
 ## 2026-12-09 (Pandu + Claude): realistic models for the tycoon decor (Gameplay, not saved, not published)
 
 Asked: the tycoon item models looked bad; replace them with better, realistic free models, keeping everything scripts

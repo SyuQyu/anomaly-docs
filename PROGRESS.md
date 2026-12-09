@@ -5,7 +5,8 @@ Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLI
 ## 2026-12-09 (Aizu + Claude): Shelf products use the team's own models (Gameplay, saved v587, not published)
 
 - **What changed:** the five shelf products in `ReplicatedStorage.Shop.RetailAssets.Products` now use the models built
-  in Workspace instead of the Toolbox meshes from earlier today. The source models stay in Workspace.
+  in Workspace instead of the Toolbox meshes from earlier today. The source models in Workspace were deleted
+  afterwards (saved v588); the templates are the only copies.
 
   | Product | From | Size W × H × D | Turned |
   |---|---|---|---|
@@ -26,7 +27,7 @@ Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLI
 - **Tested** (Studio Play): shelves D3/D5 render coolant, oil filters, spark box, headlight and wiper boxes with the
   label side facing the aisle.
 - **Problem found:** the box ColorMaps `112793727191488` (headlight) and `134183012469556` (wiper) don't load in Play.
-  - They render plain grey, and so do the original `HeadlightBox`/`WiperBox` in Workspace.
+  - They render plain grey, and so did the original `HeadlightBox`/`WiperBox` in Workspace.
   - The output shows HTTP 502 / "being generated" for these uploads, so they are probably still processing.
   - Recheck later. If they stay grey, re-upload the textures.
 - **Backup:** `ServerStorage.ScriptBackups.2026-12-09_BeforeOwnProductModels` (the five old templates).

@@ -2,6 +2,62 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-09 (Syu + Claude): map update follow-up — bay 3 removed, restock by the work lamp (Gameplay, not saved, not published)
+
+Map update: the back wall moved from z 131 to z 111, so bay 3 and the old back strip of the building are gone. The
+back door (`Workspace.BackDoor`) now sits at z 111.5, and the space behind it is a covered outdoor alley.
+
+- **Bay 3 removed:**
+  - These instances were moved to `ServerStorage.RemovedBay3`, not deleted. Their tags are stripped and kept in a
+    `RemovedTags` attribute, and `RemovedFrom` holds the old parent:
+    - `Bay3CarSpot`
+    - `BayScales.Bay3Scale`
+    - `Apparition.Stand.Bay3End`
+    - `DoorPeek.Bay3Edge`
+  - `TycoonConfig` car lift `Bays` is now `{ 1, 2 }`. A player who already owns a bay 3 lift keeps it in their data,
+    but it never shows.
+  - `AnomalyCatalog.BAY_Z` is now `{ 62, 86 }`.
+- **Everyone arrives at bay 1:** `ArrivalConfig.SPAWN_BAY = 1`, and `ArrivalService.park` uses it before the lobby's
+  `IntroBay`. A lobby pick of bay 2 or 3 now lands at bay 1. The lobby is unchanged.
+- **Restock by the work lamp:**
+  - The 8 `Markers.Delivery` spots moved from out front to the floor beside `Garage.Interior.LampuSorot`
+    (x -98..-105, z 99.5..106.5).
+  - The supplier van now stops outside the bay 2 door (`SupplierRoute.Stop` at -64, 90). `In.4` and `In.5` were moved
+    to `ServerStorage.MapUpdateRemoved`.
+  - Unloaded boxes glide in two legs: from the van to `SupplierRoute.Doorway` (-92, 87, inside the bay 2 door), then
+    to their spot. This is controlled by `DeliveryConfig.CARRY_SECONDS` and `TRUCK.Doorway`.
+  - `COPY.Arriving` now says the van drops it by the work lamp.
+  - New `Build.Blocked.Delivery` box.
+- **Markers that sat behind the new wall:**
+  - Shifted -20 z along with the wall:
+    - `DoorPeek.BackDoor.*` and `Build.Blocked.BackDoor`
+    - `ThreatSpawns` 1 and 3
+    - `CoinSpots` 2, 8 and 10; `CoinSpots` 12 was moved to (-125, 107)
+    - `Staff.SecurityPatrol.3`
+    - `Maintenance` BackC, BackD and FrontCorner
+    - `CCTV` Cam01 and Cam02
+    - `AnomalyCatalog` figure spots for Cam01 and Cam04
+  - `Retail.StartLayout` shelves 1-4 moved onto the west wall at z 79.5-100.2, next to shelf 5. `Was` attributes
+    hold the old positions, so `DecorationService.relocate` moves shelves already saved there.
+  - `ShopSetup.CleaningRack` moved to the east wall by the lamp (-86.45, 99), with a `Build.Blocked.CleaningRack` box
+    around it.
+  - `Build.Zones.Interior` now covers z 37-111, and `Build.Blocked.Bays` covers z 50.5-98.5.
+- Backups: `ServerStorage.ScriptBackups.2026-12-09_BeforeMapUpdate`. It holds the ArrivalService, ArrivalConfig,
+  TycoonConfig, AnomalyCatalog, DeliveryService and DeliveryConfig scripts, plus a copy of `Markers` with its tags
+  stripped.
+- **Tested in Play:**
+  - Only Bay1 and Bay2 are tagged `RepairBay`.
+  - The supplier van drove in, stopped at (-64, 90) and unloaded 4 boxes. They went through the bay 2 door to spots
+    1-4, and the van drove out.
+  - No errors from these scripts.
+  - Shelves and box spots were checked by photo in Edit.
+- **Not tested:**
+  - The arrival van parking at bay 1 (it only runs after a lobby teleport).
+  - Players' saved decor that sat in the removed strip (it is not relocated).
+  - Boxes still glide through the bay 2 shutter when it is closed.
+- **Still open:** `ServerStorage.TemplateBackups.GuiFontsBefore_2026-11-24` still carries `PaintButton` tags
+  (pre-existing, not touched).
+
 ## 2026-12-09 (Syu + Claude): Employee Rules sheet and radio dispatcher (Gameplay, not saved, not published)
 
 - **Rules sheet:** `Workspace.ShopSetup.Office.RulesSheet` is a paper on the office wall, right of the window. It

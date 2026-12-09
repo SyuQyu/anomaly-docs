@@ -2,6 +2,18 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-09 (Syu + Claude): lobby player list slides open and closed (Lobby, not saved, not published)
+
+- `StarterPlayer.StarterPlayerScripts.PlayerListClient`:
+  - When it closes (Tab or the touch Toggle), the CREW panel slides off the right edge and is hidden afterwards.
+  - When it opens, it slides back to its Studio position.
+  - Pressing the key again mid-slide reverses the slide straight away.
+- The timing is set on `StarterGui.PlayerListUI.Panel` with the attributes `SlideTime` (0.28) and `SlideStyle`
+  ("Quart"), so it can be tuned in Studio.
+- The resting position is read from the panel. The off-screen position comes from the panel's width.
+- Tested in lobby Play: close, open and a fast close-open-close. The console had no new errors.
+- Backup: `ServerStorage.ScriptBackups.2026-12-09_BeforePlayerListTween`.
+
 ## 2026-12-09 (Syu + Claude): nightly shop details (Gameplay, not saved, not published)
 
 Six small decorations now change with the night number. They are decoration only, chosen when a shift starts, and

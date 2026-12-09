@@ -2,6 +2,24 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-09 (Pandu + Claude): Router prompt Custom, CleaningUI removed, wheel/tow/shut-out checks (Gameplay, not published)
+
+- **Router prompt:** `Workspace.ShopSetup.Router.Box.PromptPoint.RouterPrompt` now uses `Style = Custom`. It is the
+  last Default prompt in Workspace. `PromptController` already draws the 3 s hold bar.
+- **CleaningUI:** `StarterGui.CleaningUI` was unused after the cleaning minigame was removed, and nothing referenced
+  it. It was moved to `ServerStorage.ScriptBackups.2026-12-09_BeforeWheelSpinShutter.CleaningUI`, not deleted.
+- **Checked in Play** for the wheel-spin and shutter work in the entry below:
+  - **Shut-out lines:**
+    - An anomalous customer said "dark now. that's alright. i know the way back."
+    - A normal customer said "Hey! I'm standing right here! ..."
+  - **Wheel direction:** the client measured the top of each tyre against the car's travel. Customer car leaving:
+    2089 frames with the car vs 43 against. A real `TowService.Tow` run from a temp Script (removed): hitched at 34 s,
+    10272 vs 220. The few against are turns and reversing.
+  - **Phone (iPhone 17 Pro landscape):**
+    - The Router and Sweep prompts render in the Custom style (TAP).
+    - The shut-out line shows in the dialogue box.
+- **Handed off:** the Lobby CAR panel phone layout went to the Lobby session that found it.
+
 ## 2026-12-09 (Aizu + Claude): shopper basket hangs from the hand and swings (Gameplay saved v573, not published)
 
 - **Bug:** `ensureBasket` welded the basket rigidly at a pose worked out from the body, not the hand, so it floated

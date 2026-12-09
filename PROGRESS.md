@@ -2,6 +2,35 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-09 (Aizu + Claude): First-person cursor stays locked, centre dot, white objective highlight (Gameplay, saved v577, not published)
+
+- **Why the camera needed right-click on PC.** Alt toggles a free cursor (Syu's 2026-12-07 change). Alt+Tab, to
+  switch to Studio or another window, counted as an Alt press, so the cursor came back free and looking around needed
+  a held right-click. Reproduced in Play: Alt+Tab left `FirstPersonUI.Cursor` (Modal) shown.
+- **Fix in `ShopClient.FirstPersonCameraController`:**
+  - Alt toggles on key **release**, and only if no other key was pressed while it was held. Alt+Tab, Alt+F4 and
+    similar combos no longer free the cursor.
+  - `UserInputService.WindowFocusReleased` locks the cursor again (and clears a pending Alt).
+  - A plain Alt press still frees and re-locks the cursor, with the same notices.
+- **Centre dot:** new `StarterGui.FirstPersonUI.Dot` (5 px round Frame, D3D3D0 at 0.1 transparency, 191916 stroke).
+  - `refreshCursor` shows it only when the camera is Custom, no `Hold` is active, and the cursor is locked.
+  - It hides in close-ups, build mode, the intro and while Alt has freed the cursor.
+  - Config: `ShopClientConfig.FIRST_PERSON.CROSSHAIR = "Dot"`.
+- **Objective highlight is white:** `ReplicatedStorage.Shop.UIAssets.ObjectiveHighlight` FillColor and OutlineColor are
+  now FFFFFF (was gold). Fill transparency stays 0.8. `RepairAssets.NutGlow` and `BatteryDropMark` are unchanged.
+- **Tested** (solo Studio Play, PC):
+  - After the intro: Custom, `LockCenter`, dot shown at the exact screen centre, hidden during the Scriptable intro.
+  - Alt+Tab: still locked. Alt: freed (dot hidden, Modal shown). Alt again: locked (dot back).
+  - The runtime highlight clone is white. No errors in output.
+  - The MCP input and Luau tools flip the camera to Scriptable themselves (Assistant log "execute_luau changed
+    camera type"). That's a test-tool artefact; the camera was set back to Custom between checks.
+- **Not tested:**
+  - Real Alt+Tab focus loss (`WindowFocusReleased`).
+  - How the dot looks on screen (the capture tool hides it).
+  - Phones (the dot shows there too).
+- **Backup:** `ServerStorage.ScriptBackups.2026-12-09_BeforeCrosshair` (FirstPersonCameraController, ShopClientConfig,
+  FirstPersonUI, ObjectiveHighlight).
+
 ## 2026-12-09 (Pandu + Claude): Router prompt Custom, CleaningUI removed, wheel/tow/shut-out checks (Gameplay, not published)
 
 - **Router prompt:** `Workspace.ShopSetup.Router.Box.PromptPoint.RouterPrompt` now uses `Style = Custom`. It is the

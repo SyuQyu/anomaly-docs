@@ -211,4 +211,6 @@ ShopClient, BuildModeController, and the old StarterPlayer camera settings).
 
 - **A pitch limit.** It stays at Roblox's default (~80°); changing it would need a forked camera module.
 - **Own body visible when looking down.** Roblox hides the whole local body in first person.
-- **A crosshair.** None was added.
+- **A crosshair.** Added 2026-12-09: `FirstPersonUI.Dot`, shown only while first person is live with the cursor
+  locked. Alt now toggles the cursor on release, ignores Alt combos such as Alt+Tab, and the cursor locks again
+  when the window loses focus (see PROGRESS.md).

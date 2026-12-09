@@ -2,6 +2,29 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-09 (Aizu + Claude): held jack and shop router use the user's models (Gameplay v647, not published)
+
+- `ReplicatedStorage.Shop.ToolModels.Jack` (tool 3) is now the user's scissor jack.
+  - It is the `Workspace.CarJack` mesh with its SurfaceAppearance, as a single `Handle`, non-colliding and massless.
+  - `Grip`: held upright in the right hand, long side pointing forward, centre about 0.3 studs below the hand.
+  - `View`: first person, bottom right.
+- `Workspace.ShopSetup.Router` (the reset-the-router prop for the "router hacked" anomaly):
+  - The old `Body` mesh was replaced by a `Visual` model made from the user's `Workspace.Router` (5 MeshParts). It
+    stands on the shelf with the antennas against the wall.
+  - `Box` was resized to the new router, `PromptPoint` is just in front of it, and `Led` sits on its front edge.
+  - Names the anomaly needs are unchanged: `Router`, `RouterPrompt`, `Led`. The `Source` attribute was updated.
+- Backups in `ServerStorage.ScriptBackups.2026-12-09_BeforeJackRouter`: the old Router (and `Body_Old`), the old Jack,
+  and copies of the user's two source models. The source models are still in Workspace; the user hasn't been asked
+  about deleting them yet.
+- Tested in solo Play:
+  - The server-held jack sits upright under the hand, facing forward.
+  - The first-person view was checked by screenshot.
+  - The router prompt "Reset router" and `Led` are found at the new position.
+  - The edit-mode screenshot of the router looks right.
+  - Not tested: triggering the router-hack anomaly end to end.
+- Found while testing, and not caused by this change: `ShopSetup.NightDetails.Wrench` no longer exists anywhere in the
+  place, so `ShopDetailsService` warns "missing ShopSetup.NightDetails.Wrench".
+
 ## 2026-12-09 (Aizu + Claude): team freecam with every UI hidden (Lobby v338, not published)
 
 - Who gets it: Developer, Community Manager and Staff (the user lists in `DevTagSystem.DevTagConfig`), plus anyone

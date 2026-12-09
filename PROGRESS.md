@@ -2,6 +2,25 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-09 (Aizu + Claude): overhead team role tags copied from ANMU (Lobby v336, not published)
+
+- New `ServerScriptService.DevTagSystem` in the Lobby, rebuilt from ANMU's system of the same name
+  (place 86779099589017):
+  - `DevTagServer` (Script) puts the player's rank billboard on their Head every time they spawn. It is made on the
+    server, so everyone sees it.
+  - `DevTagConfig` (ModuleScript) lists the ranks by UserId, the same list as ANMU:
+    - Developer: 3 players.
+    - Community Manager: 1 player.
+    - Staff: 2 players.
+    - Anyone listed under two ranks gets the first one.
+  - The billboards `DevTag`, `CommunityManagerTag` and `StaffTag` copy ANMU's look: the ANMU group icons, a TitilliumWeb
+    SemiBold label in e8e0cb, 3.9 studs above the head, visible up to 80 studs.
+  - The code is the same as ANMU's, with the comments taken out.
+- To add or remove someone, edit `DevTagConfig` in both places. ANMU's copy is separate.
+- Tested in solo Play: the listed test account automatically got the Developer icon and label over its head (screenshot),
+  with no errors.
+- Not tested: other players seeing it in a live server.
+
 ## 2026-12-09 (Aizu + Claude): lobby E-prompt is compact and animated (Lobby v335, not published)
 
 - `StarterGui.PromptHud.BottomLeft.Prompt` (the custom "E / action / object" prompt for every lobby prompt):

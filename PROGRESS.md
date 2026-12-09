@@ -2,6 +2,37 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-09 (Syu + Claude): DoorPeek no longer clips through the office door (Gameplay, not saved, not published)
+
+Owner report: on CCTV the peeking ghost stood half through the closed office door.
+- **Cause 1, the door swung into the ghost.** `DoorService.Hold(door, ajar, toward)` swings the leaf away from
+  `toward`, and DoorPeek passed `spot.Hide.Position`. The office `Hide` sits beside the door (mostly in -Z), not behind
+  it, so the dot product picked the wrong side: the leaf creaked about 31 degrees into the garage and swept straight
+  through the peek spot. Now `toward = door bounding-box centre - Peek.LookVector * DOORPEEK_BEHIND (4)`, a point
+  straight behind the door on the ghost's side, so the leaf always opens away from the ghost. Applies to every spot
+  with a `Door` (Office, BackDoor).
+- **Cause 2, half the body was inside the wall.** `Hide`/`Peek` were the root position, so the front half of deep
+  figures (up to 1.56 studs: Kuntilanak, Rangda, Monster_08) sat inside the wall and door frame. New
+  `doorPeekFront(template)` measures pivot-to-front from the bounding box, and the figure is placed that far behind
+  the marker. **`Hide` and `Peek` now mark the front plane the figure must not cross.**
+  - Office markers moved to that plane: `Hide` (-105.9, 0.05, 38.9), `Peek` (-105.9, 0.05, 40.7), `Lean` 24 (the
+    wall's back face is -105.37, the trim -105.75).
+  - BackDoor, Bay3Edge and Bay1Edge `Hide`/`Peek` moved 1.1 studs forward along their facing, so an average figure
+    lands where it did before and only deep figures move back.
+- `doorPeekTemplate` no longer falls back to a figure wider than `DOORPEEK_MAX_WIDTH` after 8 tries; it returns nil
+  and the event is skipped.
+- **Tested in Play (Office spot, forced):**
+  - KuntilanakMerah run: the leaf opened into the office (x -103.6), zero overlap ticks between the Body and the
+    leaf for the whole event, slipped back, and the door closed afterwards.
+  - Kuntilanak (deepest figure) posed at the peek with the door held: 0 parts touching the leaf. Screenshots from
+    the laptop, from the garage, from Cam03's position (above the door, garage side) and from Cam05's position
+    (inside the office): figure clear of the wall and door, leaf open into the office.
+  - The shots are from the camera positions, not through the CCTV UI and its night-vision filter.
+- **Not tested:** BackDoor and the two bay spots after the 1.1-stud move (an overlap scan in Edit flagged walls at the
+  bay edges with T-pose boxes, which may be false positives; look at them by eye). The new door direction on the
+  BackDoor double door.
+- Backup: `ServerStorage.ScriptBackups.2026-12-09_BeforeDoorPeekClip` (AnomalyCatalog and the DoorPeek markers).
+
 ## 2026-12-09 (Syu + Claude): Everyone carries a flashlight, F toggles it (Gameplay, not saved, not published)
 
 Asked: "always carry a flashlight, find a 3D flashlight, press F to turn it on". Also reported: the old blackout

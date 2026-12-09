@@ -39,6 +39,8 @@ Read in this order:
     class screen pedestal (marketplace items per Sin, pose and idle config, viewport integration, tests).
 14. [PASSIVE_SKILL_PROGRESSION_HANDOFF.md](PASSIVE_SKILL_PROGRESSION_HANDOFF.md): level-based passive skills for the
     Seven Sins (unlock schedule, Phase 0 audit of every hook, open decisions).
+15. [ADMIN_PANEL_HANDOFF.md](ADMIN_PANEL_HANDOFF.md): F2 admin panel in both places (grants, tycoon install,
+    force anomaly / jumpscare, shift skip) and filtered cross-server announcements.
 
 Also here (added 2026-11-21):
 

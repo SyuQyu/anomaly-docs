@@ -2,6 +2,42 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-09 (Syu + Claude): admin panel + global announcements (Lobby and Gameplay, NOT saved, not published)
+
+- **What:**
+  - F2 / `ADM` button panel for group 225192202 rank 253+ (and anyone in Studio).
+  - Details and every button: [ADMIN_PANEL_HANDOFF.md](ADMIN_PANEL_HANDOFF.md).
+- **Lobby:**
+  - Coins, cash, items, classes, class XP, free gacha pulls, replay the orientation, announcements.
+- **Gameplay:**
+  - Till money, coins/cash, items, classes, perks.
+  - Skip customer, reset the clock, skip the orientation.
+  - Jumpscare per kind, force any anomaly.
+  - Install every tycoon upgrade, single upgrades/lifts/parts/decor, announcements.
+- **Announcements:**
+  - Red name + verified glyph banner.
+  - Text is filtered by TextService.
+  - "every server" goes through MessagingService topic `AnomalyAdminAnnounce`, which both places subscribe to.
+- **New:**
+  - `ReplicatedStorage.Admin` (AdminConfig, AdminAction, Announcement).
+  - `ServerScriptService.Admin.AdminServer`.
+  - `StarterGui.AdminUI` and `StarterGui.AnnouncementUI`.
+  - `StarterPlayerScripts.AdminClient` and `StarterPlayerScripts.AnnouncementClient`.
+  - `PlayerDataService.AdminGrant` (both places).
+- **Changed (Gameplay):**
+  - `UpgradeService.Grant` (the purchase body is split into `buy`).
+  - `ShiftService.AdminSkip/ResetClock`, `TutorialService.AdminSkip`.
+  - `TycoonConfig.ADMIN_GRANT_CREDIT`.
+- **Backups:** `ServerStorage.ScriptBackups.2026-12-09_BeforeAdminPanel` in both places.
+- **Tested:**
+  - Every grant and action listed in the handoff, solo in Studio, in both places.
+  - The till is unchanged after tycoon grants.
+- **Not tested:**
+  - A non-admin in a live server.
+  - An announcement between two real servers.
+  - Skip or clock during a running shift.
+  - The phone layout.
+
 ## 2026-12-09 (Syu + Claude): hired staff no longer carry into Endless runs (Gameplay, saved v595, not published)
 
 - **Bug:**

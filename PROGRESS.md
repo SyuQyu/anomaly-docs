@@ -2,6 +2,31 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-09 (Syu + Claude): sweeping, mopping and the oil spill are press E a few times (Gameplay, not saved, not published)
+
+Asked for: the oil kit floated in the air while pouring and the pour did nothing; the oil prompt was not the custom
+style; sweeping and wiping should just be pressing E a few times, no minigame.
+- Cause of the float: the minigame pulled the camera out to a Scriptable shot while the first-person controller kept
+  the body hidden, so only the held kit showed, hanging in the air. Hold-click / Space to pour often did not register.
+- `MaintenanceConfig`: `Sweep.Presses 4`, `Drip.Presses 4`, `OilSpill.PourPresses 3` + `ScrubPresses 3` (were
+  Strokes 9/7, PourTicks 8, Strokes 8). New `PRESS_GAP 0.2`, `COPY.PressProgress "%s  %d/%d"`. Removed the minigame
+  keys (stroke/pour timings, camera, stance, exit/pour keys, titles, hints, key labels).
+- `MaintenanceService`: new `press(player, job)`. Each prompt trigger on a Sweep/Mop/Pour/Scrub stage adds one step
+  (same visuals as before: pieces pushed, puddle shrinks, absorbent shows, oil fades) and the prompt reads e.g.
+  "Scrub  2/3". No claim for these steps, so two players can help each other. Dustpan, Bag it up and carrying are
+  unchanged. Removed `begin`, `onStroke`, `onPour` and the remote's Stroke/Pour/Leave handler (the remote still
+  sends Echo). New model attribute `PresserId`.
+- `CleaningController`: minigame removed (camera shot, controls lock, panel, stroke input). Sounds, dust and the
+  broom swing now play for everyone from `Progress`, using `PresserId`.
+- Prompts switched to `Style = Custom`: CleaningAssets (Paper, OilCan, Debris, WorkshopOilSpill, WaterPuddle),
+  `ServerStorage.TrashBag`, the cleaning rack (broom, oil kit), the trash bin. Task prompts (Debris, oil, puddle)
+  have `HoldDuration 0`. `ShopSetup.Router.RouterPrompt` is still Default.
+- `StarterGui.CleaningUI` is now unused (not deleted).
+- Backup: `ServerStorage.ScriptBackups.2026-12-09_BeforeCleanPressE`. All three scripts compile.
+- **Tested in Play (debug spawn + trigger):** oil 3x pour -> Scrub, 3x scrub -> Bag, bag carried; sweep 4x ->
+  Dustpan -> collected; puddle 4x -> done and removed. **Not tested:** the custom prompt look on screen, a real E
+  press, two players, phone.
+
 ## 2026-12-09 (Syu + Claude): lobby room size is six buttons 1-6, sizes 5-6 open a VIP Car popup (Lobby, not saved, not published)
 
 Asked for: the SIZE button that cycled 1-4 becomes six buttons 1-6; pressing 5 or 6 without the pass shows a popup

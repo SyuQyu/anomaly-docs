@@ -2,6 +2,26 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-09 (Aizu + Claude): lobby gacha is now the ANMU shop truck (Lobby v330, not published)
+
+- The user pasted the ANMU shop truck (`Sketchfab_Scene`), its seller NPC (`ShopMerchant`) and the
+  "The Scriptwriter" billboard into the Lobby. `Workspace.GachaBoard` was rebuilt around them, with no code change:
+  - `GachaBoard.Truck` is the truck.
+  - `GachaBoard.GachaKeeper` is the seller behind the counter.
+    - It got a clone of the old `GachaPrompt` with `MaxActivationDistance` 13 and line of sight off.
+    - Its ANMU leftovers were removed: the `ShopPrompt`, the "hello world" `DialogHead` bubble and the
+      `CoinShopNpc` tag.
+  - The `Zone` pad (walk on it to open the gacha) was moved to the front of the truck.
+  - The `Sign` (GACHA) is above the counter opening.
+- The old standing keeper and the "The Scriptwriter" billboard are in
+  `ServerStorage.ScriptBackups.2026-12-09_BeforeGachaTruck`, together with untouched copies of the old GachaBoard and
+  the merchant. Nothing was deleted.
+- Tested in solo Play:
+  - Walking onto the pad opens the gacha screen.
+  - The prompt reads "Gacha / Classes, coins, supplies".
+  - No new errors.
+- Not done: the seller stands still. His ANMU idle animation (80205676268015) is not played in the Lobby.
+
 ## 2026-12-09 (Aizu + Claude): held wrench is now the red nut driver (Gameplay v644, not published)
 
 - `ReplicatedStorage.Shop.ToolModels.Wrench` (tool 4, used for the wheel nuts) was rebuilt from the user's model

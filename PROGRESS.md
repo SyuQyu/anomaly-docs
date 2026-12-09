@@ -78,7 +78,10 @@ asking to buy first.
   - Backup `ServerStorage.ScriptBackups.2026-12-09_BeforeCompactCarPanel` (CarPanel, LobbyClient, LobbyCopy).
   - Measured: iPhone 17 Pro `Fit` 0.70, size buttons 38x29, START / MODE / PUBLIC 127x29, no thumbstick; VIP popup fits
     at full scale; GET OUT -> controls back. Desktop: panel 420x414 at scale 1. Simulator mouse clicks did not reach the
-    buttons (tool limit), the click path was tested on desktop earlier. Portrait and the iPhone 7 size not checked.
+    buttons (tool limit), the click path was tested on desktop earlier. iPhone 7 size not checked.
+- **Landscape only (Syu's call, same day):** the game has no portrait layout, so Lobby `StarterGui.ScreenOrientation`
+  `Sensor` -> `LandscapeSensor`. No script sets orientation. Gameplay place not checked (it was in a Play session the
+  MCP could not reach); set the same there if it is still `Sensor`.
 - Place not saved.
 
 ## 2026-12-09 (Syu + Claude): tow truck stays on the road, drives smoothly, towed car on real physics (Gameplay, not saved, not published)

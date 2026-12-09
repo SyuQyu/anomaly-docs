@@ -19,8 +19,12 @@ back door (`Workspace.BackDoor`) now sits at z 111.5, and the space behind it is
   - `AnomalyCatalog.BAY_Z` is now `{ 62, 86 }`.
 - **Everyone arrives at bay 1:** `ArrivalConfig.SPAWN_BAY = 1`, and `ArrivalService.park` uses it before the lobby's
   `IntroBay`. A lobby pick of bay 2 or 3 now lands at bay 1. The lobby is unchanged.
-- **Delivery boxes and supplier van:** unchanged (out front). A brief move to the lamp corner was reverted at the
-  owner's request.
+- **Delivery boxes:** unchanged (out front). A brief move to the lamp corner was reverted at the owner's request.
+- **Supplier box truck:** new `ServerStorage.VehicleTemplates.BoxTruck` from Creator Store asset 7170735914 ("Mesh
+  Van / Truck / Box Truck (closed back)" by alosks). It was vetted in `ServerStorage.AssetReview`: no scripts, one
+  mesh, one decal. A hidden `Root` part was added at the base, facing forward, with an empty `Wheels` folder, because
+  `VehicleService` needs one. `DeliveryConfig.TRUCK.Template` is now `"BoxTruck"`. Backup:
+  `ScriptBackups.2026-12-09_BeforeMapUpdate.DeliveryConfig_BeforeTruck`.
 - **Markers that sat behind the new wall:**
   - Shifted -20 z along with the wall:
     - `DoorPeek.BackDoor.*` and `Build.Blocked.BackDoor`
@@ -28,26 +32,50 @@ back door (`Workspace.BackDoor`) now sits at z 111.5, and the space behind it is
     - `CoinSpots` 2, 8 and 10; `CoinSpots` 12 was moved to (-125, 107)
     - `Staff.SecurityPatrol.3`
     - `Maintenance` BackC, BackD and FrontCorner
-    - `CCTV` Cam01 and Cam02
+    - `CCTV` Cam02, now at z 110.3 next to its camera model in the back-west corner. That `CCTVCameras.Cam02` model
+      moved from z 104.7 to z 109.9.
+  - `CCTV` Cam01 is an outside camera, so it was set to z 127.6, on its camera model on the back-east corner post.
     - `AnomalyCatalog` figure spots for Cam01 and Cam04
-  - **Retail shelves by the work lamp:** `Retail.StartLayout` 3 (Tool), 2 (Parts), 1 (Fluid) and 4 (Tire) now stand
-    along the back wall, facing into the shop. They start beside `Garage.Interior.LampuSorot` (x -97.6, -101.8,
-    -106, -111.6; z 109.8) and stop before the back door. Shelf 5 (Battery) is unchanged. `Was` attributes hold the
-    old positions, so `DecorationService.relocate` moves shelves already saved there.
+  - **Retail shelves on the back wall:** all five `Retail.StartLayout` shelves now stand in one row between
+    `Workspace.Ladder` and the back door, facing into the shop: 5 (Battery) at x -92.6, 3 (Tool) at -97.6, 2 (Parts) at
+    -101.8, 1 (Fluid) at -106 and 4 (Tire) at -111.6, all at z 109.8-109.9. The work lamp `LampuSorot` now sits on
+    the other side of the door, at x -130.
+  - `DecorationService.relocate` now reads every attribute whose name starts with `Was` (`Was`, `Was2`, ...), not
+    only `Was`. Battery keeps `Was` (-129, 93) and gains `Was2` (-135.65, 91.5), so saves at either older spot move
+    to the new row.
   - `ShopSetup.CleaningRack` moved to the east wall by the lamp (-86.45, 99), with a `Build.Blocked.CleaningRack` box
     around it.
   - `Build.Zones.Interior` now covers z 37-111, and `Build.Blocked.Bays` covers z 50.5-98.5.
-- Backups: `ServerStorage.ScriptBackups.2026-12-09_BeforeMapUpdate`. It holds the ArrivalService, ArrivalConfig,
-  TycoonConfig and AnomalyCatalog scripts, plus a copy of `Markers` with its tags stripped.
+- **Renovation templates** (`ServerStorage.RenovationTemplates`):
+  - Lamp1-3 of Level 2 and Level 3 are re-spaced to z 50, 74 and 98. Lamp3 used to hang at z 115.8, outside the
+    building.
+  - Level 2 `Pegboard3` moved from z 110, where it went through the wall and a pillar, to z 44.2, above the waiting
+    bench. It is 0.9 lower so the clock stays clear.
+  - Level 3 `NeonStrip` was shortened to end at z 110.4. It used to run to z 134, outside the building.
+  - Car lifts follow their bay spots and needed no change.
+- Backups: `ServerStorage.ScriptBackups.2026-12-09_BeforeMapUpdate`. It holds:
+  - the ArrivalService, ArrivalConfig, TycoonConfig, AnomalyCatalog and DecorationService scripts;
+  - `RenovationTemplates`;
+  - a copy of `Markers`.
+  Tags are stripped from the `Markers` and `RenovationTemplates` copies.
 - **Tested in Play:**
   - Only Bay1 and Bay2 are tagged `RepairBay`.
   - No errors from these scripts.
-  - Shelf placement was checked by photo in Edit.
+  - The five shelves spawn in the back-wall row. An overlap check against walls, door and ladder came back clean.
+  - The box truck drove in, stopped out front with its wheels on the ground, dropped boxes on spots 1-3 and drove
+    off.
+  - The Cam01 and Cam02 views were checked by photo from the marker position.
+  - All 92 markers in the shop area were probed for being stuck in walls. The only hits are by design: door-edge
+    peeks, a threat spawn at the back door, and a pre-existing `ThreatSpawns.2` inside the workbench at z 60.
 - **Not tested:**
   - The arrival van parking at bay 1 (it only runs after a lobby teleport).
   - Players' saved decor that sat in the removed strip (it is not relocated).
-- **Still open:** `ServerStorage.TemplateBackups.GuiFontsBefore_2026-11-24` still carries `PaintButton` tags
-  (pre-existing, not touched).
+  - Buying renovation Level 2/3 in Play (the templates were only previewed in Edit).
+- **Still open:**
+  - `ServerStorage.TemplateBackups.GuiFontsBefore_2026-11-24` still carries `PaintButton` tags (pre-existing, not
+    touched).
+  - `ShopSetup.CCTVCameras` has a second model named `Cam02` on the back-east exterior post. No script reads
+    `CCTVCameras`, so it is decoration only.
 
 ## 2026-12-09 (Syu + Claude): Employee Rules sheet and radio dispatcher (Gameplay, not saved, not published)
 

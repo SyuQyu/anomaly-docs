@@ -2,6 +2,36 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-09 (Syu + Claude): Employee Rules sheet and radio dispatcher (Gameplay, not saved, not published)
+
+- **Rules sheet:** `Workspace.ShopSetup.Office.RulesSheet` is a paper on the office wall, right of the window. It
+  holds a preplaced SurfaceGui with `RowTemplate` and `NoteTemplate`.
+  - Wording lives in `ReplicatedStorage.Shop.RulesShared` (`COPY`, `RULES`, 8 rules), and `RulesService.Show(night)`
+    fills the sheet.
+  - From night 2, one rule is struck through with a handwritten replacement under it (from night 4, two). The rules
+    picked are seeded per night.
+  - `ShiftService` calls `Show(1)` on Init and `Show(shiftNumber)` on shift start.
+- **Radio dispatcher:** `DispatchService.Begin(night)` runs on shift start; `Stop()` runs when the shift ends
+  (token-guarded).
+  - The first line comes after 45-90 s, then one every 110-180 s.
+  - Each line plays the radio `Bulletin` sound and a `DISPATCH` caption through the existing `Dialogue` remote. Lines
+    are skipped while the radio is switched off.
+  - Night 1 has calm lines only. From night 2, a line can name the plate of a car that is really in
+    `Workspace.Vehicles` as missing. From night 3, a line can address a player by display name.
+  - Lines are in `RulesShared.DISPATCH`.
+- Backup: `ServerStorage.ScriptBackups.2026-12-09_BeforeRulesRadio.ShiftService`.
+- **Tested in Play:**
+  - The sheet showed 8 rules on night 1.
+  - `Show(3)` struck rule 6 and added its note.
+  - Night 3 lines included the player's name.
+  - `Say` showed the DISPATCH caption on screen.
+  - The sheet in Edit was checked by photo at night 4 (two struck rules, footer fits).
+  - No errors from these scripts.
+- **Not tested:**
+  - A real shift's timer loop.
+  - The missing-plate line (no car was in the lot).
+  - The radio-off skip.
+
 ## 2026-12-09 (Syu + Claude): rear-seat passenger ghost sits instead of T-posing (Gameplay, not saved, not published)
 
 Owner report: the ghost in the back seat of a customer's car stood in a T-pose.

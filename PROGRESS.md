@@ -2,6 +2,31 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-09 (Aizu + Claude): lobby E-prompt is compact and animated (Lobby v335, not published)
+
+- `StarterGui.PromptHud.BottomLeft.Prompt` (the custom "E / action / object" prompt for every lobby prompt):
+  - The plate, hold bar, fill and content now sit inside a `CanvasGroup` called `Body`, so the whole prompt can fade.
+  - Height went from 52 to 44.
+  - The key box is 24 px and the text is 17 / 13 (was 20 / 17), both centred vertically.
+  - Extra right padding keeps the text off the plate's ragged brushed edge.
+  - The hold bar ends before that edge.
+- `LobbyClient.PromptController` animations:
+  - Show: slides in from the left and fades in.
+  - Hide: fades out and slides back a little, then hides once the tween completes. A new show cancels a hide that's
+    still running.
+  - Pressing the key makes it bounce slightly (`Key.Press` UIScale).
+  - The hold fill now tweens to the hold bar's width.
+- Tunables are attributes on `Prompt`: `ShowTime` 0.22, `HideTime` 0.14, `SlideOffset` 18, `Style` "Quint",
+  `PressScale` 0.86, `PressTime` 0.16.
+- Backup: `ServerStorage.ScriptBackups.2026-12-09_BeforePromptTidy` (PromptHud and PromptController).
+- Tested in solo Play:
+  - The gacha seller's prompt is 219×44.
+  - The transparency and slide values were sampled while walking away and back, and both go smoothly.
+  - E still opens the gacha screen.
+  - No new errors.
+- Not tested: phones with Tap prompts, and holding a prompt that has a `HoldDuration` (none in the lobby is enabled
+  right now).
+
 ## 2026-12-09 (Aizu + Claude): lobby gacha is now the ANMU shop truck (Lobby v330, not published)
 
 - The user pasted the ANMU shop truck (`Sketchfab_Scene`), its seller NPC (`ShopMerchant`) and the

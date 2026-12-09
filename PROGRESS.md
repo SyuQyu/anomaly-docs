@@ -32,6 +32,11 @@ Owner report: on CCTV the peeking ghost stood half through the closed office doo
   bay edges with T-pose boxes, which may be false positives; look at them by eye). The new door direction on the
   BackDoor double door.
 - Backup: `ServerStorage.ScriptBackups.2026-12-09_BeforeDoorPeekClip` (AnomalyCatalog and the DoorPeek markers).
+- **T-pose check (owner asked after seeing a T-posed ghost in a test shot):** that shot was a frozen test copy (a clone
+  has no playing animation), not the live event. Checked in Play: all 12 figures DoorPeek can pick, spawned with an
+  anchored root and Idle played like `Kit.Animate`, play Idle on the client (bone transforms up to 40-44 degrees, the
+  three pocong 4 degrees, track length 6.4 s / 3.0 s); a row screenshot shows arms down, no T-pose. A live forced
+  DoorPeek was photographed mid-peek from the laptop: arms down, leaning, door open into the office. No code change.
 
 ## 2026-12-09 (Syu + Claude): Everyone carries a flashlight, F toggles it (Gameplay, not saved, not published)
 

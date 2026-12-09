@@ -2,6 +2,38 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-09 (Aizu + Claude): Menu buttons free the mouse only while on screen (Gameplay, saved v606, not published)
+
+- **Report:** during play on PC the mouse pointer stayed free next to the centre dot, so looking around needed a held
+  right-click.
+  - The dot was showing, so the Alt toggle was locked and the camera was Custom.
+  - Roblox re-locks `MouseBehavior` every frame in `LockFirstPerson` (tested: setting it to Default came straight back
+    to LockCenter). So the cause has to be a `Modal` GuiButton counting as visible.
+  - There are 16 Modal menu buttons (dialogue choices, work order Later, shift report, restock, shop, case file, pause,
+    briefing, orientation evidence, build exit, tool wheel catcher, admin close).
+  - A panel slid off-screen (the work order's hidden position is past the right edge), clipped, or left Visible inside
+    a running UI still frees the mouse in first person. The exact one in the screenshot wasn't reproduced here.
+- **Fix in `FirstPersonCameraController`:**
+  - Every Modal button in PlayerGui is tracked (marked with attribute `MenuCursor`, so template clones are tracked
+    too).
+  - Every 0.1 s (`FIRST_PERSON.MODAL_CHECK_INTERVAL`) its `Modal` is set to whether it is really on screen:
+    - every ancestor is Visible and the ScreenGui is Enabled;
+    - its size isn't zero;
+    - it isn't clipped by a `ClipsDescendants` parent;
+    - it is inside the viewport.
+  - The centre dot hides while a menu frees the cursor. `Debug().MenuCursor` lists the buttons currently freeing it.
+  - `FirstPersonUI.Cursor` (the Alt toggle) is left alone.
+- **Tested** (solo Studio Play):
+  - 16 buttons tracked, none freeing at start.
+  - A dialogue choice shown: Modal on, dot hidden. Choices hidden: off, dot back.
+  - Work order with Decide visible at its off-screen position: stays off. Moved on screen: on. Hidden: off. No errors.
+- **Not tested:**
+  - The real multiplayer session from the screenshot.
+  - Roblox's own menus (emote wheel, avatar context menu), which this can't control.
+  - In Studio the mouse also stays free until you click into the game view.
+- **Backup:** the version before this change is `ServerStorage.ScriptBackups.2026-12-09_BeforeCrosshair` plus the
+  crosshair/Alt changes in the entry below. No separate backup was taken for this edit.
+
 ## 2026-12-09 (Aizu + Claude): Class screen tabs renamed CLASS / EXCLUSIVE (Lobby saved v311, Gameplay saved v601, not published)
 
 - **Change:** the class screen tabs read **CLASS** (was SHOP) and **EXCLUSIVE** (was GACHA). The seven-sins classes

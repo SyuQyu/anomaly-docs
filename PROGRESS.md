@@ -2,7 +2,7 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
-## 2026-12-09 (Pandu + Claude): Paid perks Jumpscare Everyone + Detect Anomaly (Gameplay, not saved, not published)
+## 2026-12-09 (Pandu + Claude): Paid perks Jumpscare Everyone + Detect Anomaly (Gameplay, saved v589, not published)
 
 - **Developer products, pay per use** (Open Cloud, universe 10777476810, both on sale):
   - Jumpscare Everyone: `3741896500`, 49 Robux.
@@ -89,7 +89,7 @@ Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLI
   - Recheck later. If they stay grey, re-upload the textures.
 - **Backup:** `ServerStorage.ScriptBackups.2026-12-09_BeforeOwnProductModels` (the five old templates).
 
-## 2026-12-09 (Pandu + Claude): VIP Car game pass created and wired (Lobby + Gameplay, not saved, not published)
+## 2026-12-09 (Pandu + Claude): VIP Car game pass created and wired (Lobby saved v305 + Gameplay saved v589, not published)
 
 - **Game pass:** "VIP Car", id `2114779270`, 99 Robux, on sale, in universe 10777476810. It was created through Open
   Cloud.

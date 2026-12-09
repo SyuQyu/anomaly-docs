@@ -35,6 +35,12 @@ Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLI
   - Walking away no longer closes the gacha screen. CLOSE does.
   - Tested in solo Play: walking past no longer opens it, the custom "E Gacha" prompt shows, and E opens the gacha
     screen. No new errors. Saved as Lobby v332.
+- Follow-up, also on 2026-12-09: "The Scriptwriter" floating name tag is back above the truck, unchanged from ANMU
+  (Titillium Web font).
+  - It is `GachaBoard.NameTag`, a clone of the backed-up "The Seller" part at its original spot.
+  - Collision, touch and query are now off.
+  - The GACHA sign stays on the truck below it.
+  - Checked by screenshot in Edit. Saved as Lobby v334.
 
 ## 2026-12-09 (Aizu + Claude): held wrench is now the red nut driver (Gameplay v644, not published)
 

@@ -2,6 +2,48 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-09 (Aizu + Claude): team freecam with every UI hidden (Lobby v338, not published)
+
+- Who gets it: Developer and Community Manager (the user lists in `DevTagSystem.DevTagConfig`) and anyone with the
+  `Admin` attribute (group rank 253 or higher, set by `AdminServer`). Staff are not included; add "Staff" to
+  `FreecamAccess.RANKS` to include them.
+- Not from the Toolbox: every Toolbox freecam is a script, and the security gate rejects scripted Toolbox assets.
+  Roblox's own freecam couldn't be copied in from Edit, and it only hides the UI that is open when it starts. So this
+  is our own small freecam.
+- `ServerScriptService.FreecamSystem`:
+  - `FreecamAccess` (config) lists the allowed ranks.
+  - `FreecamService` clones `ServerStorage.FreecamSystem.AdminFreecam` into PlayerGui for allowed players only, so
+    other players never receive the code.
+  - It also removes Roblox's built-in `Freecam` (which Studio editors get) from those players, so Shift+P has only
+    one owner.
+- `AdminFreecam` (ScreenGui, ResetOnSpawn off) contains:
+  - `FreecamConfig`: speed, smoothing, sensitivity, FOV limits, and whether to hide prompts and the topbar.
+  - `FreecamClient`.
+  - `Inputs`, built with the Input Action System:
+    - `ToggleContext.Toggle` is Shift+P.
+    - `FlyContext` (Sink, priority 5000, on only in freecam):
+      - Move: WASD or left stick.
+      - Rise: E / Q, or R2 / L2.
+      - Look: right stick (the mouse is read directly).
+      - Zoom: mouse wheel, or Y / X.
+      - Fast / Slow: Shift / Ctrl, or R1 / L1.
+      - Space is blocked.
+- While freecam is on:
+  - Every ScreenGui is hidden. If a script turns one back on, or adds a new one, it is hidden again straight away,
+    and the request is remembered for when freecam ends.
+  - All CoreGui and the topbar are hidden, and prompts are capped at 0.
+  - The character's root is anchored locally, and the camera is Scriptable and re-applied last every frame.
+  - Turning it off restores everything (screens, CoreGui, prompts, camera type, CFrame, FOV, mouse, anchoring).
+- Tested in solo Play:
+  - The test account got `AdminFreecam`, and the engine Freecam was removed.
+  - Shift+P hid every screen.
+  - W moved the camera 16 studs.
+  - Re-enabling LobbyHud / GachaScreen and adding a new ScreenGui all stayed hidden.
+  - Shift+P again restored the UI, the camera (Custom) and the root (unanchored).
+  - No errors.
+- Not tested: gamepad, a live server, and a Community Manager account. There is no touch toggle, so it is keyboard and
+  gamepad only.
+
 ## 2026-12-09 (Aizu + Claude): overhead team role tags copied from ANMU (Lobby v336, not published)
 
 - New `ServerScriptService.DevTagSystem` in the Lobby, rebuilt from ANMU's system of the same name

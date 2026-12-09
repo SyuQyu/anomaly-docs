@@ -113,6 +113,26 @@ style; sweeping and wiping should just be pressing E a few times, no minigame.
   Dustpan -> collected; puddle 4x -> done and removed. **Not tested:** the custom prompt look on screen, a real E
   press, two players, phone.
 
+## 2026-12-09 (Syu + Claude): lobby CAR panel goes two columns on phones (Lobby, not saved, not published)
+
+After the compact pass the panel still shrank to 0.70 on an iPhone 17 Pro (buttons ~29 px). Now short screens get a
+wide, two-column panel.
+- **Studio (`StarterGui.LobbyHud.CarPanel.Body`):** two new columns, same vertical list (padding 7) as before:
+  `Info` (LayoutOrder 1: Head, Status, RoleButton, SupplyButton, Host) and `Controls` (LayoutOrder 2: Actions,
+  ModeActions, SizeActions). On desktop the Body list stacks them, so it looks as before.
+- **Tunables as attributes on `CarPanel`:** `WideBelowHeight` 480 (HUD height that switches to two columns),
+  `WideWidth` 700, `WideGap` 28 (gap between the columns), `WidePosition` {0,16},{0,64} (below the coins badge).
+- **`LobbyClient`:** new `applyPanelMode()` runs first in `fit()`. When the HUD is shorter than `WideBelowHeight` it
+  sets the Body list Horizontal with `WideGap`, each column to half width, the panel to `WideWidth` at
+  `WidePosition`; otherwise it restores the Studio values read at start. While wide, `TopTimer` stays hidden (the
+  Status line shows the countdown). References now go through `infoColumn` / `controlsColumn`.
+- Backup: `ServerStorage.ScriptBackups.2026-12-09_BeforeLobbyPhonePanel` (CarPanel, LobbyClient). Compiles.
+- **Tested in Play with the device simulator (landscape):** iPhone 17 Pro: panel 717x232 below the coins, Fit 0.94
+  with width 760, then 1.0 after `WideWidth` 700; buttons ~42 px. iPhone 7 (666x374): Fit 0.91, START / size
+  buttons 38 px tall, all labels fit, panel ends at y 306 of 316. Desktop 1422x604: one column, scale 1, timer shown,
+  same as before. Thumbstick is hidden while in a car (earlier change).
+- **Not tested:** tapping on a real phone (simulator clicks don't land), tablets (taller than 480, so one column).
+
 ## 2026-12-09 (Syu + Claude): lobby room size is six buttons 1-6, sizes 5-6 open a VIP Car popup (Lobby, not saved, not published)
 
 Asked for: the SIZE button that cycled 1-4 becomes six buttons 1-6; pressing 5 or 6 without the pass shows a popup

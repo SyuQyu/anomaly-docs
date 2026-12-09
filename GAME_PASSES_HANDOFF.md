@@ -9,9 +9,14 @@ Added 2026-12-09 (Syu + Claude). Lobby + Gameplay, not published, not saved yet 
 | DoubleCoins | 2x Coins | 2114845393 | 299 R$ | Coins from `Pickup`, `Anomaly`, `Greed`, `Endless` and the end-of-shift reward are doubled |
 | DoubleXp | 2x XP | 2114707340 | 249 R$ | Level XP and class XP from `RecordShift` are doubled |
 | ExtraSlot | +1 Item Slot | 2113397379 | 199 R$ | One more loadout slot (3 → 4, or 5 with a class that already gives +1) |
+| BiggerStacks | Bigger Stacks | 2113821454 | 149 R$ | `ItemConfig.MaxStack(passes)`: 40 of each item instead of 20 (buy, gacha, admin, sanitize) |
+| FastHands | Fast Hands | 2114779293 | 249 R$ | Hold-to-repair prompts (those with `BaseHold`) take 0.75x, in `ShopClient.ClassController.apply`, on top of the class scale. Interactive minigames (wheel, battery) are not sped up |
+| SecondWind | Second Wind | 2115085385 | 349 R$ | Endless only: if anyone in the server owns it, the first wrong call of the run is not a strike (`shift.Forgiven`, notice `SecondWind`). Nothing in the game kills players, so a revive would do nothing; this replaced it |
+| WorkshopTycoon | Workshop Tycoon | 2113223421 | 299 R$ | `EconomyService.PayMultiplier()` (1.5 when the workshop host owns it) scales customer pay in `ShiftService.serve` and retail sales in `RetailCustomerService.finishPaid` |
+| NightOwl | Night Owl | 2114507340 | 99 R$ | Gold `[NIGHT OWL]` chat tag (`StarterPlayerScripts.PassChatTag`, sole owner of `TextChatService.OnIncomingMessage`, both places) and the lobby car you host painted with `workspace.LobbyCars` attribute `NightOwlPaint` (parts named `*_Paint`, restored when you stop hosting) |
 | VipCar | VIP Car | `MatchConfig.BIG_CAR_PASS_ID` (2114779270) | existing | Unchanged, still handled by `CarService`; only listed in the shop |
 
-The three new passes use Roblox's default icon. Matching icons are drawn (yellow paint stroke, `2x` / `+1`, Special Elite label)
+All eight new passes use Roblox's default icon. Matching icons are drawn (yellow paint stroke, `2x` / `+1`, Special Elite label)
 but could not be uploaded because the folder they are in is not approved for MCP uploads. Upload them, or set icons in the
 Creator Dashboard.
 
@@ -48,9 +53,17 @@ Creator Dashboard.
 - Gameplay: `AddCoins(10, "Pickup")` gives +20, `AddCoins(10, "Debug")` gives +10; HUD builds 5 item slots.
 - Pure checks: `LoadoutSize` 3 / 4 / 5, `KeyFor`, multipliers.
 
+## Second batch tested (Studio, owner account)
+
+- Lobby: all `Pass_*` true; `MaxStack` 20 / 40; hosting CAR 02 paints it night blue, leaving restores the beige;
+  a chat message arrives with the gold `[NIGHT OWL]` prefix.
+- Gameplay: `EconomyService.PayMultiplier()` = 1.5 for the host; a test prompt with `BaseHold = 2` became 1.5 s.
+
 ## Not tested
 
 - A real purchase by a non-owner (live), and the purchase prompt itself.
 - `RecordShift` XP doubling was only reasoned, not run.
+- Second Wind was not run (needs an Endless run with a wrong call).
+- Workshop Tycoon on a real customer payment (only the multiplier was read).
 - Five items on a phone HUD.
 - The inventory hint still says "up to 3 items" (from `SupplyCounterConfig.COPY.InventoryHint`).

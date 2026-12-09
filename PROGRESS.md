@@ -2,6 +2,17 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-09 (Syu + Claude): five more game passes (Lobby and Gameplay, not saved, not published)
+
+- **What:** Bigger Stacks (149), Fast Hands (249), Second Wind (349), Workshop Tycoon (299), Night Owl (99). All show in
+  the PASSES tab. Effects and ids: [GAME_PASSES_HANDOFF.md](GAME_PASSES_HANDOFF.md).
+- **Where:** `PassConfig` + `ItemConfig` (both, identical), `PlayerDataService` (both), new `StarterPlayerScripts.PassChatTag`
+  (both), Lobby `CarService`, `SupplyCounter`, `SupplyScreen`, `workspace.LobbyCars.NightOwlPaint`; Gameplay
+  `ShiftService`, `EconomyService`, `RetailCustomerService`, `ShiftShared` (notice `SecondWind`), `ShopClient.ClassController`.
+  Backups: `ServerStorage.ScriptBackups.2026-12-09_BeforeMorePasses`.
+- **Tested:** stack cap, car paint on/off, chat tag, pay multiplier, prompt hold 2 s → 1.5 s. Not run: Second Wind.
+- **Note:** Second Wind was planned as a revive, but nothing in the game kills players, so it forgives the first Endless strike instead.
+
 ## 2026-12-09 (Syu + Claude): game passes + SHOP / PASSES tabs at the supply counter (Lobby and Gameplay, not saved, not published)
 
 - **What:**

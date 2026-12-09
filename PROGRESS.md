@@ -65,6 +65,20 @@ asking to buy first.
   inside each button's top-right corner instead of hanging under it. Backup `2026-12-09_BeforeSizeLayout` (CarPanel).
   Measured in Play: host START 173 / GET OUT 173 px; with START hidden (guest) GET OUT fills the row. Screenshot
   checked on desktop; phones not checked.
+- **Compact pass for phones (same day):** on an iPhone 17 Pro (landscape, 749x381) the panel was 539 px tall, so `Fit`
+  shrank it to 0.54 (size buttons 25x22 px) and the thumbstick covered the SIZE row. Changes:
+  - `PrivacyButton` moved into `ModeActions` (flex Fill, both 100 px base) so MODE and PUBLIC share one row;
+    `RoomActions` moved to the backup. Mode text is now just the mode (`Hud.ModeHost` / `ModeGuest` = "%s").
+  - `VipHint` removed (popup and VIP tags explain it); `Copy.Hud.VipHint` removed.
+  - `SizeActions` is now a vertical block: `Caption` "ROOM SIZE" on top (13 px), `Options` row below (flex Fill) holding
+    `OptionTemplate` and the clones, so 1-6 use the full width.
+  - `RoleButton` / `SupplyButton` 58 -> 48 px; Body list padding 10 -> 7; top/bottom padding 22 -> 18.
+  - `LobbyClient` sets `GuiService.TouchControlsEnabled = false` while the player is in a car (seated, GET OUT leaves),
+    back to true when the panel closes.
+  - Backup `ServerStorage.ScriptBackups.2026-12-09_BeforeCompactCarPanel` (CarPanel, LobbyClient, LobbyCopy).
+  - Measured: iPhone 17 Pro `Fit` 0.70, size buttons 38x29, START / MODE / PUBLIC 127x29, no thumbstick; VIP popup fits
+    at full scale; GET OUT -> controls back. Desktop: panel 420x414 at scale 1. Simulator mouse clicks did not reach the
+    buttons (tool limit), the click path was tested on desktop earlier. Portrait and the iPhone 7 size not checked.
 - Place not saved.
 
 ## 2026-12-09 (Syu + Claude): tow truck stays on the road, drives smoothly, towed car on real physics (Gameplay, not saved, not published)

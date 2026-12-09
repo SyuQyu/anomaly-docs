@@ -15,6 +15,15 @@ Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLI
 - **Not checked:** the screen opened in Play.
 - **Backup:** `ServerStorage.ScriptBackups.2026-12-09_BeforeClassTabs` in both places.
 
+## 2026-12-09 (Syu + Claude): admin panel can give and remove game passes (Lobby and Gameplay, not saved, not published)
+
+- New admin section GAME PASSES: positive amount gives, negative removes the admin grant. Saved in
+  `profile.Data.GrantedPasses` so the join ownership check does not wipe it. VIP Car grant also works in `CarService`.
+- Edited: `PlayerDataService`, `Admin.AdminServer`, `Admin.AdminConfig` (both places), Lobby `CarService`.
+  Backups: `ServerStorage.ScriptBackups.2026-12-09_BeforeAdminPasses`.
+- Tested give / remove / bad key in both places. Not tested: rejoin with a grant, non-owner account.
+  Details: [GAME_PASSES_HANDOFF.md](GAME_PASSES_HANDOFF.md).
+
 ## 2026-12-09 (Syu + Claude): five more game passes (Lobby and Gameplay, saved Gameplay v600 + Lobby v310, not published)
 
 - **What:** Bigger Stacks (149), Fast Hands (249), Second Wind (349), Workshop Tycoon (299), Night Owl (99). All show in

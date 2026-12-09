@@ -59,6 +59,21 @@ Creator Dashboard.
   a chat message arrives with the gold `[NIGHT OWL]` prefix.
 - Gameplay: `EconomyService.PayMultiplier()` = 1.5 for the host; a test prompt with `BaseHold = 2` became 1.5 s.
 
+## Admin grants (both places)
+
+- Admin panel section **GAME PASSES (TARGET, NEGATIVE AMOUNT REMOVES)** lists all nine passes. A positive amount
+  gives the pass to the target, a negative amount takes the admin grant away.
+- Granted passes are saved in `profile.Data.GrantedPasses` (key → true), separate from `Passes`, because the join
+  check (`UserOwnsGamePassAsync`) rewrites `Passes`. `sanitize` adds every granted key back into `Passes`, so a grant
+  survives rejoins and works in both places.
+- Removing re-checks real ownership: a pass the player bought stays on.
+- Code: `PlayerDataService.AdminGrant(player, "Pass", key, amount)`, `AdminServer` expander `Passes` + handler `Pass`,
+  wording `AdminConfig.COPY.PassGiven` / `PassRemoved`. Lobby `CarService` now also treats `Pass_VipCar` as owning
+  the VIP car (attribute change → `onPassGranted` / `refreshPass`).
+- Tested in Studio: catalog lists 9 passes in both places, give / remove / unknown key, `GrantedPasses` written.
+  Not tested: a rejoin with a granted pass (Studio does not save), and a non-owner (the owner account owns every pass,
+  so removing never turns it off here).
+
 ## Not tested
 
 - A real purchase by a non-owner (live), and the purchase prompt itself.

@@ -2,6 +2,36 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-09 (Syu + Claude): lobby room size is six buttons 1-6, sizes 5-6 open a VIP Car popup (Lobby, not saved, not published)
+
+Asked for: the SIZE button that cycled 1-4 becomes six buttons 1-6; pressing 5 or 6 without the pass shows a popup
+asking to buy first.
+- **UI (`StarterGui.LobbyHud.CarPanel.Body`):** `RoomActions.SizeButton` removed (kept in the backup as
+  `RemovedSizeButton`), `PrivacyButton` is now full width. New row `SizeActions` (LayoutOrder 10; `VipActions` moved to
+  11) with `Caption` ("SIZE") and one hidden `OptionTemplate` (44x42 paint button, child `Lock` "VIP" tag). Picked
+  style lives on the template as attributes `PickedBackground` / `PickedText` (copied from the REJOIN button).
+- **Popup `StarterGui.LobbyHud.VipPrompt`:** cloned from `RejoinPanel` (Caption / Title / Body / `Actions.BuyButton` /
+  `CancelButton`), ZIndex 5, in the `fitted` list so it scales on small screens.
+- **`LobbyClient`:** clones `Option1..6` from the template (CAR_MIN_SEATS..CAR_MAX_SEATS). Render: the current
+  capacity gets the picked style, sizes above `SizeLimit` show the VIP tag, buttons are inactive for guests. Host click
+  fires `SetSize n`; above the limit it also opens the popup ("Room for n"). While `BIG_CAR_PASS_ID = 0` the BUY button
+  is hidden and the body says the pass is not on sale yet. BUY prompts the pass, NOT NOW closes. The popup closes when
+  leaving the car, when the player stops being host, when the van leaves, or once the limit reaches 6.
+- **`CarService`:** `CycleSize` replaced by `SetSize(value)`: host only, Open/Countdown only, whole number in
+  CAR_MIN_SEATS..CAR_MAX_SEATS. Over the host's limit it only remembers `wantedSize[player]`; below the crew count it
+  notifies `SizeBelowCrew`. `onPassGranted` sets the size to the wanted size (or 6), never below the crew count.
+  `wantedSize` is cleared on PlayerRemoving.
+- **`LobbyCopy`:** `Hud.Size` = "SIZE", new `VipPrompt` table, new notice `SizeBelowCrew`.
+- Backup: `ServerStorage.ScriptBackups.2026-12-09_BeforeSizeButtons` (LobbyClient, CarService, LobbyCopy, CarPanel,
+  RemovedSizeButton). All three scripts compile; no references to `CycleSize` or `SizeButton` left outside backups.
+- **Tested in Lobby Play (solo, desktop 1422x604):** QUICK PLAY -> host of CAR 02, buttons `1 2 3 4* 5VIP 6VIP`.
+  SetSize 2 -> capacity 2; SetSize 6 (no pass), 9 and 2.5 ignored; SetSize 3 -> 3. Real mouse click on 5 -> popup
+  "Room for 5" with the not-on-sale text and no BUY; NOT NOW closes it; click on 1 -> capacity 1. Screenshot checked:
+  row fits inside the 420 px panel (row 372 px).
+- **Not tested:** a guest's view, `SizeBelowCrew` (needs a second player), the BUY path (no pass id yet), phones (the
+  panel scales with `Fit`, not checked on a device).
+- Place not saved.
+
 ## 2026-12-09 (Syu + Claude): tow truck stays on the road, drives smoothly, towed car on real physics (Gameplay, not saved, not published)
 
 Owner report: after hitching, the recovery truck drove off the road onto the grass, and both the truck and the towed

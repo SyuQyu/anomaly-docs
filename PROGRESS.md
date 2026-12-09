@@ -2,6 +2,54 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-09 (Pandu + Claude): car tyres spin; closing the shutter turns the outside lights off and sends the waiting customer away (Gameplay, not published)
+
+- **Tyres spin**
+  - Physics cars driven by `DriveAlong` while frozen had their wheel Colliders welded (`CarWeld`) to Root, so the
+    tyres never turned.
+    - `PhysicsCarService` now locks each wheel `Collider` with a `Motor6D` named `WheelMotor`, carrying the
+      attributes `Axle`, `Up`, `Radius` and `Front`, the same as `VehicleService.mount` does.
+    - This applies in `Freeze` and `ResetPose`. `Release` removes the weld or the motor. Steering parts stay welded.
+  - `ShopClient.WheelController` finds the motor on the wheel itself, on `Tire`, or on `Collider`.
+  - **Tow truck:** the `RootWeld` on each of `ServerStorage.VehicleTemplates.TowTruck.Wheels.Wheel_*` was replaced
+    with a preplaced `WheelMotor`.
+- **Shutter closed**
+  - **Outside lights:**
+    - The four `Workspace.StreetLight."Street Light 03"` models are tagged `OutsideLight`.
+    - `ShopFrontService.publish` is the only writer. It turns their Lights off and their Neon parts to
+      `ShopFrontConfig.DARK_MATERIAL` whenever the shop is not open (Bays or Window not fully open), and back on
+      once both are open.
+    - The original material is saved in the `LitMaterial` attribute.
+  - **Waiting customer:**
+    - While a customer waits for Talk (`AwaitingInteraction`), `CustomerService` watches
+      `ShopFrontService.OnChanged`.
+    - On close, the Talk prompt goes away and the customer says a line from `CustomerConfig.SHUT_OUT_LINES`:
+      Normal is angry, Anomalous is annoyed and eerie. They then leave through the normal decline path.
+    - The shift report records it as `Declined`, so it is a right call for an anomaly and a wrong one for a real
+      customer.
+    - Training customers are skipped. The watch is stopped on Talk and in `Remove`.
+  - `ShiftService.drive` takes a new `outside` flag. `departFrom(car, false)`, a declined car leaving from the
+    forecourt, no longer waits for the shutters to open and does not set Passing.
+  - The quarantine Lockdown is unchanged.
+- **Backup:** `ServerStorage.ScriptBackups.2026-12-09_BeforeWheelSpinShutter`. It holds the 8 scripts and the old
+  TowTruck.
+- **Tested in Play**, real shift after a tutorial skip:
+  - Shop closed at start: lamps off. Both shutters opened: lamps on.
+  - Customer 1 waiting, Window closed:
+    - The prompt went off at once and the state went `JobDeclined` > `CustomerDeparting`.
+    - All 4 lamps went off and the Neon went dark.
+    - `ShiftLog` has `Choice = Declined`. The car drove away with the window still shut.
+  - Window reopened: lamps on.
+  - A frozen `NegotiatorPhysics` car and a `TowTruck` were moved on the server. On the client, both `WheelMotor`
+    Transforms changed every frame (Collider and Wheel_FR).
+  - No errors from these scripts in the output.
+- **Not tested:**
+  - The anomalous line, by eye.
+  - Hearing or seeing the customer's line on screen.
+  - A real tow run, or a real physics car leaving.
+  - Spin direction and steering, by eye.
+  - Phone.
+
 ## 2026-12-09 (Aizu + Claude): block-built props replaced with reviewed Creator Store meshes (Gameplay saved v567, not published)
 
 - **Shelf products** `ReplicatedStorage.Shop.RetailAssets.Products`:

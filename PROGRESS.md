@@ -2,6 +2,19 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-09 (Aizu + Claude): Class screen tabs renamed CLASS / EXCLUSIVE (Lobby saved v311, Gameplay saved v601, not published)
+
+- **Change:** the class screen tabs read **CLASS** (was SHOP) and **EXCLUSIVE** (was GACHA). The seven-sins classes
+  are the exclusive classes.
+- **Where:** `ReplicatedStorage.PlayerData.GachaConfig.COPY.TabShop` / `TabGacha`, changed in both places so the two
+  copies stay identical (same source length, 4345). `RoleScreen` reads them through `PaintUI.Spaced`.
+- **Unchanged:** the gacha machine's own text (board, prompt, open title "GACHA", "FROM GACHA" action) and the internal
+  names.
+- **Checked** in Edit: the spaced labels measure 85 px and 157 px, so the tab row ends at x 920, and the `Count` label
+  starts at 1007. They don't overlap.
+- **Not checked:** the screen opened in Play.
+- **Backup:** `ServerStorage.ScriptBackups.2026-12-09_BeforeClassTabs` in both places.
+
 ## 2026-12-09 (Syu + Claude): five more game passes (Lobby and Gameplay, saved Gameplay v600 + Lobby v310, not published)
 
 - **What:** Bigger Stacks (149), Fast Hands (249), Second Wind (349), Workshop Tycoon (299), Night Owl (99). All show in

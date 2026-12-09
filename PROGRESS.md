@@ -2,6 +2,26 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-09 (Syu + Claude): BehindYou CCTV figure no longer stands inside doors and walls
+
+- **Report:** on the night-vision office camera a ghost stood half inside the closed office door. DoorPeek was already
+  fixed (465bbcb); the remaining cause was the CCTV-only `BehindYou` figure. `CctvAnomalyController.behind` put it a
+  fixed 2.6 / 6 studs straight behind the player every frame, with no check for what was there.
+- **Fix (`StarterPlayerScripts.ShopClient.CctvAnomalyController`, `behind`):** each frame a `Workspace:Blockcast` (2 x 3.4
+  studs, collidable parts only, the player's character and the CCTV folder excluded) runs from the player backwards.
+  The figure is pulled in so its back (measured from its bounding box) stops 0.25 studs before the first hit. A
+  `GetPartBoundsInBox` body check at the final pose catches desks and door edges the cast misses. If the room behind is
+  under 1.4 studs, or the body check hits, the figure is hidden (unparented) until there is room again. It also
+  destroys itself once the entry's `Until` passes, so a hidden figure cannot reappear after the event.
+- **New constants:** `BEHIND_PROBE`, `BEHIND_BODY`, `BEHIND_BODY_LIFT`, `BEHIND_GAP`, `BEHIND_MIN`.
+- **Verified in Play** (fresh client copy of the controller, Cam05): player poses swept over the office (0.5-stud grid,
+  8 headings, about 450 valid poses per figure) for Kuntilanak, Jiangshi and PocongGrey. The old placement put the body
+  inside furniture, walls or the door in 228-243 poses; the new one in 0. The figure shows in roughly half the poses,
+  mostly at the full distance; the office is small, so hiding is common. A Cam05 screenshot shows the figure standing
+  in front of the closed office door, not in it.
+- **Not tested:** the real two-player path (BehindYou needs a second crew member on camera), and the 6-stud
+  `Waiting` variant in the bays.
+- **Backup:** `ServerStorage.ScriptBackups.2026-12-09_BeforeBehindYouClip`. Not saved, not published.
 ## 2026-12-09 (Pandu + Claude): closing a shutter offers QUARANTINE straight away, no call-back needed (Gameplay, not saved, not published)
 
 Asked: once you know the car is an anomaly, you should be able to drop the shutter right away, and closing it should

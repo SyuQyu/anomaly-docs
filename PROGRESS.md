@@ -2,6 +2,37 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-09 (Syu + Claude): blackboard lists tonight's anomaly signs (Gameplay, not saved, not published)
+
+Owner request: the chalkboard in the garage (`Workspace.Garage.Papan`) only had maths doodles; it should show what
+anomalies are active tonight. Jumpscares and scares are not anomalies, so they never go on the board.
+- **What counts as an anomaly:** only `AnomalyDefinitions` (A1-A13), the customer traits that make a car the
+  quarantine case. Director events (`AnomalyCatalog`, ambient sightings, escalation) and `HorrorService` scares
+  (jumpscares, Prank) are not listed. The Training car never rolls anomalies (it uses `TrainingSpec`), so it is
+  skipped by construction.
+- **Hints, not the answer:** at shift start `AnomalyService.BeginNight(rng, endless)` draws tonight's pool of signs
+  (rarity-weighted, shuffled): `AnomalyConfig.NIGHT_SIGNS = 4`, `NIGHT_SIGNS_ENDLESS = 6`. `AnomalyService.Pick` now
+  only rolls from that pool, so the board is always true, but it shows more signs than the anomalous customer
+  carries (1-2) and never says which customer. The "truth is never revealed mid-shift" rule holds.
+  `TEST_ANOMALIES` still wins (the pool becomes that list). `AnomalyService.EndNight()` clears it,
+  `AnomalyService.Tonight()` reads it.
+- **Board:** new template `Workspace.Garage.Papan.ChalkSurface` (invisible Part laid on the tilted board face, found
+  by raycast) with SurfaceGui `AnomalyBoard`: `Slate` (dark chalk colour + grain tile `99310308346139`), `Title`,
+  `Underline`, `Signs` (UIListLayout + hidden `RowTemplate`), `Footer`. Font Patrick Hand. All style lives on the
+  template. The old doodle `Plane_Plane.001.Decal` is set to Transparency 1 (kept, not deleted).
+- **Copy:** `ReplicatedStorage.Shop.BlackboardShared` (`COPY` title/row/footer/idle, `SIGNS[id]` one chalk line per
+  definition, `PATH`). New anomaly definition = add one `SIGNS` line.
+- **Owner:** `ServerScriptService.ShopSystem.BlackboardService` (server only, clones `RowTemplate` per sign; the
+  SurfaceGui replicates, no remote). `ShiftService`: `Start` -> `BlackboardService.Show(AnomalyService.BeginNight(...))`,
+  end of `run` -> `EndNight` + `Clear` (board wiped during the report), `Init` -> `Clear`.
+- Backup: `ServerStorage.ScriptBackups.2026-12-09_BeforeBlackboard` (ShiftService, AnomalyService, AnomalyConfig).
+- **Tested in Play (one client):** skip vote -> Night Shift 01 started by TutorialService -> board showed 4 signs on
+  the client ([screenshot](assets/blackboard_anomaly_signs.jpg) from Edit preview). A temp probe ran `Pick` 400 times:
+  every id came from tonight's pool (0 outside). `ShiftDebug Skip` ended the shift -> title, footer and rows cleared.
+  New Shift (player remote) -> shift 3 showed a different set of 4, no stale rows. No errors from these scripts.
+- **Not tested:** Endless (6 signs), a full natural shift to the report with an anomalous customer, phones (text size
+  at distance), 2+ players.
+
 ## 2026-12-09 (Syu + Claude): DoorPeek no longer clips through the office door (Gameplay, not saved, not published)
 
 Owner report: on CCTV the peeking ghost stood half through the closed office door.

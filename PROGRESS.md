@@ -19,15 +19,8 @@ back door (`Workspace.BackDoor`) now sits at z 111.5, and the space behind it is
   - `AnomalyCatalog.BAY_Z` is now `{ 62, 86 }`.
 - **Everyone arrives at bay 1:** `ArrivalConfig.SPAWN_BAY = 1`, and `ArrivalService.park` uses it before the lobby's
   `IntroBay`. A lobby pick of bay 2 or 3 now lands at bay 1. The lobby is unchanged.
-- **Restock by the work lamp:**
-  - The 8 `Markers.Delivery` spots moved from out front to the floor beside `Garage.Interior.LampuSorot`
-    (x -98..-105, z 99.5..106.5).
-  - The supplier van now stops outside the bay 2 door (`SupplierRoute.Stop` at -64, 90). `In.4` and `In.5` were moved
-    to `ServerStorage.MapUpdateRemoved`.
-  - Unloaded boxes glide in two legs: from the van to `SupplierRoute.Doorway` (-92, 87, inside the bay 2 door), then
-    to their spot. This is controlled by `DeliveryConfig.CARRY_SECONDS` and `TRUCK.Doorway`.
-  - `COPY.Arriving` now says the van drops it by the work lamp.
-  - New `Build.Blocked.Delivery` box.
+- **Delivery boxes and supplier van:** unchanged (out front). A brief move to the lamp corner was reverted at the
+  owner's request.
 - **Markers that sat behind the new wall:**
   - Shifted -20 z along with the wall:
     - `DoorPeek.BackDoor.*` and `Build.Blocked.BackDoor`
@@ -37,24 +30,22 @@ back door (`Workspace.BackDoor`) now sits at z 111.5, and the space behind it is
     - `Maintenance` BackC, BackD and FrontCorner
     - `CCTV` Cam01 and Cam02
     - `AnomalyCatalog` figure spots for Cam01 and Cam04
-  - `Retail.StartLayout` shelves 1-4 moved onto the west wall at z 79.5-100.2, next to shelf 5. `Was` attributes
-    hold the old positions, so `DecorationService.relocate` moves shelves already saved there.
+  - **Retail shelves by the work lamp:** `Retail.StartLayout` 3 (Tool), 2 (Parts), 1 (Fluid) and 4 (Tire) now stand
+    along the back wall, facing into the shop. They start beside `Garage.Interior.LampuSorot` (x -97.6, -101.8,
+    -106, -111.6; z 109.8) and stop before the back door. Shelf 5 (Battery) is unchanged. `Was` attributes hold the
+    old positions, so `DecorationService.relocate` moves shelves already saved there.
   - `ShopSetup.CleaningRack` moved to the east wall by the lamp (-86.45, 99), with a `Build.Blocked.CleaningRack` box
     around it.
   - `Build.Zones.Interior` now covers z 37-111, and `Build.Blocked.Bays` covers z 50.5-98.5.
 - Backups: `ServerStorage.ScriptBackups.2026-12-09_BeforeMapUpdate`. It holds the ArrivalService, ArrivalConfig,
-  TycoonConfig, AnomalyCatalog, DeliveryService and DeliveryConfig scripts, plus a copy of `Markers` with its tags
-  stripped.
+  TycoonConfig and AnomalyCatalog scripts, plus a copy of `Markers` with its tags stripped.
 - **Tested in Play:**
   - Only Bay1 and Bay2 are tagged `RepairBay`.
-  - The supplier van drove in, stopped at (-64, 90) and unloaded 4 boxes. They went through the bay 2 door to spots
-    1-4, and the van drove out.
   - No errors from these scripts.
-  - Shelves and box spots were checked by photo in Edit.
+  - Shelf placement was checked by photo in Edit.
 - **Not tested:**
   - The arrival van parking at bay 1 (it only runs after a lobby teleport).
   - Players' saved decor that sat in the removed strip (it is not relocated).
-  - Boxes still glide through the bay 2 shutter when it is closed.
 - **Still open:** `ServerStorage.TemplateBackups.GuiFontsBefore_2026-11-24` still carries `PaintButton` tags
   (pre-existing, not touched).
 

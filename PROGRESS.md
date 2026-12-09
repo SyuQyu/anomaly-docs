@@ -2,6 +2,60 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-09 (Pandu + Claude): Paid perks Jumpscare Everyone + Detect Anomaly (Gameplay, not saved, not published)
+
+- **Developer products, pay per use** (Open Cloud, universe 10777476810, both on sale):
+  - Jumpscare Everyone: `3741896500`, 49 Robux.
+  - Detect Anomaly: `3741896472`, 149 Robux.
+  - Icons are crops of the in-game props. Sources: `art/gamepass/jumpscare_icon.png` and `detect_icon.png` in the
+    project folder.
+- **Props:** `Workspace.ShopSetup.Office.PerkProps` sits on the grey counter by the office window, next to the laptop.
+  - `Jumpscare` is a small cardboard box cloned from `Workspace.Box`.
+  - `Detect` is `ToolModels.Scanner` scaled to 1.6.
+  - Each has a `PerkPrompt` cloned from the laptop's Custom `ShopPrompt`. `PerkService` sets the prompt texts from
+    `PerkConfig.COPY`.
+- **Flow:**
+  - Pressing E uses a stored charge if the player has one. Otherwise it opens the Robux purchase.
+  - A purchase is used right away once the receipt is saved. If it can't be used yet, the charge stays saved for
+    later.
+  - The purchase isn't offered when it would be wasted. Detect shows "No customer car" when there's no car, and
+    Jumpscare shows "Nobody else is here" or "still resetting".
+- **Jumpscare:** every other player with a character gets `HorrorService.Scare(victim, "Face")`.
+  - There's an 8 s server-wide cooldown.
+  - The buyer sees "Everyone else just got a scare. N left."
+  - The victims see "<name> pulled a prank on everyone" after 1.6 s.
+  - It changes no score.
+- **Detect:** reads the current customer car from the new `ShiftService.CurrentCase()`.
+  - The car must be a non-training car that hasn't been decided yet (not `Leaving`).
+  - The result is correct 80% of the time (`DETECT_ACCURACY`).
+  - The reading is rolled once per car and shared, so buying again can't average it out.
+  - Reading the same car again is free and repeats the result.
+  - The messages live in `ShiftShared.COPY.Notices.Perk*`.
+- **Data:**
+  - Charges are stored in `PlayerDataConfig.TEMPLATE.Perks` (sanitised, capped at 99) and shown on the player as
+    `Perk_Jumpscare` / `Perk_Detect` attributes.
+  - The receipt goes through the one `ProcessReceipt` in `PlayerDataService`. It is granted only after a confirmed
+    save, keyed by PurchaseId, as before.
+  - New API: `OnPerkGranted`, `PerkCount`, `UsePerk`.
+- **New files:**
+  - `ReplicatedStorage.PlayerData.PerkConfig`.
+  - `ServerScriptService.ShopSystem.PerkService`, started from `ShopServer`. It has `PerkService.Trigger(player, id)`.
+- **Backups:** `ServerStorage.ScriptBackups.2026-12-09_BeforePerks` holds PlayerDataService, PlayerDataConfig,
+  ShiftService, ShiftShared and ShopServer.
+- **Tested in Studio Play (solo):**
+  - The prompt texts are set.
+  - Detect and Jumpscare are refused with no car and when solo.
+  - On the first real car, Detect used 1 charge and showed "reads normal". The car was in fact normal.
+  - Reading the same car again was free.
+  - The notices reached the client.
+  - `GetProductInfoAsync` returns both products as on sale.
+  - No errors.
+- **Not tested:**
+  - Pressing E on the props. Prompts don't show under MCP Play, and the laptop's prompt doesn't either.
+  - The Robux purchase dialog and the receipt-to-auto-use path. ProfileStore runs in mock mode in Studio.
+  - Jumpscare on real victims, which needs 2+ players.
+  - Phone layout.
+
 ## 2026-12-09 (Aizu + Claude): Shelf products use the team's own models (Gameplay, saved v587, not published)
 
 - **What changed:** the five shelf products in `ReplicatedStorage.Shop.RetailAssets.Products` now use the models built

@@ -2,6 +2,27 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-09 (Pandu + Claude): VIP Car game pass created and wired (Lobby + Gameplay, not saved, not published)
+
+- **Game pass:** "VIP Car", id `2114779270`, 99 Robux, on sale, in universe 10777476810. It was created through Open
+  Cloud.
+  - Icon asset `130507575960085`: a graded photo of the lobby van with a VIP diamond and "ROOM FOR 6", set in
+    Josefin Sans and Special Elite. It is safe for the round crop. Source: `art/gamepass/vip_car_icon.png` in the
+    project folder, not in this repo.
+  - **Regional pricing is NOT on.** The API accepted the field but ignored it (`enabledFeatures` stays empty). Turn
+    it on in Creator Dashboard > Monetization > Passes > VIP Car.
+- **`ReplicatedStorage.Matchmaking.MatchConfig.BIG_CAR_PASS_ID`** is now `2114779270`, edited in BOTH places.
+  - Both copies have the same code hash (djb2 14588997), as the contract requires.
+  - Backups: `ServerStorage.ScriptBackups.2026-12-09_BeforeVipPassId` in each place.
+- **Buy once:** this was already built. `CarService.refreshPass` checks `UserOwnsGamePassAsync` on every join, so a
+  past buyer gets rooms of 5-6 in every later game. `PromptGamePassPurchaseFinished` unlocks the room straight after
+  a purchase. The popup now shows its Body and the GET VIP CAR button instead of "isn't on sale yet".
+- **Tested in Lobby Play:**
+  - `GetProductInfoAsync` returns VIP Car, 99, for sale, with the icon.
+  - `UserOwnsGamePassAsync` works. The test account already owns the pass because it is the creator.
+  - No errors.
+- **Not tested:** a purchase by a non-owner, and the popup's buy button by click.
+
 ## 2026-12-09 (Aizu + Claude): Crew list and Tools/Build plates tidied (Gameplay, saved v579, not published)
 
 - **Problem:** text sat on, or outside, the torn edges of the dark backgrounds. In the crew list (Tab), the panel itself

@@ -22,8 +22,15 @@ Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLI
   - The router prompt "Reset router" and `Led` are found at the new position.
   - The edit-mode screenshot of the router looks right.
   - Not tested: triggering the router-hack anomaly end to end.
-- Found while testing, and not caused by this change: `ShopSetup.NightDetails.Wrench` no longer exists anywhere in the
-  place, so `ShopDetailsService` warns "missing ShopSetup.NightDetails.Wrench".
+- Found while testing, and not caused by this change: `ShopSetup.NightDetails.Wrench` no longer existed anywhere in the
+  place, so `ShopDetailsService` warned "missing ShopSetup.NightDetails.Wrench".
+  - Fixed the same day at the user's request (Gameplay v649). The wrench was rebuilt from the 8 parts of
+    `RepairAssets.Wrench`, the same red nut driver as the held wrench.
+  - All parts are anchored, with collision, touch and shadow off, matching `CoffeeCup`.
+  - Its pivot is at the bottom of the bounding box, along the wrench axis, so `PivotTo(spot.CFrame)` lays it flat.
+    It starts on `Spots.Wrench1` (the ledge).
+  - Tested in Play: the warning is gone. `ShopDetailsService.Show` for nights 1, 3, 5, 6 and 8 put it exactly on the
+    spot `ShopDetailsShared.SpotIndex` picks.
 
 ## 2026-12-09 (Aizu + Claude): team freecam with every UI hidden (Lobby v338, not published)
 

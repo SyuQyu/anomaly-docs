@@ -2,7 +2,7 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
-## 2026-12-09 (Syu + Claude): five more game passes (Lobby and Gameplay, not saved, not published)
+## 2026-12-09 (Syu + Claude): five more game passes (Lobby and Gameplay, saved Gameplay v600 + Lobby v310, not published)
 
 - **What:** Bigger Stacks (149), Fast Hands (249), Second Wind (349), Workshop Tycoon (299), Night Owl (99). All show in
   the PASSES tab. Effects and ids: [GAME_PASSES_HANDOFF.md](GAME_PASSES_HANDOFF.md).
@@ -13,7 +13,7 @@ Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLI
 - **Tested:** stack cap, car paint on/off, chat tag, pay multiplier, prompt hold 2 s → 1.5 s. Not run: Second Wind.
 - **Note:** Second Wind was planned as a revive, but nothing in the game kills players, so it forgives the first Endless strike instead.
 
-## 2026-12-09 (Syu + Claude): game passes + SHOP / PASSES tabs at the supply counter (Lobby and Gameplay, not saved, not published)
+## 2026-12-09 (Syu + Claude): game passes + SHOP / PASSES tabs at the supply counter (Lobby and Gameplay, saved with the next entry, not published)
 
 - **What:**
   - New passes: 2x Coins (299 R$), 2x XP (249 R$), +1 Item Slot (199 R$). VIP Car is listed too.

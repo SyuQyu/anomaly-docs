@@ -1,6 +1,6 @@
 # Game passes
 
-Added 2026-12-09 (Syu + Claude). Lobby + Gameplay, not published, not saved yet when written.
+Added 2026-12-09 (Syu + Claude). Lobby + Gameplay, saved Gameplay v600 + Lobby v310, not published.
 
 ## The passes (universe 10777476810)
 

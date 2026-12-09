@@ -15,7 +15,7 @@ Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLI
 - **Not checked:** the screen opened in Play.
 - **Backup:** `ServerStorage.ScriptBackups.2026-12-09_BeforeClassTabs` in both places.
 
-## 2026-12-09 (Syu + Claude): admin panel can give and remove game passes (Lobby and Gameplay, not saved, not published)
+## 2026-12-09 (Syu + Claude): admin panel can give and remove game passes (Lobby and Gameplay, saved Gameplay v601 + Lobby v311, not published)
 
 - New admin section GAME PASSES: positive amount gives, negative removes the admin grant. Saved in
   `profile.Data.GrantedPasses` so the join ownership check does not wipe it. VIP Car grant also works in `CarService`.

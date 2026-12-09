@@ -2,6 +2,40 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-09 (Syu + Claude): nightly shop details (Gameplay, not saved, not published)
+
+Six small decorations now change with the night number. They are decoration only, chosen when a shift starts, and
+follow the `RulesService` pattern.
+
+- **Files:**
+  - Data: `ReplicatedStorage.Shop.ShopDetailsShared`. All wording, numbers and night rules live here.
+  - Server: `ServerScriptService.ShopSystem.ShopDetailsService.Show(night)`. It has no connections, and it is
+    safe to call more than once.
+  - `ShiftService` calls `Show(1)` in `Init` and `Show(shiftNumber)` in `Start`, right after `RulesService.Show`.
+  - Props are preplaced in `Workspace.ShopSetup.NightDetails` (Calendar, AccidentBoard, Photo, Graffiti, CoffeeCup,
+    Wrench). Invisible `Spots` parts mark where things can move to.
+- **What changes:**
+
+  | Detail | Behaviour |
+  |---|---|
+  | Calendar (office, south wall) | Shows Oct 24 + night − 1 and rolls into November. Nights 3, 5 and 7 are circled in red, and nights 3 and 7 carry a short note. |
+  | Wall clock | From night 3 it alternates between stopped at 3:17 and running backwards. The server sets the `ClockMode` attribute on `WallClock`, and `ClockController` reads it. |
+  | "Days without an accident" board (above the office shutter, workshop side) | Counts 41, 42, 43, then resets to 0 on night 4 and counts up again. |
+  | Photo (office, east wall) | From night 2 one face gets blurrier. From night 4 a dark extra figure stands in the doorway. Silhouettes only. |
+  | Graffiti (front of the order desk) | "BEHIND YOU" appears one letter per night from night 2. |
+  | Coffee cup, wrench, office chair | From night 2 each picks one of 3 spots, seeded by the night. Night 1 is always home. The chair never blocks the office door. |
+- **Checked in Play:**
+  - Nights 1 to 10 were read back on the server.
+  - Calendar, board, photo and graffiti were screenshotted.
+  - Clock hands were checked on the client: Backward makes them count down.
+  - Every move spot was overlap-tested and sits on its surface.
+  - The console was clean.
+- **Also fixed:**
+  - `ArrivalService.park` no longer waits up to `BAY_WAIT` for the lobby bay when `SPAWN_BAY` is set.
+  - `Markers.Intro.Wander` moved +4 z, so after the shift to bay 1 it is not inside the office wall.
+  - Backups are in `ScriptBackups.2026-12-09_BeforeNightDetails`: ShiftService, ClockController, ArrivalService,
+    and the office chair pivot.
+
 ## 2026-12-09 (Syu + Claude): map update follow-up — bay 3 removed, restock by the work lamp (Gameplay, not saved, not published)
 
 Map update: the back wall moved from z 131 to z 111, so bay 3 and the old back strip of the building are gone. The

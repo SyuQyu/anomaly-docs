@@ -28,8 +28,8 @@ Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLI
   - The gap between the hand and the handle stays at 0.00.
   - It tilts up to 12° and lags up to 34° in yaw when the shopper turns or starts walking, then settles to 0°.
   - It replicates to the client.
-- **Not checked:** a clean screenshot from the player's view. The source model `Workspace.Bucket` is still in
-  Workspace.
+- **Not checked:** a clean screenshot from the player's view.
+- The source model `Workspace.Bucket` was deleted afterwards (saved v574). The template is the only copy.
 
 ## 2026-12-09 (Pandu + Claude): car tyres spin; closing the shutter turns the outside lights off and sends the waiting customer away (Gameplay, not published)
 

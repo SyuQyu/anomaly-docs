@@ -2,6 +2,34 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-09 (Aizu + Claude): Crew list and Tools/Build plates tidied (Gameplay, saved v579, not published)
+
+- **Problem:** text sat on, or outside, the torn edges of the dark backgrounds. In the crew list (Tab), the panel itself
+  was the brushed frame, so the title, "ON SHIFT" and the status ran into the ragged border. On the HUD plates, the
+  Q/B key letters sat in the plate's top-left corner, outside the paint.
+- **Crew list (`StarterGui.CooperativeUI`):**
+  - The panel's own image is hidden (`ImageTransparency` 1). A clone of `ProcedureUI.Panel.Frame` (same brushed frame,
+    191916, 0.12) is added as `Panel.Frame`, oversized `{1,88},{1,40}` behind the content, the way the procedure card
+    does it.
+  - The panel is more compact: 400 wide (was 470) with 18 px side padding, and moved to y 104 so it no longer covers
+    the objective line.
+  - Header 36 tall (title 19, count 13, 1 px rule). Rows 38 tall (were 46), with a 26 px avatar, name 17 / role 13 /
+    status 15, and name and status truncated with "…". Hint 24 tall, size 12.
+- **HUD plates (`MainHUD.BottomRight`):**
+  - Plates are 46 tall (were 58). The key letter sits on the left, vertically centred, inside the paint.
+  - `Tools.Build` and `Items.SlotTemplate` are 84 wide, with the label centred after the key.
+  - `Tools.ToolPlate` is 156 wide (was 176), with a 38 px icon after Q and the label after the icon.
+  - Label size 14 everywhere, truncated. BottomRight is 136 tall.
+- **No code changed:** `CrewController`, `ToolWheelController` and `ItemController` only set text and icons.
+- **Tested** (Studio Play, PC, 1222×591 viewport): Tab shows the crew list with all text inside the frame. Q TOOLS
+  and B BUILD sit inside their plates. No new errors (the output has unrelated texture load failures on
+  `Workspace.Box`).
+- **Not tested:**
+  - Phones (both panels keep their `Fit` UIScale).
+  - Item slots with real items in them.
+  - Four players in the crew list.
+- **Backup:** `ServerStorage.ScriptBackups.2026-12-09_BeforeCrewHudTidy` (CooperativeUI, MainHUD.BottomRight).
+
 ## 2026-12-09 (Aizu + Claude): First-person cursor stays locked, centre dot, white objective highlight (Gameplay, saved v577, not published)
 
 - **Why the camera needed right-click on PC.** Alt toggles a free cursor (Syu's 2026-12-07 change). Alt+Tab, to

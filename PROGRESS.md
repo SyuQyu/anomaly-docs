@@ -30,6 +30,10 @@ asking to buy first.
   row fits inside the 420 px panel (row 372 px).
 - **Not tested:** a guest's view, `SizeBelowCrew` (needs a second player), the BUY path (no pass id yet), phones (the
   panel scales with `Fit`, not checked on a device).
+- **Follow-up (same day):** the old `VipActions` row (GET VIP CAR button under the panel) is gone, since the popup
+  replaces it. Row moved to `ServerStorage.ScriptBackups.2026-12-09_BeforeRemoveVipButton` with the old LobbyClient
+  and LobbyCopy; its code and `Copy.Hud.VipButton` removed. `VipHint` stays. Tested in Play: panel builds, no
+  VipActions, size row still works.
 - Place not saved.
 
 ## 2026-12-09 (Syu + Claude): tow truck stays on the road, drives smoothly, towed car on real physics (Gameplay, not saved, not published)

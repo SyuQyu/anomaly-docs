@@ -2,7 +2,7 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
-## 2026-12-09 (Syu + Claude): hired staff no longer carry into Endless runs (Gameplay, not saved, not published)
+## 2026-12-09 (Syu + Claude): hired staff no longer carry into Endless runs (Gameplay, saved v595, not published)
 
 - **Bug:**
   - `EconomyService.BeginRun` resets the workshop, which sets the staff to none, but `StaffService.sync` only ever
@@ -25,7 +25,7 @@ Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLI
   - Wages at the end of a real Endless shift.
 - **Backup:** `ServerStorage.ScriptBackups.2026-12-09_BeforeStaffRunFix.StaffService`.
 
-## 2026-12-09 (Syu + Claude): car lift now raises the car for tire jobs (Gameplay, not saved, not published)
+## 2026-12-09 (Syu + Claude): car lift now raises the car for tire jobs (Gameplay, saved v595, not published)
 
 - **Before:** the bay lift ($500, GARAGE tab) was a static model. Its arms sat at 4.8 studs, through the car body.
   The server skipped the jack, but `RepairWheelController.toolReady` still asked for the jack, so the "no jack" perk

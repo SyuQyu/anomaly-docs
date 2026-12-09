@@ -2,6 +2,18 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-09 (Syu + Claude): game passes + SHOP / PASSES tabs at the supply counter (Lobby and Gameplay, not saved, not published)
+
+- **What:**
+  - New passes: 2x Coins (299 R$), 2x XP (249 R$), +1 Item Slot (199 R$). VIP Car is listed too.
+  - Supply counter shop panel has SHOP / PASSES tabs. Pass rows show the live price or OWNED.
+  - Details: [GAME_PASSES_HANDOFF.md](GAME_PASSES_HANDOFF.md).
+- **Where:** `ReplicatedStorage.PlayerData.PassConfig` (new, both places), `ItemConfig` (both),
+  `PlayerDataService` (both), Lobby `CounterScreen.Content.Panel.Tabs`, `LobbyClient.SupplyCounter`, `SupplyScreen`,
+  `LobbyClient`. Backups in `ServerStorage.ScriptBackups.2026-12-09_BeforeGamePasses`.
+- **Tested:** Studio Play in both places (owner account). Not tested: real purchase, XP doubling run, phone HUD with 5 slots.
+- **Open:** the three passes still use the default icon.
+
 ## 2026-12-09 (Syu + Claude): admin panel + global announcements (Lobby and Gameplay, saved Gameplay v598 + Lobby v307, not published)
 
 - **What:**

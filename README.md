@@ -41,6 +41,8 @@ Read in this order:
     Seven Sins (unlock schedule, Phase 0 audit of every hook, open decisions).
 15. [ADMIN_PANEL_HANDOFF.md](ADMIN_PANEL_HANDOFF.md): F2 admin panel in both places (grants, tycoon install,
     force anomaly / jumpscare, shift skip) and filtered cross-server announcements.
+16. [GAME_PASSES_HANDOFF.md](GAME_PASSES_HANDOFF.md): 2x Coins, 2x XP, +1 Item Slot passes, how they are stored and
+    applied, and the SHOP / PASSES tabs at the supply counter.
 
 Also here (added 2026-11-21):
 

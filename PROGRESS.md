@@ -2,6 +2,20 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-10 (Aizu + Claude): freecam moved to Shift+C and added to Gameplay (Gameplay v650, Lobby v341, not published)
+
+- Problem: in Gameplay, P opens the main menu (`ShopClientConfig.MENU_TOGGLE_KEYS`), and our freecam was only in the
+  lobby, so Shift+P there started Roblox's built-in freecam, which could not move and also opened the menu.
+- Toggle is now **Shift+C** in both places (`AdminFreecam.Inputs.ToggleContext.Toggle.Keyboard`). C is unused in
+  both places. Lobby backup: `ScriptBackups.2026-12-10_BeforeFreecamKey`.
+- Gameplay now has the same system: `ServerScriptService.FreecamSystem` (`FreecamAccess`, `FreecamService`) and
+  `ServerStorage.FreecamSystem.AdminFreecam` (identical to the lobby's). Keep the two copies identical.
+- Gameplay has no overhead role tags; `ServerScriptService.DevTagSystem` there holds only `DevTagConfig` (same rank
+  lists as the lobby) so `FreecamService` can check ranks. Change both places when the rank lists change.
+- Tested in solo Play, both places: Shift+C turns it on, every ScreenGui is hidden, W/E/D move the camera,
+  Roblox's built-in freecam is removed for the allowed player, and Shift+C restores the UI, the camera (Custom) and the
+  character. Not tested: gamepad, live servers, a non-ranked player.
+
 ## 2026-12-09 (Aizu + Claude): held jack and shop router use the user's models (Gameplay v647, not published)
 
 - `ReplicatedStorage.Shop.ToolModels.Jack` (tool 3) is now the user's scissor jack.

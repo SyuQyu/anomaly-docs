@@ -2,6 +2,22 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-09 (Aizu + Claude): held wrench is now the red nut driver (Gameplay v644, not published)
+
+- `ReplicatedStorage.Shop.ToolModels.Wrench` (tool 4, used for the wheel nuts) was rebuilt from the user's model
+  `Workspace.ShopSetup.NightDetails.Wrench` (8 cylinder parts welded to `Handle`, all non-colliding and massless).
+  - The NightDetails prop itself was left in place: `ShopDetailsShared` moves it between the Wrench spots.
+  - Pivot is the centre of the red handle, with the socket along −Z.
+  - `Grip` turns it so the socket points forward and slightly down from the right hand.
+  - `View` puts it at the bottom right in first person, clear of the HUD plates.
+- The old flat mesh wrench is in `ServerStorage.ScriptBackups.2026-12-09_BeforeHeldWrench.ToolModels_Wrench`.
+- Tested in solo Play:
+  - The server copy sits in the hand with the socket 1.2 studs ahead of it.
+  - The first-person view was checked by screenshot.
+  - No errors.
+- Not tested: how it looks to other players in third person (needs two players), and avatars with unusual hand
+  attachments.
+
 ## 2026-12-09 (Syu + Claude): lobby player list slides open and closed (Lobby, not saved, not published)
 
 - `StarterPlayer.StarterPlayerScripts.PlayerListClient`:

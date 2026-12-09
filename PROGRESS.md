@@ -4,9 +4,10 @@ Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLI
 
 ## 2026-12-09 (Aizu + Claude): team freecam with every UI hidden (Lobby v338, not published)
 
-- Who gets it: Developer and Community Manager (the user lists in `DevTagSystem.DevTagConfig`) and anyone with the
-  `Admin` attribute (group rank 253 or higher, set by `AdminServer`). Staff are not included; add "Staff" to
-  `FreecamAccess.RANKS` to include them.
+- Who gets it: Developer, Community Manager and Staff (the user lists in `DevTagSystem.DevTagConfig`), plus anyone
+  with the `Admin` attribute (group rank 253 or higher, set by `AdminServer`).
+  - Staff was added at the user's request (Lobby v340). The "admin" they first named meant Staff.
+  - Remove `ADMIN_ATTRIBUTE` from `FreecamService.allowed` if group admins should not have it.
 - Not from the Toolbox: every Toolbox freecam is a script, and the security gate rejects scripted Toolbox assets.
   Roblox's own freecam couldn't be copied in from Edit, and it only hides the UI that is open when it starts. So this
   is our own small freecam.

@@ -103,6 +103,24 @@ Audio cannot contain scripts.
 | Compressor / machine | 9112838931 | Pro Sound Effects | yes | licensed library |
 | Distant traffic | 9112784654 | Pro Sound Effects | yes | licensed library |
 
+## Carried flashlight (2026-12-09, Syu + Claude)
+
+Same method as above. Candidates were inserted into `ServerStorage.AssetReview.Flashlight`; no Play ran until the
+folder was deleted.
+
+| Asset | ID / URL | Creator | Descendants | Scripts by class | Script paths | Dependencies | Limits | Decision |
+|---|---|---|---|---|---|---|---|---|
+| PBR flashlight | [15056418026](https://create.roblox.com/store/asset/15056418026) | portalj123 | 4 (2 MeshPart, SurfaceAppearance, WeldConstraint) | 0 / 0 / 0 | none | meshes 15056360212, 15056360341; SurfaceAppearance maps 15056360115 / 15056359622 / 15056359190 / 15056359778; no PackageLink, no values, no attributes. Insert tool: not sandboxed (no scripts). | static walk only | **APPROVED FOR TESTING** |
+| Flashlight Mesh | [116110979](https://create.roblox.com/store/asset/116110979) | SupermanBlast | 2 (Part, SpecialMesh) | 0 / 0 / 0 | none | mesh 115955313, texture 115984370 | low detail | **STATIC ASSET** (not used, deleted) |
+| Realistic Flashlight | [516522664](https://create.roblox.com/store/asset/516522664) | tucann | 8 (Tool, Part, SpotLight, Sound, 2 LocalScript, 1 ModuleScript) | 0 / 2 / 1 | `Flashlight.LocalScript` (265 chars), `Flashlight.LocalScript` (6298 chars, calls `require`), `Flashlight.ScreenSpace` (ModuleScript) | insert tool sandboxed its scripts | scripts not run | **REJECTED — suspicious or executable third-party content found** |
+
+- **Production copy:** `ReplicatedStorage.Shop.HandFlashlight`, built from the approved meshes only.
+  - Scaled to 0.55, re-oriented so the lens points along the handle's +X, all parts massless with no
+    collide/query/touch/shadow.
+  - Our own `Grip` and `Muzzle` attachments, `Beam` SpotLight, `Spill` PointLight and `HandMount` RigidConstraint.
+  - Walked again: 0 scripts.
+- `AssetReview.Flashlight` (all three candidates) deleted after recording.
+
 ## Shelf products, router, waiting-room radio, oil kit (2026-12-09, Aizu + Claude)
 
 Replaces the block-built props. Gameplay place. Every candidate was inserted only into

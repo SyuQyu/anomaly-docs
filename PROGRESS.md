@@ -2,6 +2,44 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-09 (Syu + Claude): Everyone carries a flashlight, F toggles it (Gameplay, not saved, not published)
+
+Asked: "always carry a flashlight, find a 3D flashlight, press F to turn it on". Also reported: the old blackout
+flashlight is barely visible when it turns on.
+
+Backups: `ServerStorage.ScriptBackups.2026-12-09_BeforeFlashlightCarry` (ShopServer, ShopClient, ShiftShared).
+
+- **Model:** Creator Store "PBR flashlight" 15056418026 (static, see
+  [ASSET_SECURITY_REPORT.md](ASSET_SECURITY_REPORT.md), "Carried flashlight"). Template
+  `ReplicatedStorage.Shop.HandFlashlight`: Handle + Lens MeshParts, `Grip` attachment, `Muzzle` attachment with
+  `Beam` SpotLight (brightness 4, range 48, angle 55, warm white, shadows) and `Spill` PointLight, both disabled at
+  rest, `HandMount` RigidConstraint, attribute `ViewOffset` (first-person position).
+- **Config:** `ReplicatedStorage.Shop.FlashlightShared` (names, cooldown 0.25 s, keys F / DPadDown, button copy).
+- **Server:** new `ShopSystem.FlashlightService` (started in `ShopServer` after CctvAimService).
+  - Clones the template into every character on spawn and points `HandMount.Attachment1` at `RightGripAttachment`
+    (R15 and R6; re-points if the hand is rebuilt).
+  - Owns the state: player attribute `FlashlightOn`. Remote `Shop.Remotes.Flashlight` toggles it, limited to one
+    toggle per 0.25 s per player. The state survives respawn.
+- **Client:** new `ShopClient.FlashlightController` (started last in `ShopClient`).
+  - F / gamepad DPadDown via `ContextActionService`, plus the HUD button `MainHUD.BottomRight.Tools.Light` (a copy
+    of Build, key "F", label LIGHT / LIGHT ON). That button is the mobile control.
+  - Every client renders every player's beam from the attribute, so teammates see your light.
+  - In first person the own hand copy is dark (the body is hidden) and a camera-space copy of the template is shown
+    lower-left with its beam on, so the light follows where you look. Out of first person (Hold, close-ups) the hand
+    copy lights instead. `CameraMode` and `CameraOffset` are not touched.
+- `ShiftShared` Menu Controls: new row "Flashlight on / off  F".
+- **Key conflict:** the only other F binding is the CCTV monitor prompt (`DecorTemplates.CctvMonitor`,
+  `CctvPrompt`). Tested: next to the monitor F opens the prompt and does not toggle the light; elsewhere F toggles
+  the light. Menus, case files and CCTV already sink F.
+- **Tested in Play (solo):** model mounted on RightHand; F on/off; HUD label; 10 remote fires in one frame gave one
+  toggle; `LoadCharacter` respawn gave exactly one model and kept the light on; first-person view model shows with
+  the beam lit; hand beam points forward and slightly down once the idle animation runs; no errors from the new code.
+- **Not tested:** a second player seeing the beam (reasoned only: the attribute replicates and every client renders
+  it), a real phone tap on the button, gamepad DPadDown.
+- **Open:** `HorrorController`'s blackout flashlight (`Shop.Flashlight`, dim, shadows from inside the head is the
+  likely reason it looks invisible) still turns on at blackout and now stacks with this one. It was not touched
+  because another session owns HorrorController; remove it there.
+
 ## 2026-12-09 (Aizu + Claude): Menu buttons free the mouse only while on screen (Gameplay, saved v606, not published)
 
 - **Report:** during play on PC the mouse pointer stayed free next to the centre dot, so looking around needed a held

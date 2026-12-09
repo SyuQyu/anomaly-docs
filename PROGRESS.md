@@ -2,6 +2,65 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-09 (Syu + Claude): tow truck stays on the road, drives smoothly, towed car on real physics (Gameplay, not saved, not published)
+
+Owner report: after hitching, the recovery truck drove off the road onto the grass, and both the truck and the towed
+car moved very stiffly.
+
+**Causes**
+
+- **Off the road:** `VehicleService.ExitRoute` always drove a fixed 42.5 studs straight before the turn.
+  - That distance only suits a car starting in a bay.
+  - The truck parks about 22 studs further out, so its turn ended at x about -26, on the grass. The lane is at x = -48.
+- **Stiff:** the `TowTruck` template had no `DriveAlign` / `DriveTurn`.
+  - So `DriveAlong` fell back to `PivotTo` on anchored parts every server Heartbeat, which looks steppy on clients.
+  - The towed car was anchored and rigid.
+
+**Changes** (backup: `ServerStorage.ScriptBackups.2026-12-09_BeforeTowExitSmooth`, holds the 3 modules and the old
+template)
+
+- **`VehicleService.ExitRoute`:**
+  - The straight part is now computed: the distance along the heading to the last departure point, minus
+    `BAY_EXIT_RADIUS`, so the turn ends on the lane from any start.
+  - Customer cars from a bay shift by about 0.5 stud.
+  - `VehicleConfig.BAY_EXIT_STRAIGHT` was removed. It had no other users.
+- **`ServerStorage.VehicleTemplates.TowTruck`:**
+  - `Root` got `DriveAttachment`, `DriveAlign` and `DriveTurn`, cloned from Kiri.
+  - Every other part is welded to `Root` (`RootWeld`), unanchored and massless. The truck now drives on physics like
+    the customer cars.
+  - `Root` also got `TowHook` (an Attachment) and `TowJoint`.
+    - `TowJoint` is a BallSocketConstraint, disabled at rest.
+    - Its limits are UpperAngle 40 and twist ±6. Tune them in Studio.
+- **`TowService`:**
+  - For physics cars (`PhysicsCarService.CanDrive`):
+    - Before the lift, the car is frozen with `PhysicsCarService.Freeze` instead of the anchor-everything `freeze`.
+    - After the lift, `hitch()` places `TowHook` at the car's front, adds a matching attachment on the car's `Root`,
+      enables `TowJoint` and calls `PhysicsCarService.Release`.
+    - The car's rear wheels roll on the ground, and the car swings behind the truck on the turn.
+    - The car stays in the `Vehicles` folder instead of being parented to the truck, so `beginDrive` doesn't move it
+      into the `DrivingCar` group and drop it through the floor.
+  - Non-physics cars (a flat-wheel spec) keep a rigid hitch: `attach()` welds the car to the truck `Root` and the car
+    rides along.
+
+**Tested** in Play with a `TowTestCar` (KiriPhysics, Training), a temporary test Script, Bay 1 and `TowService.Tow`:
+
+- **Route:** the whole exit stays on asphalt or the shop floor and ends at -48, -62.
+- **Towed car:**
+  - Pitch is about 9.5°, ride height steady at about 3.0, and the hitch gap is 0.
+  - On the turn it swings up to about 41° (the joint limit) and straightens out on the lane.
+- **Server:**
+  - The truck never fell behind its `DriveAlign` target (lag 0).
+  - It moved at most 0.21 stud per frame, which matches 14 studs/s.
+- **Client:**
+  - Over 975 frames, 1 frame was still each for the truck and the towed car.
+  - Even per-frame steps, at most 0.31 stud.
+
+**Not tested:**
+
+- A real shift tow with players around, and on a phone.
+- Towing a flat-wheel (non-physics) car.
+- Bays 2 and 3.
+
 ## 2026-12-08 (Syu + Claude): DoorPeek at four spots, the door creaks ajar, ghosts preloaded (Gameplay, not saved, not published)
 
 Owner request: fix the two DoorPeek problems, and add more places where a ghost can peek.

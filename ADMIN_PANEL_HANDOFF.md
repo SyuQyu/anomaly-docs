@@ -1,6 +1,6 @@
 # Admin panel + announcements (Lobby and Gameplay)
 
-Built 2026-12-09 (Syu + Claude). Both places have the same shape. Neither place is saved or published yet.
+Built 2026-12-09 (Syu + Claude). Both places have the same shape. Saved as Gameplay v598 and Lobby v307, not published.
 
 ## Who can open it
 

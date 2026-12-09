@@ -2,7 +2,7 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
-## 2026-12-09 (Syu + Claude): admin panel + global announcements (Lobby and Gameplay, NOT saved, not published)
+## 2026-12-09 (Syu + Claude): admin panel + global announcements (Lobby and Gameplay, saved Gameplay v598 + Lobby v307, not published)
 
 - **What:**
   - F2 / `ADM` button panel for group 225192202 rank 253+ (and anyone in Studio).

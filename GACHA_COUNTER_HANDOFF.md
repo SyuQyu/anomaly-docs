@@ -15,9 +15,11 @@ is tossed, lands and takes the colour of what you actually got.
    set to 0. The camera eases from the player's view to `CounterCameras.Close` (1.25 s, FOV 70 → 50) while the
    keeper waves. The player's own character fades when the camera passes near it.
 3. **Idle.** "Some things are better left to chance." types in, then the two yellow buttons rise in:
-   **PULL ×1 · 400 COINS** and **PULL ×10 · 3,600 COINS**. The top row has the coin plate, ODDS, COSMETICS and
-   LEAVE. A slow handheld sway keeps the shot alive.
-4. **Pull.** The buttons dim, the keeper says his line, and exactly one `GachaPull` request goes to the server.
+   **PULL ×1 · 400 COINS** and **PULL ×10 · 3,600 COINS**.
+   - The top row (coin plate, ODDS, COSMETICS, LEAVE) slides down from above the screen.
+   - The odds panel slides in from the left 0.06 s later (`CHROME_IN`, 0.4 s).
+   - A slow handheld sway keeps the shot alive.
+4. **Pull.** The buttons and LEAVE dim (LEAVE can't be pressed until the result is shown), the keeper says his line, and exactly one `GachaPull` request goes to the server.
    - Not enough coins: no request, "Not enough. Come back when you have 400 coins.", NEED n MORE, a refusal thunk.
    - No answer within 6 s (the server says nothing when it refuses): "Nothing happened. Try again."
 5. **Reveal.** The camera glides to `CounterCameras.Reveal` (FOV 55). The keeper flicks one token (×1) or deals ten
@@ -26,8 +28,13 @@ is tossed, lands and takes the colour of what you actually got.
    gesture, his line, and the summary panel on the right.
 6. **After.** Pull again straight away (the summary slides out and the tokens are cleared), or press OK (camera back
    to Close, "Well... what are you looking for tonight?").
-7. **LEAVE.** He waves goodbye, "Until the next time." types, then the camera flies back to exactly where it was.
-   Everything hidden comes back and the controls are restored. A respawn at any point ends the visit cleanly and
+7. **LEAVE.** As soon as it is pressed:
+   - the top row slides up and the odds panel slides left off screen (`CHROME_OUT`, 0.22 s);
+   - the pull buttons drop and fade, and the summary and wardrobe close.
+   - Only the dialogue line stays, for his "Until the next time." (shown in compact mode too).
+   - The line then fades (`LINE_OUT`, 0.3 s) while the camera flies back to exactly where it was, so the screen is
+     already empty when the camera arrives.
+   - Everything hidden comes back and the controls are restored. A respawn at any point ends the visit cleanly and
    never repeats a pull.
 
 Everything here is per player: camera, keeper animations, tokens and sounds run on that player's client only. Other

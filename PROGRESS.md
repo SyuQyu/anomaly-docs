@@ -2,6 +2,25 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-10 (Aizu + Claude): gacha UI slides out on LEAVE (Lobby v363, not published)
+
+- **Problem:** on LEAVE the top row (coins, ODDS, COSMETICS, LEAVE) and the odds panel stayed on screen through the
+  goodbye and the camera move, then vanished in one frame. They also popped in with no animation on entry.
+- **Change in `LobbyClient.GachaScreen`:**
+  - `chromeIn` / `chromeOut`: the top row slides from and to above the screen, and the odds panel from and to the
+    left, clearing any letterbox.
+  - `menuOut(keepLine)` keeps only the dialogue line during the goodbye; `lineOut` fades it while the camera returns.
+  - LEAVE is dimmed and can't be pressed while a pull is in progress.
+- **Config:** `CHROME_IN`, `CHROME_OUT`, `CHROME_SLIDE`, `CHROME_STAGGER`, `LINE_OUT`.
+- **Backup:** `ScriptBackups.2026-12-10_BeforeGachaLeaveUI`.
+- **Tested in solo Play** (sampled every 0.05 s):
+  - entry: both slide in;
+  - during a ×1 pull: LEAVE is dimmed (0.55) and a press is ignored;
+  - after the result: LEAVE slides everything out within 0.25 s, the line fades 0.7 s later, and the screen is off
+    when the camera lands;
+  - reopening starts clean.
+- **NOT TESTED:** phone or compact layout, and gamepad.
+
 ## 2026-12-10 (Aizu + Claude): gacha keeper clips published (Lobby v361, not published)
 
 - The owner published CoinFlip 127705901597033, TenPull 99537734715022 and Reveal 121719072167811.

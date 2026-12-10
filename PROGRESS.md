@@ -2,6 +2,40 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-10 (Aizu + Claude): CCTV stare jumpscare, Pegboard1 tools (Gameplay v669, not published)
+
+- **CCTV stare scare:** watching a CCTV cam that has a live anomaly for `CCTV_STARE_SECONDS` (6) scares that
+  player. Opening the CCTV straight onto that cam counts too. Each player is scared once per anomaly. If a second
+  anomaly is on the same cam, it arms after the first. Tutorial (staged) anomalies are skipped.
+  - Kinds that count: `AnomalyConfig.CCTV_STARE_KINDS` (Figure, Behind, Glitch, Face, Model, HideStock).
+  - The monster in the scare is the same one shown on the feed (`Data.Monster`).
+  - Owner: `AnomalyDirector` (`armStare` / `dropStare`, driven by the `CctvWatching` remote).
+- **Every player sees the same CCTV anomaly now:** the "closer each time" approach uses a server count
+  (`Data.Seen`), and the glitch flicker is seeded by server time.
+- **New scare kind `CctvStare`** (`HorrorShared.KINDS`), built from the jumpscare research (Doors and TikTok clips,
+  checked frame by frame). Only this scare uses it; the other jumpscares are unchanged.
+  - At 4 s the server sends `StareWarn` (`HorrorShared.STARE`, `AnomalyConfig.CCTV_STARE_WARN` = 2): heartbeat,
+    ambience ducks to 0.03, static builds to about 45%, and the figure on the feed creeps 35% closer to the camera.
+    Looking away cancels it and the sound comes back.
+  - At 6 s the reveal: the monster stands about 4.5 studs away for 0.38 s with a whisper.
+  - Then the lunge: it closes to 1.25 studs in 0.12 s, with Sting, Boom, shake and FOV punch on that frame.
+    About 0.2 s later the screen goes hard black for 0.75 s.
+  - `HorrorController.Play` supports `Reveal` / `RevealSound` for any kind. Kinds without them run as before.
+- **Pegboard1** (Level 2 renovation template): the block tools were replaced with real-looking tools: a hammer,
+  2 screwdrivers, 4 spanners, pliers, 2 ratchets, hooks and a tape measure. The board moved +12 in Z, clear of the
+  spotlight.
+- **Backups:** `ServerStorage.ScriptBackups.2026-12-10_BeforeCctvStare` and `..._BeforeCctvStareScare`, plus
+  `ServerStorage.TemplateBackups.2026-12-10_BeforePegboard1Tools`.
+- **Tested (Play, 1 client, real CCTV open):**
+  - Warning at 4.03 s and scare at 6.03 s.
+  - Monster distance per frame: 4.8 to 4.5 during the reveal, about 1.1 at the lunge.
+  - The feed figure went from 30.8 to 22 studs during the warning.
+  - Looking away resets the timer, and staring at the same anomaly again does not repeat the scare.
+  - Two anomalies on one cam scared at 6 s and 12 s.
+  - No errors.
+- **NOT TESTED:** two players at once. The lunge frames were too fast for the screenshot tool, so the timing above
+  comes from measurement only. Pegboard1 was checked in Edit only, not bought in Play.
+
 ## 2026-12-10 (Aizu + Claude): Lust Awakening, Phase 2: the 8 clips and the paired hug (Lobby v368, not published)
 
 - **New clips** (KeyframeSequences, **not published**) in `ReplicatedStorage.ClassAwakeningAssets.Lust.Clips`:

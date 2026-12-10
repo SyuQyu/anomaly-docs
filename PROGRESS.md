@@ -2,6 +2,36 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-10 (Aizu + Claude): CCTV fixed for the new layout, broom grip (Gameplay, not saved, not published)
+
+- CAM 01 showed its own housing because its `Pivot` attribute was still the old position, 6 studs behind the rig.
+  CAM 02's `Pivot` was 22 studs behind, so its feed showed the yard outside the back door. Both are now recomputed
+  from the rig (`rig:GetPivot() * (-0.765, 0.729, 0)`, the same offset every other camera uses).
+- A stray second `Cam02` rig sat just in front of CAM 01. It had no marker, so it never moved. It was moved to the
+  backup folder.
+- Re-aimed (rig head, neck and marker rotated together, so the model still points where the feed looks):
+  - CAM 04 is now "Shelves / Back Door". It looks along the back wall where the retail shelves stand, up to the back
+    door.
+  - CAM 06 was "Bay 1 Gate" and looked straight down at the pavement. It is now "Front Lot", covering the pavement
+    in front where deliveries land.
+- New CAM 07 "Shop Floor": on the west wall at z 66. It covers bay 1, the front lane and the retail queue. It is a
+  clone of the CAM 06 rig and marker. The site map picks it up by itself, since it is built from the markers.
+- `RetailAnomalyCatalog`: shelf anomalies now show on `Cam04` (`RETAIL_CAM`), since CAM 02 can no longer see the
+  shelves. The queue anomaly shows on `Cam07` (`QUEUE_CAM`).
+- Broom (`ServerStorage.CleaningAssets.Broom`): the old `Grip` held it sideways, with the head up near the camera.
+  The new `Grip` puts the hand near the top of the handle and the head on the floor about 2 studs ahead. The old value
+  is kept in the `WasGrip` attribute.
+- Backups in `ServerStorage.ScriptBackups.2026-12-10_BeforeCctvFix`: the CCTV markers, the CCTV rigs, the stray rig
+  and `RetailAnomalyCatalog`.
+- Tested:
+  - Every feed was screenshotted from its computed view in Edit.
+  - In solo Play, the site map lists CAM 01 to CAM 07.
+  - CAM 06 and CAM 07 swivel with their rig attached.
+  - The equipped broom was checked in first person.
+  - Nothing new in the console.
+  - Not tested: the sweep swing animation with the new grip, and the shelf and queue anomalies firing on their new
+    cameras.
+
 ## 2026-12-10 (Aizu + Claude): freecam moved to Shift+C and added to Gameplay (Gameplay v650, Lobby v341, not published)
 
 - Problem: in Gameplay, P opens the main menu (`ShopClientConfig.MENU_TOGGLE_KEYS`), and our freecam was only in the

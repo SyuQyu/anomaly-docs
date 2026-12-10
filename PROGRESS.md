@@ -2,6 +2,37 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-10 (Aizu + Claude): gacha counter rework, Phase 4: physical 3D token flip and colour reveal (Lobby v355, not published)
+
+- **What the player sees:** after the server answers a pull, the camera glides to `Reveal`, and the reward tokens
+  (clones of `ReplicatedStorage.GachaAssets.TokenTemplate`) are tossed from `TokenStage.Spawn` in front of the
+  keeper's right hand. Each one arcs over the counter, flips 3-4 times end over end while turning once, lands on its
+  marker, hops once, wobbles like a settling coin and lies flat face up. It flies dark (`TOKEN.Neutral` 3A3836) and
+  takes its colour in 0.3 s as it lands: the Sin colour for the seven exclusive classes, grey 858585 for everything
+  else (`GachaCounterConfig.TokenColor`, keyed on the server result's `Kind = "Role"` + `Id`; rarity is not used).
+  ×1 lands on `Landing`; ×10 lands in server order on `Slot01`-`Slot10`, 0.22 s apart. The summary panel and the
+  reveal sound come only after the last token settles. Tokens stay on the counter until the next pull, OK, LEAVE or a
+  respawn.
+- **How:** `LobbyClient.GachaCounter` (`Toss(colors)`, `ClearTokens()`, `TokensSettled()`). Pure CFrame maths per
+  frame (parabola + flips, bounce, decaying wobble), driven by the counter's existing camera render step, so there is
+  no extra loop, no physics and nothing on the server. The token is lifted by its tilt so it never sinks into the
+  counter. Tokens live in a client-only `Workspace.GachaTokens` folder (only the puller sees them). All timings and
+  sizes in `GachaCounterConfig.TOKEN`; sounds: flick `Tick`, single landing `Coins`, ten-pull landings `Tick`
+  (Phase 5 will refine).
+- **Layout tweaks for the tokens:** the token markers moved 0.35 studs toward the keeper's right (the player's left)
+  and the summary panel is 420 wide at 40 from the edge, so the panel no longer covers the right column of tokens. Summary
+  rows: tag on the first line, the "RARITY · KIND · STATE" line now spans the row (was cut off).
+- **Tested in solo Play:**
+  - ×1 (LUST): frame samples showed the arc, flips, landing on `Landing` (0.000 stud error), hop and settle; the
+    lowest point never went below the counter top (6.110); token 966EA0 = the summary dot.
+  - ×10: 10 tokens on 10 different slots (no two closer than 0.5), all 10 token colours equal their summary rows in
+    the same order (Greed D9A93A, Sloth 788C96, Pride 3FC8E8, Gluttony E8821E, the rest 858585). Coins dropped by
+    exactly 3,600 plus the coin rewards.
+  - Respawn (Health 0) with 4 tokens in the air: tokens removed, no second pull or charge, camera Custom, walk 16,
+    prompt, CREW list and HUD back.
+- **Not tested:** Envy / Wrath tokens in Play (not rolled; the colour comes from the same table), phone frame rate
+  with ten tokens, two players at once, live server.
+
 ## 2026-12-10 (Aizu + Claude): gacha counter rework, Phase 3: minimal UI, ODDS toggle, result summary, phone layout (Lobby v354, not published)
 
 - **Screen now** (`StarterGui.GachaScreen.Content`): `TopRight` row (coin plate, ODDS, COSMETICS, LEAVE; small

@@ -219,6 +219,24 @@ ServerStorage do not run, and no candidate was ever under Workspace or Replicate
 - Tested in Play after the review folder was deleted: all 18 swapped items were placed through the real
   `DecorAction` "Place" remote and spawned from the new templates. The candidates themselves never ran in Play.
 
+## Lust Awakening audio and effects (2026-12-10, Aizu + Claude)
+
+Nothing was inserted from the Toolbox. Nothing went into `AssetReview`.
+
+| Asset | ID | Creator | Use | Decision |
+|---|---|---|---|---|
+| Whisper | 9126213995 | Pro Sound Effects (Roblox licensed library) | Was `Lust.Audio.Whisper` and `Audio.Breath`. **Removed from the Lobby the same day on the owner's request** (sound quality); copies are in `ServerStorage.ScriptBackups.2026-12-10_RemovedLustWhisper`. Still used in Gameplay `HorrorSounds.Whisper`. | **STATIC ASSET** (not in use in the Lobby) |
+| Particle texture | `rbxasset://textures/particles/smoke_main.dds` | Roblox engine content | Mist, motes, trail core, chest pulse | **STATIC ASSET** |
+
+- **Laugh: none added.**
+  - Searched the Creator Store audio for a short female laugh or giggle, verified creators first.
+  - The only licensed-library hit was Pro Sound Effects 9119957449, "Teen Laughter Interior Small Group" (a group,
+    with stomping). It doesn't fit.
+  - Every single-voice result was a user upload with unclear rights, several named after anime or game characters.
+    None was inserted. The brief forbids unverified voice clips.
+- **Effects are our own instances:** ParticleEmitters, a Trail and a PointLight built through MCP, with no external
+  meshes or decals.
+
 ## Shelf products, router, waiting-room radio, oil kit (2026-12-09, Aizu + Claude)
 
 Replaces the block-built props. Gameplay place. Every candidate was inserted only into

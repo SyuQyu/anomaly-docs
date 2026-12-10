@@ -70,6 +70,11 @@ change there is a `CanOpen` option: no lobby car, and the Role screen, Supply sc
   exit.
 - The Lobby has no player control module to switch off, so movement is frozen by saving and zeroing `WalkSpeed`,
   `JumpHeight` and `JumpPower`, as at the supply counter.
+- **Cinematic API (2026-12-10, used by the Lust Awakening):**
+  - `Frame(cf, fov, info, sway)`: a quiet move to any CFrame, with no whoosh.
+  - `Cut(cf, fov, sway)` and `CutTo(markerName)`: instant moves.
+  - `HideSelf(on)`: keeps the player's own character locally hidden while the camera is away from the counter.
+  - All of them run through the same render step. Details: [LUST_AWAKENING_HANDOFF.md](LUST_AWAKENING_HANDOFF.md).
 - `Close`: the keeper's face and upper body, 6.6 studs out, the same distance as the supply counter's close-up.
   `Reveal`: higher and steeper, so his face and all ten tokens are in frame. Move the marker parts to reframe either
   shot.

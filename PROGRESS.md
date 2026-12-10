@@ -2,6 +2,41 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-10 (Aizu + Claude): Lust Awakening: whisper sound removed (Lobby v373, not published)
+
+- On the owner's request ("so bad"), removed `ClassAwakeningAssets.Lust.Audio` (Whisper and Breath, both
+  9126213995). They are moved to `ServerStorage.ScriptBackups.2026-12-10_RemovedLustWhisper`.
+- `LobbyClient.ClassAwakening`: removed `playSound` and both calls. `ClassAwakeningConfig`: removed `BreathAt`.
+- The whispered line stays as a caption. The scene now has no sound of its own; the ambience is still ducked.
+- **Tested:** the module compiles in Edit, and no references to the sounds remain. Not replayed in Play.
+
+## 2026-12-10 (Aizu + Claude): Lust Awakening, Phase 3: the cinematic controller (Lobby v372, not published)
+
+- **New:**
+  - `LobbyClient.ClassAwakening`: `Find`, `Play`, `Cancel`, `IsPlaying`, with a registry of sequences.
+  - `ReplicatedStorage.ClassAwakeningAssets.ClassAwakeningConfig`.
+  - Effect templates `Lust.Effects`: PurpleMist with Mist and Motes, SoftTrail, ChestPulse.
+  - `Lust.Audio`: Whisper and Breath, both the approved 9126213995.
+  - In `StarterGui.GachaScreen`: `AwakeningFade` and `Content.Awakening` (the caption, and the title on a brushed
+    plate).
+  - Full details: [LUST_AWAKENING_HANDOFF.md](LUST_AWAKENING_HANDOFF.md).
+- **Changed:**
+  - `GachaCounter` gained `Frame`, `Cut`, `CutTo` and `HideSelf`, all in the existing render step. Existing calls are
+    unchanged.
+  - Camera markers `Hug` and `Possession` re-tuned.
+- **Not wired into the gacha yet** (Phase 4). No laugh: no licensed clip exists.
+- **Tested (Play, 1 client, standalone run with separate instances of the modules):**
+  - A full run of about 14 s, then full cleanup.
+  - A cancel during the hug restores everything at once.
+  - A missing camera marker gives `false` with no visual change.
+  - `Alive()` turning false cancels the scene.
+  - Screenshots of the opening shot, the whisper caption, the title and the possession lab.
+  - No errors in the console.
+- **NOT TESTED:**
+  - the mist and motes on her head, and the title plate, on screen (the 3D view captured black at the end);
+  - the real gacha path, x10, duplicates, respawn during the gacha, a second player, phone, gamepad;
+  - published animation IDs.
+
 ## 2026-12-10 (Aizu + Claude): CCTV stare jumpscare, Pegboard1 tools (Gameplay v669, not published)
 
 - **CCTV stare scare:** watching a CCTV cam that has a live anomaly for `CCTV_STARE_SECONDS` (6) scares that

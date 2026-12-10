@@ -4,8 +4,9 @@ A short, local-only scene that plays when a player gets LUST (internal class ID 
 time. Lust walks over from her showcase spot, hugs the player from behind, whispers, dissolves into purple mist that
 enters the player's chest, and then the normal gacha summary shows.
 
-Status: **Phases 1 and 2 of 6 done** (stage, markers, the 8 clips and the paired hug test). No gameplay code yet.
-Lobby v368. The clips are **not published**: they play in Studio only (see "Owner action").
+Status: **Phases 1 to 3 of 6 done** (stage, clips, the cinematic controller tested standalone). Not wired into the
+gacha yet (Phase 4).
+Lobby v372. The clips are **not published**: they play in Studio only (see "Owner action").
 
 ## Trigger (strict)
 
@@ -84,8 +85,11 @@ re-stage; the code reads their CFrames.
 - Fade: one small black Frame in `GachaScreen`, not `TransitionGui` (that one is the teleport screen used by
   `LobbyClient.DepartureFade`).
 - Camera: through a new `GachaCounter` API (marker shots and a cut). No second RenderStep.
-- Audio: whisper 9126213995 (Pro Sound Effects, approved in Gameplay `HorrorSounds.Whisper`) plus a caption. The laugh
-  goes in only if a licensed clip passes the asset gate.
+- Audio: **none.** The whisper 9126213995 was tried and removed on the owner's request (2026-12-10, "so bad"). The
+  whispered line is a caption only.
+- **No laugh (decided in Phase 3):** the only licensed-library result was a group of teenage girls giggling with
+  stomping. Every single-voice laugh is a user upload with unknown rights, several ripped from anime or games. The
+  whisper was reused as a closing `Breath` until both sounds were removed.
 - Other players are hidden locally while the scene runs.
 
 ## Backups
@@ -148,17 +152,112 @@ Start the player's hug reaction on Lust's `Hug` marker, and the possession react
 1. In Studio, Explorer → `ReplicatedStorage.ClassAwakeningAssets.Lust.Clips`.
 2. For each KeyframeSequence: right-click → **Save to Roblox**, creator **Jothem Studio** group, name = the clip name.
    Publish the KeyframeSequence itself, not an Animation that contains one.
-3. Send the 8 IDs. They go into the Phase 3 config. Verification follows: `GetKeyframeSequenceAsync`,
+3. Send the 8 IDs. They go into `ClassAwakeningConfig.CLASSES.Medium.Animations` (0 = unpublished). Verification follows: `GetKeyframeSequenceAsync`,
    `Length > 0`, Play on the real rig.
 
 Until then, Studio plays them through `KeyframeSequenceProvider:RegisterKeyframeSequence` (Studio only). A live
 server without IDs must skip the cinematic and show the normal summary.
 
+## Cinematic controller (Phase 3)
+
+### Pieces
+
+- **`StarterPlayer.StarterPlayerScripts.LobbyClient.ClassAwakening`** (ModuleScript), client only:
+  - `Find(results)` returns `index, classId` for the first result where `Kind == "Role"`, `New == true`, and the ID
+    has a registry entry. Only `Medium` is registered, so in practice this is the strict Lust rule.
+  - `Play(classId, { Counter = GachaCounter, Gui = gachaScreenGui, Alive = fn, Return = "Reveal" })` yields until
+    done and returns `true`, or `false, reason`.
+  - `Cancel()` cleans up at once. `IsPlaying()`.
+  - Sequences are keyed by the registry's `Sequence` name. Lust uses `PlayfulPossession`. A future Sin adds a registry
+    entry plus its own sequence function; nothing in the gacha changes.
+- **`ReplicatedStorage.ClassAwakeningAssets.ClassAwakeningConfig`:** fades, ducking, caption and title tweens, and
+  the `CLASSES` registry. The `Medium` entry holds the copy, the 3 lines, the animation IDs, clip names, path, scale
+  rule, walk speed, every timing, the fade-out order and the camera moves.
+- **`ReplicatedStorage.ClassAwakeningAssets.Lust`:**
+  - `Effects.PurpleMist`: an Attachment with `Mist` (smoke, Rate 22) and `Motes` (tiny drifting particles,
+    Rate 10). It goes on her torso and head.
+  - `Effects.SoftTrail`: an invisible Part with a Trail and a small mist. It flies from her head to his chest in
+    0.55 s.
+  - `Effects.ChestPulse`: a 14-particle burst plus a PointLight, range 6, brightness up to 1.6.
+  - No `Audio` folder. The Whisper and Breath sounds were removed; they are kept in
+    `ServerStorage.ScriptBackups.2026-12-10_RemovedLustWhisper`.
+  - Textures are the engine's own `rbxasset://textures/particles/smoke_main.dds`; no Toolbox content.
+- **UI in `StarterGui.GachaScreen`:**
+  - `AwakeningFade`: a full-screen black Frame, ZIndex 50.
+  - `Content.Awakening`:
+    - `Caption` (TypeQuote) on a `CaptionShade` plate, both copied from the menu line.
+    - `Title`, a CanvasGroup holding a brushed `Plate` and a `Stack` with Tag (TypeDisplay), ClassName (TypeDisplay,
+      #966EA0), a rule, Role (TypeTitle) and Line (TypeBody).
+- **`GachaCounter` additions**, all through its single existing render step:
+  - `Frame(cf, fov, info, sway)`: a quiet fly to any CFrame.
+  - `Cut(cf, fov, sway)`: an instant move.
+  - `CutTo(markerName)`: an instant move to a counter camera marker.
+  - `HideSelf(on)`: forces the real character's local fade to 1 while the camera is at the stage. It resets on unbind.
+- **Camera markers re-tuned:** `Hug` (-57.2, 5.6, 64.1) FOV 48 and `Possession` (-57.0, 5.2, 64.9) FOV 44. The
+  FOV 38 shot was too tight in Play.
+
+### What `Play` does
+
+1. **Preflight, nothing visible yet:**
+   - Check the markers, cameras, overlay and showcase model.
+   - Copy the player and Lust, held at LocalTransparencyModifier 1.
+   - Load the 6 tracks; each must have `Length > 0` within 4 s.
+   - Any failure returns `false` with no visual change.
+2. **Black out (0.45 s):**
+   - Hide the original Lust, her tag and other players' characters, locally.
+   - `HideSelf(true)`.
+   - Duck the playing SoundService sounds outside `Interface` to 25 %.
+   - Show the copies. The Lust copy starts on the showcase pivot at the original's current idle time.
+   - Cut to `Establish`.
+3. **Fade in:**
+   - The idle cross-fades into the turn (0.6 s).
+   - The camera drifts to `Approach` over 3.6 s.
+   - At 1.9 s the walk starts. She follows waypoint 01 → 02 → hug spot at 2.7 × scale studs/s, turning smoothly, and
+     grows from 1.0 to the hug scale on the way.
+4. **Hug:**
+   - Camera to `Hug`.
+   - The `Hug` marker starts the player's reaction.
+   - The `Whisper` marker types one random line (caption only, no sound).
+5. **Dissolve (from 2.2 s into the hug):**
+   - Camera to `Possession`.
+   - Mist on her torso and head at 0.85.
+   - Arms fade at 0.9, torso, head and accessories at 1.1, legs at 1.3.
+   - The trail leaves her head at 0.95.
+   - Chest pulse and the player's jolt at 1.5.
+   - Camera to `Final` at 1.95.
+6. **Title:** after 0.5 s, fade in for 0.7 s, hold for 1.9 s, fade out for 0.5 s.
+7. **Exit:** black out, clean up, `CutTo("Reveal")`, fade in, restore the ambience over 1.2 s.
+
+### Cleanup
+
+Cleanup runs on success, failure, `Cancel()` or `Alive()` turning false, and it is safe to run twice. It:
+- stops and destroys the tracks;
+- deletes the `Workspace.ClassAwakening` folder;
+- restores every saved LocalTransparencyModifier and `Enabled` value;
+- un-ducks the sounds and resets the overlay;
+- turns `HideSelf` off;
+- cuts back to the reveal shot only if the counter camera is still bound.
+
+### Tests (Play, 1 client, standalone; separate GachaCounter and ClassAwakening instances drove the camera)
+
+- **Full run:** `ok = true` in 13.6 to 14.4 s.
+  - Afterwards: no folder left, the original Lust visible with her tag on, the fade hidden, the camera at the counter
+    reveal shot, the ambience back to 0.1.
+- **Screenshots:**
+  - the opening shot;
+  - the whisper (caption typing in Josefin Italic on the plate);
+  - the title (fonts correct; the plate was added after this screenshot);
+  - the possession look in a frozen lab (the half-faded Lust and the violet chest pulse).
+- **Cancel during the hug:** everything restored in the same frame, the fade came back from black, and `Play`
+  returned `false, ClassAwakeningCancelled`.
+- **Missing camera marker:** `false, camera Hug` after 0.00 s, with no visual change.
+- **`Alive()` turning false mid-scene:** cancelled and cleaned up.
+- **Not verified by screenshot:** the mist on her head plus the drifting motes, and the title plate. Studio's 3D view
+  captured black for the last few shots. Check these in Phase 4.
+
 ## Next phases
 
-2. ~~Animations~~ done (above). Publishing is pending (owner).
-3. `LobbyClient.ClassAwakening` controller, effect templates in `ReplicatedStorage.ClassAwakeningAssets.Lust`, and a
-   config ModuleScript with a registry keyed by class ID.
+3. ~~Controller~~ done (above).
 4. Gacha integration (`Awakening` state).
 5. Regression tests.
 6. Save and docs.

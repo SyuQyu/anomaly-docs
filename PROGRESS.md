@@ -2,6 +2,55 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-10 (Aizu + Claude): gacha counter rework, Phase 2: close-up camera and merchant interaction (Lobby v351, not published)
+
+E on The Scriptwriter now opens a counter scene instead of the full-screen reel. Pulls already work through the
+existing `GachaPull` remote (server unchanged). The physical token, new keeper clips and the final UI are Phases 3-5.
+
+- **Flow:** E → HUD off, movement frozen, the camera eases from the player's view to `CounterCameras.Close`
+  (1.25 s, FOV 70 → 50), the keeper waves, "Some things are better left to chance." types in, then PULL ×1 / PULL ×10
+  rise in. A pull dims both buttons, types the keeper's line, glides to `Reveal` (FOV 55) with a point gesture, and
+  types the result ("TIRE PATCH KIT · +1 Interesting...", duplicate classes get "Seems you have met this one before.").
+  Ten pulls still show the old 10-card result grid with OK. LEAVE (top right): goodbye wave, "Until the next time.",
+  then the camera flies back to exactly where it was and everything is restored. Walking away can't close it (movement
+  is frozen); only LEAVE or a respawn ends the visit.
+- **New:**
+  - `ReplicatedStorage.GachaCounter.GachaCounterConfig`: every tunable (camera tweens, FOVs, sway, fade, typewriter,
+    timeout, sounds, text) plus the one token colour table (`TOKEN_COLORS`, `TOKEN_FALLBACK` 858585,
+    `TokenColor(result)`; classes come back as `Kind = "Role"`).
+  - `StarterPlayerScripts.LobbyClient.GachaCounter`: world side (camera render step `GachaCounterCamera` at
+    `Camera + 1`, sway, character fade, WalkSpeed / JumpHeight / JumpPower lock, prompt on/off, keeper tracks).
+  - `GachaScreen.Content.Menu` (cloned from `CounterScreen`'s menu): dialogue line, the two yellow pull buttons
+    (moved from the old `Side`, price "400 COINS" / "3,600 COINS"), pity line.
+- **Changed:**
+  - `LobbyClient.GachaScreen` rewritten as the counter controller (states Closed / Entering / Idle / Pulling /
+    Revealing / Results / Leaving). Same `Start / Open / Close / IsOpen` API, so `bindBoard` is untouched. Kept: odds
+    list built from `GachaConfig`, the cosmetics wardrobe, the result grid.
+  - `LobbyClient`: `GachaScreen.Start` gets `CanOpen` (no lobby car, Role / Supply screens and the supply counter
+    closed).
+  - `GachaScreen`: `Backdrop`, `Title`, `Subtitle`, `Reel`, `Info`, `RobuxSide` hidden (deleted in Phase 3);
+    `Side` removed after its buttons moved; `PaintPanel` tag removed from `Content`; `Odds` moved to the top left.
+- **Keeper clips:** Greet / Talk / Point / Bye reuse the supply keeper's published IDs (same R6 rig type). Talk only
+  plays while a line is typing. The keeper's own idle keeps running underneath.
+- **Server unchanged** (`GachaConfig`, `PlayerDataService`, products, receipts). The server sends nothing when it
+  refuses a pull, so the client waits up to `PULL_TIMEOUT` (6 s) and then says "Nothing happened. Try again.", and it
+  spaces pulls by `PULL_GAP` (1.1 s, above the server's 1 s rate limit). Results that arrive while the counter is
+  closed (admin free pulls, a Robux receipt retry) are ignored on screen as before; they are already granted.
+- Backups (`ScriptBackups.2026-12-10_BeforeGachaCounterRework`): GachaBoard, GachaScreen UI, the old controller as
+  `GachaScreen_Controller`, `LobbyClient_Source`, GachaConfig.
+- **Tested in solo Play** (8000 test coins from the admin panel):
+  - Entry: frame samples showed the eased flight and FOV 70 → 50, walk / jump 0, own head faded, prompt off, typewriter.
+  - PULL ×1: coins 8000 → 7600, glide to Reveal and back, result line, buttons dimmed then restored.
+  - PULL ×10 clicked three times quickly: charged once (3,600), 10 results in the grid; OK goes back to idle.
+  - 100 coins: "Not enough. Come back when you have 400 coins.", NEED 300 MORE, nothing sent.
+  - LEAVE: camera back to the saved view and Custom, walk 16 / jump 7.2 / 50, prompt and HUD back.
+  - Respawn (Health 0) during the entry flight: camera Custom, controls, prompt and HUD restored.
+  - Testing tip: the MCP `execute_luau` tool puts back a camera type that changed during its call, so read
+    respawn results inside a single call (it once left the test camera Scriptable after the game had restored it).
+- **Not tested:** two players at once, phone, gamepad, respawn during a reveal, the 6 s timeout path, a live server.
+- **Known for Phase 3:** the custom CREW player list and the ADM button stay on screen over the close-up; the odds panel
+  and the result grid are the old pieces.
+
 ## 2026-12-10 (Aizu + Claude): gacha counter rework, Phase 1: cameras, token stage, token model (Lobby v349, not published)
 
 The gacha is being redesigned as a close-up counter scene with The Scriptwriter and a physical 3D token (owner brief,

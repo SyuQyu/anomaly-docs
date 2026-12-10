@@ -47,7 +47,7 @@ clients).
 | UI | `StarterGui.GachaScreen.Content` (`TopRight`, `Odds`, `Menu`, `Summary`, `Wardrobe`) |
 | Screen controller (states, UI, remote) | `StarterPlayerScripts.LobbyClient.GachaScreen` |
 | World presentation (camera, controls, keeper tracks, tokens) | `StarterPlayerScripts.LobbyClient.GachaCounter` |
-| Token sounds | `SoundService.UISounds.TokenFlick / TokenSpin / TokenClink / TokenRattle` |
+| Gacha sounds | `SoundService.UISounds.GachaFlick / GachaToss / GachaLand / GachaBuild / GachaReveal / GachaRevealRare / GachaRevealBoom` |
 | Backups | `ServerStorage.ScriptBackups.2026-12-10_BeforeGachaCounterRework` (old GachaBoard, old GachaScreen UI with the reel, old controller as `GachaScreen_Controller`, `LobbyClient_Source`, GachaConfig) |
 
 `LobbyClient` still calls `bindBoard("GachaBoard", "GachaPrompt", ...)` and `GachaScreen.Start(...)`. The only
@@ -152,21 +152,30 @@ change there is a `CanOpen` option: no lobby car, and the Role screen, Supply sc
 
 ## Sound (client only, group `SoundService.Interface`)
 
-No new audio IDs. The four token sounds are copies of clips already listed in
-[ASSET_SECURITY_REPORT.md](ASSET_SECURITY_REPORT.md) ("Lobby UI and supply counter audio"), with their own volume,
-speed and playback region:
+Reworked 2026-12-10 (Lobby v359). Every clip is from Roblox's licensed Pro Sound Effects / APM libraries and is
+listed in [ASSET_SECURITY_REPORT.md](ASSET_SECURITY_REPORT.md) ("Gacha counter audio").
 
-| Sound | Source clip | When |
-| --- | --- | --- |
-| `TokenFlick` | Click 9120300066, vol 0.3, speed 1.7 | token leaves the hand |
-| `TokenSpin` | Coins 9117246569, first 0.35 s, vol 0.12 | a third into the flight (stands in for a spin sound; the game has no real one) |
-| `TokenClink` | Tick 9116785204, vol 0.5, speed 1.55 | landing |
-| `TokenRattle` | Tick 9116785204, vol 0.2, speed 2.0 then 2.4 | twice while it settles |
-| `RevealRare` (existing) | metal clang | after the last token, if any token is a Sin class |
-| `Reveal` (existing) | wood thunk | after the last token otherwise |
+| Sound | Clip | Vol / speed | When |
+| --- | --- | --- | --- |
+| `GachaFlick` | Tuning Fork 5, 9120288724, first 0.7 s | 0.35 / 1.6 | each token leaves the hand (bright metal ting) |
+| `GachaToss` | Wood Swish Ruler Whoosh 17, 9126283592 | 0.3 / 1.15 | just after release |
+| `GachaLand` | Coin Throws 4 (single quarter, bounce and roll), 9113849910 | 0.55 / 1.05 | each landing |
+| `GachaBuild` | REVERSE HARD STOP-Metal Build 02, 1837834352 (4.0 s) | 0.4 / 1 | starts with the toss, offset so its hard stop lands exactly on the reveal (×1 starts 2.4 s in, ×10 0.42 s in) |
+| `GachaReveal` | Sting Striking Metal Spoke 1, 9126007075 | 0.55 / 1 | after the last token, no Sin |
+| `GachaRevealRare` | Sting Striking Metal Spoke 5, 9126007790 | 0.7 / 0.95 | after the last token, any Sin |
+| `GachaRevealBoom` | Deep Hits Big Reverberant Boom 2, 9125484367 (the Gameplay jumpscare boom) | 0.6 / 1 | layered on `GachaRevealRare` |
 
-The cue times are in `GachaCounterConfig.TOKEN_SOUND_AT`. The whoosh on camera moves, the typewriter ticks and the
-refusal thunk are the supply counter's existing clips.
+- Token clips (`GachaFlick`, `GachaToss`, `GachaLand`, `GachaBuild`) are played by `GachaCounter.playClip`.
+  - Each plays as its own clone in `Workspace.GachaTokens`, with ±6 % pitch jitter (`SOUND_JITTER`), and is
+    destroyed when it ends.
+  - So the ten landings of a ×10 overlap instead of cutting each other off. The old version restarted one shared
+    Sound through `UISound.Play`.
+  - `ClearTokens` stops any still ringing.
+- `GachaCounter.Start` preloads the gacha clips, so the build-up length is known on the first pull.
+- Cue times are in `GachaCounterConfig.TOKEN_SOUND_AT`.
+- The whoosh on camera moves, the typewriter ticks and the refusal thunk are still the supply counter's shared clips.
+- The old `TokenFlick / TokenSpin / TokenClink / TokenRattle` sounds and the pre-change scripts are in
+  `ServerStorage.ScriptBackups.2026-12-10_BeforeGachaSounds`.
 
 ## Server and gacha logic: unchanged
 

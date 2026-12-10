@@ -2,6 +2,31 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-10 (Aizu + Claude): new gacha sounds, stray Gold Coin models removed (Lobby v359, not published)
+
+- **Gold Coin models removed.**
+  - What: 8 `Workspace.Gold Coin` models, each a MeshPart 7124126253 plus a ParticleEmitter, with no scripts.
+  - Where: a row in front of the gacha area at about (-57..-64, 1.7, 84..100).
+  - No script referenced them. They were moved to `ServerStorage.ScriptBackups.2026-12-10_RemovedGoldCoins`.
+- **New gacha sounds.** All 7 clips are new, from licensed libraries.
+  - Per token: a metal ting on the flick, a swish, and a real coin landing and rolling.
+  - A reverse metal build-up runs under the whole toss and hard-stops on the reveal.
+  - The reveal is a metal strike sting; a Sin also gets the deep boom layered on top.
+  - Details are in [GACHA_COUNTER_HANDOFF.md](GACHA_COUNTER_HANDOFF.md) and
+    [ASSET_SECURITY_REPORT.md](ASSET_SECURITY_REPORT.md).
+- **Fix:** the token sounds used to restart one shared Sound, so in a ×10 each landing cut off the one before.
+  `GachaCounter` now plays them as overlapping clones and cleans them up.
+- **Changed:**
+  - `GachaCounterConfig.SOUNDS`, `SOUND_FOLDER`, `SOUND_JITTER`, `SOUND_TAIL` and `TOKEN_SOUND_AT`.
+  - `LobbyClient.GachaCounter`: `playClip`, `stopClips`, the build-up in `Toss`, and the preload in `Start`.
+  - `LobbyClient.GachaScreen`: the boom layered on a Sin reveal.
+  - Backup: `ScriptBackups.2026-12-10_BeforeGachaSounds`.
+- **Tested in solo Play:**
+  - ×10: 10 flicks, swishes and landings in order. The build-up started 0.42 s in and ended at the reveal (16.22 s
+    vs 16.23 s). A Sin fired `GachaRevealRare` + `GachaRevealBoom`. Every clone was removed afterwards.
+  - ×1: the build-up started 2.4 s in, and `GachaReveal` played at the landing + settle. No errors.
+- **NOT TESTED:** nobody has listened to the mix (volumes are first guesses), and nothing was tested on a live server.
+
 ## 2026-12-10 (Aizu + Claude): gacha counter rework, Phases 6-7: regression tests and handoff (Lobby v358, not published)
 
 - **New handoff:** [GACHA_COUNTER_HANDOFF.md](GACHA_COUNTER_HANDOFF.md) (linked from README, noted in

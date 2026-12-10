@@ -111,6 +111,27 @@ Audio cannot contain scripts.
   Sound, `PreloadAsync` status Success. It was then moved to `ReplicatedStorage.Shop.HorrorSounds.Boom`
   (SoundGroup `Horror`, Volume 0.9).
 
+## Gacha counter audio (2026-12-10, Aizu + Claude)
+
+- Audio only, no models: nothing was inserted.
+- Each ID was set on a plain `Sound` in `SoundService.UISounds`.
+- Each clip was checked in Edit with `ContentProvider:PreloadAsync`: status Success, `IsLoaded` true.
+- All are from licensed libraries. Live playback permission can't be confirmed through the MCP.
+- Decision: **STATIC ASSET** (audio).
+
+| Sound | ID | Creator | Length |
+|---|---|---|---|
+| `GachaFlick` (Tuning Fork 5) | 9120288724 | Pro Sound Effects | 1.24 s |
+| `GachaToss` (Wood Swish Ruler Whoosh 17) | 9126283592 | Pro Sound Effects | 0.66 s |
+| `GachaLand` (Coin Throws 4) | 9113849910 | Pro Sound Effects | 1.08 s |
+| `GachaBuild` (REVERSE HARD STOP-Metal Build 02) | 1837834352 | APMOfficial | 4.00 s |
+| `GachaReveal` (Sting Striking Metal Spoke 1) | 9126007075 | Pro Sound Effects | 2.67 s |
+| `GachaRevealRare` (Sting Striking Metal Spoke 5) | 9126007790 | Pro Sound Effects | 2.98 s |
+| `GachaRevealBoom` (Deep Hits Big Reverberant Boom 2) | 9125484367 | Pro Sound Effects | 4.44 s |
+
+Community re-uploads of sounds from other games (for example "Limbus Company coin flip" and "ULTRAKILL coin flip")
+came up in the search and were not used.
+
 ## Carried flashlight (2026-12-09, Syu + Claude)
 
 Same method as above. Candidates were inserted into `ServerStorage.AssetReview.Flashlight`; no Play ran until the

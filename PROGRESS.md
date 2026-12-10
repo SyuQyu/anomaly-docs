@@ -2,6 +2,25 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-11 (Aizu + Claude): Wrath awakening Phase 2, 12 animation clips (Lobby v386, not published)
+
+- **New authoring modules** in `ServerStorage.ClassAwakeningAuthoring`: `WrathClipSpec`, `WrathReactionSpec`,
+  `ReactionRig` (shared R15/R6 pose helpers) and `BuildWrathClips`. Lust's files weren't changed.
+- **12 KeyframeSequences** in `ReplicatedStorage.ClassAwakeningAssets.Wrath.Clips`, with no scripts:
+  - Wrath: Rise, Walk, ClaimGrab, EmberFade.
+  - Player, R15 and R6 each: FaceWait, GrabReaction, FuryReaction, FuryIdle.
+- **`GrabMark`** moved to (-64.45, 79.60) so his right arm lines up with the player's left shoulder.
+- **Paired grab tested in Play**, playing both sides together and sampling every 0.05 s:
+  - **Your avatar:** palm 0.33 from the shoulder, no overlap while reaching, at most 0.06 while holding, face clear.
+  - **Default R15 / R6:** 0.21 / 0.27 box overlap at one breath.
+  - **No snapping** in any clip.
+- **Not tested:**
+  - visuals (screenshots black);
+  - how the shoulder pads look with the raised arm;
+  - the rise against the bench, which comes with the Phase 3 sequence.
+- **Owner action:** none yet. Publish the 12 Wrath clips when the scene is approved.
+- Details: [WRATH_AWAKENING_HANDOFF.md](WRATH_AWAKENING_HANDOFF.md), "Clips".
+
 ## 2026-12-11 (Aizu + Claude): Wrath awakening Phase 1, stage and per-class support (Lobby v382, not published)
 
 - New `Workspace.RoleBoard.Awakening.Wrath`:

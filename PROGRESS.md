@@ -2,6 +2,13 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-10 (Aizu + Claude): gacha keeper clips published (Lobby v361, not published)
+
+- The owner published CoinFlip 127705901597033, TenPull 99537734715022 and Reveal 121719072167811.
+- They are now in `GachaCounterConfig.ANIMATIONS`.
+- **Tested:** all 3 load on `GachaKeeper` in Studio Play, with lengths 1.30 / 1.70 / 1.40 s.
+- **NOT TESTED:** a live server.
+
 ## 2026-12-10 (Aizu + Claude): new gacha sounds, stray Gold Coin models removed (Lobby v359, not published)
 
 - **Gold Coin models removed.**

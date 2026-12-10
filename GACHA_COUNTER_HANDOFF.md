@@ -135,20 +135,19 @@ change there is a `CanOpen` option: no lobby car, and the Role screen, Supply sc
 | Greet | supply keeper clip | 84753255834569 | on E |
 | Talk | supply keeper clip | 95446685202220 | while a line types |
 | Bye | supply keeper clip | 87374234188843 | on LEAVE |
-| CoinFlip | new, `Keyframes.CoinFlip` | **0 (to publish)** | PULL ×1; the flick at 0.45 s matches the token's release |
-| TenPull | new, `Keyframes.TenPull` | **0 (to publish)** | PULL ×10 |
-| Reveal | new, `Keyframes.Reveal` | **0 (to publish)** | after the last token settles |
+| CoinFlip | new, `Keyframes.CoinFlip` | 127705901597033 | PULL ×1; the flick at 0.45 s matches the token's release |
+| TenPull | new, `Keyframes.TenPull` | 99537734715022 | PULL ×10 |
+| Reveal | new, `Keyframes.Reveal` | 121719072167811 | after the last token settles |
 
 - The new clips start and end on the keeper's measured idle pose, and the fade is 0.4 s, so the idle takes over
   without a snap. The largest change between frames was 0.15 rad.
 - An ID of 0 plays in Studio playtests through `KeyframeSequenceProvider:RegisterKeyframeSequence` and **plays
   nothing on live servers**.
-- **To publish:**
-  1. Open the Animation Editor on `Workspace.GachaBoard.GachaKeeper` and load `GachaKeeper_CoinFlip`, `_TenPull` and
-     `_Reveal`. If the editor doesn't list them, it only reads saves it created itself: open the rig once, then copy
-     the three sequences into its new save entry.
-  2. Publish each clip.
-  3. Put the IDs in `GachaCounterConfig.ANIMATIONS`.
+- **Published 2026-12-10** by the owner (Lobby v361).
+  - Each ID loads on the keeper in Studio Play. Lengths are 1.30 s, 1.70 s and 1.40 s, the same as the keyframe
+    clips.
+  - To change a clip: edit it in `Keyframes`, publish it again ("Save to Roblox…" on the KeyframeSequence), then
+    replace the ID in `GachaCounterConfig.ANIMATIONS`.
 
 ## Sound (client only, group `SoundService.Interface`)
 
@@ -223,7 +222,7 @@ listed in [ASSET_SECURITY_REPORT.md](ASSET_SECURITY_REPORT.md) ("Gacha counter a
 2. **Real touch and gamepad.** In the simulator the MCP mouse tool's clicks on the small top-row buttons and the
    summary OK did not land, while the big pull button did. On a 705×338 phone the top buttons are 33 px tall (under
    44 px) and the summary's second line is about 6 px.
-3. **Live server:** the three new keeper clips need publishing (see above).
+3. **Live server:** the keeper clips are published but not yet seen on a live server.
 4. **Legendary pity** was not driven to 40 in a test. The server code is unchanged.
 5. **The sound mix** has not been listened to by a person.
 6. **Supply counter:** it still leaves the CREW list and admin button on screen. If wanted, the same fix is

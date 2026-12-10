@@ -39,6 +39,40 @@ end of shift is a ledger with four summary boxes and a table, pause is a plain l
 
 ## Phase 2: design system (Roblox)
 
+### Lobby type rule (2026-12-10, Aizu + Claude)
+
+Two fonts only: **Special Elite for things you look at, Josefin Sans for things you read.**
+
+| Tag (StyleRule `.Tag`) | Font | Use for |
+| --- | --- | --- |
+| `TypeDisplay` | Special Elite | screen titles, big numbers, coin amounts, labels on paint buttons, small caps tags, odds numbers |
+| `TypeTitle` | Josefin Sans SemiBold | headings, names, the keeper's dialogue line, name tags over heads |
+| `TypeBody` | Josefin Sans Regular | hints, descriptions, list detail lines |
+| `TypeQuote` | Josefin Sans Regular Italic | quoted or flavour lines |
+| `TypeButton` | Josefin Sans Bold | plain (non-paint) buttons and badges |
+
+How it works in the Lobby (place 111351856377896):
+
+- `ReplicatedStorage.TypeSheet` is a StyleSheet.
+  - It holds the five fonts as attributes (`Display`, `Title`, `Body`, `Quote`, `Button`).
+  - It has one rule per tag.
+- Every StarterGui ScreenGui except `TransitionGui` has a `TypeLink` StyleLink to it.
+- **New label:** add the tag and leave `FontFace` at its default.
+  - A font set on the instance beats the stylesheet.
+  - Roblox reads back the default font in Lua even when the style applies (check with TextBounds, not `.FontFace`).
+- **Exceptions that keep an explicit `FontFace`:**
+  - **PaintUI buttons:** a TextButton with a `PaintLabel` child, and that label. `PaintUI` copies `button.FontFace`
+    to the label in code, and would copy the default font.
+  - **Teleport screens:** `TransitionGui` and `ReplicatedStorage.Matchmaking.TransitionScreen`. They show in the next
+    place before any stylesheet exists.
+  - **World text:** car signs, plates, seat badges, name tags, dev tags and boards. They follow the same rule but
+    with explicit fonts.
+  - **Cosmetic name styles:** `CosmeticConfig.FontOf`. They are meant to differ.
+- To change a font everywhere, change the attribute on `TypeSheet`.
+
+The type scale below (Oswald / RobotoMono / Source Sans) is for the in-game paperwork and devices in the Gameplay
+place, not for Lobby UI.
+
 ### Colour tokens (`ReplicatedStorage.Shop.UITheme.Colors`)
 | Token | Hex | Use |
 |---|---|---|

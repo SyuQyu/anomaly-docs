@@ -2,6 +2,37 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-10 (Aizu + Claude): Lobby font pass + shared type stylesheet (Lobby v364, not published)
+
+- **Audit:** the screens already used only Josefin Sans + Special Elite. The outliers were world text and one banner.
+- **Fixed (explicit fonts):**
+  - Car sign title: Merriweather → Josefin SemiBold. Count and status: Roboto Mono → Special Elite. Done on all
+    3 `LobbyCars` and `ServerStorage.VanTemplate`.
+  - Seat lock badges: Source Sans → Josefin Bold.
+  - The keeper's `NameTag` and the `Workspace.Shirt` "Fan Art" tag: Titillium → Josefin SemiBold.
+  - `ServerScriptService.DevTagSystem` Developer / Staff / Community Manager tags: Titillium → Josefin SemiBold.
+  - `AnnouncementUI`: Fredoka One → Sender Josefin SemiBold, Badge Special Elite, Text Josefin Regular.
+  - `PromptHud.BottomLeft.Prompt` container: Arial → Josefin.
+  - Plate country band ("D"): left as Source Sans on purpose.
+- **Stylesheet:**
+  - New `ReplicatedStorage.TypeSheet` (StyleSheet, 5 font tokens, rules `.TypeDisplay/.TypeTitle/.TypeBody/.TypeQuote/.TypeButton`).
+  - `TypeLink` added to 10 StarterGui ScreenGuis.
+  - 189 text objects tagged by their current role; `FontFace` reset on 159 of them.
+  - 30 PaintUI button labels keep explicit fonts (PaintUI copies the font in code). `TransitionGui` is untouched.
+  - The rule is written in [UI_DESIGN_SYSTEM.md](UI_DESIGN_SYSTEM.md) ("Lobby type rule") and [CLAUDE.md](CLAUDE.md).
+- **Backup:** `ServerStorage.ScriptBackups.2026-12-10_BeforeFontPass` (all 11 ScreenGuis, dev tag templates, car
+  signs and seats, name tags).
+- **Tested:**
+  - Edit: every migrated label rendered identically before and after (TextBounds of a sample string), except the empty
+    Arial container that was meant to change.
+  - Play: screenshots of the HUD, crew list, dev tag, Fan Art tag, car signs and the gacha screen, all in the expected
+    fonts.
+- **NOT TESTED:**
+  - The announcement banner live; it needs an admin announcement.
+  - A phone.
+  - The Gameplay place: its own `DevTagSystem` copy (and `AnnouncementUI`, if it has one) still use Titillium /
+    Fredoka. The Gameplay studio was not open.
+
 ## 2026-12-10 (Aizu + Claude): gacha UI slides out on LEAVE (Lobby v363, not published)
 
 - **Problem:** on LEAVE the top row (coins, ODDS, COSMETICS, LEAVE) and the odds panel stayed on screen through the

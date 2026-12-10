@@ -42,9 +42,14 @@ shared memory, kept in sync with https://github.com/SyuQyu/anomaly-docs. Read [R
 
 Every new screen, panel, label or button copies the look that is already in the game. Don't invent a new style.
 
-- **Fonts:**
-  - Josefin Sans: SemiBold for titles, Regular for hints, Bold for buttons.
-  - Special Elite: small tags, numbers and key labels.
+- **Fonts:** only two. Special Elite is for things you *look at*; Josefin Sans is for things you *read*.
+  - **Special Elite:** titles, big numbers, labels on paint buttons, tags, signs and plates.
+  - **Josefin Sans:** SemiBold for headings and names, Regular for lines, hints and descriptions, Bold for plain
+    buttons.
+  - **Lobby screens:** the font comes from the shared stylesheet `ReplicatedStorage.TypeSheet`.
+    - Tag the label `TypeDisplay`, `TypeTitle`, `TypeBody`, `TypeQuote` or `TypeButton`.
+    - Leave `FontFace` at its default.
+    - Details: [UI_DESIGN_SYSTEM.md](UI_DESIGN_SYSTEM.md), "Lobby type rule".
 - **Colours:** D3D3D0 title, 898986 / 9E9E9B secondary, 191916 plates.
 - **Surfaces:**
   - The brushed dark frame (`97262305096663`, the same Slice as `ProcedureUI.Panel.Frame`) and the grain tile

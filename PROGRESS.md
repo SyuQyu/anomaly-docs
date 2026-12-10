@@ -2,6 +2,29 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-10 (Aizu + Claude): Lust Awakening, Phase 2: the 8 clips and the paired hug (Lobby v368, not published)
+
+- **New clips** (KeyframeSequences, **not published**) in `ReplicatedStorage.ClassAwakeningAssets.Lust.Clips`:
+  - Lust (R6): `LustAwakeningTurn`, `LustApproachWalk`, `LustSurpriseHug`, `LustPossessionDissolve`.
+  - Player: `PlayerHugReactionR15/R6`, `PlayerPossessionReactionR15/R6`.
+  - Lengths and markers: [LUST_AWAKENING_HANDOFF.md](LUST_AWAKENING_HANDOFF.md).
+- **New authoring tools:** `ServerStorage.ClassAwakeningAuthoring` (PoseBuilder, LustClipSpec, PlayerReactionSpec,
+  BuildLustClips). The clips come from pose tables and can be rebuilt with one call.
+- **Changed:** `LustHugMark` and `LustPossessionMark` moved to 1.45 studs behind the player (attribute
+  `ReferenceScale` 1.16).
+- **Hug shape:** one arm round the chest and one hand on the far shoulder, cheek beside the player's face. A full
+  two-arm wrap clipped through the R15 torso and arms with every pose tried (R6 arms have no elbows).
+- **Tested (Play, 1 client, real R15 avatar):**
+  - The turn clip's first frame equals the showcase pose (0.000 studs / 0.0°).
+  - Hug and reaction frozen at the whisper moment; screenshots from the Hug and a frontal camera. The overlap query
+    found no arm through the torso.
+  - Possession glance plus player jolt; screenshot.
+  - Walk mid-stride: feet at the floor (0.07 vs 0.04).
+  - The two R6 player clips load and move an R6 rig.
+  - The baked clip matches the hand-tuned pose within 0.04 studs, so pose translations scale with `ScaleTo`.
+- **NOT TESTED:** the clips played back to back in real time (Phase 3), other avatar sizes and an R6 player avatar,
+  published IDs (the owner must publish the 8 KeyframeSequences, steps in the handoff).
+
 ## 2026-12-10 (Aizu + Claude): Lust Awakening, Phase 1: stage and markers (Lobby v365, not published)
 
 - **New:** `Workspace.RoleBoard.Awakening` with `Stage` (PlayerMark, LustStart, LustWaypoint01/02, LustHugMark,

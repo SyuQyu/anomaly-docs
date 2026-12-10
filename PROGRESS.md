@@ -2,6 +2,40 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-10 (Aizu + Claude): gacha counter rework, Phase 3: minimal UI, ODDS toggle, result summary, phone layout (Lobby v354, not published)
+
+- **Screen now** (`StarterGui.GachaScreen.Content`): `TopRight` row (coin plate, ODDS, COSMETICS, LEAVE; small
+  off-white paint buttons), `Odds` (top left, open by default on larger screens), `Menu` (dialogue line, the only two
+  yellow buttons PULL ×1 · 400 COINS / PULL ×10 · 3,600 COINS, pity line), `Summary` (new), `Wardrobe` (unchanged).
+- **Deleted** (copies in `ScriptBackups.2026-12-10_BeforeGachaCounterRework.GachaScreen`): `Backdrop`, `Title`,
+  `Subtitle`, the horizontal `Reel` (strip + ReelCard), `Info`, `RobuxSide`, the old 10-card `Results` grid. The reel
+  code was removed from the controller in Phase 2; nothing runs it.
+- **`Summary`** (cloned from the supply counter's brushed shop panel): "YOUR PULL" / "YOUR PULLS", OK, one row per
+  result in server order. Each row: a dot in the token colour (`GachaCounterConfig.TokenColor`: Sin colour for the
+  seven exclusive classes, grey 858585 for everything else), the name (Special Elite), a line like
+  "EPIC · CLASS · NEW" / "RARE · CLASS · DUPLICATE" / "COMMON · SUPPLY · STACK FULL", and the tag in gold ("NEW",
+  "+300 XP", "+1", "+500", "+80 COINS" for a converted duplicate). Its height follows the number of rows (scrolls if it
+  doesn't fit). After a pull you can pull again straight away (the summary slides out) or press OK (camera back to
+  Close, "Well... what are you looking for tonight?").
+- **ODDS** toggles the exact odds list (built from `GachaConfig.RATES / POOL / Chance`, unchanged).
+- **Overlays hidden during the visit** and restored on leave / respawn: `PlayerListUI` (CREW list), `AdminUI`,
+  `PromptHud` (`GachaCounterConfig.HIDE_GUIS`), plus the HUD and topbar as before.
+- **Phones / small screens** (`content.Fit.Scale < COMPACT_FIT` 0.5, which includes every phone in landscape):
+  top row x2, menu x1.6, odds x1.9 and closed by default, summary x1.7 on the right edge (past the letterbox) so it
+  doesn't cover the middle of the counter where the tokens land; the menu steps aside while the summary is up and
+  comes back with OK. On touch screens that aren't compact the rows scale up toward a 44 px target (caps in the
+  `MaxTouchScale` attributes).
+- **Tested in solo Play, desktop:** PULL ×10 → 10 rows with correct colours (Gluttony orange, Sloth slate, Lust
+  purple, the rest grey), PULL ×1 → 1 row "500 COINS · RARE · COINS · +500", OK, ODDS toggle, COSMETICS opens the
+  wardrobe, LEAVE restores the CREW list, admin button, prompt HUD, HUD, camera and walk speed.
+- **Tested in the Device Simulator (Galaxy A06, 705x338):** the compact layout (pull buttons 207x40 px, top buttons
+  33 px tall, summary 483-699 px on the right, readable rows). Clicks from the MCP mouse tool on the small top-row
+  buttons and the summary OK didn't land in the simulator (the big pull button did), so those taps are **not tested**
+  on a phone.
+- **Known:** on a 705x338 phone the top buttons are 33 px, under the 44 px target, and the summary's second line is
+  about 6 px tall. The rest of the Lobby UI has the same scaling.
+- **Not tested:** real touch, gamepad, two players, live server.
+
 ## 2026-12-10 (Aizu + Claude): gacha counter rework, Phase 2: close-up camera and merchant interaction (Lobby v351, not published)
 
 E on The Scriptwriter now opens a counter scene instead of the full-screen reel. Pulls already work through the

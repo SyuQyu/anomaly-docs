@@ -2,6 +2,34 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-10 (Aizu + Claude): gacha counter rework, Phase 1: cameras, token stage, token model (Lobby v349, not published)
+
+The gacha is being redesigned as a close-up counter scene with The Scriptwriter and a physical 3D token (owner brief,
+phases 0-7). Phase 0 was an audit only. Phase 1 adds world pieces only; no script or UI was changed, and E on the
+seller still opens the old gacha screen.
+
+- Backup: `ServerStorage.ScriptBackups.2026-12-10_BeforeGachaCounterRework` (GachaBoard, GachaScreen UI, the
+  `LobbyClient.GachaScreen` controller, GachaConfig).
+- Counter surface (measured by raycast): top at Y 6.11, 1.2-2.85 studs in front of the keeper's root, about 9 studs
+  wide. Nothing sits on it.
+- `Workspace.GachaBoard.CounterCameras` (invisible 0.4 parts, no collide / query / touch):
+  - `Close`: face and upper body, meant for FOV 50 (same distance as the supply counter's `Close`).
+  - `Reveal`: higher and steeper, so the keeper's face and all ten tokens are in frame at FOV 55.
+- `Workspace.GachaBoard.TokenStage` (invisible 0.2 parts): `Spawn` (in the air in front of the keeper's right hand),
+  `Landing` (single pull, middle of the counter), `Slot01`-`Slot10` (2 x 5, 0.7 apart, rows 1.65 and 2.4 in front of
+  the keeper). Slot01-05 is the back row and reads left to right from the player's view. Each marker is the token's
+  resting pivot (counter top + half the token's thickness), turned like the keeper.
+- `ReplicatedStorage.GachaAssets.TokenTemplate`: 2 parts, no scripts, built in Edit with GeometryService.
+  - `CoinBody` (PrimaryPart): 0.5 x 0.1 metal disc with a raised rim and a recessed field on both faces.
+  - `Star`: a raised five-point star on both faces.
+  - Both are UnionOperations with `UsePartColor` on, so code only sets `Color`. Template colour 858585 (the grey
+    token), star 28 % lighter. Anchored, no collide / touch / query, massless. Pivot = centre, UpVector = face
+    normal. Attributes `Diameter` 0.5, `Thickness` 0.1.
+- Checked: screenshots from both markers (keeper framed; a preview of all ten slots in the seven Sin colours plus grey
+  sat on the counter without overlap, then was deleted), and a close-up of one token. In Play the markers and the
+  template reach the client, the seller prompt is still enabled, and there are no new console errors.
+- Not done yet: Phases 2-7 (camera and interaction code, new UI, token animation, keeper clips, sound, tests).
+
 ## 2026-12-10 (Aizu + Claude): CCTV fixed for the new layout, broom grip (Gameplay v653, not published)
 
 - CAM 01 showed its own housing because its `Pivot` attribute was still the old position, 6 studs behind the rig.

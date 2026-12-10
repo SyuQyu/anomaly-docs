@@ -2,7 +2,7 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
-## 2026-12-10 (Aizu + Claude): CCTV fixed for the new layout, broom grip (Gameplay, not saved, not published)
+## 2026-12-10 (Aizu + Claude): CCTV fixed for the new layout, broom grip (Gameplay v653, not published)
 
 - CAM 01 showed its own housing because its `Pivot` attribute was still the old position, 6 studs behind the rig.
   CAM 02's `Pivot` was 22 studs behind, so its feed showed the yard outside the back door. Both are now recomputed

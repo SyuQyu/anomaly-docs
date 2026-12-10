@@ -4,10 +4,8 @@ Second class awakening ("The Warden's Oath"). The brief and the Phase 0 audit ar
 [WRATH_AWAKENING_BRIEF.md](WRATH_AWAKENING_BRIEF.md). It is built on the Lust system:
 [LUST_AWAKENING_HANDOFF.md](LUST_AWAKENING_HANDOFF.md).
 
-Status: Phase 3 done (Lobby v388, not published). **Since Phase 3, a new Wrath plays the cinematic in Studio.** The old
-preview-panel row "PULL x1 NEW WRATH" (meant as the "other Sin, no cinematic" check for Lust) now plays Wrath; Phase 4
-relabels the rows. In live, `CanPlay("Wrath")` is false while its 12 animation IDs are 0, so players skip it until
-the owner publishes them.
+Status: Phase 4 done (Lobby v390, not published). A new Wrath plays the cinematic in Studio. In live, `CanPlay("Wrath")` is false while its 12 animation
+IDs are 0, so players skip it until the owner publishes them.
 
 ## Stage (Phase 1)
 
@@ -276,10 +274,74 @@ All timings are in `ClassAwakeningConfig.CLASSES.Wrath`: `Timing`, `RiseMove`, `
 - a real server pull;
 - the x10 that has both a new Lust and a new Wrath (Phase 4).
 
+## Gacha integration (Phase 4)
+
+### Trigger rule
+
+Per batch:
+
+- **What plays:** every result that is `Kind == "Role"` and `New == true`, and whose class has a registry entry and a
+  sequence. Duplicate IDs in a batch count once.
+- **When:** after all the tokens land.
+- **Order:** rarest first (`ClassAwakeningConfig.RARITY_ORDER` Legendary 3, Epic 2, Rare 1, from `result.Rarity`),
+  then by position in the batch.
+- **Gates:** each class still has to pass `CanPlay` and the per-session `awakened` check (previews skip that check).
+
+### Code changes
+
+- **`ClassAwakening.FindAll(results)`:** new. Returns the ordered class IDs. `Find` is kept but no longer used by
+  the gacha.
+- **`ClassAwakening.Play(classId, { ..., Hold = true })`:** if the scene finishes normally, cleanup leaves
+  `AwakeningFade` black instead of fading in. Behind the black, the camera is back on the counter. The next `Play`
+  keeps the black instead of resetting the fade. If a scene is cancelled, it never holds.
+- **`ClassAwakening.Release(gui)`:** new. Fades a held black screen back in.
+- **`GachaScreen.awaken(classIds, current)`:**
+  - The start delay and the chrome/menu slide-out happen once.
+  - It plays each class with `Hold` on every scene but the last.
+  - It calls `Release` at the end, or on abort.
+  - Then the chrome comes back and the normal summary shows.
+- **`GachaScreen.reveal`:** builds the queue from `FindAll` and marks every queued class as played.
+- **Bug fix in `duck` / `unduck`:** chaining two scenes ducked the ambience while it was still fading back up, so the
+  half-restored volume was saved and the ambience stayed quiet (0.063 instead of 0.10).
+  - A module-level `restoring` table now remembers the real volume and cancels the pending restore.
+  - Ambience is back to 0.100 after a chain.
+  - This also protects Lust.
+
+### Preview panel
+
+The panel title is now "AWAKENING PREVIEW".
+
+| Rows | What they do |
+| --- | --- |
+| Pulls | x1 new Lust, x10 new Lust at #5, x1 duplicate Lust, **x1 new Wrath, x10 new Wrath at #8, x1 duplicate Wrath, x10 new Lust #3 + new Wrath #7**, and x1 new Pride as the "no scene" check |
+| WRATH CLIPS | Rise, Walk, Grab, Fade |
+| WRATH PLAYER CLIPS | R15 and R6: FaceWait, GrabReaction, FuryReaction, FuryIdle |
+
+Rows can carry `Class`. The `AwakeningPreview` script uses `row.Class or CLASS`.
+
+### Tests (Phase 4, Studio Play, R15 avatar)
+
+| Test | Result |
+| --- | --- |
+| x10 new Lust #3 + new Wrath #7 | Wrath scene, then Lust scene. Between them the screen stayed fully black (fade max transparency 0.00) and the holder swapped in the same frame. Titles WRATH D8392E, then LUST 966EA0. The summary kept the server order (LUST #3, WRATH #7). Fade hidden at the end |
+| x10 new Wrath at #8 | exactly one scene |
+| x1 duplicate Wrath / x1 new Pride | no scene. Normal lines, e.g. "PRIDE · NEW   Interesting..." |
+| Wrath clip rows | WrathAwakeningRise, WrathClaimGrab, PlayerFuryIdleR15 (your avatar) and PlayerGrabReactionR6 (dummy) all "Done" |
+| Respawn during the Wrath scene of the Lust + Wrath x10 | Lust never started, the black was released, camera Custom, LobbyHud back, both showcase Sins visible |
+| Ambience after a chain (after the fix) | 0.100 before, 0.025 ducked during both scenes, 0.100 three seconds after |
+
+**Not tested:**
+
+- a real server pull that rolls both (very unlikely odds);
+- an x10 with three or more new classes (only Lust and Wrath have scenes);
+- visuals and sound by ear.
+
 ## Next
 
-- **Phase 4:**
-  - In the gacha, several new classes in one batch, rarest first (Wrath, then Lust).
-  - A WRATH section in the preview panel: pulls and clips.
-  - Relabel the old "NEW WRATH" row.
-- **Phases 5–6:** regression and docs.
+- **Phase 5:** regression across Lust and Wrath:
+  - real server pulls;
+  - respawn at each stage;
+  - LEAVE;
+  - phone text for the longer Wrath line;
+  - R6.
+- **Phase 6:** docs, and the final report in Indonesian.

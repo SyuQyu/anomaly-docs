@@ -299,7 +299,12 @@ Cleanup runs on success, failure, `Cancel()` or `Alive()` turning false, and it 
 
 1. The normal path runs first: Pulling → Revealing, the token toss, the reveal sound (+ RevealBoom for a Sin), and the
    keeper's reveal gesture.
-2. `ClassAwakening.Find(valid)` looks for a strict new class (`Kind == "Role"`, `New == true`, registered ID; only
+2. **Since 2026-12-11 (Wrath Phase 4)** this step uses `ClassAwakening.FindAll(valid)`, which returns every
+   strict new class that has a sequence, rarest first (`RARITY_ORDER`), then by batch position. `awaken` plays
+   them one after another: each scene except the last passes `Hold = true`, so the screen stays black between scenes,
+   and `ClassAwakening.Release(gui)` fades back in at the end. Details are in
+   [WRATH_AWAKENING_HANDOFF.md](WRATH_AWAKENING_HANDOFF.md). The original text follows.
+   `ClassAwakening.Find(valid)` looks for a strict new class (`Kind == "Role"`, `New == true`, registered ID; only
    `Medium` is registered). If one is found, `ClassAwakening.CanPlay(id)` is true, and this client has not already
    played that class's awakening:
    - state `Awakening`; PULL x1, PULL x10 and LEAVE are disabled (the wardrobe and odds only open in Idle/Results);

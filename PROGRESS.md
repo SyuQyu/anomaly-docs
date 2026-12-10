@@ -2,6 +2,35 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-11 (Aizu + Claude): Wrath awakening Phase 4, gacha batches and preview panel (Lobby v390, not published)
+
+- **Gacha:** every new class with a scene now plays in one batch, rarest first, then by batch position.
+  - New `ClassAwakening.FindAll` and `RARITY_ORDER` in the config.
+  - `GachaScreen.awaken` takes a list.
+  - Scenes chain under one black screen (`Play` with `Hold`, then `ClassAwakening.Release`).
+  - So a x10 with a new Lust and a new Wrath plays Wrath, then Lust, then the normal summary.
+- **Bug fix:** chaining two scenes left the ambience stuck at 0.063 (it should be 0.10).
+  - `duck` now remembers the real volume while a restore is still running.
+  - This also covers Lust.
+- **Preview panel** ("AWAKENING PREVIEW"):
+  - new Wrath fake pulls: x1, x10 at #8, duplicate, and Lust + Wrath x10;
+  - x1 new Pride as the "no scene" check;
+  - a WRATH CLIPS section and a WRATH PLAYER CLIPS section (R15/R6).
+  - Rows can now name their class.
+- **Backup:** `ServerStorage.ScriptBackups.2026-12-11_BeforeWrathGacha`.
+- **Tested in Play:**
+  - Lust + Wrath x10: Wrath then Lust, fully black between them, each title in its own colour, server order kept in
+    the summary.
+  - Wrath x10: one scene.
+  - Duplicate Wrath / new Pride: no scene.
+  - Wrath clip rows, including the R6 dummy.
+  - Respawn during the chain: Lust never started, everything restored.
+  - Ambience back to 0.100 after a chain.
+- **Not tested:**
+  - a real server pull that rolls both classes;
+  - visuals and sound by ear.
+- Details: [WRATH_AWAKENING_HANDOFF.md](WRATH_AWAKENING_HANDOFF.md), "Gacha integration".
+
 ## 2026-12-11 (Aizu + Claude): Wrath awakening Phase 3, scene, embers and sounds (Lobby v388, not published)
 
 - **`Sequences.WardensOath` in `LobbyClient.ClassAwakening`**, about 12.5 s:

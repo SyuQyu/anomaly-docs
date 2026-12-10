@@ -2,6 +2,34 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-10 (Aizu + Claude): Lust Awakening: livelier clips, player never frozen (Lobby v378, not published)
+
+- **Feedback:** "still stiff, the player stays frozen". The player copy used to hold the first frame of the hug
+  reaction for about 6 s, and the last frame of the possession reaction for about 4 s.
+- **New player clips:**
+  - `PlayerWaitIdleR15/R6`: a 4 s loop of breathing, weight shift and looking around, before the hug.
+  - `PlayerAwakenedR15/R6`: 4.6 s; he looks at his hand, clenches a fist, then stands tall with a smirk, under the
+    title.
+  - Clips are now 12; the owner must publish all 12.
+- **Player hug and possession reactions:** full body, with a knee dip, a flinch, a fidget, trembles, an arch,
+  convulsions and a fold.
+- **Lust clips:** hip pops in the turn, a sneaky creep walk, nuzzle and rock during the hug hold (no static hold), and
+  a back arch before the rise.
+- **Code:**
+  - `ClassAwakening` plays wait → hug reaction (Hug marker) → possession → awakened (`Settle` marker).
+  - New preview keys `Wait` and `Awakened`; 4 new preview buttons.
+  - Config gains `ReactBlend` / `AwakenBlend` and 4 animation IDs (0).
+- **Backup:** `ServerStorage.ScriptBackups.2026-12-10_BeforeLivelierClips` (authoring, controller, configs, the old
+  8 clips).
+- **Tested in Play:**
+  - fake x1: the player moved in every sample, the track order was right, and the summary was normal;
+  - hug fit: the hand stays on his shoulder (0.62–0.77) and the head gap is 1.07–1.29 (his head turn was cut from
+    31° to 18°);
+  - the awakened and wait buttons (R6 dummy).
+- **Not verified:** how it looks (the 3D view still captures black).
+- **Camera note:** the earlier "camera stuck Scriptable after respawn" was the MCP tool resetting the camera, not the
+  game.
+
 ## 2026-12-10 (Aizu + Claude): rain and puddles, announced by the radio (Gameplay v671, not published)
 
 - **When it rains:**

@@ -99,7 +99,7 @@ GachaCounterConfig, SinShowcaseConfig, and `Showcase_Medium` (a full copy of the
 
 ## Animations (Phase 2)
 
-All 8 clips are KeyframeSequences in `ReplicatedStorage.ClassAwakeningAssets.Lust.Clips`. They are generated from
+All 12 clips are KeyframeSequences in `ReplicatedStorage.ClassAwakeningAssets.Lust.Clips`. They are generated from
 readable pose tables, so nobody hand-keys them:
 
 - `ServerStorage.ClassAwakeningAuthoring.PoseBuilder`: turns "rotate this joint N degrees about the parent part's
@@ -113,16 +113,27 @@ readable pose tables, so nobody hand-keys them:
 
 | Clip | Rig | Length | Loop / priority | Markers | What it does |
 |---|---|---|---|---|---|
-| `LustAwakeningTurn` | R6 | 2.20 s | no / Action | Glance 0.85 | Starts exactly on the showcase pose (0.000 difference tested), stops the sway, tilts her head, flicks her hair, lowers her arms. |
-| `LustApproachWalk` | R6 | 1.10 s cycle | yes / Movement | — | In-place relaxed walk with hip and shoulder sway, head tilted. About 2.7 × scale studs per second. |
-| `LustSurpriseHug` | R6 | 2.60 s | no / Action | Hug 0.62, Whisper 1.25 | Anticipation, then a quick slide to his left (blind side), cheek beside his face, left arm round his side, right hand on his right shoulder. |
-| `LustPossessionDissolve` | R6 | 1.90 s | no / Action | Glance 0.5, Dissolve 0.9 | Playful glance to the camera, the hug loosens, she rises with her arms opening (the effects fade her out). |
-| `PlayerHugReactionR15` | R15 | 2.60 s | no / Action | — | Startle (shoulders up, elbows bent, chest up), then the head turns toward her and holds. |
-| `PlayerPossessionReactionR15` | R15 | 1.90 s | no / Action | Pulse 0.55 | Head back to front, chest jolt at the pulse, shiver, recover to neutral. |
-| `PlayerHugReactionR6` | R6 | 2.60 s | no / Action | — | Same, for R6 avatars (no elbows). |
-| `PlayerPossessionReactionR6` | R6 | 1.90 s | no / Action | Pulse 0.55 | Same, for R6 avatars. |
+| `LustAwakeningTurn` | R6 | 2.20 s | no / Action | Glance 0.85 | Starts exactly on the showcase pose, then hip pops left and right, tilts her head, flicks her hair, drops her arms and leans in. |
+| `LustApproachWalk` | R6 | 1.10 s cycle | yes / Movement | — | Sneaky forward-leaning creep with bigger strides, hip and shoulder sway, bounce, and the head swaying side to side. About 2.7 × scale studs per second. |
+| `LustSurpriseHug` | R6 | 2.60 s | no / Action | Hug 0.62, Whisper 1.25 | Deep crouch to anticipate, then a quick slide to his left (blind side): cheek beside his face, left arm round his side, right hand on his right shoulder. From 1.6 s she nuzzles, rocks and nuzzles again (no static hold). |
+| `LustPossessionDissolve` | R6 | 1.90 s | no / Action | Glance 0.5, Dissolve 0.9 | Glance and a wink-nod to the camera, the hug loosens, she arches back, then rises with her arms opening wide (the effects fade her out). |
+| `PlayerWaitIdleR15` / `R6` | both | 4.00 s cycle | yes / Action | — | Unaware wait: breathing, weight shift, looks right, down at the counter, then left. Plays from the first frame until the hug. |
+| `PlayerHugReactionR15` / `R6` | both | 2.60 s | no / Action | — | Whole-body flinch (knees dip, shoulders up, arms jump out), shock hold, turns about 18° toward her with a slight lean away, hands fidget at his chest, a gulp, trembles, nervous breathing. |
+| `PlayerPossessionReactionR15` / `R6` | both | 2.40 s | no / Action | Pulse 0.55, Settle 2.25 | Senses it, then at the pulse arches back with arms flung out and convulses; folds forward clutching his chest, then straightens. |
+| `PlayerAwakenedR15` / `R6` | both | 4.60 s | no / Action | — | Looks at his right hand, turns it, clenches a fist, drops it, stands tall with a smirk and a head tilt, and breathes. Runs under the title. |
 
-Start the player's hug reaction on Lust's `Hug` marker, and the possession reaction together with the dissolve clip.
+- **Player track order:**
+  - the wait idle from the start;
+  - at Lust's `Hug` marker, cross-fade (0.12 s) to the hug reaction;
+  - at `ReactionAt`, to the possession reaction;
+  - at its `Settle` marker, to the awakened clip (0.25 s).
+- **The player is never frozen:** a test run showed his head moving every 0.5 s sample through the whole scene.
+- **R15 player clips** now also pose LowerTorso, legs and feet (the knee dip). The legs counter-rotate the hip, so the
+  feet stay planted.
+- **Hug fit after the change:**
+  - Lust's right hand stays 0.62 to 0.77 studs from his shoulder top.
+  - The head centres are 1.07 to 1.29 studs apart during the hold, with a minimum of 0.96 at the moment she lands.
+    The first version turned his head 31° toward her and got 0.82, so the turn was reduced to about 18°.
 
 ### Hug fit (tested in Play with the real R15 avatar)
 
@@ -147,12 +158,12 @@ Start the player's hug reaction on Lust's `Hug` marker, and the possession react
 - **The player copy's joints are AnimationConstraints**, not Motor6D. Its pose comes only from playing a clip, so
   start the hug-reaction clip (its first key is the rest pose) as soon as the copy is built.
 
-### Owner action: publish the 8 clips
+### Owner action: publish the 12 clips
 
 1. In Studio, Explorer → `ReplicatedStorage.ClassAwakeningAssets.Lust.Clips`.
 2. For each KeyframeSequence: right-click → **Save to Roblox**, creator **Jothem Studio** group, name = the clip name.
    Publish the KeyframeSequence itself, not an Animation that contains one.
-3. Send the 8 IDs. They go into `ClassAwakeningConfig.CLASSES.Medium.Animations` (0 = unpublished). Verification follows: `GetKeyframeSequenceAsync`,
+3. Send the 12 IDs. They go into `ClassAwakeningConfig.CLASSES.Medium.Animations` (0 = unpublished). Verification follows: `GetKeyframeSequenceAsync`,
    `Length > 0`, Play on the real rig.
 
 Until then, Studio plays them through `KeyframeSequenceProvider:RegisterKeyframeSequence` (Studio only). A live
@@ -343,8 +354,9 @@ The panel lets you watch each clip before tweaking it. It only runs in Studio: i
 - **Respawn 6 s into the cinematic:**
   - Cleaned up: folder gone, camera Custom, gacha closed, original Lust visible, HUD back, ambience back at 0.1.
   - Without the cinematic, respawn also restores Custom.
-  - Once, in an earlier run after many previews, the camera stayed Scriptable after respawn. It did not happen again
-    from a fresh Play. Watch for it.
+  - Once, the camera stayed Scriptable after a respawn. This was the MCP test tool, not the game. The console says
+    "The execute_luau changed camera type. Resetting from Custom back to Scriptable": when the game restores the
+    camera while a monitoring script is running, the tool puts it back.
 - **No console errors** from these scripts.
 - **Not verified:**
   - anything visual: Studio's 3D view still captures black;

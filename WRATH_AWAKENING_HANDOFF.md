@@ -4,8 +4,10 @@ Second class awakening ("The Warden's Oath"). The brief and the Phase 0 audit ar
 [WRATH_AWAKENING_BRIEF.md](WRATH_AWAKENING_BRIEF.md). It is built on the Lust system:
 [LUST_AWAKENING_HANDOFF.md](LUST_AWAKENING_HANDOFF.md).
 
-Status: Phase 2 done (Lobby v386, not published). Wrath has no clips or sequence yet, so it never plays: `Find` skips
-it and `CanPlay("Wrath")` is false.
+Status: Phase 3 done (Lobby v388, not published). **Since Phase 3, a new Wrath plays the cinematic in Studio.** The old
+preview-panel row "PULL x1 NEW WRATH" (meant as the "other Sin, no cinematic" check for Lust) now plays Wrath; Phase 4
+relabels the rows. In live, `CanPlay("Wrath")` is false while its 12 animation IDs are 0, so players skip it until
+the owner publishes them.
 
 ## Stage (Phase 1)
 
@@ -20,7 +22,7 @@ it and `CanPlay("Wrath")` is false.
 | Marker | Floor position | Facing | Use |
 | --- | --- | --- | --- |
 | `WrathStart` | -71.49, 80.18 | +X | his seated showcase spot (reference only; the code starts from the showcase pivot) |
-| `StandMark` | -69.80, 80.18 | +X | where he stands after rising, with his feet clear of the bench front (-70.2) |
+| `StandMark` | **-69.55**, 80.18 | +X | where he stands after rising. Moved in Phase 3 so the backs of his legs clear the cushion's front lip (x -70.24 at y 1.8) |
 | `GrabMark` | -64.45, **79.60** | +X | where he stops to grab. Attribute `ReferenceScale` 1.16. Moved in Phase 2: 0.58 toward the player's right, so his right arm lines up with their left shoulder |
 | `PlayerMark` | -62.00, 80.18 | **-X** | the player proxy, facing Wrath |
 
@@ -172,8 +174,112 @@ Known items for the visual review:
 - **Rise and the bench:** the legs swing down at 0.97–1.45 s, so in Phase 3 the clone must already be moving
   toward `StandMark` by then, or his legs will pass through the bench front.
 
+## Scene (Phase 3)
+
+`Sequences.WardensOath` in `LobbyClient.ClassAwakening` uses the same View/camera handoff, proxy, overlay and
+cleanup as Lust.
+
+### Timeline
+
+Measured in Play, in seconds from the moment the holder appears.
+
+| Time | What happens |
+| --- | --- |
+| 0 | `Rumble` fades in (1.4 s) and the screen goes black |
+| about 1.0 | Fade back in on `Establish`. The clone holds his seated idle, synced to the real showcase. The proxy plays `PlayerFaceWait` |
+| about 1.0 | `WrathAwakeningRise` starts (0.3 s blend) and the camera moves to `Rise` |
+| +0.7 (≈1.7) | `Creak`, and `glide` moves him from the seat pivot to `StandMark` over 0.6 s (Sine InOut, dropping the 0.46 seat height) |
+| +1.55 | `WrathApproachWalk` plus the `walk()` route to the grab spot, with heavy `Step` sounds at pitch 0.72–0.86. Camera on `Advance` |
+| ≈5.0 | `WrathClaimGrab`, camera on `Claim`. At the `Grab` marker: `PlayerGrabReaction`, the `Grab` sound, and the heartbeat (`Beat`, speeding up from 0.8 s down to 0.45 s). At the `Line` marker: one of the three lines as a caption |
+| +2.4 hold | `WrathEmberFade`, camera on `Transfer`. Fade timeline below |
+| ≈8.9 | Title (LEGENDARY CLASS ACQUIRED / WRATH in D8392E / THE WARDEN / YOUR FURY HAS A KEEPER.) with the `Title` sting. Rumble and sting fade out (1.2 s) |
+| ≈12.5 | Fade to black, cleanup, back to the counter's Reveal shot, and the normal summary |
+
+### Fade timeline
+
+| Time into the fade | What happens |
+| --- | --- |
+| 0.25 | `Ignite`. `EmberBurst` clones on his Torso, Left Arm and Right Arm (12-particle burst plus a stream) |
+| 0.5 | The caption goes off. His legs fade (0.5 s) |
+| 0.7 | `Surge`. `EmberTrail` runs from his right shoulder to his hand (0.3 s), then into the player's chest (0.3 s) |
+| 0.8 | `PlayerFuryReaction`. Its `Pulse` marker lands on the pulse |
+| 0.8 | Torso, head, left arm and accessories fade (0.55 s) |
+| 1.25 | The gripping right arm fades last (0.45 s) |
+| 1.3 | The heartbeat stops, `Pulse` plays, the embers and trail stop emitting, and `ChestPulse` fires (red burst plus a glow to 1.6) |
+| 1.85 | Camera on `Final`. At the `Settle` marker the proxy moves into the `PlayerFuryIdle` loop under the title |
+
+All timings are in `ClassAwakeningConfig.CLASSES.Wrath`: `Timing`, `RiseMove`, `FadeOut`, `EmberFrom`, `TrailFrom`,
+`Pulse`, `GlowOut` and `Sounds`.
+
+### New pieces
+
+- **New helpers:**
+  - `glide`: a timed pivot move.
+  - `standAt`: works out where he stands after rising.
+  - `chestPulse`, `setEmitters` and `emberTrail`.
+- **`prepare`:** also checks `Marks.Stand`.
+- **Previews:** are now chosen per sequence (`PreviewSets`). Lust's are unchanged.
+- **Wrath previews:**
+  - `Rise`, with the glide;
+  - `Walk`, from `StandMark`;
+  - `Grab` and `GrabReaction` (the grab pair);
+  - `Fade` and `FuryReaction` (the fire pair, sounds only, like Lust's possession pair);
+  - `Wait`;
+  - `Fury`.
+  - Each has its own partner map.
+  - `fixedShot` treats `Rise` like Lust's `Turn`.
+- **Effects** in `Wrath.Effects`:
+  - `EmberBurst`: a Haze emitter (smoke, dark red) and an Embers emitter (sparkles, orange to D8392E, rising).
+  - `ChestPulse`: red.
+  - `EmberTrail`: a red trail plus a `Core.Sparks` emitter.
+  - All are recoloured copies of Lust's templates.
+- **Audio** in `Wrath.Audio`:
+  - New and gated: Rumble, Creak, Grab, Ignite, Surge (details in ASSET_SECURITY_REPORT.md).
+  - Copied from Lust: Step, Beat, Pulse, Title.
+
+### Tests (Phase 3, Studio Play, R15 avatar)
+
+- **Fake x1 new Wrath from the preview panel, run twice:**
+  - Every cue came in order: Rumble, Creak (1.7 s), 4 steps, Grab with the heartbeat (5.0 s), the caption, Ignite
+    (6.8 s), Surge with the trail (7.3 s), Pulse (7.9 s), the title in D8392E (8.9 s).
+  - Holder removed at 12.5 s.
+  - The summary showed "WRATH / NEW / LEGENDARY · CLASS · NEW".
+  - The player's `Class` stayed empty (no auto-equip).
+- **Bench:** I checked the actual cushion edge with raycasts. The front lip is at x -70.24 (y 1.8), and the support at
+  x -71.27 below y 1.3.
+  - With the new timing, the backs of his legs slide off the seat for about 0.2 s while he moves forward (as in a real
+    stand-up).
+  - From 1.2 s into the rise there is no overlap.
+  - His feet land at y 0.04.
+- **Previews (cloned module):** Rise, Walk, Grab and Fade on your avatar all returned `true`. So did:
+  - Wait;
+  - GrabReaction on the R6 dummy with Partner OFF;
+  - FuryReaction with Partner OFF;
+  - Fury on the R6 dummy;
+  - Grab with the Front camera.
+  - Lust's Hug preview still works.
+  - Camera Custom afterwards.
+- **Respawn at 8.0 s** (during the fade), using the server's `LoadCharacter`:
+  - The holder was gone 0.4 s later.
+  - Camera Custom.
+  - The original Wrath visible again, with its NameTag on.
+  - Overlay and fade hidden.
+  - Ambience back to 0.10.
+  - 0 stray effects.
+
+**Not tested:**
+
+- visuals and sound by ear;
+- the brief's camera shake per step (left out: it would need new camera code);
+- R6 players;
+- phone text with the longer line "You run. I'll be right behind you.";
+- a real server pull;
+- the x10 that has both a new Lust and a new Wrath (Phase 4).
+
 ## Next
 
-- **Phase 3:** the `WardensOath` sequence, ember effects, and sounds through the asset gate.
-- **Phase 4:** the gacha (several new classes in one batch, Wrath first) and a WRATH section in the preview panel.
+- **Phase 4:**
+  - In the gacha, several new classes in one batch, rarest first (Wrath, then Lust).
+  - A WRATH section in the preview panel: pulls and clips.
+  - Relabel the old "NEW WRATH" row.
 - **Phases 5–6:** regression and docs.

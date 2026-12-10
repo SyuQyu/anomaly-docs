@@ -2,6 +2,41 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-11 (Aizu + Claude): Wrath awakening Phase 3, scene, embers and sounds (Lobby v388, not published)
+
+- **`Sequences.WardensOath` in `LobbyClient.ClassAwakening`**, about 12.5 s:
+  - rumble, then black;
+  - he rises from the bench with a creak, gliding to `StandMark`;
+  - a heavy walk;
+  - the shoulder grab, with the heartbeat and the caption line;
+  - embers, and a trail down his arm into the player's chest;
+  - the red pulse while he fades, gripping arm last;
+  - the WRATH title in D8392E.
+- **Also in `ClassAwakening`:** the new helpers `glide`, `chestPulse`, `emberTrail` and `setEmitters`, and per-sequence
+  preview sets. The Wrath preview routines are Rise, Walk, Grab, GrabReaction, Fade, FuryReaction, Wait and Fury.
+  Lust's are unchanged.
+- **`ClassAwakeningConfig.CLASSES.Wrath`:** Timing, RiseMove, FadeOut, EmberFrom, TrailFrom, Pulse, GlowOut and Sounds.
+- **`StandMark`** moved to -69.55 so his legs clear the bench lip.
+- **Effects:** `Wrath.Effects` (EmberBurst, ChestPulse, EmberTrail), recoloured copies of Lust's.
+- **Audio:**
+  - `Wrath.Audio`: Rumble, Creak, Grab, Ignite and Surge, new from ProSoundEffects, gated as **STATIC ASSET**.
+  - Step, Beat, Pulse and Title copied from Lust.
+  - Recorded in ASSET_SECURITY_REPORT.md.
+- **Tested in Play:**
+  - **Fake x1 new Wrath, twice:** every cue on time, the summary "WRATH / NEW", no auto-equip.
+  - **Bench clearance:** checked with raycasts on the real cushion.
+  - **Wrath previews:** all 9, including the R6 dummy, Partner OFF and the Front camera.
+  - **Lust's hug preview:** still works.
+  - **Respawn during the fade:** clean.
+- **Not tested:**
+  - visuals, and sound by ear;
+  - the per-step camera shake (left out);
+  - R6 players and phone text;
+  - a real server pull;
+  - the x10 that has both a new Lust and a new Wrath.
+- **Note:** the preview panel's "PULL x1 NEW WRATH" row now plays Wrath (Phase 4 relabels it). Live still skips
+  Wrath until the owner publishes its 12 clips.
+
 ## 2026-12-11 (Aizu + Claude): Wrath awakening Phase 2, 12 animation clips (Lobby v386, not published)
 
 - **New authoring modules** in `ServerStorage.ClassAwakeningAuthoring`: `WrathClipSpec`, `WrathReactionSpec`,

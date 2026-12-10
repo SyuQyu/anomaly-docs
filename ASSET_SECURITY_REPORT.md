@@ -269,6 +269,51 @@ The owner asked for sound effects. The rules for this set:
   - The sounds have not been listened to; the choice is by library name and description.
   - Owners can change or moderate assets later.
 
+### Wrath awakening sound effects (2026-12-11, Lobby v388)
+
+These follow the same rules as the Lust set:
+
+- No voices.
+- Only `ProSoundEffects`, found with the verified-creator filter.
+- Each was inserted only into `ServerStorage.AssetReview.WrathAudio`, with no Play during review.
+
+Every candidate turned out to be a bare `Sound`:
+
+- 0 descendants, 0 scripts and 0 attributes;
+- no PackageLink;
+- only the insert tool's own tag, which was removed.
+
+Each was preloaded in Edit and reported `IsLoaded = true` with the length below. Then each was moved to
+`ReplicatedStorage.ClassAwakeningAssets.Wrath.Audio` with a `Source` attribute and SoundGroup `Interface`, and the
+review folder was deleted.
+
+| Sound (`Wrath.Audio`) | ID | Name / creator | Length | Use | Decision |
+|---|---|---|---|---|---|
+| `Rumble` | 9112824733 | Low Rumble 2 (SFX) / ProSoundEffects | 46.01 s | Looped low bed under the whole scene, fades in and out (volume 0.4) | **STATIC ASSET** |
+| `Creak` | 9120881979 | Wood Groan Creak Opening Wood Chest Coffin 9 (SFX) / ProSoundEffects | 0.82 s | The bench as Wrath pushes off it | **STATIC ASSET** |
+| `Grab` | 9113482967 | Body Grabs 8 (SFX) / ProSoundEffects | 1.33 s | The shoulder grab | **STATIC ASSET** |
+| `Ignite` | 9114446852 | Fire Whoosh 15 (SFX) / ProSoundEffects | 0.83 s | Embers lifting off his body (volume 0.35) | **STATIC ASSET** |
+| `Surge` | 9114446277 | Fire Whoosh 6 (SFX) / ProSoundEffects | 1.50 s | The ember trail running down his arm into the player | **STATIC ASSET** |
+
+These four are copies of the gated Lust sounds:
+
+- `Step`: volume 0.42, pitched down to 0.72–0.86 for heavy boots.
+- `Beat`
+- `Pulse`
+- `Title`
+
+Not used:
+
+- **Fire crackle and sizzle searches** returned only community uploads with unclear rights, so nothing was inserted.
+- **Heavy-footstep results** included sounds named after other games, so nothing was inserted.
+- **The Gameplay place's `HorrorSounds.Heartbeat`** isn't in the Lobby. The gated Lust `Beat` is used instead.
+
+**Limits:** the sounds haven't been listened to, and owners can change or moderate them later.
+
+**Ember effects** (`Wrath.Effects`: `EmberBurst`, `ChestPulse`, `EmberTrail`) are copies of our own Lust templates,
+recoloured. They use only Roblox's built-in particle textures, `smoke_main.dds` and `sparkles_main.dds`. No
+third-party content, 0 scripts.
+
 Replaces the block-built props. Gameplay place. Every candidate was inserted only into
 `ServerStorage.AssetReview.PropSwap`, with no Play while anything was under review. Each got a recursive walk of
 every descendant (classes, every LuaSourceContainer with its path, PackageLink, value objects, attributes, external

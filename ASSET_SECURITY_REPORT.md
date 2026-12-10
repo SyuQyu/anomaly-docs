@@ -237,7 +237,37 @@ Nothing was inserted from the Toolbox. Nothing went into `AssetReview`.
 - **Effects are our own instances:** ParticleEmitters, a Trail and a PointLight built through MCP, with no external
   meshes or decals.
 
-## Shelf products, router, waiting-room radio, oil kit (2026-12-09, Aizu + Claude)
+### Cinematic sound effects (added later the same day, Lobby v379)
+
+The owner asked for sound effects. The rules for this set:
+- No voices.
+- Only Roblox's licensed libraries: creators `ProSoundEffects` (Pro Sound Effects) and `APMOfficial` (APM Music),
+  found with the verified-creator filter.
+- Every candidate was inserted only into `ServerStorage.AssetReview.LustAudio`, with no Play during review.
+- Each one is a bare `Sound`: 0 descendants, 0 scripts, 0 attributes, no PackageLink.
+- Each was preloaded in Edit: `IsLoaded = true` with the length below.
+- Then each was moved to `ReplicatedStorage.ClassAwakeningAssets.Lust.Audio`, with a `Source` attribute, and the
+  review folder was deleted.
+
+| Sound (`Lust.Audio`) | ID | Name / creator | Length | Use | Decision |
+|---|---|---|---|---|---|
+| `Drone` | 9043358232 | AIR DRONE 02 / APMOfficial | 53.42 s | Looped bed under the whole scene, fades in and out | **STATIC ASSET** |
+| `Open` | 1835336214 | Creep Next Door Dark Whoosh / APMOfficial | 6.24 s | As the screen goes black | **STATIC ASSET** |
+| `Step` | 9125965053 | Snow Impact Big Hits Semi-Deep Stomping Jumping 1 / ProSoundEffects | 0.78 s | Each of Lust's footfalls (the floor is snow), soft and pitch-varied | **STATIC ASSET** |
+| `Grab` | 9113837941 | Cloth Rustle 5 / ProSoundEffects | 2.75 s | At the hug | **STATIC ASSET** |
+| `Beat` | 9125402735 | Boom Impact Deep Distant Thumping Hits Booming 1 / ProSoundEffects | 2.88 s | Heartbeat: a sped-up, cut lub-dub that quickens from the hug to the pulse | **STATIC ASSET** |
+| `Wisp` | 9125647212 | Magic Whooshes Pass Bys Metallic Shimmering 12 / ProSoundEffects | 2.94 s | The purple trail flying into his chest | **STATIC ASSET** |
+| `Pulse` | 9125404320 | Boom Impact Deep Distant Thumping Hits Booming 36 / ProSoundEffects | 2.96 s | The trail hitting his chest | **STATIC ASSET** |
+| `Shimmer` | 9116418035 | Magic Tone Falling Shimmer Flanged 3 / ProSoundEffects | 3.29 s | Lust dissolving | **STATIC ASSET** |
+| `Title` | 9125484367 | the game's existing `UISounds.GachaRevealBoom` (copy) | 4.44 s | Title card | already in use |
+
+- **Rejected without insert:**
+  - Every heartbeat and footstep result from community uploaders: unclear rights. Several are named after other
+    games (Hyper Light Drifter, Minecraft's Warden, Mini World).
+  - The heartbeat is built from a licensed boom instead.
+- **Limits:**
+  - The sounds have not been listened to; the choice is by library name and description.
+  - Owners can change or moderate assets later.
 
 Replaces the block-built props. Gameplay place. Every candidate was inserted only into
 `ServerStorage.AssetReview.PropSwap`, with no Play while anything was under review. Each got a recursive walk of

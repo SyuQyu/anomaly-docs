@@ -190,8 +190,28 @@ server without IDs must skip the cinematic and show the normal summary.
   - `Effects.SoftTrail`: an invisible Part with a Trail and a small mist. It flies from her head to his chest in
     0.55 s.
   - `Effects.ChestPulse`: a 14-particle burst plus a PointLight, range 6, brightness up to 1.6.
-  - No `Audio` folder. The Whisper and Breath sounds were removed; they are kept in
-    `ServerStorage.ScriptBackups.2026-12-10_RemovedLustWhisper`.
+  - `Audio` (Lobby v379): 9 non-voice sound effects from the licensed libraries. IDs and checks are in
+    [ASSET_SECURITY_REPORT.md](ASSET_SECURITY_REPORT.md). Volumes are set on each Sound; timings are in
+    `CLASSES.Medium.Sounds`.
+    - **Where they play:** clones go into the local `Workspace.ClassAwakening` folder, so they are 2D, local only,
+      and stop when cleanup deletes the folder. They use the `Interface` group, so the ambience ducking leaves them
+      alone.
+    - **Preload:** the whole folder preloads in the background during setup.
+    - **Cue sheet:**
+      - `Open` whoosh at the blackout;
+      - `Drone` fades in over 1.6 s and out with the title;
+      - `Step` on each walk contact: it reads the walk track's half-cycle with `StepPhase` 0.08 and varies the
+        pitch between 1.05 and 1.3;
+      - `Grab` and the heartbeat start at the `Hug` marker. The heartbeat is `Beat` twice (the second at 0.7
+        volume, 0.24 s later), every 0.95 s, quickening ×0.88 down to 0.55 s. Each beat is cut after 0.45 s.
+      - `Shimmer` at MistAt;
+      - `Wisp` at TrailAt;
+      - `Pulse` at the chest hit, which also stops the heartbeat;
+      - `Title` boom with the title card.
+    - **Preview:** clip previews also play the steps (Walk), the grab and heartbeat (Hug), and the shimmer, wisp,
+      pulse and heartbeat (Dissolve).
+    - **Old whisper:** the Whisper and Breath voice sounds stay removed (backup in
+      `ServerStorage.ScriptBackups.2026-12-10_RemovedLustWhisper`).
   - Textures are the engine's own `rbxasset://textures/particles/smoke_main.dds`; no Toolbox content.
 - **UI in `StarterGui.GachaScreen`:**
   - `AwakeningFade`: a full-screen black Frame, ZIndex 50.

@@ -2,6 +2,28 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-10 (Aizu + Claude): Lust Awakening: sound effects (Lobby v379, not published)
+
+- **Added `ReplicatedStorage.ClassAwakeningAssets.Lust.Audio`**, 9 non-voice sounds:
+  - Drone, Open, Step, Grab, Beat, Wisp, Pulse and Shimmer, all from the Pro Sound Effects and APM licensed
+    libraries;
+  - Title, a copy of the existing GachaRevealBoom.
+  - All passed the AssetReview gate as STATIC ASSET. Details in
+    [ASSET_SECURITY_REPORT.md](ASSET_SECURITY_REPORT.md).
+- **`LobbyClient.ClassAwakening`:**
+  - `sound()` plays a local 2D clone inside the scene folder.
+  - A heartbeat loop runs from the hug to the pulse.
+  - Footsteps are synced to the walk clip's contacts.
+  - The drone and title fade at the end.
+  - The audio preloads in the background.
+  - Clip previews play the matching sounds.
+- **Config:** timings in `ClassAwakeningConfig.CLASSES.Medium.Sounds`; volumes on each Sound.
+- **Tested in Play:** fake x1 played every cue once, in order.
+  - Open 0.1 s, Grab 6.1 s, Shimmer 8.5 s, Wisp 8.6 s, Pulse 9.2 s, Title 10.1 s.
+  - 5 steps and 8 heartbeats.
+  - The Dissolve preview plays its cues. No console errors.
+- **Not tested:** the actual sound. Nobody has listened to it yet, so judge it in Play.
+
 ## 2026-12-10 (Aizu + Claude): Lust Awakening: livelier clips, player never frozen (Lobby v378, not published)
 
 - **Feedback:** "still stiff, the player stays frozen". The player copy used to hold the first frame of the hug

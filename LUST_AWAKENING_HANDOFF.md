@@ -175,7 +175,14 @@ server without IDs must skip the cinematic and show the normal summary.
 
 - **`StarterPlayer.StarterPlayerScripts.LobbyClient.ClassAwakening`** (ModuleScript), client only:
   - `Find(results)` returns `index, classId` for the first result where `Kind == "Role"`, `New == true`, and the ID
-    has a registry entry. Only `Medium` is registered, so in practice this is the strict Lust rule.
+    has a registry entry **whose sequence exists** (since 2026-12-11, so the Wrath entry is skipped until its sequence
+    is built).
+  - **Per-class since 2026-12-11 (Wrath Phase 1, Lust behaviour unchanged):**
+    - Each registry entry now has `Marks = { Player, Meet }`, an optional `Stage` (a sub-folder of
+      `RoleBoard.Awakening`; Lust has none and keeps using `Awakening.Stage/Cameras`), `ProxyClips` (the clip keys that
+      play on the player proxy with the R15/R6 suffix), and `Color` (the title's ClassName colour).
+    - `scene.Lust` is now `scene.Sin`, and the clone is named `<Assets>Clone` (still `LustClone`).
+    - See [WRATH_AWAKENING_HANDOFF.md](WRATH_AWAKENING_HANDOFF.md).
   - `Play(classId, { Counter = GachaCounter, Gui = gachaScreenGui, Alive = fn, Return = "Reveal" })` yields until
     done and returns `true`, or `false, reason`.
   - `Cancel()` cleans up at once. `IsPlaying()`.

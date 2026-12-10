@@ -2,6 +2,31 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-11 (Aizu + Claude): Wrath awakening Phase 1, stage and per-class support (Lobby v382, not published)
+
+- New `Workspace.RoleBoard.Awakening.Wrath`:
+  - `Stage` (WrathStart, StandMark, GrabMark at -64.30 with ReferenceScale 1.16, PlayerMark at -62.00 facing -X);
+  - `Cameras` (Establish, Rise, Advance, Claim, Transfer, Final).
+- New empty `ReplicatedStorage.ClassAwakeningAssets.Wrath` with `Clips`, `Effects` and `Audio` folders.
+- `ClassAwakeningConfig`:
+  - Lust gains `Color`, `Marks` and `ProxyClips`.
+  - New `CLASSES.Wrath` entry: copy, lines, 12 animation slots at 0, clip names, marks, cameras.
+- `LobbyClient.ClassAwakening` now works per class:
+  - stage folder per class, marker names from the config, clip list from the config;
+  - `scene.Lust` renamed to `scene.Sin`;
+  - `Find` skips classes with no sequence;
+  - the title colour comes from the config.
+- **Backup:** `ServerStorage.ScriptBackups.2026-12-11_BeforeWrathAwakening`.
+- **Tested in Play (R15):**
+  - Lust: a fake x1 cinematic (same length, about 13.7 s), the hug preview, and a reaction preview with Partner OFF.
+  - `Find` and `CanPlay` for Wrath / Lust / duplicates.
+  - The Wrath preview reaches its stage, proxy and clone, then stops at the missing clips (expected).
+  - Placement: grab distance 2.30, face gap 0.46, the hand reaches the front of the shoulder (1.61 of 1.83).
+  - Every camera frames its targets. `Rise` and `Advance` were moved so the player doesn't block him.
+- **Not tested:** visuals (screenshots render black), R6 players.
+- **MCP quirk:** `multi_edit` with `replace_all` reported success but changed nothing. I used separate edits instead.
+- Details: [WRATH_AWAKENING_HANDOFF.md](WRATH_AWAKENING_HANDOFF.md).
+
 ## 2026-12-11 (Aizu + Claude): Wrath awakening Phase 0 audit (read only, no Studio changes)
 
 - The owner approved [WRATH_AWAKENING_BRIEF.md](WRATH_AWAKENING_BRIEF.md) unchanged, including the x10 rule (new

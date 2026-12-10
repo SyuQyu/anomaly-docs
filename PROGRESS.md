@@ -2,6 +2,17 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-11 (Aizu + Claude): Wrath awakening brief drafted (docs only, nothing built)
+
+- New [WRATH_AWAKENING_BRIEF.md](WRATH_AWAKENING_BRIEF.md): "The Warden's Oath". Wrath stands up from the bench,
+  walks straight at the player, grabs their shoulder face to face, and his rage passes into them as embers. Trigger
+  `Role` / `Wrath` / `New`; 12 clips; reuses the Lust awakening system.
+- Facts checked in Studio: `Showcase.Wrath` is R6, sitting on bench seat 4 at (-71.49, 0.5, 80.18), showcase
+  animation 77183846910039, colour D8392E.
+- Waiting on the owner: approval or edits to the brief, and the choice for an x10 that has both a new Lust and a new
+  Wrath (proposed: play both, Wrath first).
+- No Studio changes. Only Lust has a cinematic so far; the other five Sins have no brief yet.
+
 ## 2026-12-11 (Aizu + Claude): Lust Awakening Phase 5 regression + Phase 6 (Lobby v380, not published)
 
 - **Real server pulls** (admin coins, Studio saves nothing): a new Lust plus a duplicate Lust in one x10 played 1

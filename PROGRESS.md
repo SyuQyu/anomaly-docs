@@ -2,6 +2,21 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-11 (Aizu + Claude): Wrath awakening Phase 0 audit (read only, no Studio changes)
+
+- The owner approved [WRATH_AWAKENING_BRIEF.md](WRATH_AWAKENING_BRIEF.md) unchanged, including the x10 rule (new
+  Lust + new Wrath: play both, Wrath first).
+- Audit written in the brief, §12:
+  - **Wrath's model and pose:** R6, seated with legs 76°, the pivot 0.5 above the floor. The shoulder pads and the 3D
+    face are the clipping risks.
+  - **The route:** open floor in front of the bench, a straight route along z 80.2 that clears Pride and Sloth, and
+    proposed marks.
+  - **Lust-only code:** the parts of `ClassAwakening`, `GachaScreen`, the preview panel and the authoring files that
+    are tied to Lust and have to become per-class, with Lust's behaviour unchanged.
+  - **Sounds:** Beat, Step, Pulse and Title can be reused. `HorrorSounds.Heartbeat` exists only in the Gameplay
+    place.
+- Next: Phase 1 (stage markers, Wrath clone, per-class stage support).
+
 ## 2026-12-11 (Aizu + Claude): Wrath awakening brief drafted (docs only, nothing built)
 
 - New [WRATH_AWAKENING_BRIEF.md](WRATH_AWAKENING_BRIEF.md): "The Warden's Oath". Wrath stands up from the bench,

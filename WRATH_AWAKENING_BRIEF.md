@@ -1,11 +1,11 @@
-# Wrath awakening: brief (DRAFT, waiting for owner approval)
+# Wrath awakening: brief (approved 2026-12-11) and Phase 0 audit
 
 CAR REPAIR SHOP [ANOMALY]
 EXCLUSIVE CLASS AWAKENING — WRATH: THE WARDEN'S OATH
 LOBBY CINEMATIC, SECOND CLASS
 
-Status: draft written 2026-12-11 by Aizu + Claude. Nothing is built yet. The owner approves or edits this brief
-before Phase 0.
+Status: written 2026-12-11 by Aizu + Claude. The owner approved it unchanged, including the default for the
+Lust + Wrath x10 (play both, Wrath first). Phase 0 audit is in §12. Nothing is built yet.
 
 This is the second class awakening. It reuses the system built for Lust
 ([LUST_AWAKENING_HANDOFF.md](LUST_AWAKENING_HANDOFF.md)): trigger, Awakening state, View/camera handoff, player
@@ -222,3 +222,83 @@ don't claim untested things.
   longer.
 - **The oath on the bench:** Wrath doesn't walk. He beckons the player to sit beside him, grips their forearm, and
   the embers pass while they both stare ahead. Quieter and cheaper, but less of a contrast with Lust.
+
+## 12. Phase 0 audit (2026-12-11, Lobby, Edit mode, read only)
+
+### Wrath showcase model
+
+- `Workspace.RoleBoard.Showcase.Wrath`, R6 with Motor6D joints, HipHeight 0, `Animator` present.
+- Only `HumanoidRootPart` is anchored, at (-71.49, 3.5, 80.18), facing +X.
+- `Head.NameTag` is a BillboardGui. Humanoid name display is off.
+- Four accessories, all welded:
+  - Punk Spike Shoulder Pads: Handle 3.05 × 1.09 × 2.24 on the NeckAttachment. Wide and deep.
+  - The big chain, on the NeckAttachment.
+  - Accessory (3), the angry 3D face, on the FaceFrontAttachment, about 0.5 in front of the head.
+  - BuzzCutBase, on the HairAttachment.
+- Seated pose (`ShowcasePose`, 39 keyframes, 6 s loop, no markers):
+  - Torso 14° forward, head −8°.
+  - Legs 76° forward (R6 "sitting": the legs swing up level, so the torso stays at standing height).
+  - Arms 55° out.
+- The model pivot is at y 0.5 and the floor is at y 0.0, so standing up must also drop the clone 0.5.
+
+### Space around the bench (raycast grid, x −70..−56, z 70..90)
+
+- The floor is flat at y 0. The bench (`Map.Garage.Seat`) spans x −73.1..−70.2, z 70.7..81.6.
+- Directly in front of Wrath (x −70..−58, z 76..84) there is open floor.
+  - Only invisible non-colliding parts are there: the class pad (`RoleBoard.Zone`, `Effect`) and the
+    `SpawnLocation` at x ≥ −58.
+  - The proxy has CanTouch off, and the real player stays at the counter, so the pad can't open.
+- The tree (x −87..−71.6), its lights and the gifts (x ≤ −77) are all behind the bench, so the route never reaches
+  them.
+- Neighbours to keep clear:
+  - Pride sits beside him at z 76.1 and Sloth is on the floor at z 83.3.
+  - A straight route along z 80.2 stays at least 3 studs from both.
+- Proposed marks, to be confirmed in Phase 1:
+
+| Mark | Position (floor) | Notes |
+| --- | --- | --- |
+| `WrathStart` | his showcase pivot | seated |
+| `StandMark` | (−69.8, 0, 80.2) | feet clear of the bench front (−70.2) |
+| `GrabMark` | about (−64.3, 0, 80.2), facing +X | about 2.3 studs from the player, scaled like Lust's hug offset |
+| `PlayerMark` | (−62.0, 0, 80.2), facing −X | the player faces Wrath |
+
+- The walk is about 5.5 studs, roughly 1.8 s at a heavy pace.
+- Camera space: free on the +X side (over the player's shoulder), and on both sides at z ≈ 70 and z ≈ 90 (side
+  two-shots, with the lit tree and bench behind).
+- The Lust stage (z ≈ 66, x −64..−54) doesn't overlap.
+
+### What in the Lust code is tied to Lust (has to become per-class, Lust behaviour unchanged)
+
+| Where | What |
+| --- | --- |
+| `ClassAwakening.prepare` | reads one stage `RoleBoard.Awakening.Stage/Cameras` and checks the fixed names `PlayerMark`, `LustHugMark`, `Path[1..2]`; the clip list is a fixed Lust table (Turn, Walk, Hug, Dissolve + 4 player keys); the clone is `scene.Lust` / "LustClone" |
+| `walk` / `route` | move `scene.Lust`; the route starts at the showcase pivot (Wrath must first stand up and drop 0.5) |
+| `Sequences.PlayfulPossession` | uses the Lust effect names (`PurpleMist`, `SoftTrail`, `ChestPulse`). Fine, because Wrath gets its own sequence |
+| Previews, `PARTNER`, `fixedShot`, `reset` | keyed to the Lust clip names and `scene.Lust` |
+| `GachaScreen.Content.Awakening.Title...ClassName` | colour 966EA0 is set on the instance, so it needs a per-class `Color` in the config |
+| `ClassAwakening.Find` + `GachaScreen.reveal` | return and play only the first new class in a batch; the Lust + Wrath x10 needs an ordered list and a loop |
+| `AwakeningPreviewConfig` / `AwakeningPreview` | a single `CLASS = "Medium"`; needs a section per class |
+| `ServerStorage.ClassAwakeningAuthoring` | `PoseBuilder` is generic; `LustClipSpec`, `PlayerReactionSpec` and `BuildLustClips` are Lust only; Wrath gets its own spec and build files |
+
+Reusable as is: the trigger and `CanPlay`, the Awakening state and guards, `counterView` / `previewView`, the proxy
+(R15 and R6), scaling, blackout, ducking, `say` / `unsay`, the title card, `TouchScale`, `heartbeat` / `calm`,
+`sound` and cleanup.
+
+### Sounds already in the Lobby
+
+- **Reusable from `Lust.Audio`** (already gated): Beat (heartbeat), Step (a lower pitch for boots), Pulse and Title.
+- **`SoundService` "Rumble Ambience Interior Wind Turbo Shaft 3"** (9118747549) is the lobby ambience. It is ducked
+  during the scene, so it can't be the rumble cue.
+- **Not in the Lobby:** `HorrorSounds.Heartbeat` exists only in the Gameplay place. Use Lust's Beat instead.
+- **Still to find and gate in Phase 3:** Rumble, Creak, Grab (thud plus leather), Embers.
+
+### Risks for later phases
+
+- **The shoulder pads:** they stick out about 0.6 in front of and behind the torso, so the raised grabbing arm can
+  pass through them. Check the arm angles, or let the arm clear the pad.
+- **The 3D face:** it sits about 0.5 in front of the head, so the face-to-face gap has to be measured from the face
+  accessory, not the head.
+- **Rise speed:** going from 76° legs to standing in one move can look like a snap, so the rise needs an anticipation
+  key (lean forward, push off the knees).
+- **The x10 with both classes:** going back to the counter between the two scenes shows the counter for one fade.
+  Decide in Phase 4: either chain the scenes inside one blackout, or accept the fade.

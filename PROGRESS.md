@@ -2,6 +2,41 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-10 (Aizu + Claude): Lust Awakening Phase 4 (gacha hook) + Studio animation preview panel (Lobby v376, not published)
+
+- **`LobbyClient.GachaScreen`:**
+  - New `Awakening` state between Revealing and Results.
+  - After the tokens land and the reveal plays, a strict new Lust (`Role` / `Medium` / `New`) runs the cinematic
+    once per batch and once per client session. PULL and LEAVE are disabled during it.
+  - Afterwards: the normal result line, the normal summary, and state Results.
+  - `abort()` cancels the cinematic.
+  - Studio-only `GachaScreen.Preview(results)` runs the real reveal with a fake result (no grant).
+- **`LobbyClient.ClassAwakening`:**
+  - The camera now goes through a `View`: the gacha counter in the real flow, or its own Scriptable camera in the
+    preview.
+  - New: `CanPlay` (the live game skips while any clip ID is 0) and `Preview(classId, key, options)`.
+  - Speed scaling for clips, walk and camera moves.
+- **Config:** `ClassAwakeningConfig` gains `START_DELAY` 0.9 and `RETURN_SHOT`.
+- **New, Studio-only preview panel:**
+  - `StarterGui.AwakeningPreview` and the LocalScript `StarterPlayerScripts.AwakeningPreview`.
+  - Config in `ClassAwakeningAssets.AwakeningPreviewConfig`; rigs in `ClassAwakeningAssets.PreviewRigs`
+    (R15/R6 default dummies, 0 scripts).
+  - Buttons: 4 fake pulls, all 8 clips, speed, loop, partner, camera angle, stop.
+- **Backup:** `ServerStorage.ScriptBackups.2026-12-10_BeforeAwakeningGacha`.
+- **Tested in Play:**
+  - every clip button;
+  - the R6 dummy, loop, stop and angles;
+  - fake x1 and x10 new Lust (1 cinematic, summary in order);
+  - duplicate Lust and new Wrath (no cinematic);
+  - respawn mid-hug (clean).
+- **Not tested:**
+  - anything visual (the 3D view captures black);
+  - a real paid pull;
+  - a second player, phone, gamepad;
+  - respawn during the approach and the possession.
+- **Still needed:** the owner publishes the 8 clips. Details:
+  [LUST_AWAKENING_HANDOFF.md](LUST_AWAKENING_HANDOFF.md).
+
 ## 2026-12-10 (Aizu + Claude): Lust Awakening: whisper sound removed (Lobby v373, not published)
 
 - On the owner's request ("so bad"), removed `ClassAwakeningAssets.Lust.Audio` (Whisper and Breath, both

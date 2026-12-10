@@ -255,9 +255,107 @@ Cleanup runs on success, failure, `Cancel()` or `Alive()` turning false, and it 
 - **Not verified by screenshot:** the mist on her head plus the drifting motes, and the title plate. Studio's 3D view
   captured black for the last few shots. Check these in Phase 4.
 
+## Gacha integration (Phase 4, Lobby v376)
+
+### Flow in `LobbyClient.GachaScreen.reveal`
+
+1. The normal path runs first: Pulling → Revealing, the token toss, the reveal sound (+ RevealBoom for a Sin), and the
+   keeper's reveal gesture.
+2. `ClassAwakening.Find(valid)` looks for a strict new class (`Kind == "Role"`, `New == true`, registered ID; only
+   `Medium` is registered). If one is found, `ClassAwakening.CanPlay(id)` is true, and this client has not already
+   played that class's awakening:
+   - state `Awakening`; PULL x1, PULL x10 and LEAVE are disabled (the wardrobe and odds only open in Idle/Results);
+   - wait `ClassAwakeningConfig.START_DELAY` (0.9 s), then stop the keeper's talk and slide the chrome and menu out;
+   - `ClassAwakening.Play(id, { Counter, Gui, Return = RETURN_SHOT, Alive = same visit and still Awakening })`.
+3. After it, the chrome and menu come back (`menuIn` types the normal result line), the normal summary shows, and the
+   state goes to `Results`. The tokens stay on the counter as before and clear on OK or the next pull.
+
+### Guards
+
+- **Once per batch:** x10 checks the whole batch once, so a batch plays at most one cinematic.
+- **Once per client session:** after the cinematic starts, `awakened[classId]` is set. A repeated or late result
+  for the same class skips it.
+- **No result is accepted during `Awakening`:** `onResult` only takes Pulling/Idle/Results.
+- **Respawn:** `abort()` calls `ClassAwakening.Cancel()` before closing the counter.
+- **Live without published clips:** `CanPlay` returns false outside Studio while any animation ID is 0. The live game
+  skips the cinematic and shows the normal summary, with no UI flicker.
+- **Nothing is granted or equipped.** The cinematic only reads the result the server already saved.
+
+### Camera abstraction
+
+`ClassAwakening` no longer calls the counter directly. A scene has a `View`:
+- `counterView(GachaCounter)` is the real flow.
+- `previewView()` is the Studio preview: it uses a Scriptable camera, restores the camera type, CFrame and FOV
+  afterwards, and hides the real character with one render step.
+
+## Animation preview panel (Studio only)
+
+The panel lets you watch each clip before tweaking it. It only runs in Studio: its LocalScript returns at once when
+`RunService:IsStudio()` is false, and the GUI ships disabled.
+
+- **Pieces:**
+  - `StarterGui.AwakeningPreview`: a Panel built from the gacha Summary's paint, title, rule, list and paint
+    button, plus the `TypeLink`.
+  - `StarterPlayer.StarterPlayerScripts.AwakeningPreview`: a LocalScript that builds the rows from config.
+  - `ReplicatedStorage.ClassAwakeningAssets.AwakeningPreviewConfig`: rows, copy, camera distances, speeds, angles
+    and the fake pull results.
+  - `ReplicatedStorage.ClassAwakeningAssets.PreviewRigs.RigR15 / RigR6`: plain default rigs made with
+    `CreateHumanoidModelFromDescription`, with their Animate scripts removed (0 scripts).
+- **Full flow (fake result, no grant):**
+  - The four buttons are PULL x1 NEW LUST, PULL x10 NEW LUST AT #5, PULL x1 DUPLICATE LUST and PULL x1 NEW WRATH.
+  - Each one calls `GachaScreen.Preview(results)`, which opens the counter if it is closed and runs the real `reveal`
+    with a client-side fake result.
+  - No coins, no server call, no data.
+  - The panel hides while the flow runs.
+- **Clips:** one button per clip.
+  - Lust's clips play on the Lust copy, with your avatar copy as partner.
+  - The player clips play on your own avatar copy when the rig matches, otherwise on the dummy.
+  - Hug and HugReaction play as a pair, using the real `Hug` marker.
+  - Dissolve and PossessionReaction play as a pair, with the reaction at `ReactionAt`.
+  - You can't preview single clips while the gacha counter is open.
+- **Options:**
+  - SPEED: 1x, 0.5x or 0.25x. Clip, walk and camera move speed all scale with it.
+  - LOOP: on or off.
+  - PARTNER: on or off. Off hides the other actor.
+  - CAMERA: Scene (the cinematic markers), Front, Left, Back or Right. The fixed views are computed around
+    `PlayerMark`.
+  - STOP.
+- **API:** `ClassAwakening.Preview(classId, key, options)`, with keys Turn, Walk, Hug, Dissolve, HugReaction and
+  PossessionReaction.
+
+### Tests (Play, 1 client; buttons pressed with simulated mouse clicks)
+
+- **All 4 Lust clip buttons:**
+  - The tracks ran end to end and held their last frame.
+  - The hug reaction started at the Hug marker (0.62).
+  - The possession reaction started 0.95 s after the dissolve.
+  - Hug scale was 1.16.
+- **R6 reaction:** played on the R6 dummy, since the test avatar is R15. PARTNER OFF hid Lust; the Front camera
+  stood at +X of PlayerMark.
+- **Walk at 0.5x with LOOP on:** restarted 3 times in 14 s.
+- **STOP:** no folder left, camera back to Custom, the original Lust and her tag visible, own character visible.
+- **Fake x1 new Lust:**
+  - Toss, then the cinematic about 4 s later. PULL and LEAVE were disabled the whole time.
+  - At about 18 s: chrome and menu back, summary `LUST / EPIC · CLASS · NEW / NEW`, pulls enabled.
+- **Fake x10:** exactly 1 cinematic, after all ten tokens landed. The summary kept the server order with Lust at #5.
+- **Duplicate Lust and new Wrath:** no cinematic. Normal lines ("Seems you have met this one before.",
+  "Interesting...").
+- **Respawn 6 s into the cinematic:**
+  - Cleaned up: folder gone, camera Custom, gacha closed, original Lust visible, HUD back, ambience back at 0.1.
+  - Without the cinematic, respawn also restores Custom.
+  - Once, in an earlier run after many previews, the camera stayed Scriptable after respawn. It did not happen again
+    from a fresh Play. Watch for it.
+- **No console errors** from these scripts.
+- **Not verified:**
+  - anything visual: Studio's 3D view still captures black;
+  - a real paid pull with a real server result (the server would need a fresh Lust owner);
+  - a second player, phone, gamepad;
+  - respawn during the approach and during the possession (only mid-hug was tested).
+
 ## Next phases
 
 3. ~~Controller~~ done (above).
-4. Gacha integration (`Awakening` state).
-5. Regression tests.
+4. ~~Gacha integration~~ done (above).
+5. Regression tests: a second player, phone, gamepad, respawn during the approach and the possession, LEAVE and
+   reopen, a real paid pull.
 6. Save and docs.

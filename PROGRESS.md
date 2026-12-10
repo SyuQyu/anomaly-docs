@@ -2,6 +2,50 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-10 (Aizu + Claude): rain and puddles, announced by the radio (Gameplay v671, not published)
+
+- **When it rains:**
+  - Each night has a 45% chance of rain (`WeatherShared.CHANCE`).
+  - 40-200 s into the shift, the radio says "Dispatch to all units. Rain on the highway, visibility is poor." The
+    rain fades in 20-35 s later.
+  - It rains light (0.55) or heavy (1) for 200-420 s, so it runs across several customers. It stops when the
+    shift ends.
+  - The line was removed from the random `RulesShared.DISPATCH.LINES.Calm` pool, so the radio never forecasts rain
+    that does not come. With the radio off, the rain still comes, unannounced.
+- **Owners:**
+  - `ServerScriptService.ShopSystem.WeatherService` (`Begin` / `Stop` / `Force`), called by `ShiftService` next to
+    `DispatchService`. It writes `State` attributes `RainLevel` (0-1) and `RainSeed`.
+  - Config: `ReplicatedStorage.Shop.WeatherShared`.
+  - Client: `ShopClient.RainController`.
+  - Templates: `ReplicatedStorage.Shop.WeatherAssets` (RainCell + Ground, Puddle, RainSound). The rates, sizes and
+    volume are read off the templates.
+- **How it looks:**
+  - Rain falls in an 11x11 grid of 8-stud cells around the camera. A cell rains only if all 5 sample points under
+    it have open sky, so no rain falls through roofs. The rain still shows from inside (through the gate) and on
+    CCTV cams mounted under eaves.
+  - Ripples and splashes show only on flat, solid ground.
+  - 8-14 puddles appear in `Markers.Areas.Forecourt`, placed from the server seed, so every player sees the same
+    ones. They grow wetter during the rain and dry about 90 s after it stops, then everything is destroyed.
+  - The rain sound goes in the Ambience group, so it ducks during scares. Indoors it plays at 45% volume through
+    the `Muffle` EQ.
+- **Assets:**
+  - Ripple 9872919636 and splash 9873202830, from ANMU `RainSplash`, are 4x4 flipbooks.
+  - Gloss 130519966092491 is from the Solova `Genangan`.
+  - Sound 9112858162 is from Pro Sound Effects.
+  - The rain streak is the built-in sparkles texture.
+  - The Creator Store model "Heavy Rain Effect Sky Weather Particle 2" (140549225425678) said "No scripts" but hid a
+    Script with its own GUI and input inside its emitter. It was deleted on insert. Do not use it.
+- **Backup:** `ServerStorage.ScriptBackups.2026-12-10_BeforeRain` (ShiftService, RulesShared, ShopClient).
+- **Tested (Play, 1 client, `WeatherService.Force`):**
+  - Forced rain gave 61 open cells outside and 0 cells over the building.
+  - 14 puddles appeared.
+  - Indoors the sound was at 0.27 and muffled.
+  - Rain, puddles and ripples showed on CCTV Cam01.
+  - After a stop, rain and sound were gone in about 14 s, and RainFx and the sound were removed by 106 s.
+  - No errors.
+- **NOT TESTED:** the natural forecast, then rain, on a real night (random delays up to about 4 min), and two
+  players at once.
+
 ## 2026-12-10 (Aizu + Claude): Lust Awakening Phase 4 (gacha hook) + Studio animation preview panel (Lobby v376, not published)
 
 - **`LobbyClient.GachaScreen`:**

@@ -2,6 +2,24 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-10 (Aizu + Claude): Lust Awakening, Phase 1: stage and markers (Lobby v365, not published)
+
+- **New:** `Workspace.RoleBoard.Awakening` with `Stage` (PlayerMark, LustStart, LustWaypoint01/02, LustHugMark,
+  LustPossessionMark) and `Cameras` (Establish, Approach, Hug, Possession, Final, each with a `FieldOfView` attribute).
+  All markers are anchored and invisible, with collide / touch / query off. Positions:
+  [LUST_AWAKENING_HANDOFF.md](LUST_AWAKENING_HANDOFF.md).
+- **Not changed:** the shared `Showcase.Medium`, the other six Sins, and all scripts. No gameplay code yet.
+- **Backup:** `ServerStorage.ScriptBackups.2026-12-10_BeforeLustAwakening` (gacha and showcase modules and configs,
+  plus a full copy of `Showcase.Medium`).
+- **Tested (Play, 1 client):**
+  - Built a player copy from the live R15 avatar: 0 scripts, 10 accessories, feet on the floor.
+  - Built a Lust copy of the showcase model playing her real showcase loop.
+  - Placed both on the marks and checked the Establish / Approach / Hug framings with screenshots.
+  - Hid the original Lust on the client only. The server still showed her unchanged.
+  - Found that the dev tag billboard is cloned with the head and must be stripped.
+- **NOT TESTED:** final FOVs through the real camera (screenshots used the default FOV), R6 avatars, very tall bundle
+  avatars, a second player.
+
 ## 2026-12-10 (Aizu + Claude): Lobby font pass + shared type stylesheet (Lobby v364, not published)
 
 - **Audit:** the screens already used only Josefin Sans + Special Elite. The outliers were world text and one banner.

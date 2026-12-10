@@ -45,6 +45,8 @@ Read in this order:
     applied, and the SHOP / PASSES tabs at the supply counter.
 17. [GACHA_COUNTER_HANDOFF.md](GACHA_COUNTER_HANDOFF.md): the Lobby gacha as a counter scene with The Scriptwriter
     (close-up camera, two coin pulls, physical 3D tokens coloured by the real reward, keeper clips, sounds).
+18. [LUST_AWAKENING_HANDOFF.md](LUST_AWAKENING_HANDOFF.md): local-only cinematic when a player first gets LUST
+    from the gacha (stage markers at the RoleBoard, player proxy, trigger rule). In progress.
 
 Also here (added 2026-11-21):
 

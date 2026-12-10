@@ -384,10 +384,37 @@ The panel lets you watch each clip before tweaking it. It only runs in Studio: i
   - a second player, phone, gamepad;
   - respawn during the approach and during the possession (only mid-hug was tested).
 
+## Regression (Phase 5, Lobby v380)
+
+Play, 1 client. Coins came from the admin `Coins` action; Studio has no DataStore access, so nothing was saved.
+
+| Test | Result |
+|---|---|
+| Real paid x10 (server roll) | New Lust at #2 and a duplicate Lust at #6 in the same batch. **1 cinematic** (13.8 s), started after all 10 tokens landed. Summary in server order: #2 `LUST / NEW`, #6 `LUST / +300 XP`. `ClassOwned_Medium` true, selected `Class` still empty (**not equipped**). Coins charged once (the total adds up). |
+| Two later real x10s and a real x1 | Duplicate Lust (XP 300 → 600) and Gluttony: **no cinematic**, normal duplicate line. |
+| Fake: duplicate Lust / new Wrath / x10 | Tested in Phase 4. No cinematic for the duplicate or Wrath; x10 played once. |
+| Respawn during the walk | Clean: no folder, camera Custom, gacha closed, original Lust and tag back, HUD back, ambience 0.1. |
+| Respawn during the hug | Clean (Phase 4). |
+| Respawn during the possession | Clean, including no stray mist, trail or pulse instances. The black fade frame was left `Visible` at transparency 1 (invisible, clicks still pass through). **Fixed:** it now hides on the fade tween's `Completed`. |
+| LEAVE after the cinematic, reopen, pull | LEAVE restores the camera and HUD. Reopen works, a real x1 works, no replay. |
+| Isolation (server view during a cinematic) | Server has no `ClassAwakening` folder, Lust is at her pivot with the tag on, the player's real character is not hidden, and no class is selected. All hiding is `LocalTransparencyModifier` on the client. |
+| Phone (Device Simulator, iPhone 7 667×375) | Overlay fits the screen. **Found:** at Fit 0.32 the caption was about 8 px and the title's small lines about 6 px. **Fixed:** compact mode now scales the caption and shade 1.6× and the title 1.7× (the same rule as the gacha menu and summary). Re-test: caption about 13 px, title lines about 11 px, ClassName about 49 px, all on screen. |
+| Gamepad | Code-checked only: pulls and LEAVE are `Interactable = false` during Awakening, and `focus(PullOne)` runs after it. No gamepad input could be simulated. |
+| Console | No errors from these scripts in any run. |
+
+- **Not tested:**
+  - **A real second client.** Isolation is checked from the server side only; Studio's multi-client test can't be
+    started through the MCP.
+  - **Gamepad input.**
+  - **Visuals.** The 3D view still captures black, except one phone shot of the results screen, so nobody has seen
+    the scene by screenshot. Watch it in Play with the preview panel.
+  - **Sound by ear.**
+  - **Real published animation IDs.** The owner must publish the 12 clips.
+
 ## Next phases
 
 3. ~~Controller~~ done (above).
 4. ~~Gacha integration~~ done (above).
-5. Regression tests: a second player, phone, gamepad, respawn during the approach and the possession, LEAVE and
-   reopen, a real paid pull.
-6. Save and docs.
+5. ~~Regression~~ done (above), with the gaps listed.
+6. ~~Save and docs~~ Lobby v380. The final report (Indonesian) is
+   [LUST_AWAKENING_FINAL_REPORT_ID.md](LUST_AWAKENING_FINAL_REPORT_ID.md).

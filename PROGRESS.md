@@ -2,6 +2,23 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-11 (Aizu + Claude): Lust Awakening Phase 5 regression + Phase 6 (Lobby v380, not published)
+
+- **Real server pulls** (admin coins, Studio saves nothing): a new Lust plus a duplicate Lust in one x10 played 1
+  cinematic. Lust was owned but not equipped, and coins were charged once. Later duplicates played none.
+- **Respawn** during the walk, the hug and the possession: clean.
+- **LEAVE**, reopen and pull: normal.
+- **Server-side isolation:** confirmed.
+- **Fix:** the black `AwakeningFade` frame could stay `Visible` (invisible) after cleanup. It now hides on the
+  tween's `Completed`.
+- **Fix (phone):** on an iPhone 7 the overlay text was about 6–8 px. `Content.Awakening.Caption/CaptionShade/Title`
+  got a `TouchScale` UIScale, scaled 1.6/1.6/1.7 when `Content.Fit.Scale < 0.5` (config `COMPACT_FIT`,
+  `COMPACT_SCALE`). The text is now about 11–13 px.
+- **Not tested:** a real second client, gamepad input, visuals by screenshot (the 3D view captures black), sound
+  by ear, published animation IDs.
+- **Docs:** the handoff's Phase 5 table, and the final report in Indonesian:
+  [LUST_AWAKENING_FINAL_REPORT_ID.md](LUST_AWAKENING_FINAL_REPORT_ID.md).
+
 ## 2026-12-10 (Aizu + Claude): Lust Awakening: sound effects (Lobby v379, not published)
 
 - **Added `ReplicatedStorage.ClassAwakeningAssets.Lust.Audio`**, 9 non-voice sounds:

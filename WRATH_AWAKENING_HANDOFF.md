@@ -4,7 +4,7 @@ Second class awakening ("The Warden's Oath"). The brief and the Phase 0 audit ar
 [WRATH_AWAKENING_BRIEF.md](WRATH_AWAKENING_BRIEF.md). It is built on the Lust system:
 [LUST_AWAKENING_HANDOFF.md](LUST_AWAKENING_HANDOFF.md).
 
-Status: Phase 4 done (Lobby v390, not published). A new Wrath plays the cinematic in Studio. In live, `CanPlay("Wrath")` is false while its 12 animation
+Status: Phase 5 done (Lobby v390, not published; Phase 5 changed nothing). A new Wrath plays the cinematic in Studio. In live, `CanPlay("Wrath")` is false while its 12 animation
 IDs are 0, so players skip it until the owner publishes them.
 
 ## Stage (Phase 1)
@@ -336,12 +336,45 @@ Rows can carry `Class`. The `AwakeningPreview` script uses `row.Class or CLASS`.
 - an x10 with three or more new classes (only Lust and Wrath have scenes);
 - visuals and sound by ear.
 
+## Regression (Phase 5, Studio Play, R15 avatar, Lobby v390)
+
+| Test | Result |
+| --- | --- |
+| Real server x10 batches 1–10 (admin gave 50,000 coins; a x10 costs 3,600) | **Batch 1:** new Lust #6, duplicate Lust #9, new Pride: one Lust scene. **Batch 10:** new Wrath #2, duplicate Wrath #7: one Wrath scene (12.7 s). In between: duplicates and other Sins, no scene |
+| After the real new Wrath | `ClassOwned_Wrath` true, `ClassXp_Wrath` 300 (the duplicate's XP), `Class` still empty (not equipped). Summary: #2 WRATH LEGENDARY · CLASS · NEW, #7 WRATH +300 XP LEGENDARY · CLASS · DUPLICATE. Server and client attributes match |
+| Respawn during the rise (≈2.7 s in) | clean |
+| Respawn during the walk (Wrath at x -69.3) | clean |
+| Respawn during the grab, caption on screen | clean, caption hidden |
+| Respawn during the title (≈10.5 s in) | clean, title hidden |
+| Respawn during the fade (Phase 3) and during the Lust + Wrath chain (Phase 4) | clean |
+| LEAVE after a Wrath scene | camera Custom, own character visible, walk speed 16, LobbyHud on, ambience 0.100 |
+| Reopen, then a real x1 | Chalk, normal line, no scene |
+| Server during a client's Wrath scene | no `ClassAwakening` folder, the showcase Wrath at its normal pivot, 0 hidden parts, NameTag on, the player's character untouched, `Class` empty. The client meanwhile had its holder, with the original Wrath hidden only locally (11 parts) |
+| Phone (simulated iPhone 7, 666 × 374, Fit 0.316, TouchScale 1.6) | The longest line "You run. I'll be right behind you." is 13 px, uses 198 of 303 px and fits. Title: Tag "LEGENDARY CLASS ACQUIRED" 10 px, WRATH 49 px, THE WARDEN 15 px, line 10 px. All on screen, all fit. Simulator reset to default afterwards |
+| Console | no errors from the cinematic code (only the usual Studio DataStore warnings) |
+
+"Clean" means that, after a respawn:
+
+- the holder is gone;
+- the camera is back to Custom;
+- the original Wrath is visible, with its NameTag on;
+- the fade and overlay are hidden;
+- LobbyHud is on;
+- the ambience is at 0.100/0.100;
+- no ember effects are left.
+
+**Not tested:**
+
+- a real second player (the server check above stands in for it);
+- a real R6 player (the game uses R15 avatars; only the R6 dummy previews were run);
+- gamepad;
+- visuals and sound by ear;
+- published animation IDs.
+
 ## Next
 
-- **Phase 5:** regression across Lust and Wrath:
-  - real server pulls;
-  - respawn at each stage;
-  - LEAVE;
-  - phone text for the longer Wrath line;
-  - R6.
 - **Phase 6:** docs, and the final report in Indonesian.
+- **Owner:**
+  - Watch and listen in Play (preview panel: "PULL x1 NEW WRATH").
+  - Publish the 12 KeyframeSequences in `ReplicatedStorage.ClassAwakeningAssets.Wrath.Clips` and send their IDs for
+    `ClassAwakeningConfig.CLASSES.Wrath.Animations`.

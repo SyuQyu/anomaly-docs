@@ -2,6 +2,28 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-11 (Aizu + Claude): Wrath awakening Phase 5 regression (Lobby v390 unchanged, not published)
+
+- **Real server pulls:** 10 x10 batches with admin coins (3,600 per x10).
+  - **Batch 1:** a new Lust plus a duplicate. The Lust scene played once.
+  - **Batch 10:** a new Wrath #2 plus a duplicate Wrath #7. The Wrath scene played once.
+  - **After the Wrath batch:**
+    - Wrath owned;
+    - +300 XP for the duplicate;
+    - not equipped;
+    - summary NEW / DUPLICATE;
+    - server and client data match.
+- **Respawn** during the rise, walk, grab (caption showing) and title: all clean. The fade and chain cases were covered
+  in Phases 3–4.
+- **LEAVE:** clean.
+- **Reopen and a real x1:** normal.
+- **Server check during a client's Wrath scene:** nothing changes for anyone else.
+- **Phone (simulated iPhone 7):** the longest Wrath line is 13 px and fits. The title lines are 10–49 px and on screen.
+  Simulator reset afterwards.
+- **Nothing needed fixing.** The only bug found in this work was the ambience volume, fixed in Phase 4.
+- **Not tested:** a real second player, a real R6 player, gamepad, visuals and sound by ear.
+- Details: [WRATH_AWAKENING_HANDOFF.md](WRATH_AWAKENING_HANDOFF.md), "Regression".
+
 ## 2026-12-11 (Aizu + Claude): Wrath awakening Phase 4, gacha batches and preview panel (Lobby v390, not published)
 
 - **Gacha:** every new class with a scene now plays in one batch, rarest first, then by batch position.

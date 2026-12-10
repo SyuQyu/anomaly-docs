@@ -49,7 +49,7 @@ Read in this order:
     from the gacha (stage markers at the RoleBoard, player proxy, trigger rule). Final report (Indonesian):
     [LUST_AWAKENING_FINAL_REPORT_ID.md](LUST_AWAKENING_FINAL_REPORT_ID.md).
 19. [WRATH_AWAKENING_HANDOFF.md](WRATH_AWAKENING_HANDOFF.md): the second class awakening, WRATH "The Warden's
-    Oath" (brief and audit: [WRATH_AWAKENING_BRIEF.md](WRATH_AWAKENING_BRIEF.md)). In progress: Phase 4 done.
+    Oath" (brief and audit: [WRATH_AWAKENING_BRIEF.md](WRATH_AWAKENING_BRIEF.md)). In progress: Phase 5 done.
 
 Also here (added 2026-11-21):
 

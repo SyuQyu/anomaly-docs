@@ -1,0 +1,221 @@
+# Gacha counter (Lobby): The Scriptwriter, close-up camera and physical 3D tokens
+
+Written 2026-12-10 (Aizu + Claude). Lobby place 111351856377896 only. Saved as Lobby version 358. Nothing published.
+Gameplay was not changed.
+
+The gacha is no longer a full-screen reel. Pressing E on The Scriptwriter (the seller in the ANMU shop truck) starts
+a short scene at his counter. The reward is still decided by the server first, then shown as a real metal token that
+is tossed, lands and takes the colour of what you actually got.
+
+## The flow, from E to LEAVE
+
+1. **E** on `GachaBoard.GachaKeeper` ("Gacha / Classes, coins, supplies"). Walking past does nothing; there is no
+   walk-in pad.
+2. **Entering.** The HUD, topbar, CREW list, admin button and prompt overlay hide. Walk speed and jump are saved and
+   set to 0. The camera eases from the player's view to `CounterCameras.Close` (1.25 s, FOV 70 → 50) while the
+   keeper waves. The player's own character fades when the camera passes near it.
+3. **Idle.** "Some things are better left to chance." types in, then the two yellow buttons rise in:
+   **PULL ×1 · 400 COINS** and **PULL ×10 · 3,600 COINS**. The top row has the coin plate, ODDS, COSMETICS and
+   LEAVE. A slow handheld sway keeps the shot alive.
+4. **Pull.** The buttons dim, the keeper says his line, and exactly one `GachaPull` request goes to the server.
+   - Not enough coins: no request, "Not enough. Come back when you have 400 coins.", NEED n MORE, a refusal thunk.
+   - No answer within 6 s (the server says nothing when it refuses): "Nothing happened. Try again."
+5. **Reveal.** The camera glides to `CounterCameras.Reveal` (FOV 55). The keeper flicks one token (×1) or deals ten
+   with both hands (×10). Each token arcs from his hand, flips, lands on its marker, hops, wobbles and lies flat,
+   turning its reward colour as it lands. After the last one settles: the reveal accent, the keeper's presenting
+   gesture, his line, and the summary panel on the right.
+6. **After.** Pull again straight away (the summary slides out and the tokens are cleared), or press OK (camera back
+   to Close, "Well... what are you looking for tonight?").
+7. **LEAVE.** He waves goodbye, "Until the next time." types, then the camera flies back to exactly where it was.
+   Everything hidden comes back and the controls are restored. A respawn at any point ends the visit cleanly and
+   never repeats a pull.
+
+Everything here is per player: camera, keeper animations, tokens and sounds run on that player's client only. Other
+players see the keeper idling as usual, and two players can use the counter at the same time (not yet tested with two
+clients).
+
+## Where things live
+
+| What | Path |
+| --- | --- |
+| Truck, keeper, sign, name tag, prompt (unchanged) | `Workspace.GachaBoard.Truck / GachaKeeper / Sign / NameTag`, `GachaKeeper.HumanoidRootPart.PromptAttachment.GachaPrompt` |
+| Camera markers (invisible 0.4 parts) | `Workspace.GachaBoard.CounterCameras.Close`, `.Reveal` |
+| Token markers (invisible 0.2 parts) | `Workspace.GachaBoard.TokenStage.Spawn`, `.Landing`, `.Slot01`-`.Slot10` |
+| Token model (2 parts, no scripts) | `ReplicatedStorage.GachaAssets.TokenTemplate` |
+| Every tunable, colour table, text | `ReplicatedStorage.GachaCounter.GachaCounterConfig` |
+| Keeper keyframe clips | `ReplicatedStorage.GachaCounter.Keyframes` (CoinFlip, TenPull, Reveal); editor copies in `ServerStorage.RBX_ANIMSAVES.GachaKeeper` |
+| UI | `StarterGui.GachaScreen.Content` (`TopRight`, `Odds`, `Menu`, `Summary`, `Wardrobe`) |
+| Screen controller (states, UI, remote) | `StarterPlayerScripts.LobbyClient.GachaScreen` |
+| World presentation (camera, controls, keeper tracks, tokens) | `StarterPlayerScripts.LobbyClient.GachaCounter` |
+| Token sounds | `SoundService.UISounds.TokenFlick / TokenSpin / TokenClink / TokenRattle` |
+| Backups | `ServerStorage.ScriptBackups.2026-12-10_BeforeGachaCounterRework` (old GachaBoard, old GachaScreen UI with the reel, old controller as `GachaScreen_Controller`, `LobbyClient_Source`, GachaConfig) |
+
+`LobbyClient` still calls `bindBoard("GachaBoard", "GachaPrompt", ...)` and `GachaScreen.Start(...)`. The only
+change there is a `CanOpen` option: no lobby car, and the Role screen, Supply screen and supply counter closed.
+
+## Camera
+
+- The camera is driven by a render step `GachaCounterCamera` at `Enum.RenderPriority.Camera + 1`. It eases with
+  `TweenService:GetValue`, and every move starts from where the camera is, so an interrupted move stays smooth. The
+  sway is blended in and out.
+- It is the same design as the supply counter's, with its own step name. It is unbound on LEAVE and on respawn.
+- Before entering, `CameraType`, `CFrame`, `FieldOfView` and `CameraSubject` are saved, and they are put back on
+  exit.
+- The Lobby has no player control module to switch off, so movement is frozen by saving and zeroing `WalkSpeed`,
+  `JumpHeight` and `JumpPower`, as at the supply counter.
+- `Close`: the keeper's face and upper body, 6.6 studs out, the same distance as the supply counter's close-up.
+  `Reveal`: higher and steeper, so his face and all ten tokens are in frame. Move the marker parts to reframe either
+  shot.
+
+## Token
+
+- `TokenTemplate` has two parts:
+  - `CoinBody`: a 0.5 × 0.1 metal disc with a raised rim and a recessed face on both sides.
+  - `Star`: a raised five-point star on both sides.
+- Both are UnionOperations built in Edit with GeometryService, with `UsePartColor` on. They are anchored, with no
+  collisions or touch or query, and massless. The pivot is at the centre, with its up vector along the face.
+- Tokens are cloned into a client-only `Workspace.GachaTokens` folder. Nothing is built with `Instance.new` except
+  that folder.
+- The motion is calculated every frame, with no physics:
+  - flight: a parabola from `Spawn` while the token flips 3-4 times end over end and turns once;
+  - a hop on landing;
+  - a decaying wobble, like a coin settling;
+  - finally it lies exactly on its marker.
+- The token is lifted by its tilt so it never sinks into the counter (tested: its lowest point never went below the
+  counter top). It runs off the counter's camera render step, so there's no second loop.
+- ×1 uses `Landing`. ×10 uses `Slot01`-`Slot10` in the order the server returned the results, 0.22 s apart. From the
+  player's view, Slot01-05 is the back row, read left to right.
+- Timings and sizes are in `GachaCounterConfig.TOKEN`.
+
+## Token colours (one table: `GachaCounterConfig.TOKEN_COLORS`, function `TokenColor(result)`)
+
+| Class ID | Shown as | Colour |
+| --- | --- | --- |
+| `NightOwl` | SLOTH | 788C96 |
+| `Envy` | ENVY | 2E8A4C |
+| `Medium` | LUST | 966EA0 |
+| `Gluttony` | GLUTTONY | E8821E |
+| `Inspector` | PRIDE | 3FC8E8 |
+| `Regular` | GREED | D9A93A |
+| `Wrath` | WRATH | D8392E |
+| everything else | coins, supplies, banners, name styles, shop classes, anything unknown | 858585 (grey) |
+
+- A result gets a Sin colour only if `Kind == "Role"` (the server's name for a class reward) and its `Id` is one of
+  the seven above. Everything else is grey, including `nil` and unknown kinds.
+- Rarity is never used, so Pride (cyan), Greed (gold) and Wrath (red) stay different even though all three are
+  Legendary. A duplicate keeps its Sin's colour.
+- Tokens fly dark (3A3836) and take their colour in 0.3 s on landing. The summary dot uses the same function.
+
+## UI
+
+- **Menu** (cloned from the supply counter's menu): the keeper's line with a typewriter (`MaxVisibleGraphemes`),
+  the two yellow pull buttons (from the old gacha screen; prices from `GachaConfig`) and the pity line.
+- **TopRight:** coin plate, ODDS, COSMETICS (the cosmetics wardrobe; it is the only place to equip banners and name
+  styles, so it stayed) and LEAVE. All three buttons are small and non-yellow.
+- **Odds:** the exact chance of every reward, built from `GachaConfig.RATES`, `POOL` and `Chance` when the screen
+  starts. 4 rarity rows plus 33 reward rows, summing to 100 %. ODDS shows or hides it. It is open by default on
+  larger screens and closed on phones.
+- **Summary** (cloned from the supply counter's brushed shop panel): "YOUR PULL" / "YOUR PULLS", OK, and one row
+  per result. Each row has the token-colour dot, the name, a "RARITY · KIND · STATE" line (NEW, DUPLICATE or STACK
+  FULL) and the actual tag ("NEW", "+300 XP", "+1", "+1500", "+250 COINS" for a converted supply). Its height
+  follows the number of rows, and it scrolls if needed.
+- **Phones and small screens** (`Fit.Scale < COMPACT_FIT` 0.5):
+  - the top row is ×2, the menu ×1.6 and the odds ×1.9;
+  - the summary is ×1.7 at the right screen edge, clear of the tokens;
+  - the menu steps aside while the summary is up and comes back with OK.
+- **Larger touch screens:** the rows scale toward a 44 px target, capped by the `MaxTouchScale` attributes.
+- **Removed** (copies in the backup): the horizontal reel and its 34 cards, `Info`, the green Robux buttons, the old
+  10-card result grid, the title, subtitle and backdrop.
+
+## Keeper animations
+
+| Clip | Source | ID | When |
+| --- | --- | --- | --- |
+| Idle | the keeper's own `IdleAnimation` | 80205676268015 | always (started by `LobbyClient.playKeeperIdle`, untouched) |
+| Greet | supply keeper clip | 84753255834569 | on E |
+| Talk | supply keeper clip | 95446685202220 | while a line types |
+| Bye | supply keeper clip | 87374234188843 | on LEAVE |
+| CoinFlip | new, `Keyframes.CoinFlip` | **0 (to publish)** | PULL ×1; the flick at 0.45 s matches the token's release |
+| TenPull | new, `Keyframes.TenPull` | **0 (to publish)** | PULL ×10 |
+| Reveal | new, `Keyframes.Reveal` | **0 (to publish)** | after the last token settles |
+
+- The new clips start and end on the keeper's measured idle pose, and the fade is 0.4 s, so the idle takes over
+  without a snap. The largest change between frames was 0.15 rad.
+- An ID of 0 plays in Studio playtests through `KeyframeSequenceProvider:RegisterKeyframeSequence` and **plays
+  nothing on live servers**.
+- **To publish:**
+  1. Open the Animation Editor on `Workspace.GachaBoard.GachaKeeper` and load `GachaKeeper_CoinFlip`, `_TenPull` and
+     `_Reveal`. If the editor doesn't list them, it only reads saves it created itself: open the rig once, then copy
+     the three sequences into its new save entry.
+  2. Publish each clip.
+  3. Put the IDs in `GachaCounterConfig.ANIMATIONS`.
+
+## Sound (client only, group `SoundService.Interface`)
+
+No new audio IDs. The four token sounds are copies of clips already listed in
+[ASSET_SECURITY_REPORT.md](ASSET_SECURITY_REPORT.md) ("Lobby UI and supply counter audio"), with their own volume,
+speed and playback region:
+
+| Sound | Source clip | When |
+| --- | --- | --- |
+| `TokenFlick` | Click 9120300066, vol 0.3, speed 1.7 | token leaves the hand |
+| `TokenSpin` | Coins 9117246569, first 0.35 s, vol 0.12 | a third into the flight (stands in for a spin sound; the game has no real one) |
+| `TokenClink` | Tick 9116785204, vol 0.5, speed 1.55 | landing |
+| `TokenRattle` | Tick 9116785204, vol 0.2, speed 2.0 then 2.4 | twice while it settles |
+| `RevealRare` (existing) | metal clang | after the last token, if any token is a Sin class |
+| `Reveal` (existing) | wood thunk | after the last token otherwise |
+
+The cue times are in `GachaCounterConfig.TOKEN_SOUND_AT`. The whoosh on camera moves, the typewriter ticks and the
+refusal thunk are the supply counter's existing clips.
+
+## Server and gacha logic: unchanged
+
+- `ReplicatedStorage.PlayerData.GachaConfig` is byte-identical to the backup taken before the rework. That covers
+  rates, pool, weights, prices, pity 40, duplicate XP 300 and rate limit 1 s.
+- `PlayerDataService` (pull, grant, receipts) was not edited.
+- The developer products One 3735713171 and Ten 3735713219, `ProcessReceipt` and the PolicyService rules are
+  untouched. The Robux buttons are simply not shown in this screen.
+- Results that arrive while the counter is closed (admin free pulls, a Robux receipt retried on join) are ignored on
+  screen, as before. They are already granted.
+- The client never picks a result or a colour. It waits for the server's `GachaResult` and animates exactly that
+  list.
+
+## Tested (Studio, solo Play, 2026-12-10)
+
+- **E prompt and entry:** frame samples showed the eased camera move and the FOV change, the frozen controls, the
+  faded player and the hidden overlays.
+- **×1:**
+  - 400 coins charged, one token on `Landing` with no position error, and its colour matched the summary.
+  - The CoinFlip peak matched the release, and the sounds came in order.
+- **×10:** 10 tokens on 10 separate slots, with every token and summary row matching `TokenColor` in server order.
+- **Real colours in Play:** Greed D9A93A, Sloth 788C96, Pride 3FC8E8, Gluttony E8821E and Lust 966EA0, plus grey
+  for coins, supplies and cosmetics. All seven Sins plus the grey cases (coins, item, banner, style, a shop class,
+  an unknown class, an unknown kind, nil, and the wrong kind "Class") were also checked directly against the colour
+  function.
+- **Every class owned and every stack full, then ×10:**
+  - 4 supply rolls converted ("STACK FULL · +250 COINS" and so on);
+  - a duplicate Lust gave exactly +300 XP;
+  - final coins exactly 50,000 − 3,600 + 1,500 + 530.
+- **Three ×1 requests sent at once:** one result and one charge (the server's 1 s limit). A quick triple click on
+  PULL ×10 also charged once.
+- **Not enough coins:** the refusal line, no request sent.
+- **Server refuses a pull** (client showed coins the server didn't have): after 6 s, "Nothing happened. Try again."
+  and the buttons came back.
+- **LEAVE:** the camera, controls, CREW list, admin button, prompt and HUD came back. Reopening starts clean.
+- **Respawn during the entry, and during a ten-token toss:** clean recovery, the tokens were removed, and there was no
+  second pull.
+- **Odds:** 33 rows summing to 100 %, the same as before.
+- **Device Simulator, Galaxy A06 (705×338):** the compact layout fits and the summary sits clear of the tokens.
+
+## Not tested / open items
+
+1. **Two players** using the counter at once, and the counter on another player's screen. It should be correct
+   because everything is client-local, but it hasn't been run with two clients.
+2. **Real touch and gamepad.** In the simulator the MCP mouse tool's clicks on the small top-row buttons and the
+   summary OK did not land, while the big pull button did. On a 705×338 phone the top buttons are 33 px tall (under
+   44 px) and the summary's second line is about 6 px.
+3. **Live server:** the three new keeper clips need publishing (see above).
+4. **Legendary pity** was not driven to 40 in a test. The server code is unchanged.
+5. **The sound mix** has not been listened to by a person.
+6. **Supply counter:** it still leaves the CREW list and admin button on screen. If wanted, the same fix is
+   `HIDE_GUIS` in its controller.

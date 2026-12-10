@@ -5,6 +5,10 @@ Status: **built** (see the build order below).
 > **2026-12-07:** the exclusive classes are now the Seven Deadly Sins. Three were added (Envy, Gluttony, Wrath),
 > Inspector moved to Legendary, and The Regular's perk was rebalanced. The role tables and odds below are the
 > original design. For the current roster and odds see [SEVEN_SINS_CLASS_HANDOFF.md](SEVEN_SINS_CLASS_HANDOFF.md).
+>
+> **2026-12-10:** the gacha screen is no longer the full-screen reel. It is a counter scene with The Scriptwriter: two
+> coin pulls, exact odds behind an ODDS button, and physical 3D tokens coloured by the real reward. The Robux products
+> and receipts still exist but have no button on this screen. See [GACHA_COUNTER_HANDOFF.md](GACHA_COUNTER_HANDOFF.md).
 Decisions the owner made: gacha costs coins **and** Robux; all four exclusive roles; all four item groups;
 Endless Night ends on **3 strikes**.
 

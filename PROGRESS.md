@@ -2,6 +2,25 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-10 (Aizu + Claude): gacha counter rework, Phases 6-7: regression tests and handoff (Lobby v358, not published)
+
+- **New handoff:** [GACHA_COUNTER_HANDOFF.md](GACHA_COUNTER_HANDOFF.md) (linked from README, noted in
+  GACHA_SHOP_ENDLESS_PLAN). It covers the whole flow, paths, camera, token, colour table, UI, animations (three to
+  publish), sounds, what stayed unchanged, tests and open items.
+- **Fix found in testing:** old tokens stayed on the counter while a new pull waited for the server; they are now
+  cleared when a pull is sent (`LobbyClient.GachaScreen`).
+- **Regression results (solo Play + Edit checks):**
+  - `GachaConfig` byte-identical to the pre-rework backup; odds 33 rows = 100 %; product IDs and the single
+    `ProcessReceipt` unchanged.
+  - Colour function: all seven Sins exact, and grey for coins, item, banner, style, shop class, unknown class,
+    unknown kind, nil and the wrong kind "Class".
+  - All classes owned + all stacks full, real ×10: 4 supplies converted to coins, duplicate Lust +300 XP exactly,
+    coins exactly 50,000 − 3,600 + 1,500 + 530; all 10 tokens and summary rows matched the server payload in order.
+  - 3 rapid ×1 requests → 1 result, 1 charge. Server refusal → 6 s timeout line, buttons back.
+  - LEAVE then E again: clean reopen. Respawn during entry and during a ten-token toss: clean, no second pull.
+- **NOT TESTED:** two players, real touch and gamepad, live server (three keeper clips unpublished), pity at 40,
+  listening to the sound mix.
+
 ## 2026-12-10 (Aizu + Claude): gacha counter rework, Phase 5: keeper coin gestures and token sounds (Lobby v357, not published)
 
 - **New R6 keeper clips** (hand-keyed KeyframeSequences, Action priority, no loop), in

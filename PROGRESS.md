@@ -2,6 +2,39 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-10 (Aizu + Claude): gacha counter rework, Phase 5: keeper coin gestures and token sounds (Lobby v357, not published)
+
+- **New R6 keeper clips** (hand-keyed KeyframeSequences, Action priority, no loop), in
+  `ReplicatedStorage.GachaCounter.Keyframes` with editor copies in `ServerStorage.RBX_ANIMSAVES.GachaKeeper`
+  (`GachaKeeper_<Clip>`):
+  - `CoinFlip` (1.3 s): leans in, right hand dips, flicks up at 0.45 s (the token leaves `TokenStage.Spawn` at the
+    same moment, `TOSS_DELAY` 0.45), watches it fly, settles. Plays on PULL ×1.
+  - `TenPull` (1.7 s): gathers both hands low over the counter, then spreads them out while the ten tokens go.
+  - `Reveal` (1.4 s): leans toward the landed tokens, head turned and tilted, right hand presenting. Plays
+    `REVEAL_GESTURE_DELAY` after the last token settles.
+  - Each clip starts and ends on the keeper's own idle pose (measured in Play), and `ANIMATION_FADE` is now 0.4, so
+    the idle `80205676268015` takes over without a snap. Greet / Talk / Bye still reuse the supply keeper's published
+    clips. The old `Point` reuse was removed.
+- **Owner action needed:** `GachaCounterConfig.ANIMATIONS.CoinFlip / TenPull / Reveal` are 0. In Studio playtests
+  they play through `RegisterKeyframeSequence`; **live servers play nothing for these three until they are
+  published** from the Animation Editor (rig `Workspace.GachaBoard.GachaKeeper`, saves under
+  `RBX_ANIMSAVES.GachaKeeper`) and the IDs are put in the config. If the editor doesn't list our saves (it only reads
+  an `RBX_ANIMSAVES` entry it created itself), open the rig once in the editor and copy the three sequences in.
+- **Token sounds** (client only, `SoundService.UISounds`, group `Interface`). They reuse clips already in the
+  asset report, so there are no new IDs:
+  `TokenFlick` (Click 9120300066, vol 0.3, speed 1.7) at release, `TokenSpin` (Coins 9117246569, first 0.35 s, vol
+  0.12) a third into the flight, `TokenClink` (Tick 9116785204, vol 0.5, speed 1.55) on landing, `TokenRattle` (Tick,
+  vol 0.2) twice while it settles, at speed 2.0 then 2.4 (rising and fading, like a coin spinning down). Cue
+  times are in `GachaCounterConfig.TOKEN_SOUND_AT`. Reveal accent after the last token: metal `RevealRare` if any
+  token is a Sin class (`GachaCounterConfig.IsSin`), wooden `Reveal` otherwise; rarity no longer picks the sound.
+  No dedicated coin-spin recording exists in the game; the spin is approximated with the start of the coins clip.
+- **Tested in solo Play:**
+  - ×1: CoinFlip and Reveal played on the keeper; the right shoulder peaked at the flick (0.48 s), matching
+    `TokenFlick`. Then spin 0.79, clink 1.43, rattle 1.74 and the wooden reveal 2.06 (non-Sin result).
+  - ×10: TenPull and then Reveal; arm motion was smooth in and out of idle (largest change 0.15 rad per frame);
+    10 clinks; the metal reveal played because the pull held Sins (Greed, Lust, Greed).
+- **Not tested:** the clips on a live server (needs publishing), how the mix sounds to a person, phones, two players.
+
 ## 2026-12-10 (Aizu + Claude): gacha counter rework, Phase 4: physical 3D token flip and colour reveal (Lobby v355, not published)
 
 - **What the player sees:** after the server answers a pull, the camera glides to `Reveal`, and the reward tokens

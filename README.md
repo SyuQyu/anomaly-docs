@@ -51,8 +51,9 @@ Read in this order:
 19. [WRATH_AWAKENING_HANDOFF.md](WRATH_AWAKENING_HANDOFF.md): the second class awakening, WRATH "The Warden's
     Oath" (brief and audit: [WRATH_AWAKENING_BRIEF.md](WRATH_AWAKENING_BRIEF.md)). Done, clips not published yet.
     Final report (Indonesian): [WRATH_AWAKENING_FINAL_REPORT_ID.md](WRATH_AWAKENING_FINAL_REPORT_ID.md).
-20. [PRIDE_AWAKENING_BRIEF.md](PRIDE_AWAKENING_BRIEF.md): the third class awakening, PRIDE "The Appraisal" (brief
-    approved, Phase 0 audit done). Planned order after it: Greed, Gluttony, Envy, Sloth.
+20. [PRIDE_AWAKENING_HANDOFF.md](PRIDE_AWAKENING_HANDOFF.md): the third class awakening, PRIDE "The Appraisal"
+    (brief and audit: [PRIDE_AWAKENING_BRIEF.md](PRIDE_AWAKENING_BRIEF.md)). In progress: Phase 1 done. Planned
+    order after it: Greed, Gluttony, Envy, Sloth.
 
 Also here (added 2026-11-21):
 

@@ -2,6 +2,27 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-11 (Aizu + Claude): Pride awakening Phase 1, stage and config (Lobby v393, not published)
+
+- **Stage:** `Workspace.RoleBoard.Awakening.Pride`, with `Stage` and `Cameras` folders.
+  - Markers: `PrideStart`, `StandMark`, `PrideWaypoint01`–`06` (the circle), `VerdictMark` and `PlayerMark` at
+    (-64.5, 76.13).
+  - Seven cameras: Establish, Appraise, Rise, Circle, Verdict, Transfer and Final.
+- **Config:** `ClassAwakeningConfig.CLASSES.Inspector` (sequence `TheAppraisal`, colour 3FC8E8, all 12 animation IDs
+  at 0). Empty `ClassAwakeningAssets.Pride` folders.
+- **Code:** `route` now scales waypoints that have `ReferenceScale` around the player, like the meeting point. Lust is
+  unchanged.
+- **Backup:** `ServerStorage.ScriptBackups.2026-12-11_BeforePrideAwakening`.
+- **Tested in Play:**
+  - The route is 14.84 studs and takes 4.27 s for your avatar. The closest it comes to the player is 2.22.
+  - Fixed: the walk from the bench came within 2.17 of the player. A new first waypoint makes it touch the circle
+    instead.
+  - Every camera frames its targets with no wall in the way. Rise and Transfer were re-aimed.
+  - Pride is skipped by `FindAll` until his sequence exists.
+  - Lust's and Wrath's walk previews still work.
+- **Not tested:** visuals, the real `prepare` for Pride (it needs clips), R6 players.
+- Details: [PRIDE_AWAKENING_HANDOFF.md](PRIDE_AWAKENING_HANDOFF.md).
+
 ## 2026-12-11 (Aizu + Claude): Pride awakening approved, Phase 0 audit (Lobby, read only)
 
 - The owner approved [PRIDE_AWAKENING_BRIEF.md](PRIDE_AWAKENING_BRIEF.md) ("The Appraisal") unchanged. The audit is in

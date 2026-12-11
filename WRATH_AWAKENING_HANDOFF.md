@@ -4,8 +4,9 @@ Second class awakening ("The Warden's Oath"). The brief and the Phase 0 audit ar
 [WRATH_AWAKENING_BRIEF.md](WRATH_AWAKENING_BRIEF.md). It is built on the Lust system:
 [LUST_AWAKENING_HANDOFF.md](LUST_AWAKENING_HANDOFF.md).
 
-Status: Phase 5 done (Lobby v390, not published; Phase 5 changed nothing). A new Wrath plays the cinematic in Studio. In live, `CanPlay("Wrath")` is false while its 12 animation
-IDs are 0, so players skip it until the owner publishes them.
+Status: **done** (Phases 0–6; Lobby v390, not published). A new Wrath plays the cinematic in Studio. In live,
+`CanPlay("Wrath")` is false while its 12 animation IDs are 0, so players skip it until the owner publishes them.
+Final report (Indonesian): [WRATH_AWAKENING_FINAL_REPORT_ID.md](WRATH_AWAKENING_FINAL_REPORT_ID.md).
 
 ## Stage (Phase 1)
 
@@ -57,7 +58,7 @@ Measured with the R15 test avatar: shoulder 4.43, so Wrath's scale is 1.159.
 
 | Field | Value |
 | --- | --- |
-| `Sequence` | `WardensOath`, not written yet |
+| `Sequence` | `WardensOath` (written in Phase 3) |
 | `Assets` | `ReplicatedStorage.ClassAwakeningAssets.Wrath` (empty `Clips`, `Effects` and `Audio` folders) |
 | `Showcase` | `Wrath` |
 | `Stage` | `Wrath` |
@@ -70,7 +71,8 @@ Measured with the R15 test avatar: shoulder 4.43, so Wrath's scale is 1.159.
 | Movement | `Path` {}, `WalkSpeed` 3.2, `WalkTurn` 14, `Scale` same as Lust |
 | `Camera` | Start, Rise, Advance, Claim, Transfer and Final |
 
-`Timing`, `Sounds` and the effect settings come in Phases 2–3.
+`Timing`, `RiseMove`, `FadeOut`, `EmberFrom`, `TrailFrom`, `Pulse`, `GlowOut` and `Sounds` were added in Phase 3 (see
+"Scene").
 
 ## Shared code changes (Phase 1)
 
@@ -373,8 +375,10 @@ Rows can carry `Class`. The `AwakeningPreview` script uses `row.Class or CLASS`.
 
 ## Next
 
-- **Phase 6:** docs, and the final report in Indonesian.
 - **Owner:**
   - Watch and listen in Play (preview panel: "PULL x1 NEW WRATH").
   - Publish the 12 KeyframeSequences in `ReplicatedStorage.ClassAwakeningAssets.Wrath.Clips` and send their IDs for
     `ClassAwakeningConfig.CLASSES.Wrath.Animations`.
+- **Later tuning, only if it shows when watched:** a per-rig nudge of `GrabMark` for small or R6 avatars, and the
+  shoulder pads if the raised arm pokes through them.
+- **Not built:** the brief's camera shake per step (needs new camera code).

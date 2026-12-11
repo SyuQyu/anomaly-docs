@@ -2,6 +2,22 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-11 (Aizu + Claude): Wrath awakening Phase 6 (docs) and the Pride brief
+
+- **Wrath is done** (Phases 0–6, Lobby v390, not published). Nothing changed in Studio in this step.
+  - New final report in Indonesian: [WRATH_AWAKENING_FINAL_REPORT_ID.md](WRATH_AWAKENING_FINAL_REPORT_ID.md).
+  - [WRATH_AWAKENING_HANDOFF.md](WRATH_AWAKENING_HANDOFF.md): status set to done, stale Phase 1 notes fixed, and the
+    "Next" list now holds only the owner's steps and the tuning to do if it shows when watched.
+  - README item 19 updated.
+- **Owner, still to do:** watch and listen (preview panel, "PULL x1 NEW WRATH"), then publish the 12 Wrath clips in
+  `ReplicatedStorage.ClassAwakeningAssets.Wrath.Clips` and send the IDs. Lust's 12 clips are still unpublished too.
+- **Next Sin:** draft brief [PRIDE_AWAKENING_BRIEF.md](PRIDE_AWAKENING_BRIEF.md), "The Appraisal". Pride looks the
+  player over through his monocle, stands, walks a slow inspection circle around them, lifts their chin and sets his
+  crown on their head, then breaks into cyan glints. Waiting for the owner's approval before Phase 0.
+  - Facts checked in Studio (Edit, read only): `Showcase.Inspector`, R6, pivot (-71.49, 0.5, 76.13), throne pose,
+    animation 81025351603559 (8 s), GoldCrown and MonocleAccessory, colour 3FC8E8.
+  - Planned order after Pride: Greed, Gluttony, Envy, Sloth.
+
 ## 2026-12-11 (Aizu + Claude): Wrath awakening Phase 5 regression (Lobby v390 unchanged, not published)
 
 - **Real server pulls:** 10 x10 batches with admin coins (3,600 per x10).

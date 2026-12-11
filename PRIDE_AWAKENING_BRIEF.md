@@ -1,10 +1,11 @@
-# Pride awakening: brief (draft, waiting for the owner)
+# Pride awakening: brief (approved 2026-12-11) and Phase 0 audit
 
 CAR REPAIR SHOP [ANOMALY]
 EXCLUSIVE CLASS AWAKENING — PRIDE: THE APPRAISAL
 LOBBY CINEMATIC, THIRD CLASS
 
-Status: written 2026-12-11 by Aizu + Claude. **Not approved yet.** Nothing is built.
+Status: written 2026-12-11 by Aizu + Claude. The owner approved it unchanged. Phase 0 audit is in §12. Nothing is built
+yet.
 
 This is the third class awakening. It reuses everything built for Lust and Wrath
 ([LUST_AWAKENING_HANDOFF.md](LUST_AWAKENING_HANDOFF.md), [WRATH_AWAKENING_HANDOFF.md](WRATH_AWAKENING_HANDOFF.md)):
@@ -227,6 +228,130 @@ don't claim untested things.
 - **The mirror:** a tall mirror appears in front of the player. Pride stands behind their reflection, sets the crown
   on the reflection, and the reflection becomes the player. Striking, but it needs a mirror model and a second proxy.
 
-## 12. Phase 0 audit
+## 12. Phase 0 audit (2026-12-11, Lobby, Edit mode, read only)
 
-Not started. It runs once the owner approves this brief.
+Nothing was changed. One measuring step parented a temporary clone of Pride to Workspace and destroyed it in the same
+call.
+
+### Pride showcase model
+
+- `Workspace.RoleBoard.Showcase.Inspector`, R6 with Motor6D joints, HipHeight 0, `Animator` present, humanoid name
+  display off. Only `HumanoidRootPart` is anchored, at (-71.49, 3.5, 76.13), facing +X.
+- The pivot is at y 0.5 and the floor at y 0, so standing up must drop the clone 0.5 (the same as Wrath; `glide`
+  already does it).
+- Three accessories, all welded to the Head, none with scripts:
+
+| Accessory | Handle | Attachment | Notes |
+| --- | --- | --- | --- |
+| `GoldCrown` | Part 1 × 0.4 × 1, SpecialMesh 1078075 / texture 1078071 | `HatAttachment` (handle offset y 0.15) | the item that moves to the player |
+| `MonocleAccessory` | Part 0.5 × 1.4 × 0.2 | `FaceFrontAttachment` | over his **right** eye (head-local x +0.28, y -0.30, 0.59 in front) |
+| `Slicked Back Black Hair Realistic Hairline` | Part 1 × 1 × 1 | `HairAttachment` | |
+
+- The face is a decal ("I Am Not Amused" 7131857), not a 3D face, so face-to-face gaps are measured from the head.
+- `Head.NameTag` is a BillboardGui (Title "PRIDE" 3FC8E8, Tagline "The inspector.").
+- Throne pose (`ShowcasePose`, 14 keyframes, 8 s loop, no markers), solved to world space at t = 0:
+  - torso leaning **back** 8°, head tilted back a further 14° (chin up, about 22° in all);
+  - legs level (90°), feet ending at x -69.36, y 2.7;
+  - left arm raised back along the backrest, the hand at (-72.02, 3.96, 73.62);
+  - right arm resting out over the right thigh, the hand at (-70.32, 3.21, 77.73);
+  - the crown at (-71.98, 5.37, 76.13) and the monocle at (-71.15, 4.90, 76.41).
+- The idle's head surveys the room: it looks up 9–27° and turns up to 20° each way over 8 s.
+- Rising: his arm along the backrest has to come forward first, and he leans **back**, not forward like Wrath, so
+  the stand needs its own anticipation (sit up, then lean forward, then stand).
+
+### The bench and the floor
+
+- The cushion's front lip is at x -70.18 (y 1.73) at z 75.0 and 77.2, and the seat's front face is at x -71.59 lower
+  down. That is the same bench as Wrath's (lip -70.24), so Wrath's `StandMark` rule works: a stand point around
+  x -69.55.
+- Raycast grid x -70..-57, z 70..82, every 0.5: the floor is flat at y 0 everywhere. Only invisible,
+  non-colliding parts are there:
+  - the class pad (`Workspace.Folder.Model.Effect`, x -70..-65, z 73..79.5);
+  - the snow drop volume;
+  - the `SpawnLocation` at x ≥ -58.
+  The proxy has CanTouch off and the real player stays at the counter, so the pad can't open.
+- A `CandyCaneTree` model shows up in an overlap box here only because its mesh box is huge (95 × 74 × 62, centred at
+  z 100). No ray in the grid hits it.
+- Neighbours: Greed at z 72.08 and Wrath at z 80.18 sit with their feet out to x -69.4. Sloth is on the floor at
+  z 83.3 and Gluttony at z 68.7.
+
+### The circle route, and what it means for the length
+
+Proposed marks, to be confirmed in Phase 1 (player about 2.4 from Pride while he circles):
+
+| Mark | Position (floor) | Notes |
+| --- | --- | --- |
+| `PrideStart` | his showcase pivot | seated |
+| `StandMark` | (-69.55, 0, 76.13) | feet clear of the lip |
+| circle waypoints | radius about 2.4 around the player | right side, back, left side |
+| `VerdictMark` | about (-66.8, 0, 76.13), facing +X | in front of the player |
+| `PlayerMark` | (-64.5, 0, 76.13), facing -X | open floor, just past the pad |
+
+- The route stays between z 73.7 and 78.6, at least 4 studs from Greed's and Wrath's feet.
+- **Length:** going round the player's right side, behind them, round the left side and back to the front is almost
+  a full circle. Even when the walk from the bench joins the circle at the player's right side, it is about **15
+  studs**. At Lust's pace (2.7 × scale, about 3.1 studs/s) that is about 5 s of walking, so the whole scene would run
+  about **15–16 s** with the fades, against 13.7 s for Lust and 12.5 s for Wrath.
+- **Default for Phase 1:** a three-quarter circle. He walks from the bench straight to the player's right side,
+  round their back and left side, and makes the verdict from the front-left (about 45°, turning in on his last
+  step). That is about 13.5 studs, around 4.3 s. The scene comes to about 14–15 s. I'll also trim the throne
+  appraisal to 1.2 s.
+- **Path scaling:** `route` uses the waypoints' fixed floor positions. Only the meeting point (`HugAt`) is scaled to
+  the player's size. A circle around the player has to scale too, so Phase 1 adds the same `ReferenceScale` scaling
+  for waypoints placed around the player.
+
+### The crown hand-off
+
+- Both preview rigs have a `HatAttachment` on the head: R15 (0, 0.59, 0) and R6 (0, 0.60, 0). Players' R15 avatars
+  get one from the engine too. The crown can follow the proxy's `HatAttachment` the way Roblox fits accessories.
+- **Size:** the clone is scaled to the player (`ScaleTo`), and the crown scales with it. When it moves to the proxy,
+  its size has to be set from the proxy's head, otherwise it would sit 1.0–1.3× too large. This is a new helper in
+  Phase 3.
+- **The player's own hat:** if the avatar wears a hat on `HatAttachment`, the crown would sit inside it. In Phase 3,
+  hide the proxy's hat-attachment accessories locally while it wears the crown (only the proxy, never the real
+  character). Hair stays.
+- **Carrying it:** for the lift, the crown's weld moves from his Head to his Right Arm (the grip offset is authored in
+  Phase 2), then to the proxy's head. All three steps happen on the local clone and proxy only.
+
+### What the shared code already covers
+
+- **Reusable as it is:**
+  - `prepare`: a per-class stage, `Marks.Player`, `Marks.Meet` and `Marks.Stand`, the clip list from the config, the
+    clone and the proxy;
+  - `glide` and `standAt`, to rise off the bench like Wrath;
+  - `walk` with waypoints, step sounds and the final turn;
+  - `say`, `heartbeat` and `calm`, `chestPulse`, `setEmitters`, `setVisible`/`FadeOut` groups, the title, cleanup,
+    `FindAll`/`Hold`/`Release`, `PreviewSets`, `CanPlay`.
+- **New for Pride:**
+  - scaled circle waypoints (above);
+  - the crown hand-off and the proxy hat hiding;
+  - a glint effect for the monocle and the eye;
+  - `Sequences.TheAppraisal` and `PridePreviews`;
+  - the config entry `CLASSES.Inspector` with `Stage` "Pride" and `Assets` "Pride".
+- **Preview panel:** the "no scene" row `OtherSin` uses `Inspector`. It moves to Greed (`Regular`) when Pride gets a
+  scene.
+- **The gacha:** `GachaScreen` has nothing class-specific, so it needs no change.
+
+### Sounds
+
+- **Reusable, already gated:**
+  - `Lust.Grab` (Cloth Rustle 5), for the jacket tug as he stands;
+  - `Lust.Shimmer` (Falling Shimmer 3), for breaking into glints;
+  - `Lust.Wisp` (Metallic Shimmering whoosh 12), for the crown turning to light;
+  - Beat, Pulse, Title.
+- **To find and gate in Phase 3:**
+  - Pad: a regal low drone, with no voices;
+  - Glint: a small glass "ting";
+  - Step: a hard-soled dress shoe on a hard floor;
+  - Crown: a small metal clink.
+- `Lust.Drone` stays Lust's. It is the fallback pad only if no other pad passes the gate.
+
+### Risks for later phases
+
+- **The chin lift:** a finger under the chin of avatars of different sizes. Measure it like Wrath's grab (palm to
+  shoulder), against the owner's avatar, default R15 and the R6 dummy. The no-contact fallback stays ready.
+- **The crown on the player's head:** big hair or bulky heads may swallow it. Check it on the same three avatars.
+- **Circling behind the player:** the camera has to see him while the player's body is between them. Use a high
+  three-quarter wide from the +X side or z ≈ 70, checked in Phase 1.
+- **Length:** about 14–15 s with the three-quarter circle. If the owner wants it shorter, the circle can become a pass
+  behind the player only.

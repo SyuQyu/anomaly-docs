@@ -2,6 +2,30 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-11 (Aizu + Claude): Pride awakening approved, Phase 0 audit (Lobby, read only)
+
+- The owner approved [PRIDE_AWAKENING_BRIEF.md](PRIDE_AWAKENING_BRIEF.md) ("The Appraisal") unchanged. The audit is in
+  its §12. Nothing was changed in Studio.
+- **Pride's model:** `Showcase.Inspector`, R6, pivot (-71.49, 0.5, 76.13).
+  - Throne pose: leaning back 8°, chin up about 22°, left arm along the backrest.
+  - `GoldCrown` on `HatAttachment` (mesh 1078075) and the monocle over his right eye. No scripts.
+- **Floor:** flat and open from the bench to x -57 between z 70 and 82. Only invisible, non-colliding parts are there
+  (the class pad, snow, the spawn). The bench lip is at x -70.18, the same as Wrath's.
+- **Length:** the brief's circle around the player is about 15 studs, which would make a 15–16 s scene.
+  - Default for Phase 1: a three-quarter circle (about 13.5 studs, around 4.3 s).
+  - The verdict happens from the player's front-left.
+  - That makes the scene about 14–15 s.
+- **New code needed:**
+  - circle waypoints that scale with the player;
+  - the crown hand-off (head → hand → the proxy's `HatAttachment`, resized to the proxy's head, with the proxy's own
+    hat hidden locally);
+  - a glint effect;
+  - `Sequences.TheAppraisal`.
+- **Preview panel:** the "no scene" row moves from Pride to Greed.
+- **Sounds:**
+  - Lust's Cloth Rustle, Shimmer, Wisp, Beat, Pulse and Title can be reused.
+  - A pad, a glass glint, a dress-shoe step and a crown clink still need finding and gating.
+
 ## 2026-12-11 (Aizu + Claude): Wrath awakening Phase 6 (docs) and the Pride brief
 
 - **Wrath is done** (Phases 0–6, Lobby v390, not published). Nothing changed in Studio in this step.

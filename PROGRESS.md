@@ -2,6 +2,32 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-11 (Aizu + Claude): Pride awakening Phase 2, clips (Lobby v396, not published)
+
+- **13 clips** in `ReplicatedStorage.ClassAwakeningAssets.Pride.Clips`, no scripts. Built from
+  `ServerStorage.ClassAwakeningAuthoring.PrideClipSpec`, `PrideReactionSpec` and `BuildPrideClips`.
+  - Pride: Rise (from the real throne pose), InspectWalk, **SideStep** (new), Verdict (markers Chin, Line, Lift,
+    Crown), GlassFade.
+  - Player, R15 and R6: ScrutinyWait, ChinReaction, PrideReaction, PrideIdle.
+- **Design changes found by measuring** (details in the handoff):
+  - Pride is now **10 % taller** than the player (`Scale.PerShoulder` 1.1 / 3.82). At the same height his straight
+    R6 arm can't put a crown on their head.
+  - He **circles facing the player with a side-step**. Walking forward, his 4-stud-wide R6 body went through them.
+  - The circle now goes round the player's left side first and is 3.0 wide at the sides.
+  - The verdict is in front of the player, offset so his right arm lines up with their face.
+  - Markers' `ReferenceScale` is 1.276.
+  - No hand to the monocle (a straight arm can't reach his face). He leans in and peers instead.
+- **Paired check in Play** (your avatar / default R15 / default R6):
+  - circle overlap 0 / 4 / 10 %;
+  - hand to chin 0.42 / 0.36 / 0.26;
+  - crown gap 0.46 / 0.45 / 0.51;
+  - his body in the player 0–2 %;
+  - faces at least 1.70 apart;
+  - the fade is clean.
+- **Peak joint speeds:** 70–357°/s.
+- **Not tested:** visuals, and the clips inside a real scene (Phase 3).
+- Details: [PRIDE_AWAKENING_HANDOFF.md](PRIDE_AWAKENING_HANDOFF.md), "Clips".
+
 ## 2026-12-11 (Aizu + Claude): Pride awakening Phase 1, stage and config (Lobby v393, not published)
 
 - **Stage:** `Workspace.RoleBoard.Awakening.Pride`, with `Stage` and `Cameras` folders.

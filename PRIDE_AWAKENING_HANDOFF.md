@@ -4,7 +4,7 @@ Third class awakening ("The Appraisal"). The brief and the Phase 0 audit are in
 [PRIDE_AWAKENING_BRIEF.md](PRIDE_AWAKENING_BRIEF.md). It is built on the Lust and Wrath system:
 [LUST_AWAKENING_HANDOFF.md](LUST_AWAKENING_HANDOFF.md), [WRATH_AWAKENING_HANDOFF.md](WRATH_AWAKENING_HANDOFF.md).
 
-Status: Phase 4 done (Lobby v401, not published). A new Pride plays the cinematic in Studio. In live,
+Status: Phase 5 done (Lobby v401, not published; Phase 5 changed nothing). A new Pride plays the cinematic in Studio. In live,
 `CanPlay("Inspector")` is false while its 13 animation IDs are 0, so players skip it until the owner publishes them.
 
 ## Stage (Phase 1)
@@ -364,13 +364,46 @@ of the file.
 **Note:** a batch with all three new classes runs about 48 s before the summary. That is rare (three first-time
 Sins in one x10), but if it feels too long, the later scenes in a chain could skip their establishing beats.
 
+## Regression (Phase 5, Studio Play, R15 avatar, Lobby v401)
+
+| Test | Result |
+| --- | --- |
+| Lust fake x1 | LustClone scene 13.7 s, title LUST 966EA0 (as before) |
+| Wrath fake x1 | WrathClone scene 12.6 s, title WRATH D8392E (as before) |
+| Real server x10 batches (admin gave 120,000 coins; a x10 costs 3,600) | **Batch 3 rolled a new Pride and a new Lust.** The real chain played Pride (17.3 s), then Lust, then the summary with PRIDE / NEW. Batches 1–2: no new scene class, no scene |
+| After the real new Pride | Server: `ClassOwned_Inspector` true, `Class` still empty (not equipped) |
+| Server during the real Pride scene | no `ClassAwakening` folder; the showcase Pride at its normal pivot with his crown, 0 transparent parts, NameTag on |
+| Respawn during the rise (2.2 s in) | clean |
+| Respawn during the chin lift (caption about to show) | clean; no heartbeat left playing |
+| Respawn during the glass fade (crown trail flying) | clean; the real Pride not left faded (0 transparent parts) |
+| Respawn during the title | clean; title hidden |
+| Respawn during the circle and with the crown on (Phase 3), and mid-chain (Phase 4) | clean |
+| LEAVE right after a Pride scene | gacha closed, camera Custom, own character visible, walk speed 16, LobbyHud on, ambience 0.100, nothing hidden on the bench |
+| Reopen, then a real x1 | 150 COINS, normal line, no scene |
+| Phone (simulated iPhone 7, 666 × 374; the overlay renders at about 0.41) | Caption 13 px; the longest Pride line "Chin up. You represent me now." uses about 202 of 302 px. Title: Tag 10 px, PRIDE 49 px, THE INSPECTOR 15 px, "NOTHING ESCAPES YOUR EYE." 10 px using 169 of 248 px. All on screen, all fit. Simulator reset to default afterwards |
+| Console | no errors from the cinematic code (only the usual Studio DataStore warnings) |
+
+"Clean" means, after the respawn:
+
+- the holder is gone;
+- the camera is Custom;
+- the real Pride is visible with his crown and NameTag, and there is only one crown in the world;
+- the fade and overlay are hidden;
+- LobbyHud is on;
+- the ambience is at 0.100;
+- there are no stray effects.
+
+**Not tested:**
+
+- a real second player (the server check stands in for it);
+- a real R6 player (the game uses R15 avatars; only the R6 dummy previews ran);
+- gamepad;
+- visuals and sound by ear;
+- published animation IDs.
+
 ## Next
 
-- **Phase 5:** regression:
-  - Lust and Wrath unchanged;
-  - real server pulls;
-  - respawn at more points, LEAVE;
-  - server isolation;
-  - the phone.
 - **Phase 6:** docs and the Indonesian report.
-- **Owner:** watch it (panel: `PULL x1  NEW PRIDE`), then publish the 13 Pride clips.
+- **Owner:** watch it (panel: `PULL x1  NEW PRIDE`), then publish the 13 KeyframeSequences in
+  `ReplicatedStorage.ClassAwakeningAssets.Pride.Clips` and send their IDs for
+  `ClassAwakeningConfig.CLASSES.Inspector.Animations`.

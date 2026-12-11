@@ -2,6 +2,23 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-11 (Aizu + Claude): Pride awakening Phase 5 regression (Lobby v401 unchanged, not published)
+
+- **Lust and Wrath:** both fake x1s play as before (13.7 s and 12.6 s).
+- **Real server pulls** (admin coins): batch 3 rolled a **new Pride and a new Lust** in one x10.
+  - The real chain played Pride (17.3 s), then Lust, then the summary with PRIDE / NEW.
+  - Pride is owned and not equipped.
+  - The server saw nothing during the scene (Pride in place with his crown and tag).
+- **Respawn** during the rise, the chin lift, the glass fade and the title: all clean. The circle, the crown on the
+  head and the mid-chain cases were covered in Phases 3–4.
+- **LEAVE** after a Pride scene: clean.
+- **Reopen and a real x1:** normal.
+- **Phone (simulated iPhone 7):** the longest Pride line is 13 px and uses 202 of 302 px. The title lines are
+  10–49 px and on screen. Simulator reset afterwards.
+- **Nothing needed fixing.**
+- **Not tested:** a real second player, a real R6 player, gamepad, visuals and sound by ear.
+- Details: [PRIDE_AWAKENING_HANDOFF.md](PRIDE_AWAKENING_HANDOFF.md), "Regression".
+
 ## 2026-12-11 (Aizu + Claude): Pride awakening Phase 4, gacha batches (Lobby v401, not published)
 
 - **No gacha code change needed:** Pride uses the batch system built for Wrath. Pride and Wrath are both Legendary,

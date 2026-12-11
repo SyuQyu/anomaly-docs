@@ -269,6 +269,51 @@ The owner asked for sound effects. The rules for this set:
   - The sounds have not been listened to; the choice is by library name and description.
   - Owners can change or moderate assets later.
 
+### Pride awakening sound effects (2026-12-11, Lobby v400)
+
+Same rules as the Lust and Wrath sets:
+
+- No voices.
+- Only `ProSoundEffects` library sounds.
+- Each was inserted only into `ServerStorage.AssetReview.PrideAudio`, with no Play during review.
+
+Every candidate was a bare `Sound`:
+
+- 0 descendants, 0 scripts and 0 attributes;
+- no PackageLink;
+- only the insert tool's own tag, which was removed.
+
+Each was preloaded in Edit and reported `IsLoaded = true` with the length below. Then each was copied to
+`ReplicatedStorage.ClassAwakeningAssets.Pride.Audio` with a `Source` attribute and SoundGroup `Interface`, and the
+review folder (and the then-empty `AssetReview` folder) was deleted.
+
+| Sound (`Pride.Audio`) | ID | Name / creator | Length | Use | Decision |
+|---|---|---|---|---|---|
+| `Pad` | 9125674114 | Metallic Glow Constant Deep Ticking Bassy Hum 2 (SFX) / ProSoundEffects | 18.52 s | Looped resonant bed under the whole scene (volume 0.35) | **STATIC ASSET** |
+| `Glint` | 9116223893 | Large Metal Triangle Single Ringing Hits 6 (SFX) / ProSoundEffects | 1.37 s | The monocle glint and the glint in the player's eye (volume 0.25) | **STATIC ASSET** |
+| `Crown` | 9125616884 | Keys Handling Small Ring With Metal Clinks Grab 3 (SFX) / ProSoundEffects | 0.49 s | Lifting the crown and setting it on the player's head | **STATIC ASSET** |
+
+These are copies of the gated Lust sounds:
+
+- `Step`: pitched up to 1.25–1.45 for a crisper, lighter step.
+- `Rustle`: Lust's `Grab` (Cloth Rustle 5), for the jacket tug and the chin lift.
+- `Shimmer`: breaking into glass.
+- `Wisp`: the crown turning to light.
+- `Beat`, `Pulse` and `Title`.
+
+Not used:
+
+- **A dress-shoe step:** no library result. The search found only community uploads (some named after other
+  games), so nothing was inserted. The pitched-up Lust step is used instead.
+- **"Glass ting" searches** returned mostly anvil hits and community instrument samples. The triangle hit was the
+  closest library sound.
+
+**Limits:** the sounds haven't been listened to, and owners can change or moderate them later.
+
+**Effects** (`Pride.Effects`: `GlassBurst`, `ChestPulse`, `Glint`, `CrownTrail`) are copies of our own Wrath
+templates, recoloured cyan 3FC8E8 and gold. They use only Roblox's built-in particle textures. No third-party
+content, 0 scripts.
+
 ### Wrath awakening sound effects (2026-12-11, Lobby v388)
 
 These follow the same rules as the Lust set:

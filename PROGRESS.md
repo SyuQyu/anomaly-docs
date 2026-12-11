@@ -2,6 +2,46 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-11 (Aizu + Claude): Pride awakening Phase 3, scene, crown, effects and sounds (Lobby v400, not published)
+
+- **`Sequences.TheAppraisal`** (about 17.1 s):
+  - throne → monocle glint;
+  - he rises → walks to the circle → side-steps round the player facing them;
+  - chin lift with the caption → takes his crown → sets it on the player's head;
+  - he breaks into cyan glass from the limbs to the head, monocle last;
+  - the crown turns to light into the player's chest → pulse → a glint in their eye → title PRIDE.
+- **New code in `LobbyClient.ClassAwakening`:**
+  - `walk` can face a point and use another stride clip (Lust and Wrath unchanged);
+  - `circleWalk`;
+  - the crown hand-off: `crownOf`, `holdCrown`, `crownOn` (resized to the player's head, own hat hidden on the proxy
+    only), `crownHome`;
+  - `glint`, `crownTrail`, `glassBurst`;
+  - `PridePreviews`.
+- **Assets:** `Pride.Effects` (GlassBurst, ChestPulse, Glint, CrownTrail) and `Pride.Audio`.
+  - 3 new gated sounds, all **STATIC ASSET**: Pad 9125674114, Glint 9116223893, Crown 9125616884.
+  - 7 copied from Lust.
+  - No library dress-shoe step was found, so Lust's step is pitched up.
+- **Preview panel rows added early:**
+  - `PULL x1 NEW PRIDE`;
+  - the no-scene row is now Greed;
+  - Pride clip rows.
+- **Clip fix:** `PlayerChinReaction` is now 4.0 s, so the proxy no longer drops to its default pose before the
+  pride reaction.
+- **Backup:** `ServerStorage.ScriptBackups.2026-12-11_BeforePrideScene`.
+- **Tested in Play:**
+  - three fake pulls, every cue in order;
+  - the crown sits on your head (0.13 from the hat attachment) and the real Pride keeps his;
+  - summary NEW, no auto-equip;
+  - the server never sees the scene;
+  - every Pride preview, including the R6 dummy and Partner OFF; Lust and Wrath previews still work;
+  - loop mode resets the crown;
+  - respawn during the circle and with the crown on: both clean;
+  - no console errors.
+- **Not tested:** visuals and sound by ear, R6 players, phone, a real pull, batches with Wrath/Lust.
+- **To review when watching:** the length (17.1 s, longer than Lust and Wrath) and the crown sliding about 0.45 onto
+  the head.
+- Details: [PRIDE_AWAKENING_HANDOFF.md](PRIDE_AWAKENING_HANDOFF.md), "Scene".
+
 ## 2026-12-11 (Aizu + Claude): Pride awakening Phase 2, clips (Lobby v396, not published)
 
 - **13 clips** in `ReplicatedStorage.ClassAwakeningAssets.Pride.Clips`, no scripts. Built from

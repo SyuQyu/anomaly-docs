@@ -4,8 +4,8 @@ Third class awakening ("The Appraisal"). The brief and the Phase 0 audit are in
 [PRIDE_AWAKENING_BRIEF.md](PRIDE_AWAKENING_BRIEF.md). It is built on the Lust and Wrath system:
 [LUST_AWAKENING_HANDOFF.md](LUST_AWAKENING_HANDOFF.md), [WRATH_AWAKENING_HANDOFF.md](WRATH_AWAKENING_HANDOFF.md).
 
-Status: Phase 2 done (Lobby v396, not published). Pride has a stage, cameras, a config entry and 13 clips, but no
-sequence yet. `FindAll` skips him until `Sequences.TheAppraisal` exists, and `CanPlay("Inspector")` is false.
+Status: Phase 3 done (Lobby v400, not published). A new Pride plays the cinematic in Studio. In live,
+`CanPlay("Inspector")` is false while its 13 animation IDs are 0, so players skip it until the owner publishes them.
 
 ## Stage (Phase 1)
 
@@ -50,7 +50,7 @@ moved to the player's front-right, because his right arm has to reach their chin
 
 | Field | Value |
 | --- | --- |
-| `Sequence` | `TheAppraisal`, not written yet |
+| `Sequence` | `TheAppraisal` (Phase 3) |
 | `Assets` | `ReplicatedStorage.ClassAwakeningAssets.Pride` (empty `Clips`, `Effects` and `Audio` folders) |
 | `Showcase` / `Stage` | `Inspector` / `Pride` |
 | `Color` | 3FC8E8 |
@@ -59,11 +59,12 @@ moved to the player's front-right, because his right arm has to reach their chin
 | `Lines` | "You'll do.", "Chin up. You represent me now.", "Don't disappoint me." |
 | Clips | Rise, Walk, Side, Verdict, Fade (Pride), plus Wait, ChinReaction, PrideReaction and Proud (proxy, R15/R6) |
 | `Animations` | the 13 published IDs, all 0 for now |
-| Movement | `Path` PrideWaypoint01–06, `WalkSpeed` 3.0, `WalkTurn` 8, `RiseMove` 0.6 s Sine InOut |
+| Movement | `Path` PrideWaypoint01–06, `WalkSpeed` 3.9, `WalkTurn` 8, `RiseMove` 0.6 s Sine InOut |
+| Crown | `Crown` "GoldCrown", `Monocle` "MonocleAccessory", `CrownFit` 0.8 (the crown fits an R6 head 1.25 deep at size 1) |
 | `Scale` | `PerShoulder` 1.1 / 3.82, `Min` 1.05, `Max` 1.54: 10 % taller than Lust and Wrath at the same player |
 | `Camera` | Start Establish, then Appraise, Rise, Circle, Verdict, Transfer, Final |
 
-`Timing`, `FadeOut`, `Sounds` and the effect settings come in Phase 3.
+`Timing`, `FadeOut`, `Pulse`, `GlowOut` and `Sounds` were added in Phase 3 (see "Scene").
 
 ## Shared code change (Phase 1)
 
@@ -186,11 +187,141 @@ Known items for the visual review:
 - **Chin:** the hand sits under the chin, but on blocky avatars it also touches the top of the chest.
 - **Default R6:** the circle brushes their left arm on one leg (10 % box overlap). The game uses R15 avatars.
 
+## Scene (Phase 3)
+
+`Sequences.TheAppraisal` in `LobbyClient.ClassAwakening` uses the same View/camera handoff, proxy, overlay and cleanup
+as Lust and Wrath.
+
+### Timeline
+
+Measured in Play from a fake x1 new Pride (preview panel), in seconds from the moment the holder appears. The whole
+scene took **17.1 s**.
+
+| Time | What happens |
+| --- | --- |
+| 0 | `Pad` fades in (1.6 s) and the screen goes black |
+| about 1.0 | Fade in on `Establish`. The clone holds his throne idle, synced to the real showcase. The proxy plays `PlayerScrutinyWait` |
+| about 1.0 | `PrideAwakeningRise`, camera to `Appraise`. At the `Glint` marker: a glint on his monocle and the `Glint` ting |
+| +1.35 | `Rustle`, camera to `Rise`, and `glide` to `StandMark` (0.6 s) |
+| +2.5 | `PrideInspectWalk` to `PrideWaypoint01`, camera to `Circle` |
+| | At waypoint 1 he switches to `PrideSideStep` and faces the player round the circle to `VerdictMark` (steps every 0.4 s, pitched up) |
+| ≈8.4 | `PrideVerdict`, camera to `Verdict`. `Chin`: `PlayerChinReaction`, a soft rustle, the heartbeat. `Line`: the caption. `Lift`: the crown moves from his head to his right hand with a clink |
+| ≈10.2 | `Crown`: a clink, camera to `Transfer`, and the crown settles from his hand onto the player's head in 0.3 s, resized to their head |
+| +3.05 | `PrideGlassFade`. Fade timeline below |
+| ≈14.0 | Title (LEGENDARY CLASS ACQUIRED / PRIDE in 3FC8E8 / THE INSPECTOR / NOTHING ESCAPES YOUR EYE.) with the `Title` sting. The pad and sting fade out |
+| ≈17.1 | Fade to black, cleanup, back to the counter's Reveal shot, and the normal summary |
+
+### Fade timeline
+
+| Time into the fade | What happens |
+| --- | --- |
+| 0.6 | Caption off |
+| 0.95 | `Shimmer`. `GlassBurst` on his arms and legs, which fade (0.45 s) |
+| 1.05 | `Wisp`. The crown fades as a gold-to-cyan `CrownTrail` runs from it into the player's chest (0.45 s) |
+| 1.15 | `GlassBurst` on the torso, which fades (0.5 s). `PlayerPrideReaction` starts |
+| 1.4 | `GlassBurst` on the head; the head, hair and monocle fade last (0.45 s) |
+| 1.55 | A last glint on the monocle |
+| ≈1.65 | The reaction's `Pulse` marker: the heartbeat stops, `Pulse`, `ChestPulse` (cyan) |
+| 2.0 | Camera to `Final`, the bursts stop emitting |
+| 2.35 | A glint in the player's right eye |
+| | The reaction's `Settle` marker moves the proxy into `PlayerPrideIdle` under the title |
+
+All timings are in `ClassAwakeningConfig.CLASSES.Inspector`.
+
+### New code
+
+- **`walk(scene, points, final, toScale, face, track)`:** two optional arguments.
+  - `face` keeps him facing a point (the player) instead of the path.
+  - `track` is the clip whose loop times the step sounds.
+  - Lust and Wrath don't pass them, so they are unchanged.
+- **`circleWalk`:** walks to waypoint 1 with `Walk`, then switches to `Side` and faces the player for the rest. The
+  scale grows along the whole route.
+- **The crown:**
+  - `crownOf` saves the crown's weld and unit size the first time.
+  - `holdCrown` re-welds it to his hand where it is (no jump), outside the Pride model.
+  - `crownOn` hides the proxy's own hat-attachment accessories (only on the proxy), then settles the crown onto the
+    proxy's `HatAttachment` and resizes it to the proxy's head (`CrownFit`).
+  - `crownHome` puts it back, for preview loops.
+  - Everything stays in the local holder, so cleanup removes it. The real Pride keeps his crown.
+- **Effects:** `glint` (a glint plus a small light and the ting), `eyeOffset` (the right eye on R15 and R6 heads),
+  `crownTrail`, `glassBurst`.
+- **Previews:**
+  - `PridePreviews`: Rise, Walk (and Side), Verdict / ChinReaction (with the crown hand-off), Fade / PrideReaction
+    (sounds and effects, crown placed at once), Wait, Proud.
+  - `reset` calls `crownHome` between loops.
+
+### Assets
+
+- **`Pride.Effects`:** copies of the Wrath templates, recoloured.
+  - `GlassBurst`: pale cyan haze and cyan shards.
+  - `ChestPulse`: cyan.
+  - `Glint`: a flash plus a light.
+  - `CrownTrail`: gold to cyan.
+- **`Pride.Audio`:**
+  - new and gated: Pad, Glint, Crown (see ASSET_SECURITY_REPORT.md);
+  - copied from Lust: Step, Rustle, Shimmer, Wisp, Beat, Pulse, Title.
+
+### Preview panel (pulled forward from Phase 4)
+
+The MCP's Luau runs with its own copy of the modules, so a fake pull has to be clicked on the panel. So these rows
+were added now:
+
+- `PULL x1  NEW PRIDE`;
+- the "no scene" row is now `NEW GREED` (Pride has a scene);
+- PRIDE CLIPS and PRIDE PLAYER CLIPS (R15 and R6).
+
+### Clip change
+
+`PlayerChinReaction` was lengthened to 4.0 s. At 2.6 s it ended 0.8 s before the pride reaction started, which left
+the proxy in its default pose. Now the proxy is never without a playing clip (measured: 0.00 s).
+
+### Tests (Phase 3, Studio Play, R15 avatar)
+
+- **Fake x1 new Pride from the panel, run three times:**
+  - every cue in order (see the timeline);
+  - the title PRIDE in 3FC8E8;
+  - the summary "PRIDE / NEW / LEGENDARY · CLASS · NEW";
+  - `Class` stayed empty;
+  - the real Pride still has his crown, nothing hidden.
+- **Crown on your head:** 0.13 from your `HatAttachment` (the crown's own offset), resized to 0.86 for a 1.06
+  head. Your own hat was hidden on the proxy only (3 parts).
+- **The server during the scene:** no `ClassAwakening` folder.
+- **Previews (cloned module):** all returned `true`:
+  - Rise, Walk, Verdict, Fade, Wait and Proud on your avatar;
+  - ChinReaction on the R6 dummy with Partner OFF;
+  - PrideReaction on the R6 dummy;
+  - Verdict with the Front camera.
+  - Lust's Hug and Wrath's Grab still work.
+  - Camera Custom afterwards.
+- **Loop mode (Fade):** a fresh crown on the head each loop. Cancel removed everything.
+- **Respawn during the circle and with the crown on your head:**
+  - holder gone, camera Custom;
+  - the real Pride visible with his crown and NameTag;
+  - fade and overlay hidden, HUD on, ambience 0.100;
+  - 0 stray effects;
+  - only one crown left in the world.
+- **Console:** no errors from the cinematic code.
+
+**Not tested:**
+
+- visuals and sound by ear;
+- R6 players;
+- phone text;
+- a real server pull;
+- the batch chains with Wrath and Lust (Phase 4).
+
+### Known items for the visual review
+
+- **Length:** 17.1 s, longer than Lust (13.7) and Wrath (12.5), mostly the 4 s circle and the 3 s verdict. Easy to
+  tighten after watching: `WalkSpeed`, `WalkAt`, `VerdictHold`.
+- **Crown settle:** the crown slides about 0.45 from his hand to the head in 0.3 s.
+- **Side-step at 3.9 × scale:** the feet may look like they slide.
+
 ## Next
 
-- **Phase 3:** `Sequences.TheAppraisal`, which needs new code:
-  - `walk` facing the player (switching from `Walk` to `Side` at `PrideWaypoint01`);
-  - the crown hand-off (head → hand at `Lift` → a short settle onto the proxy's `HatAttachment` at `Crown`, sized to
-    the proxy's head, with the proxy's own hat hidden);
-  - the glint and glass effects;
-  - the sounds through the asset gate.
+- **Phase 4:**
+  - more panel pulls: Pride x10, a duplicate, Pride + Wrath, and all three;
+  - check the batch order (Pride and Wrath both Legendary, so batch position decides).
+- **Phase 5:** regression.
+- **Phase 6:** docs and the Indonesian report.
+- **Owner:** watch it (panel: `PULL x1  NEW PRIDE`), then publish the 13 Pride clips.

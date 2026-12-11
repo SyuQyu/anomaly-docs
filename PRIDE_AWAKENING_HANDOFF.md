@@ -4,7 +4,7 @@ Third class awakening ("The Appraisal"). The brief and the Phase 0 audit are in
 [PRIDE_AWAKENING_BRIEF.md](PRIDE_AWAKENING_BRIEF.md). It is built on the Lust and Wrath system:
 [LUST_AWAKENING_HANDOFF.md](LUST_AWAKENING_HANDOFF.md), [WRATH_AWAKENING_HANDOFF.md](WRATH_AWAKENING_HANDOFF.md).
 
-Status: Phase 3 done (Lobby v400, not published). A new Pride plays the cinematic in Studio. In live,
+Status: Phase 4 done (Lobby v401, not published). A new Pride plays the cinematic in Studio. In live,
 `CanPlay("Inspector")` is false while its 13 animation IDs are 0, so players skip it until the owner publishes them.
 
 ## Stage (Phase 1)
@@ -317,11 +317,60 @@ the proxy in its default pose. Now the proxy is never without a playing clip (me
 - **Crown settle:** the crown slides about 0.45 from his hand to the head in 0.3 s.
 - **Side-step at 3.9 × scale:** the feet may look like they slide.
 
+## Gacha integration (Phase 4)
+
+No gacha code changed. Pride goes through the batch system built for Wrath (`FindAll`, `Play` with `Hold`,
+`Release`, `GachaScreen.awaken`):
+
+- Every new class with a scene plays, rarest first, then by batch position.
+- Pride and Wrath are both Legendary, so whichever comes first in the batch plays first. Lust (Epic) plays after both.
+
+Backup: `ServerStorage.ScriptBackups.2026-12-11_BeforePrideGacha`.
+
+### Preview panel
+
+New pull rows in `AwakeningPreviewConfig`, added after the Phase 3 rows:
+
+| Row | `FindAll` order |
+| --- | --- |
+| `PULL x1  NEW PRIDE` (Phase 3) | Inspector |
+| `PULL x10  NEW PRIDE AT #4` | Inspector |
+| `PULL x1  DUPLICATE PRIDE` | none |
+| `PULL x10  NEW WRATH #2 + PRIDE #6` | Wrath, Inspector |
+| `PULL x10  NEW PRIDE #3 + WRATH #8` | Inspector, Wrath |
+| `PULL x10  NEW LUST #1 + PRIDE #5 + WRATH #9` | Inspector, Wrath, Medium |
+| `PULL x1  NEW GREED (NO SCENE)` | none |
+
+The rows share small result constants (`COINS`, `FLARE`, `PATCH`, `RUST`, `ENVY_OLD`, `PRIDE_DUPLICATE`) at the top
+of the file.
+
+### Tests (Phase 4, Studio Play, R15 avatar, panel clicks)
+
+| Test | Result |
+| --- | --- |
+| x10 new Pride at #4 | one Pride scene; the summary shows PRIDE / NEW at #4 among the other nine; `Class` empty |
+| x1 duplicate Pride | no scene; "PRIDE  +300 XP  LEGENDARY · CLASS · DUPLICATE" |
+| x1 new Greed | no scene; "GREED  NEW" |
+| Wrath #2 + Pride #6 | Wrath, then Pride. The holder swapped in the same frame under a fully black fade (transparency 0.00). Titles WRATH D8392E then PRIDE 3FC8E8. Summary WRATH then PRIDE. Fade hidden after, ambience 0.100 |
+| Pride #3 + Wrath #8 | Pride, then Wrath, same checks |
+| Lust #1 + Pride #5 + Wrath #9 | Pride → Wrath → Lust, both swaps fully black. Titles in each colour. Summary in batch order (LUST, PRIDE, WRATH). About 48 s in all. After: 0 showcase parts hidden, Pride's crown in place, ambience 0.100 |
+| Respawn during Pride's crowning in the Pride + Wrath batch | Wrath never started. Holder gone, camera Custom, fade and overlay hidden, gacha closed, HUD on, ambience 0.100. Nothing hidden, one crown in the world, 0 stray effects |
+
+**Not tested:**
+
+- a real server pull with Pride, or with two classes (very unlikely odds);
+- visuals and sound by ear.
+
+**Note:** a batch with all three new classes runs about 48 s before the summary. That is rare (three first-time
+Sins in one x10), but if it feels too long, the later scenes in a chain could skip their establishing beats.
+
 ## Next
 
-- **Phase 4:**
-  - more panel pulls: Pride x10, a duplicate, Pride + Wrath, and all three;
-  - check the batch order (Pride and Wrath both Legendary, so batch position decides).
-- **Phase 5:** regression.
+- **Phase 5:** regression:
+  - Lust and Wrath unchanged;
+  - real server pulls;
+  - respawn at more points, LEAVE;
+  - server isolation;
+  - the phone.
 - **Phase 6:** docs and the Indonesian report.
 - **Owner:** watch it (panel: `PULL x1  NEW PRIDE`), then publish the 13 Pride clips.

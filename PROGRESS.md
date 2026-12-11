@@ -2,6 +2,27 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-11 (Aizu + Claude): Pride awakening Phase 4, gacha batches (Lobby v401, not published)
+
+- **No gacha code change needed:** Pride uses the batch system built for Wrath. Pride and Wrath are both Legendary,
+  so batch position decides which plays first, and Lust plays after both.
+- **New preview panel pulls:**
+  - x10 new Pride at #4;
+  - duplicate Pride;
+  - Wrath #2 + Pride #6;
+  - Pride #3 + Wrath #8;
+  - Lust #1 + Pride #5 + Wrath #9.
+- **Backup:** `ServerStorage.ScriptBackups.2026-12-11_BeforePrideGacha`.
+- **Tested in Play (panel clicks):**
+  - x10: one scene, NEW at #4;
+  - duplicate Pride and new Greed: no scene;
+  - both two-class orders play in batch order, fully black between scenes, titles in their colours, summary in
+    server order;
+  - all three: Pride → Wrath → Lust (about 48 s), everything restored after;
+  - respawn during Pride's crowning in a chain: Wrath never started, everything restored.
+- **Not tested:** real server pulls with Pride, visuals and sound by ear.
+- Details: [PRIDE_AWAKENING_HANDOFF.md](PRIDE_AWAKENING_HANDOFF.md), "Gacha integration".
+
 ## 2026-12-11 (Aizu + Claude): Pride awakening Phase 3, scene, crown, effects and sounds (Lobby v400, not published)
 
 - **`Sequences.TheAppraisal`** (about 17.1 s):

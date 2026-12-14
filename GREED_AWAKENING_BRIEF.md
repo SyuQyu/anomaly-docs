@@ -1,11 +1,11 @@
-# Greed awakening: brief (waiting for approval)
+# Greed awakening: brief (approved 2026-12-14) and Phase 0 audit
 
 CAR REPAIR SHOP [ANOMALY]
 EXCLUSIVE CLASS AWAKENING — GREED: THE DEAL
 LOBBY CINEMATIC, FOURTH CLASS
 
-Status: written 2026-12-14 by Aizu + Claude, **waiting for the owner's approval**. Nothing is built yet. The Phase 0
-audit will be added as §12 after approval.
+Status: written 2026-12-14 by Aizu + Claude. The owner approved it unchanged. Phase 0 audit is in §12. Nothing is built
+yet.
 
 This is the fourth class awakening. It reuses everything built for Lust, Wrath and Pride
 ([LUST_AWAKENING_HANDOFF.md](LUST_AWAKENING_HANDOFF.md), [WRATH_AWAKENING_HANDOFF.md](WRATH_AWAKENING_HANDOFF.md),
@@ -243,6 +243,171 @@ don't claim untested things.
   into their pocket. Distinctive, but it needs a notebook and page prop, and a pocket tuck is harder to make clean on
   every avatar.
 
-## 12. Phase 0 audit
+## 12. Phase 0 audit (2026-12-14, Lobby, Edit mode, read only)
 
-Not done yet. Starts after approval.
+Nothing was changed. Two measuring steps parented a temporary clone of Greed to Workspace and destroyed it in the same
+call.
+
+### Greed showcase model
+
+- `Workspace.RoleBoard.Showcase.Regular`, R6 with Motor6D joints, HipHeight 0, `Animator` present, name display off.
+  Only `HumanoidRootPart` is anchored, at (-71.49, 3.5, 72.08), facing +X. Only the Torso has CanCollide on. No
+  scripts.
+- The pivot is at y 0.5 and the floor at y 0, so standing up drops the clone 0.5 (the same as Wrath and Pride; `glide`
+  already does it).
+- Three accessories, none with scripts:
+
+| Accessory | On | Attachment | Seated position | Notes |
+| --- | --- | --- | --- | --- |
+| `Meshes/Hair2 final ver1Accessory` | Head | `HatAttachment` | (-71.19, 5.53, 72.08) | stays on him |
+| `cash money bling chain necklace` | Torso | `NeckAttachment` | (-71.34, 3.95, 72.08) | the chain he tugs as he stands |
+| `MoneyPouchAccessory` | Torso | `WaistCenterAttachment` | (-71.20, 2.08, 71.23) | 0.47 × 0.59 × 0.50; on his **left** front hip, 0.85 to his left and 0.29 forward |
+
+- The face is a decal ("Slickfang" 7317591), not a 3D face, so face gaps are measured from the head.
+- `Head.NameTag` is a BillboardGui (Title "GREED" D9A93A, Tagline "The regular." A3A19C).
+- Both arms have `RightGripAttachment` / `LeftGripAttachment` at the hand end (0, -1, 0).
+
+### Showcase pose
+
+`ShowcasePose`: 17 keyframes, 6 s loop, priority Action, Cubic easing, no markers. Solved to world space at t = 0:
+
+- torso leaning **forward** 18°; the head tilted back 24° against it, so he looks straight out, a little up (6°);
+- thighs angled down 36°, feet ending at x -70.18, y 1.37 (just past the seat lip, off the floor);
+- both arms forward and down 31°, the hands out wide over his knees: right (-69.98, 3.47, 73.72), left (-70.15, 2.94,
+  70.89);
+- the arms bob forward in turn (72° ↔ 80°) every 0.3 s, like counting bills;
+- the head glances to one side at 2.3–2.9 s and the other side at 3.4–4.0 s, as if checking nobody's watching.
+
+Rising is easy for him: he is already leaning forward with his hands near his knees. Unlike Pride (leaning back), the
+stand needs no sit-up first. The first frame of `GreedAwakeningRise` must match this pose exactly.
+
+### The bench and the floor
+
+- At his seat (z 72.08) the seat front is at x -70.51 (y 1.5–1.7). His feet end 0.33 past it. A stand point at
+  x -69.55 (the Wrath and Pride rule) is 0.96 clear.
+- Raycast grid x -70..-56, z 64..80, every 0.5, colliding parts only: the floor is flat at y 0.007 everywhere
+  (`Workspace.Map.Garage.Outside.Folder.Part`). Only invisible, non-colliding parts are in the area (the class pad,
+  the snow drop volume, one map trigger). The proxy has CanTouch off and the real player stays at the counter.
+
+### Gluttony, the close neighbour
+
+Gluttony sits on the floor next to Greed's seat. His nearest parts:
+
+| Part | x | z | y |
+| --- | --- | --- | --- |
+| Right Arm | -70.37..-69.37 | 69.72..70.72 | 0.58..2.58 |
+| Tool belt | -70.40..-69.10 | 67.35..69.75 | about 0.7 |
+| Shoulder bag | ..-69.19 | ..70.31 | about 1.2 |
+
+Greed standing at (-69.55, 72.08) with his arms hanging, at each player scale (box test, so it overstates):
+
+| Greed scale | Left arm box | Against Gluttony's right arm |
+| --- | --- | --- |
+| 0.95 (smallest) | z 70.18..71.13, from y 1.90 | overlaps by 0.54 |
+| 1.159 (your avatar) | z 69.76..70.92, from y 2.32 | overlaps by 0.26 |
+| 1.40 (largest) | z 69.28..70.68, from y 2.80 | clear by 0.22 |
+
+Moving the stand point to z 72.6 clears the smallest scale (0.02 short) but not 1.159, because of the height overlap.
+**Plan for Phase 1 and 2:** `StandMark` at about (-69.55, 72.6), still inside his own seat's width, and the rise clip
+keeps his left hand on the pouch (arm in front, not hanging) until he walks off toward +X, away from Gluttony. Phase 2
+checks it with the real clip. Pride's real showcase is 3.4 or more away on the other side.
+
+### Where the player stands, and the handshake
+
+Two people shaking right hands stand a little offset, so their right shoulders are closer together. Facing each other
+here, Greed's right is +Z and the player's right is -Z, so he stands toward the player's right (toward -Z).
+
+Solved with the real joint positions (Greed R6: shoulder joint at 3.5 × scale, straight arm 1.58 × scale to the grip;
+default R15 rig: shoulder joint 3.98, reach 1.86 to the grip, used at 80 % with a bent elbow; your avatar is the
+default R15 × 1.113; R6 dummy: straight arm like Greed's). Greed's arm 25° down and 20° inward, the player standing
+half a shoulder offset:
+
+| Player | Greed scale | Hands meet at (height, share of player height) | Player's arm | Greed's distance in front | Greed's offset to the player's right |
+| --- | --- | --- | --- | --- | --- |
+| Your R15 avatar | 1.159 | 3.28, 49 % | 44° down | 2.62 | 1.12 |
+| Default R15 | 1.042 | 2.95, 49 % | 44° down | 2.35 | 1.01 |
+| R6 dummy | 0.95 | 2.69, 54 % | 31° down | 2.54 | 0.97 |
+
+- The hands meet at waist height on everyone, which reads as a real handshake.
+- For R15 both numbers are 2.26 and 0.97 × Greed's scale, so one `DealMark` with `ReferenceScale` fits every R15
+  size. An R6 player at the same spot shakes a little lower (Greed's arm about 37° down, theirs about 43°), still at
+  48 % of their height. The per-rig reaction clips cover the difference.
+- Heads end up about 2.8 apart: close, but not crowding.
+- **The two-handed clasp doesn't fit.** Greed's left hand would have to reach across to the shake point: it falls
+  about 0.65 short on your avatar (2.48 needed, 1.83 reach), and turning his torso to help pulls the right hand out of
+  place. R6 arms can't bend. **Replacement:** after the two pumps, his left hand comes up in a small "it's a deal"
+  point at the player (no contact). Phase 2 can try a short lean-in pat on the back of the player's hand if the
+  numbers allow it.
+- **The coin:** Greed's right arm, both preview rigs and every player avatar have a `RightGripAttachment`, so the coin
+  seats at the grip on both sides.
+
+### Pouch and coin flip
+
+- The pouch is on his **left** hip. A straight right arm can't cross to it (1.85 needed, 1.58 reach), but his left
+  hand reaches it naturally (the arm hangs to y 2.0 right beside it).
+- So the flip becomes a flourish: the **left hand** takes the coin from the pouch and flips it up and across, and the
+  **right hand** catches it. It suits a hustler and leaves the right hand ready for the shake.
+
+### Proposed marks (confirmed in Phase 1)
+
+| Mark | Position (floor) | Notes |
+| --- | --- | --- |
+| `GreedStart` | his showcase pivot (-71.49, 72.08) | seated |
+| `StandMark` | about (-69.55, 72.6) | clear of the seat lip; see Gluttony above |
+| `DealMark` | `PlayerMark` + (-2.26, -0.97) × scale, facing +X | `ReferenceScale` like Pride's waypoints |
+| `PlayerMark` | about (-63.0, 72.6), facing -X | open floor; Lust's and Wrath's players stand at x -62.5 and -62 |
+
+- The walk from `StandMark` to `DealMark` is about 4.1 studs on your avatar: about 1.1–1.4 s at Wrath's or a slower
+  swagger pace. That is a few steps, which suits "coming over to make an offer". No waypoint needed.
+- **Length estimate:** fade in 1 + pitch and flip 2.5 + rise 1.5 + walk 1.5 + deal 3.5 + fade 2 + title 3 ≈
+  **14–15 s**, against Lust 13.7, Wrath 12.5 and Pride 17.1. The brief's 13 s target needs a tight deal beat; Phase 3
+  tunes it.
+
+### What the shared code already covers
+
+- **Reusable as it is:**
+  - `prepare` (per-class stage, `Marks.Player`, `Marks.Meet`, `Marks.Stand`, the clip list, the clone and proxy);
+  - `route` with `ReferenceScale` (from Pride) for `DealMark`;
+  - `glide` and `standAt`;
+  - `walk` with step sounds and the final turn;
+  - `say`, `heartbeat` and `calm`, `chestPulse`, `setEmitters`, `glint` (with Greed's own `Glint` template), the
+    `FadeOut` groups, the title, cleanup;
+  - `FindAll`, `Hold`, `Release`, `PreviewSets`, `CanPlay`.
+- **New for Greed:**
+  - the coin: a template in `Greed.Effects`, and small helpers to weld it to a grip, flip it along an arc, and pass
+    it to the proxy's grip. Pride's crown helpers are crown-specific (`CrownHome`, hat hiding), so the coin gets its
+    own few lines rather than bending them;
+  - the falling gold: a recoloured copy of Pride's `GlassBurst` with the particles falling. `glassBurst` and
+    `crownTrail` look up their templates by fixed name, so either Greed's copies use those names or the helpers take
+    the name from the config (a two-line change, decided in Phase 3);
+  - `Sequences.TheDeal` and `GreedPreviews`;
+  - the config entry `CLASSES.Regular` with `Stage` "Greed" and `Assets` "Greed".
+- **Preview panel:** the "no scene" row `OtherSin` ("PULL x1 NEW GREED (NO SCENE)", `Regular`) moves to Gluttony
+  (Epic) when Greed gets a scene.
+- **The gacha:** `GachaScreen` has nothing class-specific, so it needs no change.
+
+### Sounds
+
+- **Reusable, already gated:**
+  - `Pride.Crown` (Keys Handling Small Ring With Metal Clinks Grab 3): a good coin catch;
+  - `Pride.Glint` (Large Metal Triangle Single Ringing Hits 6): the fallback coin flip "ting";
+  - `Lust.Grab` / `Pride.Rustle` (Cloth Rustle 5): the rise;
+  - `Wrath.Grab` (Body Grabs 8): the fallback handshake clasp;
+  - `Lust.Shimmer`, `Lust.Wisp`, Step, Beat, Pulse, Title.
+- **To find and gate in Phase 3:**
+  - Pad: a low lounge-style pad, no voices (fallback: `Pride.Pad`);
+  - Flip: a coin flick;
+  - Shake: a palm clasp;
+  - Spill: a short, quiet spill of coins.
+- Note: every Step so far is the same snow stomp at different pitches. Greed's swagger can use it lower, or a softer
+  shoe step if one passes the gate.
+
+### Risks for later phases
+
+- **Gluttony:** the rise and the first step stay clear of his right arm only if the stand point and the left-hand
+  pose hold up in the paired check.
+- **The handshake:** palm to palm on three rigs, through two pumps. The fallback (coin pressed into an open hand) stays
+  ready.
+- **The coin size:** it has to read on a phone at the `Deal` shot but not look like a dinner plate in Greed's hand.
+  Size it from the grip's arm width.
+- **Length:** about 14–15 s. If the owner wants it shorter, the flip on the bench can be cut to a single toss.

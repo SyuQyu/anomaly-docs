@@ -2,6 +2,21 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-14 (Aizu + Claude): Greed awakening approved, Phase 0 audit (read only, no Studio change)
+
+- [GREED_AWAKENING_BRIEF.md](GREED_AWAKENING_BRIEF.md) marked approved; §12 holds the audit.
+- Greed's model, accessories and seated pose solved to world space (leaning forward, hands over his knees, pouch on
+  his left hip). Bench lip x -70.51 at his seat; the floor is flat from x -70 to -56.
+- **Gluttony:** standing at (-69.55, 72.08) with his arms hanging, Greed's left arm box overlaps Gluttony's right arm
+  by 0.26–0.54. Plan: `StandMark` about (-69.55, 72.6) and his left hand kept on the pouch until he walks off.
+- **Handshake** solved for your avatar, default R15 and the R6 dummy: hands meet at waist height with Greed
+  2.26 × scale in front and 0.97 × scale toward the player's right, so one scaled `DealMark` fits.
+- Changes from the brief: the two-handed clasp is out of reach for straight R6 arms (0.65 short), so it becomes a
+  no-contact "it's a deal" point; the coin flip goes from the left hand (pouch side) to the right hand.
+- Length estimate 14–15 s. Sounds: Pride's Crown clink, Glint, Rustle and Wrath's Grab reused; Pad, Flip, Shake and
+  Spill to gate in Phase 3.
+- Next: Phase 1 (stage, cameras, config entry).
+
 ## 2026-12-14 (Aizu + Claude): Greed awakening brief "The Deal" (waiting for approval, no Studio change)
 
 - New: [GREED_AWAKENING_BRIEF.md](GREED_AWAKENING_BRIEF.md). Greed (`Regular`) flips a gold coin, swaggers over,

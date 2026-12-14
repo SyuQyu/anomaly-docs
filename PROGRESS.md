@@ -55,7 +55,7 @@ Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLI
   0.44–0.62 (hand resting on top/side).
 - Not tested: the pouch prop, shrink, pack and cameras in a running scene (Phase 3).
 - Details: [GLUTTONY_AWAKENING_BRIEF.md](GLUTTONY_AWAKENING_BRIEF.md) §15.
-## 2026-12-14 (Pandu + Claude): full-shift test of battery charging (Gameplay, not saved)
+## 2026-12-14 (Pandu + Claude): full-shift test of battery charging, new charger model (Gameplay v704, not published)
 
 - Two real shifts in Studio: arrival, talk, accept, bay, scan, and `ProcedureService` driving the 2 steps
   (`ChargeOn` → `ChargeOff`). Both cars (Fairheaven, Roadster) ended Repaired at 12.6 V with the charger removed.

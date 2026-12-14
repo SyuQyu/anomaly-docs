@@ -2,6 +2,24 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-14 (Aizu + Claude): Envy awakening Phase 2, the 12 clips (Lobby v440, not published)
+
+- New in `ServerStorage.ClassAwakeningAuthoring`: `EnvyClipSpec`, `EnvyReactionSpec`, `BuildEnvyClips`. 12 clips built
+  into `ReplicatedStorage.ClassAwakeningAssets.Envy.Clips`. Backup `ScriptBackups.2026-12-14_BeforeEnvyClips`.
+- **Gestures changed** so they read from the side-on `Echo` camera with R6 arms. The player leans back with the chin
+  up, raises their left hand palm out, then lowers it with a head tilt. Envy copies 0.5 s late, then 0.25 s late,
+  then in sync, on the same (camera) side. Brief §1, §4 and §6 are updated.
+- `EchoMark` moved from 3.0 to 3.5 studs (-67.5, 87.0); the `Echo` camera re-aimed to match.
+- Tested in Play (clips frozen every 0.1 s on temporary copies; your avatar, the default R15 and the R6 rig):
+  - the delays measured 0.5 / 0.25–0.3 / 0 s;
+  - no part touches: closest 0.57 / 0.33 / 0.24, heads ≥ 2.68 apart;
+  - feet on the floor.
+- **Sloth:** the first turn pushed his arm 0.49 into Sloth. The arms now fold higher and the body squares up during
+  the walk instead. The turn overlaps by 0.18 at most and the walk start by 0.12–0.23, for under 0.2 studs. The live
+  showcase already overlaps Sloth by 0.26.
+- Not seen by eye: 3D captures still render black in Play.
+- Next: Phase 3 (the sequence).
+
 ## 2026-12-14 (Aizu + Claude): Envy awakening Phase 1, stage, cameras, config (Lobby v437, not published)
 
 - Backup `ServerStorage.ScriptBackups.2026-12-14_BeforeEnvyAwakening`.

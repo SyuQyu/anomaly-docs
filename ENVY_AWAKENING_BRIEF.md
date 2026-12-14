@@ -1,11 +1,12 @@
-# Envy awakening: brief (approved 2026-12-14), Phase 0 audit, Phase 1
+# Envy awakening: brief (approved 2026-12-14), Phase 0 audit, Phases 1–2
 
 CAR REPAIR SHOP [ANOMALY]
 EXCLUSIVE CLASS AWAKENING — ENVY: THE ECHO
 LOBBY CINEMATIC, SIXTH CLASS
 
 Status: written 2026-12-14 by Aizu + Claude. The owner approved it unchanged. Phase 0 audit is in §13, Phase 1
-(stage, cameras, config) in §14. The audit
+(stage, cameras, config) in §14, Phase 2 (the 12 clips) in §15. Phase 2 changed the three gestures so they read
+side-on with R6 arms (§4 D), and moved `EchoMark` to 3.5 studs. The audit
 changed three things, already written into §1, §2, §4 and §7: he looks off to the north, not at Pride; he keeps his
 arms folded and sidesteps north before the walk, because his hanging arms would go through Sloth; and the marks move
 0.9 studs north.
@@ -35,12 +36,12 @@ player binds him, **the tapping stops**. His cracked white mask turns slowly to 
 Sloth and walks over with his arms still folded, never taking his eyes off them, and uncrosses them only when he
 stops in front of them.
 
-He stops facing the player and **copies them**. The player shifts their weight; half a beat later he does the same,
-like a mirror. The player raises a hand and looks at it; he does too, half a beat late. On the third gesture there is
-no delay at all: he moves **at the same moment** as the player. He has learned them. He tilts his head and says the
-line, then **possesses the player** like every other Sin. He dissolves in dark green puffs, arms and legs first, then
+He stops facing the player and **copies them**. The player leans back and lifts their chin; half a beat later he does
+the same, like a mirror. The player raises a hand towards him, palm out; he raises his, a quarter beat late, and the two
+hands hang in the air facing each other. On the third gesture there is no delay at all: they lower their hands and
+tilt their heads **at the same moment**. He has learned them. He keeps the tilt and says the line, then **possesses the player** like every other Sin. He dissolves in dark green puffs, arms and legs first, then
 his body and his head. **The cracked mask goes last:** it hangs in the air for a beat, then turns to green dust and
-streams into the player's chest after the rest of him. The player flexes the hand they raised, looks at it, and
+streams into the player's chest after the rest of him. The player lifts the hand they raised, flexes it, looks at it, and
 settles into Envy's own stance: arms crossed, weight on one leg, head a little tilted.
 
 It should feel **quiet, uncanny and a little sly**: being studied, then copied, then taken.
@@ -97,30 +98,37 @@ Same as before: the token settles, the UI hides, a fade, the background ducks.
 ### B — The tapping stops
 
 1. The local clone starts from his showcase pose: arms folded, looking off to the north, foot tapping.
-2. The foot stops mid-tap. A beat of stillness.
-3. His head turns slowly to the player (40–50°, about 1 s, no snap), then his body follows. The arms stay folded.
+2. The foot stops mid-tap and his folded arms tighten up to chest height. A beat of stillness.
+3. His head turns slowly to the player (about 40°, 0.85 s, no snap). His body stays angled until he walks (§15).
 
 ### C — The approach
 
-1. One sidestep north, about 0.9 studs, to get clear of Sloth (§13).
+1. One step out to the north-east, about 1 stud, to get clear of Sloth (§13). His body squares up to the player as he
+   goes.
 2. A short, straight, unhurried walk to the player with his **arms still folded**, shoulders a little forward, head
    level and **locked on the player** the whole way.
 3. No circling (that was Pride). Scaled to the player (`ReferenceScale`) like the other walks.
-4. He stops at about 3 studs, facing the player, a little closer than is comfortable, and uncrosses his arms.
+4. He stops 3.5 studs away (at your size), facing the player, and uncrosses his arms.
 
 ### D — The echo (the defining moment)
 
-Three gestures. The player leads, he copies as a mirror (the player's right hand is his left):
+Three gestures. The player leads, he copies as a mirror. Every gesture uses the side nearest the camera (north):
+the player's left hand is his right.
 
-1. **Weight shift.** The player shifts their weight to one leg. He copies **0.5 s later**.
-2. **The hand.** The player raises a hand and turns it over, looking at it. He copies **0.25 s later**.
-3. **The head tilt.** The player tilts their head, puzzled. He tilts his **at exactly the same time**.
+1. **Sizing up.** The player leans back a little and lifts their chin. He copies **0.5 s later**.
+2. **The hand.** The player raises their left hand towards him, palm out, as if testing a mirror. He raises his right
+   **0.25 s later**. The two hands hang facing each other between them.
+3. **Hands down, head tilt.** The player lowers the hand and tilts their head, puzzled. He does both **at exactly the
+   same time**.
 
-The camera holds both of them side-on so the echo reads as a mirror. No contact, so this is not a paired reach like
-Lust's hug or Gluttony's pouch: the clips only need matching timing and mirrored sides, checked on the owner's avatar,
-default R15 and the R6 dummy.
+(Changed in Phase 2. The first version had a sideways weight shift, a hand turned over to look at it, and a plain head
+tilt. Seen side-on from the `Echo` camera, sideways moves happen in depth and barely read, and an R6 arm can't bend to
+bring a hand up to look at. The new gestures are all forward and back or up and down, which read in profile.)
 
-- Fallback if three gestures run long: drop the weight shift and keep the hand and the tilt.
+No contact, so this is not a paired reach like Lust's hug or Gluttony's pouch: the clips only need matching timing,
+mirrored sides and hands that never meet, checked on the owner's avatar, default R15 and the R6 dummy (§15).
+
+- Fallback if three gestures run long: drop the sizing up and keep the hand and the tilt.
 
 ### E — The line
 
@@ -133,13 +141,13 @@ It should read as quiet and pleased with itself. Not cold like Pride, not angry 
 
 ### F — Transfer: he possesses the player
 
-1. He keeps the head tilt and lets his raised hand fall.
+1. He keeps the head tilt, hands at his sides.
 2. He **dissolves** in small dark green puffs, the same way the others fade: arms and legs first, then his body,
    then his hair and shoulder pad.
 3. **The mask stays** in the air where his face was for about 0.4 s, then crumbles to green dust.
 4. His **green essence streams from where he stood into the player's chest**, the mask's dust last.
-5. One short pulse in the chest, exactly as the essence arrives. The player flexes the raised hand, looks at it,
-   then folds their arms and shifts their weight to one leg, head a little tilted: **Envy's pose**.
+5. One short pulse in the chest, exactly as the essence arrives. The player lifts the hand they raised, flexes it,
+   looks at it, then folds their arms and shifts their weight to one leg, head a little tilted: **Envy's pose**.
 
 Visual direction:
 
@@ -183,13 +191,13 @@ Built with the PoseBuilder pipeline in `ServerStorage.ClassAwakeningAuthoring` (
 
 | Clip | Rig | Notes |
 | --- | --- | --- |
-| `EnvyAwakeningTurn` | R6 | showcase pose → the foot stops → slow head turn → body turns, arms stay folded → sidestep north. Markers `Stop`, `Look`, `Turn`, `Step` |
+| `EnvyAwakeningTurn` | R6 | showcase pose → the foot stops, arms tighten → slow head turn; the body stays angled (it squares up during the walk). Markers `Stop`, `Look`, `Ready` |
 | `EnvyStalkWalk` | R6 | slow in-place loop, **arms folded**, shoulders forward, head steady |
-| `EnvyEcho` | R6 | arms uncross, then three mirrored copies with the delays in §4 D, then the line beat. Markers `Uncross`, `Copy1`, `Copy2`, `Copy3`, `Line` |
-| `EnvyFade` | R6 | lowers the raised hand, holds the tilt while he dissolves. Marker `Pulse` |
+| `EnvyEcho` | R6 | arms uncross, then the three mirrored copies with the delays in §4 D, then the line beat. Markers `Uncross`, `Copy1`, `Copy2`, `Copy3`, `Line` |
+| `EnvyFade` | R6 | holds the tilt, a small chin lift while he dissolves. Marker `Pulse` |
 | `PlayerEnvyWait` R15 / R6 | both | uneasy, glancing at him as he comes closer |
-| `PlayerEchoLead` R15 / R6 | both | the three gestures that he copies (weight shift, look at the hand, head tilt). Markers `Lead1`, `Lead2`, `Lead3` |
-| `PlayerEnvyReaction` R15 / R6 | both | pulse, flexes the hand and looks at it, folds the arms, weight on one leg. Markers `Pulse`, `Settle` |
+| `PlayerEchoLead` R15 / R6 | both | the three gestures that he copies (sizing up, the hand, hands down with a tilt). Markers `Lead1`, `Lead2`, `Lead3` |
+| `PlayerEnvyReaction` R15 / R6 | both | pulse, lifts the left hand, flexes it and looks at it, folds the arms, weight on one leg. Markers `Pulse`, `Flex`, `Settle` |
 | `PlayerEnvyIdle` R15 / R6 | both | loop under the title: arms crossed, slow breath, a small head tilt |
 
 12 clips, like the others. The sequence starts `PlayerEchoLead` and `EnvyEcho` on the same frame, so the delays are
@@ -200,8 +208,8 @@ in the clips, not in code.
 - Add `Workspace.RoleBoard.Awakening.Envy` with `Stage` (EnvyStart, EchoMark, PlayerMark) and `Cameras` (the shots in
   §5). No `StandMark`: he is already standing.
 - Markers anchored, invisible, collision, touch and query off. Stage parts in 2E8A4C.
-- `PlayerMark` on open snow at about (-64.0, 87.0), facing -X; `EchoMark` about 3 studs in front of the player at
-  (-67.0, 87.0); a `SideMark` at (-70.6, 87.0) for the sidestep. Measured in §13.
+- `PlayerMark` on open snow at (-64.0, 87.0), facing -X; `EchoMark` 3.5 studs in front of the player at (-67.5, 87.0)
+  (moved from 3.0 in Phase 2); a `SideMark` at (-70.6, 87.0) for the step out. Measured in §13 and §15.
 - **No props.** The hanging mask is his own `Accessory (Cracked MaskAccessory)`: the sequence unwelds it from the
   local clone and anchors it where it is before it fades. The real Envy is untouched.
 
@@ -407,7 +415,7 @@ query off. Marks sit at y 0.14, so `floorOf` gives y 0.04 on the 0.007 floor.
 | --- | --- | --- | --- |
 | `Stage.EnvyStart` | (-71.07, 86.12) | +X | his showcase pivot, reference only |
 | `Stage.SideMark` | (-70.60, 87.00) | +X | the sidestep; the first point of `Path`, not scaled, so it stays clear of Sloth |
-| `Stage.EchoMark` | (-67.00, 87.00) | +X | 3.0 in front of the player, `ReferenceScale` 1.159 (your avatar). Scaled down it lands 2.7 in front of a default R15 (1.042) and 2.46 in front of R6 (0.95) |
+| `Stage.EchoMark` | (-67.00, 87.00) → **(-67.50, 87.00) in Phase 2** | +X | 3.0, now 3.5, in front of the player, `ReferenceScale` 1.159 (your avatar). Scaled down it lands 3.15 in front of a default R15 (1.042) and 2.87 in front of R6 (0.95) |
 | `Stage.PlayerMark` | (-64.00, 87.00) | -X | open snow |
 
 `route` already walks Sin pivot → `Path` → `Meet`, so the sidestep needs no new code. Envy grows from scale 1 towards
@@ -424,7 +432,7 @@ or swings back.
 | --- | --- | --- | --- | --- |
 | `Open` (start, cut) | (-66.6, 4.5, 90.4) | (-70.8, 4.25, 86.4) | 40 | his mask and folded arms, close (4.5 studs of height in view). Sloth asleep in the lower right; the Christmas tree behind |
 | `Approach` | (-61.0, 5.2, 96.2) | (-67.4, 3.7, 86.8) | 48 | wide (9.9): his start, the sidestep, the walk and the player on the right, all full height |
-| `Echo` | (-66.0, 4.0, 96.4) | (-65.5, 3.8, 87.0) | 44 | both side-on at chest height, heads to knees (7.6), his raised hand in frame |
+| `Echo` | (-66.0, 4.0, 96.4) | (-65.5, 3.8, 87.0); (-65.75, 3.8, 87.0) since Phase 2, to stay centred after `EchoMark` moved | 44 | both side-on at chest height, heads to knees (7.6), his raised hand in frame |
 | `Transfer` | (-67.0, 4.3, 94.8) | (-65.3, 4.3, 87.0) | 42 | the player and the hanging mask (6.2) |
 | `Final` | (-69.4, 3.3, 90.8) | (-64.2, 4.4, 87.0) | 46 | the player from the front-left, slightly low, the whole head in frame (5.6) |
 
@@ -473,3 +481,83 @@ Phase 3 checks the shots on screen with the scene running.
   showcase still plays its loop (134485816146010). The marks are invisible, with no collision, touch or query. Console:
   only the usual Studio DataStore messages.
 - Nothing posed the real Envy or Sloth; only copies.
+
+## 15. Phase 2: the 12 clips (2026-12-14, Lobby v440, not published)
+
+Backup: `ServerStorage.ScriptBackups.2026-12-14_BeforeEnvyClips` (`ClassAwakeningConfig` and the Envy stage).
+
+### Authoring
+
+New in `ServerStorage.ClassAwakeningAuthoring` (same PoseBuilder pipeline as the other Sins):
+
+- `EnvyClipSpec`: his 4 clips on his own R6 joints. The turn starts from frame 0 of his `ShowcasePose`.
+- `EnvyReactionSpec`: the 4 player clips through `ReactionRig`, built for R15 and R6 (R6 gets its own left-arm angles
+  for the raised hand, because an R6 arm can't bend).
+- `BuildEnvyClips`: builds all 12 into `ReplicatedStorage.ClassAwakeningAssets.Envy.Clips`.
+
+| Clip | Length | Markers | What happens |
+| --- | --- | --- | --- |
+| `EnvyAwakeningTurn` | 1.9 s | Stop 0.35, Look 0.75, Ready 1.6 | the foot stops mid-tap and the folded arms tighten to chest height; a beat; the head turns about 40° to the player. The body stays at his showcase angle |
+| `EnvyStalkWalk` | 1.0 s loop | — | slow steps, arms folded at the chest, shoulders a little forward, head steady |
+| `EnvyEcho` | 4.2 s | Uncross 0.45, Copy1 1.2, Copy2 2.15, Copy3 3.0, Line 3.6 | arms uncross; leans back and lifts his chin; raises his right hand towards you; lowers it and tilts his head; holds for the line |
+| `EnvyFade` | 2.4 s | Pulse 2.1 | holds the tilt, a small chin lift while he dissolves |
+| `PlayerEnvyWait` R15/R6 | 3.6 s loop | — | uneasy as he comes closer, a small weight shift, eyes on him |
+| `PlayerEchoLead` R15/R6 | 4.2 s | Lead1 0.7, Lead2 1.9, Lead3 3.0 | leans back with the chin up; raises the left hand, palm out; lowers it and tilts the head; a small lean away at the end |
+| `PlayerEnvyReaction` R15/R6 | 2.6 s | Pulse 0.55, Flex 1.15, Settle 2.35 | the pulse jolt, lifts the left hand and looks at it, flexes it, folds the arms with the weight on one leg and the head tilted |
+| `PlayerEnvyIdle` R15/R6 | 3.2 s loop | — | under the title: arms folded, slow breath, a glance |
+
+The sequence starts `PlayerEchoLead` and `EnvyEcho` on the same frame. The delays live in the keys, not in code.
+
+### Checks (Studio Play, clips played through the Animator and frozen every 0.1 s, temporary copies only)
+
+Bodies: **your avatar** (copied in Play, Envy at 1.159), the panel's **R15 rig** (1.042) and **R6 rig** (0.95), each
+on `PlayerMark`, with Envy on the scaled `EchoMark`. The overlap test is an oriented-box test of every part and
+accessory of his against every part and accessory of yours. Box overlap is an upper bound, because mesh boxes are
+bigger than the meshes.
+
+- **The echo is a mirror and lands on time** (measured from the frozen poses):
+
+| Gesture | You | Envy | Delay |
+| --- | --- | --- | --- |
+| Lean back, chin up | 0.8–1.0 s (chin 19°, lean 7°) | 1.3–1.5 s (chin 18°, lean 6°) | 0.5 s |
+| Hand raised | 2.0–2.3 s, your left hand, north side | 2.3–2.5 s, his right hand, north side | 0.25–0.3 s |
+| Hands down, head tilt | 3.1–3.3 s, tilt 14° towards the north | 3.1–3.3 s, tilt 14° towards the north | none |
+
+- **Nothing touches.** Closest gap between any part of his and any part of yours, echo and ending:
+
+| Body | Distance between you | Echo | Ending (fade + your reaction) | Heads apart (closest) |
+| --- | --- | --- | --- | --- |
+| Your avatar | 3.50 | 0.57 (his hand and yours, as they come down) | 0.69 | 3.28 |
+| Default R15 | 3.15 | 0.33 (same moment) | 0.48 | 2.95 |
+| R6 dummy | 2.87 | 0.24 (the raised hands) | 0.24 | 2.68 |
+
+  With `EchoMark` at 3.0 studs the R6 hands would have met, so the mark moved to 3.5 (§14 table updated).
+- **Feet:** Envy's lowest leg corner 0.04 in the echo, 0.07 in the fade, −0.06 in the walk (inside the 0.47 snow
+  layer). The player's lowest foot is between −0.01 and 0.04 in all 4 clips on all three bodies.
+- **Sloth, at the start:**
+  - The live showcase already overlaps Sloth by 0.26 (Envy's left leg against Sloth's right arm, as placed today).
+  - The first turn clip squared his body up to the player on the spot, which pushed his folded left forearm 0.49 into
+    Sloth's arm.
+  - **Changed:** the folded arms are raised to chest height, and the body stays at the showcase angle through the
+    turn and squares up during the walk. Now the turn overlaps by 0.18 at most (less than the showcase) and the arms
+    are clear.
+  - The walk out was simulated with the scene's own walk rules (speed 2.2 × scale, turn rate 8, growing to the
+    player's scale), at player scales 0.95, 1.159 and 1.4. The leg-on-arm overlap is 0.12–0.23 on the first 0.1–0.2
+    studs and gone after that. Facing the player during the step out is the better choice (0.12–0.13 against
+    0.18–0.23), so Phase 3 passes the player as `walk`'s `face` for the first leg.
+- **Not looked at by eye:** Studio's 3D captures stayed black in Play, even with the camera pinned by
+  `BindToRenderStep`. Everything above is measured.
+
+### How it was built
+
+- `EnvyClipSpec` writes his folded arms as joint angles (right 88° forward / 28° in, left 85° / 28°) instead of
+  copying the showcase's raw arm poses, so the turn, walk and echo all share one fold.
+- An Edit-mode `require` returned the old spec once (modules are cached in the tool's VM). The clips were rebuilt from
+  a fresh copy of the authoring folder, which was deleted afterwards. The 12 clips in `Envy.Clips` are the final
+  build.
+
+### Not done yet (Phase 3)
+
+- The sequence (`TheEcho`), the step out with `face`, the hanging mask, puffs, the stream, sounds, captions.
+- The real length, and the cameras measured with the scene running.
+- Seeing the gestures on screen, ideally on a phone, to judge whether the 7° lean and 14° tilt read big enough.

@@ -3,6 +3,16 @@
 Anything that needs credit in the game description or a credits screen goes here. Keep this list complete before
 publishing.
 
+## Warehouse shelving (CC BY 4.0)
+
+"Warehouse Shelving Unit" by jimbogies, licensed under
+[Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/). Credit is **required**.
+
+- Source: https://sketchfab.com/3d-models/warehouse-shelving-unit-788cc9b477684951934ff8b1ebb978e1
+- Uploaded model (group 225192202): 112019572219818
+- Used as: the frame and boards of the Fluids, Parts and Tools shelf templates (`ReplicatedStorage.Shop.DecorTemplates`);
+  the full unit with boxes is kept in `ServerStorage.ImportedAssets.WarehouseShelvingUnit`.
+
 ## Car models (CC BY 4.0)
 
 All seven are by Daniel Zhabotinsky, licensed under

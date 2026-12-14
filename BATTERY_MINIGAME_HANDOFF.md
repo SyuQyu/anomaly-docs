@@ -8,7 +8,36 @@ work order and scanner check. What changes is how a step is done: a step with a 
 one keep the old Hold E. The plan agreed with the owner: get Step 01 right first, use it as the quality bar, then
 do Steps 02-05, then join them up, then add BatterySignal.
 
-## Status
+## 2026-12-14: replaced by charging (overhaul 2b)
+
+The dead-battery job is now a **charge**, not a replacement (roro's overhaul list, owner picked "clamp, charge,
+unclamp"). The five replacement steps below are kept, switched off, as `ProcedureShared.REPLACE_PROCEDURE`; to go back,
+point `PROCEDURES.DeadBattery` at it. Their handlers and controllers are untouched.
+
+| Step | Text | Game |
+|---|---|---|
+| 1 | Clamp the charger on | `ChargeOn`: drag the red lead onto + first, then black onto -, then click the switch. Wrong post / wrong order refused. Winning starts the charge and ends the step. |
+| 2 | Unclamp the charger | `ChargeOff`: refused (notice with the %) until the charger reads FULL. Then click black - off, then red + off. Then the normal finish: 12.6 V, Electrical OK, `Repaired`. |
+
+- No stock used (`Part` removed). The battery voltage climbs from its dead value to 12.6 while charging.
+- Charge time `ProcedureShared.BATTERY.CHARGE.SECONDS` = 45; the player can walk away. All tunables in
+  `BATTERY.CHARGE` (spot on the tray, snap radius, lead rise, readout text). Text in `GAME_COPY.ChargeOn/ChargeOff`
+  and `RepairShared.COPY.Notices` (Charger*).
+- Instances: `ServerStorage.RepairTemplates.BatteryCharger` (Body + Readout SurfaceGui, Switch, PosLead/NegLead on
+  `*LeadJoint` welds with a `Home` attribute, Beam cables, sounds). Cloned into the bay at step 1, destroyed by
+  `BatteryBayService.Reset`.
+- Code: `BatteryBayService` (`chargeHandlers`, `playCharge`, `startCharging`, `clearCharger`), new client
+  `ShopClient.BatteryChargeController` (game `RepairShared.GAMES.BATTERY_CHARGE`), config
+  `ShopClientConfig.BATTERY_CHARGE`. `BatterySignal` anomaly now fires at steps 1-2.
+- Backups: `ServerStorage.ScriptBackups.2026-12-14_BeforeBatteryCharge`.
+- Tested (solo Studio Play, test car, mouse): black first refused, red on + clamps with its cable, black on -,
+  switch -> CHARGING, readout 1% .. FULL in about 40-45 s, voltage 10.9 -> 12.6, one win; unclamp: red first refused,
+  black then red -> CHARGER OFF, one win; camera, FOV, prompts and HUD restored; no errors. Charger moved to the right
+  of the battery and checked by screenshot.
+- Not tested: a full shift from the counter through `ProcedureService` (step 2 run after step 1, the finish and the
+  bay reset), the "still charging" notice, touch, gamepad, phone framing, a second player, sounds by ear.
+
+## Status (old replacement steps, now switched off)
 
 | Step | Text | State |
 |---|---|---|

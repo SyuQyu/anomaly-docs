@@ -1,0 +1,37 @@
+﻿# Gameplay overhaul backlog (staff chat, 2026-12-11)
+
+Source: Jothem Studio `#staff-chat`, notes from Aizu (00:17-01:43) and roro (01:59), reply from Syu (10:09-10:36).
+roro's rule: **overhaul the foundation first; events, variety and bug fixes come after it is solid.**
+Appdod already narrowed the map (done the night of 2026-12-11).
+
+## Phase 1: foundation (roro's four points, in this order)
+
+| # | Item | Status |
+| --- | --- | --- |
+| 1 | **Anomaly system.** Every customer can equally be an anomaly; vary how customers arrive. | half done: each story customer rolls `AnomalyConfig.ANOMALY_CHANCE` (0.4), 1-2 per night (`MIN/MAX_PER_SHIFT`). Arrival variety todo. Customers now come one at a time (service car or shopper, never both) (unsaved) |
+| 2a | **Item sales.** Customer orders at the counter, the PLAYER fetches the item from the stock room and hands it over (customers no longer browse shelves). | done in Studio (unsaved) |
+| 2b | **Battery.** Replace the battery minigame with a charging system. | done in Studio (unsaved): clamp the charger on (red + then black -), switch on, about 45 s, unclamp (- then +). See BATTERY_MINIGAME_HANDOFF.md |
+| 2c | **Scratched cars.** New car variant: scratches, repaired by swiping. | todo |
+| 3 | **Remove the pointless wandering anomalies.** Make the built-in jumpscares clearer about where they happen. | partly done: Lurker, Apparition, BackLotWatcher, DoorPeek off via `AnomalyConfig.DIRECTOR.DISABLED` (unsaved) |
+| 4 | **Stock room joined to the cashier counter.** The front room (old waiting room, x -137..-105, z 37..51) is the warehouse, next to the office counter. Waiting chairs still there: new waiting spot not decided. | partly done |
+
+## Phase 2: Aizu's notes
+
+- Build mode: remove from play, keep the code (Aizu 10:21: "build mode apus aja, simpen aja code nya").
+- Jumpscares feel stiff and not scary; jumpscare sounds are generic.
+- NPC jumpscares that are not tied to the car anomaly (neck stretching, odd behaviour).
+- Replace footsteps.
+- Flashlight.
+- Car and NPC pathfinding is stiff and erratic; a car entering the shop got stuck and then errored.
+- Car collision: cars must not pass through NPCs or players.
+- Cinematic tutorial at the start.
+- Bug: holding the broom.
+- Car jack: fix the motion and the model.
+- Diagnosis UI becomes a dynamic tablet.
+- Each day is a story: day 1 has its own tasks, and the player must serve N customers before the shift can end
+  (quota idea: miss the minimum or call anomalies wrong and the night is lost).
+- Gameplay is still monotonous: more events (after Phase 1).
+
+## Later (not now)
+
+- Building-tools plugin (screenshots Appdod forwarded at 15:34-15:37). Syu: after the overhaul.

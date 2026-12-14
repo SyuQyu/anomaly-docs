@@ -1,7 +1,23 @@
-# Car Repair Shop [ANOMALY]: progress log
+﻿# Car Repair Shop [ANOMALY]: progress log
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-14 (Pandu + Claude): overhaul round 1 (warehouse rows, anomaly chance, one customer at a time, battery charging)
+
+All in the Gameplay place, in Studio, **not saved yet, not published**. List: [OVERHAUL_BACKLOG.md](OVERHAUL_BACKLOG.md).
+
+- **Warehouse:** stock shelves in 3 rows in the front room next to the counter (`Workspace.ShopSetup.Warehouse`
+  BoxRackA/B plus the 5 shop shelves via `StartLayout`), the small stands removed, all shelves 2.2 deep. Credit in
+  CREDITS.md. Play-checked by screenshot.
+- **Wandering anomalies off:** Lurker, Apparition, BackLotWatcher, DoorPeek via `AnomalyConfig.DIRECTOR.DISABLED`.
+- **Anomaly chance per customer:** `ANOMALY_CHANCE` 0.4, `MIN_PER_SHIFT` 1, `MAX_PER_SHIFT` 2 (replaces
+  `ANOMALOUS_PER_SHIFT`). Simulated only (20k nights: 64% one, 36% two).
+- **One customer at a time:** `RetailCustomerConfig.MAX_ACTIVE` 1; `ShiftService.serve` waits for shoppers to leave
+  (`RetailCustomerService.WaitUntilEmpty`, max `SERVICE_WAIT_MAX` 200 s) and blocks new shoppers while a service car
+  is in (`SetServiceBusy`). Compiled, **not play-tested in a shift**.
+- **Battery = charging:** clamp the charger on, wait about 45 s, unclamp. Details and tests in
+  [BATTERY_MINIGAME_HANDOFF.md](BATTERY_MINIGAME_HANDOFF.md). Old replacement kept as `REPLACE_PROCEDURE`.
+- Backups under `ServerStorage.ScriptBackups.2026-12-12_*` / `2026-12-14_*` and `TemplateBackups`.
 ## 2026-12-14 (Aizu + Claude): Gluttony awakening approved, Phase 0 audit (nothing changed in the place)
 
 - Owner approved [GLUTTONY_AWAKENING_BRIEF.md](GLUTTONY_AWAKENING_BRIEF.md) unchanged; the audit is its §13.

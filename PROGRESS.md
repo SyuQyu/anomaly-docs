@@ -26,6 +26,19 @@ Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLI
 - Decal: "Scratches 3" (7540518319, ropeccool), static, recorded in ASSET_SECURITY_REPORT.md.
 - Details: [SCRATCHED_CARS_HANDOFF.md](SCRATCHED_CARS_HANDOFF.md).
 
+## 2026-12-14 (Aizu + Claude): Gluttony awakening Phase 6, docs (Lobby v435, no changes)
+
+- New [GLUTTONY_AWAKENING_HANDOFF.md](GLUTTONY_AWAKENING_HANDOFF.md): the short map. It covers what the scene does,
+  where everything is, the timeline, the tests, what's untested, the review items, owner actions and versions.
+- New [GLUTTONY_AWAKENING_FINAL_REPORT_ID.md](GLUTTONY_AWAKENING_FINAL_REPORT_ID.md): the final report in Indonesian.
+- README item 22 now points to the handoff.
+- [ASSET_SECURITY_REPORT.md](ASSET_SECURITY_REPORT.md): the `Pack` sound's use and the removed pouch `Glow` light are
+  updated for the possession ending.
+- **Owner actions:**
+  - publish the 12 Gluttony clips and send the IDs;
+  - watch one run (the dissolve hasn't been seen on screen: captures rendered black this session);
+  - publish the place.
+
 ## 2026-12-14 (Aizu + Claude): Gluttony awakening Phase 5, regression (Lobby v435, no changes)
 
 - **Other Sins:** Lust 13.6 s, Wrath 12.5 s, Pride 17.2 s and Greed 16.3 s, all as before, with the right title

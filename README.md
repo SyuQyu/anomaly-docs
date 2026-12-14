@@ -59,12 +59,11 @@ Read in this order:
     flip and a handshake; brief and audit: [GREED_AWAKENING_BRIEF.md](GREED_AWAKENING_BRIEF.md)). Done, clips not published yet.
     Final report (Indonesian): [GREED_AWAKENING_FINAL_REPORT_ID.md](GREED_AWAKENING_FINAL_REPORT_ID.md). Next:
     Gluttony, Envy, Sloth.
-22. [GLUTTONY_AWAKENING_BRIEF.md](GLUTTONY_AWAKENING_BRIEF.md): the brief for the fifth class awakening, GLUTTONY
-    "One More Pocket" (he clips an extra pouch to your belt, then dissolves and possesses you like the other Sins;
-    the pouch stays as his gift). Approved; Phases 0–3 (stage, calm cameras, config, the 12 clips, the pouch check
-    and the scene) done; the ending changed from the shrink into the pouch to a possession (§17); Phase 4, the
-    gacha and preview panel rows, done (§18; Lobby v435, not published); Phase 5 regression done (§19).
-    Next: Phase 6, the handoff and the Indonesian final report.
+22. [GLUTTONY_AWAKENING_HANDOFF.md](GLUTTONY_AWAKENING_HANDOFF.md): the fifth class awakening, GLUTTONY "One More
+    Pocket" (he clips an extra pouch to your belt, then dissolves and possesses you like the other Sins; the pouch
+    stays as his gift; brief, audit and phase notes: [GLUTTONY_AWAKENING_BRIEF.md](GLUTTONY_AWAKENING_BRIEF.md)).
+    Done (Lobby v435, not published), clips not published yet. Final report (Indonesian):
+    [GLUTTONY_AWAKENING_FINAL_REPORT_ID.md](GLUTTONY_AWAKENING_FINAL_REPORT_ID.md). Next: Envy, Sloth.
 23. [SCRATCHED_CARS_HANDOFF.md](SCRATCHED_CARS_HANDOFF.md): the scratched-paint job (inspect the paint, rub each
     scratch off in a close-up, Polish compound stock). Play-tested, fixes re-played. Not saved.
 

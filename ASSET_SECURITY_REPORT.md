@@ -302,7 +302,7 @@ review folder (and the then-empty `AssetReview` folder) was deleted.
 | `Notice` | 9117415041 | Plastic Bag Jerk Quick Yank Papery 6 (SFX) / ProSoundEffects | 2.26 s | The snack lowered (cut after 0.5 s, volume 0.35) | **STATIC ASSET** |
 | `Pat` | 9113819837 | Cloth Flap 17 (SFX) / ProSoundEffects | 0.62 s | Pats on the pack and the pouch (volume 0.45) | **STATIC ASSET** |
 | `Clip` | 9113243990 | Bag Buckle Clip 2 (SFX) / ProSoundEffects | 3.05 s | Unclipping and clipping the pouch (cut after 0.35 / 0.7 s, volume 0.5) | **STATIC ASSET** |
-| `Pack` | 9113842150 | Cloth Whooshes Soft Whooshing Pass Bys 1 (SFX) / ProSoundEffects | 3.18 s | Him and the pack being pulled into the pouch (volume 0.45) | **STATIC ASSET** |
+| `Pack` | 9113842150 | Cloth Whooshes Soft Whooshing Pass Bys 1 (SFX) / ProSoundEffects | 3.18 s | Him and the pack dissolving (volume 0.45; until v431 it was him and the pack being pulled into the pouch) | **STATIC ASSET** |
 
 These are copies of already gated sounds:
 
@@ -322,7 +322,8 @@ Not used:
 - `ChestPulse`, `Glint`, `PackTrail` (from `CoinTrail`) and `PackPuff` (from `GoldSpill`, drifting up) are copies of
   our own Greed templates, recoloured orange E8821E and warm white.
 - `Pouch` is our own model of 5 Parts (leather body, flap, orange strap, brass buckle, belt loop), welded with
-  WeldConstraints, with a `Clasp` attachment and a `Glow` PointLight.
+  WeldConstraints, with a `Clasp` attachment. Its `Glow` PointLight was removed in v433 (unused after the ending
+  changed to a possession).
 - They use only Roblox's built-in particle textures. No third-party content, 0 scripts.
 
 ### Greed awakening sound effects (2026-12-14, Lobby v417)

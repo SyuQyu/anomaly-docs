@@ -138,8 +138,8 @@ the pouch; see §17.)
 2. He **dissolves** in small orange puffs, the same way Lust, Wrath, Pride and Greed fade: arms and legs first, then
    his body, then his head and hat. His pack, left on the floor, puffs and fades with him.
 3. His **orange essence streams from his body into the player's chest**.
-4. One short pulse in the chest, exactly as the essence arrives. The pouch stays on the player's belt. The player pats the pouch twice, breathes out, and settles into a sturdy stance,
-   feet apart, a hand resting on the pouch.
+4. One short pulse in the chest, exactly as the essence arrives. The pouch stays on the player's belt. The player
+   pats the pouch twice, breathes out, and settles into a sturdy stance, feet apart, a hand resting on the pouch.
 5. Last beat: a small orange glint on the pouch's clasp.
 
 Visual direction:

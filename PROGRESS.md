@@ -39,9 +39,10 @@ Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLI
 - **Phone text:** `GLUTTONY` fits its title box (450 of 464 design px; the tightest yet). The other lines fit.
 - **Console:** 0 errors from the cinematic code.
 - **Not tested:** other players watching, an R6 player, a real phone, visuals and sound by eye and ear.
-- **Open item:** the gacha keeper's E prompt stopped triggering after a long run of fake pulls, mid-scene respawns
-  and a LEAVE. A Play restart fixed it, and the cause isn't found. To check: respawn during a scene, then press E at
-  the keeper.
+- **Keeper prompt:** late in the test, the gacha keeper's E prompt stopped responding once, and a Play restart fixed
+  it. A follow-up repeated every step of that session one by one in a fresh Play session (respawns mid-scene, LEAVE,
+  fake and chained pulls, the admin grant, the navigation tool): 12 tries, and the prompt worked every time. No game
+  code touches prompts, so it was most likely left-over test threads. No change made. See the brief §19.
 - Details: [GLUTTONY_AWAKENING_BRIEF.md](GLUTTONY_AWAKENING_BRIEF.md) §19.
 
 ## 2026-12-14 (Aizu + Claude): Gluttony awakening Phase 4, gacha and preview panel (Lobby v435, not published)

@@ -812,3 +812,23 @@ No changes to the place in this phase.
 5.5 studs away facing him). That was after about a dozen fake pulls from the panel, four mid-scene respawns and a
 LEAVE. After a Play restart it opened at once. I didn't find the cause. Respawning mid-scene is something a real
 player can do, so check it: respawn during a scene, then walk to the keeper and press E.
+
+**Follow-up (same day): not reproduced.** I watched which prompts were shown (`ProximityPromptService.PromptShown` /
+`PromptHidden`) and tried the keeper's prompt after each step of the failing session, in a fresh Play session:
+
+- a fresh start;
+- LEAVE;
+- a full fake Gluttony pull, then LEAVE;
+- a respawn mid-scene;
+- `require` of `GachaScreen` from the test tool, and its `Preview` call;
+- a full Lust scene;
+- the navigation tool walking near the keeper, and its failed "no route" call;
+- the admin coin grant;
+- two mid-scene respawns in a row;
+- three chained pulls without LEAVE.
+
+Each time the prompt was shown and `Triggered` fired. No game code touches prompts (`PromptController` only draws
+them; the awakening removes prompts only from its own copy of your avatar). So I think the failure came from the
+test session: a dozen recorder threads were left running and several tool-driven module copies were loaded. No
+change was made. If a player ever reports the keeper not responding, start with
+`ProximityPromptService.PromptShown` on their client.

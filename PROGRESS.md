@@ -2,6 +2,16 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-14 (Aizu + Claude): Envy awakening Phase 4, gacha and preview panel (Lobby v445, not published)
+
+- `AwakeningPreviewConfig` only (backup `ScriptBackups.2026-12-14_BeforeEnvyGacha`): five Envy pull rows (x1, x10 at
+  #5, duplicate, Envy + Gluttony, Envy + Wrath), ENVY CLIPS and ENVY PLAYER CLIPS sections (16 rows), and the
+  "no scene" row moved to Sloth (`NightOwl`).
+- Tested in Play by clicking every new row: x1 and x10 play Envy's scene; the duplicate and Sloth rows show only the
+  card; Gluttony (Epic) and Wrath (Legendary) play before Envy; all 16 clip rows finish on your avatar and the R6 dummy.
+  No errors, no leftovers.
+- Next: Phase 5 (regression), then Phase 6 (handoff and Indonesian report).
+
 ## 2026-12-14 (Aizu + Claude): Envy awakening Phase 3, the scene (Lobby v443–v444, not published)
 
 - New `Sequences.TheEcho` in `ClassAwakening`, with helpers for the mask, the cues and the possession timeline, plus a

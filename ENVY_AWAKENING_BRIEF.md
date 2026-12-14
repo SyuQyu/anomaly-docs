@@ -651,7 +651,49 @@ Times are from the moment the scene's holder appears. The third run had the fina
 
 ### Not checked yet (Phases 4–5)
 
-- The panel rows for Envy, and moving the "no scene" row to Sloth (Phase 4). The current "PULL x1 NEW ENVY (NO SCENE)"
-  row now plays his scene, which is how Phase 3 was tested.
+- ~~The panel rows for Envy, and moving the "no scene" row to Sloth (Phase 4).~~ Done in §17.
 - Chains with the other Sins, x10, duplicates, respawn, LEAVE, server isolation and phone text (Phase 5).
 - Watching the full scene by eye, especially the hanging mask and whether the 7° lean and 14° tilt read on a phone.
+
+## 17. Phase 4: gacha and preview panel (2026-12-14, Lobby v445, not published)
+
+Backup: `ServerStorage.ScriptBackups.2026-12-14_BeforeEnvyGacha` (`AwakeningPreviewConfig`). Only the config changed;
+the panel builds its rows from it.
+
+### What changed in `AwakeningPreviewConfig`
+
+- New results `SLOTH_NEW` / `SLOTH_OLD` (role `NightOwl`, Rare). The Envy pulls use Sloth duplicates as filler instead
+  of `ENVY_OLD`, so an Envy duplicate never sits next to a new Envy.
+- Five Envy pulls after the Gluttony ones:
+
+| Row | Results | Expected |
+| --- | --- | --- |
+| PULL x1 NEW ENVY | `ENVY_NEW` | Envy's scene |
+| PULL x10 NEW ENVY AT #5 | new Envy at #5 | Envy's scene |
+| PULL x1 DUPLICATE ENVY | `ENVY_OLD` | no scene, +300 XP card |
+| PULL x10 NEW ENVY #2 + GLUTTONY #7 | | Gluttony first (Epic), then Envy (Rare) |
+| PULL x10 NEW ENVY #3 + WRATH #8 | | Wrath first (Legendary), then Envy |
+
+- The "no scene" row (`OtherSin`) is now **PULL x1 NEW SLOTH (NO SCENE)**, `SLOTH_NEW`.
+- New sections **ENVY CLIPS** (Turn, Walk, Echo, Fade) and **ENVY PLAYER CLIPS** (Wait, Lead, EnvyReaction, Folded,
+  each R15 and R6), `Class = "Envy"`.
+
+### Checks (Studio Play, your avatar, every new row clicked in the panel)
+
+| Row | Result |
+| --- | --- |
+| NEW ENVY x1 | Envy's scene, 16.1 s holder, title ENVY / RARE CLASS ACQUIRED |
+| NEW ENVY AT #5 | Envy's scene, then the 10 cards |
+| DUPLICATE ENVY | no scene; card "+300 XP" |
+| ENVY #2 + GLUTTONY #7 | Gluttony's scene (EPIC), then Envy's straight after, then the cards |
+| ENVY #3 + WRATH #8 | Wrath's scene (LEGENDARY), then Envy's, then the cards |
+| NEW SLOTH (NO SCENE) | no scene; card SLOTH · NEW |
+
+- The scene was told apart by the clone in the holder (`GluttonyClone`, `WrathClone`, `EnvyClone`) and the title text.
+- All 16 clip rows played to "Done": the 4 Envy rows and the 4 player rows on your avatar (R15), the 4 R6 rows on the
+  R6 dummy. Clip rows refuse while the gacha screen is open ("Leave the gacha counter first"), as for the other Sins.
+- No holder left after the runs; console: only the usual Studio DataStore messages.
+
+### Not checked yet (Phase 5)
+
+- Regression of the other Sins' rows, respawn, LEAVE mid-scene, server isolation, phone text sizes.

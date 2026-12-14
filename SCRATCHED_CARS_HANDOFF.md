@@ -1,6 +1,6 @@
 # Scratched cars (paint polish job): handoff
 
-Gameplay place, built 2026-12-14 (Pandu + Claude). Not saved and not published at the time of writing.
+Gameplay place, built 2026-12-14 (Pandu + Claude). Saved as Gameplay v711 on 2026-12-15, not published.
 
 ## What the player does
 

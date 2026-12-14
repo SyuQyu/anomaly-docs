@@ -66,7 +66,7 @@ Read in this order:
     [GLUTTONY_AWAKENING_FINAL_REPORT_ID.md](GLUTTONY_AWAKENING_FINAL_REPORT_ID.md). Next: Envy (brief approved,
     Phases 0–4 done, Lobby v445: [ENVY_AWAKENING_BRIEF.md](ENVY_AWAKENING_BRIEF.md)), then Sloth.
 23. [SCRATCHED_CARS_HANDOFF.md](SCRATCHED_CARS_HANDOFF.md): the scratched-paint job (inspect the paint, rub each
-    scratch off in a close-up, Polish compound stock). Play-tested, fixes re-played. Not saved.
+    scratch off in a close-up, Polish compound stock). Play-tested, fixes re-played. Saved v711, not published.
 
 Also here (added 2026-11-21):
 

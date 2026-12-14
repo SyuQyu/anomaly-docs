@@ -96,7 +96,7 @@ Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLI
 - README item 22 now points to the brief. Next step: the owner approves the brief (or an alternative in §12), then
   Phase 0.
 
-## 2026-12-14 (Pandu + Claude): scratched cars, the paint polish job (Gameplay, NOT saved, not published)
+## 2026-12-14 (Pandu + Claude): scratched cars, the paint polish job (Gameplay, saved v711 on 2026-12-15, not published)
 
 - New fault `Scratched` (weight 3, rack 1). The car comes in with 3-5 scratches on one side. The player
   **Inspects the paint** (prompt at that side), **polishes** each scratch off in a close-up (hold and rub, mouse /

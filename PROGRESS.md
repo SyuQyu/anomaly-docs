@@ -26,6 +26,24 @@ Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLI
 - Decal: "Scratches 3" (7540518319, ropeccool), static, recorded in ASSET_SECURITY_REPORT.md.
 - Details: [SCRATCHED_CARS_HANDOFF.md](SCRATCHED_CARS_HANDOFF.md).
 
+## 2026-12-14 (Aizu + Claude): Gluttony awakening Phase 5, regression (Lobby v435, no changes)
+
+- **Other Sins:** Lust 13.6 s, Wrath 12.5 s, Pride 17.2 s and Greed 16.3 s, all as before, with the right title
+  colours.
+- **Respawn mid-scene:** respawned during the walk, the caption, the dissolve and the title. All clean, and the
+  server never had the scene folder.
+- **LEAVE:** clean after a full Gluttony scene.
+- **Real server x10:** rolled new Greed #4 + Sloth #7 + Gluttony #10. Greed, then Gluttony, played back to back
+  (33.3 s). Server: Gluttony owned, `Class` empty, showcase untouched.
+- **Second x10:** Envy only, no scene.
+- **Phone text:** `GLUTTONY` fits its title box (450 of 464 design px; the tightest yet). The other lines fit.
+- **Console:** 0 errors from the cinematic code.
+- **Not tested:** other players watching, an R6 player, a real phone, visuals and sound by eye and ear.
+- **Open item:** the gacha keeper's E prompt stopped triggering after a long run of fake pulls, mid-scene respawns
+  and a LEAVE. A Play restart fixed it, and the cause isn't found. To check: respawn during a scene, then press E at
+  the keeper.
+- Details: [GLUTTONY_AWAKENING_BRIEF.md](GLUTTONY_AWAKENING_BRIEF.md) §19.
+
 ## 2026-12-14 (Aizu + Claude): Gluttony awakening Phase 4, gacha and preview panel (Lobby v435, not published)
 
 - **Panel (`AwakeningPreviewConfig`):**

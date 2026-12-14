@@ -1,4 +1,4 @@
-# Gluttony awakening: brief (approved 2026-12-14), Phase 0 audit, Phases 1–4, possession ending
+# Gluttony awakening: brief (approved 2026-12-14), Phase 0 audit, Phases 1–5, possession ending
 
 CAR REPAIR SHOP [ANOMALY]
 EXCLUSIVE CLASS AWAKENING — GLUTTONY: ONE MORE POCKET
@@ -7,7 +7,7 @@ LOBBY CINEMATIC, FIFTH CLASS
 Status: written 2026-12-14 by Aizu + Claude. The owner approved it unchanged. Phase 0 audit is in §13, Phase 1 (stage,
 cameras, config) in §14, Phase 2 (the 12 clips, the pouch check) in §15, Phase 3 (the scene) in §16. After Phase 3
 the owner changed the ending: every Sin possesses the player, so Gluttony no longer shrinks into the pouch. He
-dissolves and his essence goes into the player's chest (§17). Phase 4 (gacha and preview panel) is in §18. §1 and §4 G below describe the new ending.
+dissolves and his essence goes into the player's chest (§17). Phase 4 (gacha and preview panel) is in §18, Phase 5 (regression) in §19. §1 and §4 G below describe the new ending.
 
 This is the fifth class awakening. It reuses everything built for Lust, Wrath, Pride and Greed
 ([LUST_AWAKENING_HANDOFF.md](LUST_AWAKENING_HANDOFF.md), [WRATH_AWAKENING_HANDOFF.md](WRATH_AWAKENING_HANDOFF.md),
@@ -772,3 +772,43 @@ Clip rows: `GluttonyAwakeningRise`, `GluttonyWaddleWalk`, `GluttonyPocket`, `Glu
   batch code is unchanged since Greed's Phase 4, where both swaps were fully black.
 - Visuals and sound by ear: Studio's 3D view still renders black in captures.
 - Phase 5: Lust, Wrath, Pride and Greed alone, respawn and LEAVE mid-scene, a real server pull, phone text.
+
+## 19. Phase 5: regression (2026-12-14, Studio Play, R15 avatar, Lobby v435)
+
+No changes to the place in this phase.
+
+| Test | Result |
+| --- | --- |
+| Lust fake x1 | LustClone scene 13.6 s, title LUST 966EA0 (as before) |
+| Wrath fake x1 | WrathClone scene 12.5 s, title WRATH D8392E (as before) |
+| Pride fake x1 | PrideClone scene 17.2 s, title PRIDE 3FC8E8 (as before) |
+| Greed fake x1 | GreedClone scene 16.3 s, title GREED D9A93A (as before) |
+| Gluttony new / duplicate / x10 / chained | see §18 |
+| Respawn 5.4 s in (the walk) | clean |
+| Respawn 9.3 s and 9.8 s in (caption up, pouch on your belt) | clean |
+| Respawn 11.5 s in (mid-dissolve: his torso already gone, essence on its way) | clean; no puffs, trail or pouch left |
+| Respawn 14.5 s in (title on) | clean; title hidden |
+| The server during all four respawn runs | no `ClassAwakening` folder |
+| LEAVE right after a full Gluttony scene | clean; your own character visible (0 hidden parts) |
+| **Real server x10, batch 1** (admin panel gave 120,000 coins) | rolled **new Greed #4, new Sloth #7, new Gluttony #10**. Greed then Gluttony played back to back (33.3 s in all = 16.4 + 16.8); Sloth has no scene. Server: `ClassOwned_Gluttony` and `ClassOwned_Regular` true, `Class` still empty. The showcase Gluttony is at his normal pivot (-71.14, 1.60, 68.72), 0 transparent parts, his pack on his back, nothing hidden on the client, 0 effects left |
+| Real server x10, batch 2 | new Envy #1 and two duplicate Envy; no scene |
+| Phone text | measured in the real overlay at the real font sizes, in design pixels (the whole screen scales together, so phones keep the same ratios). `GLUTTONY` 450 in its 464 box: it fits, with the least room of any title so far (PRIDE 274, GREED 294, WRATH 283). `THE QUARTERMASTER` 320 of 464 (THE INSPECTOR 229). `ALWAYS ROOM FOR ONE MORE.` 343 of 464 (Pride's line 323). Longest caption "Pack heavy. You'll thank me." is narrower than Pride's "Chin up. You represent me now." (both wrap in the same 600 box). Not re-run in the Device Simulator |
+| Console | 0 errors from the cinematic code; only the usual Studio DataStore messages |
+
+"Clean" means:
+- the holder is gone and the camera is back to Custom;
+- the fade, caption and title are hidden, and the gacha is closed;
+- the HUD is on, the ambience is at 0.100 and walk speed is 16;
+- nothing is hidden around the board, and the showcase Gluttony has his pack and NameTag;
+- 0 pouch, puff or trail effects remain, and no heartbeat, pad or title sound is playing.
+
+**Not tested:**
+- A live server with other players watching. It's visual only on the puller's client, so others should see nothing.
+- An R6 player avatar (R6 was only checked on the preview dummy).
+- A real phone.
+- Visuals and sound by ear and eye. Studio's 3D view rendered black in captures this session.
+
+**Open item:** late in this session the keeper's prompt stopped responding (`Triggered` didn't fire, even standing
+5.5 studs away facing him). That was after about a dozen fake pulls from the panel, four mid-scene respawns and a
+LEAVE. After a Play restart it opened at once. I didn't find the cause. Respawning mid-scene is something a real
+player can do, so check it: respawn during a scene, then walk to the keeper and press E.

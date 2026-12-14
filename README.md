@@ -59,6 +59,8 @@ Read in this order:
     flip and a handshake; brief and audit: [GREED_AWAKENING_BRIEF.md](GREED_AWAKENING_BRIEF.md)). Done, clips not published yet.
     Final report (Indonesian): [GREED_AWAKENING_FINAL_REPORT_ID.md](GREED_AWAKENING_FINAL_REPORT_ID.md). Next:
     Gluttony, Envy, Sloth.
+22. [GLUTTONY_AWAKENING_BRIEF.md](GLUTTONY_AWAKENING_BRIEF.md): the brief for the fifth class awakening, GLUTTONY
+    "One More Pocket" (he clips an extra pouch to your belt, then packs himself into it). Waiting for approval.
 
 Also here (added 2026-11-21):
 

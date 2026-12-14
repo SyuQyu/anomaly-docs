@@ -2,6 +2,14 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-14 (Aizu + Claude): Gluttony awakening brief (waiting for approval)
+
+- New [GLUTTONY_AWAKENING_BRIEF.md](GLUTTONY_AWAKENING_BRIEF.md): "One More Pocket". Gluttony (Epic, `Gluttony`,
+  orange E8821E) stops mid-bite, gets up off the floor with his huge pack, waddles over, clips an extra pouch onto the
+  player's belt (his 4th-slot perk), then shrinks into it. 12 clips, one pouch prop, calm camera limits from the start.
+- Facts checked read-only in Studio: R6, sitting on the snow floor against his pack, hat, tool belt, 7 s idle,
+  neighbours Greed's bench (3.4 north) and Lust's showcase (2.7 south). Nothing built.
+
 ## 2026-12-14 (Aizu + Claude): Greed awakening done, Phase 6 docs (Lobby v420, not published)
 
 - New [GREED_AWAKENING_FINAL_REPORT_ID.md](GREED_AWAKENING_FINAL_REPORT_ID.md) (Indonesian final report: trigger,

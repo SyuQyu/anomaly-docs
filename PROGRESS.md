@@ -2,6 +2,19 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-14 (Aizu + Claude): Greed awakening Phase 1, stage and config (Lobby v410, not published)
+
+- New `Workspace.RoleBoard.Awakening.Greed`: `Stage` (GreedStart, StandMark, DealMark with `ReferenceScale` 1.159,
+  PlayerMark) and `Cameras` (Establish, Pitch, Rise, Approach, Deal, Transfer, Final). Positions and shots in
+  [GREED_AWAKENING_HANDOFF.md](GREED_AWAKENING_HANDOFF.md).
+- New `ClassAwakeningConfig.CLASSES.Regular` (sequence `TheDeal`, 12 animation IDs at 0) and empty
+  `ReplicatedStorage.ClassAwakeningAssets.Greed` folders. No shared code changed.
+- Backup: `ServerStorage.ScriptBackups.2026-12-14_BeforeGreedAwakening`.
+- Tested in Play: the config loads; `FindAll` skips Greed (no sequence yet); `CanPlay("Regular")` false; every
+  camera projected at scales 0.95 / 1.159 / 1.40 and ray-checked. Transfer and Final moved to the player's front-left
+  because Greed's body blocked them. No console errors.
+- Not tested: visuals by eye, the real `prepare` (no clips yet), R6 players.
+
 ## 2026-12-14 (Aizu + Claude): Greed awakening approved, Phase 0 audit (read only, no Studio change)
 
 - [GREED_AWAKENING_BRIEF.md](GREED_AWAKENING_BRIEF.md) marked approved; §12 holds the audit.

@@ -2,6 +2,20 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-14 (Aizu + Claude): Greed awakening Phase 2, the 12 clips (Lobby v414, not published)
+
+- New in `ServerStorage.ClassAwakeningAuthoring`: `GreedClipSpec`, `GreedReactionSpec`, `BuildGreedClips`. Built into
+  `ReplicatedStorage.ClassAwakeningAssets.Greed.Clips`: 4 Greed clips and 4 player clips × R15/R6, no scripts. The
+  first frame matches his showcase pose exactly.
+- `DealMark` moved 0.22 back to (-65.84, 71.48): an R15 arm needs room to bend at the elbow.
+- Changes the solver forced: he rises with his arms forward (his hands can't reach his knees), a shoulder roll
+  replaces the chain tug, the player's handshake arm uses an upper-arm twist set per rig.
+- Paired check in Play (your avatar, default R15, R6 dummy): the hands meet within 0.09–0.45 (yours at the edge of
+  his fist), 4 % arm contact, 0 % elsewhere, faces 2.42+ apart, fade 0 %. Gluttony 0 % through the rise and walk;
+  Pride 4 % only in the existing showcase pose. Peak joint speeds 34–432°/s after spreading the fast keys.
+- Not tested: anything by eye (no scene yet), a real R6 player. Details in
+  [GREED_AWAKENING_HANDOFF.md](GREED_AWAKENING_HANDOFF.md).
+
 ## 2026-12-14 (Aizu + Claude): Greed awakening Phase 1, stage and config (Lobby v410, not published)
 
 - New `Workspace.RoleBoard.Awakening.Greed`: `Stage` (GreedStart, StandMark, DealMark with `ReferenceScale` 1.159,

@@ -2,6 +2,29 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-14 (Aizu + Claude): Gluttony now possesses the player (Lobby v433, not published)
+
+- **Why:** the owner's rule is that every Sin possesses the player. In v431 Gluttony shrank into the pouch instead.
+- **New ending:** after the pats, he steps back and pats his belly. He dissolves in orange puffs (limbs, then body,
+  then head and hat), and his pack on the floor fades with him. His orange essence streams from his torso into your
+  chest and lands on the chest pulse. The pouch stays on your belt; the clasp glint is the last beat.
+- **Where:**
+  - `ClassAwakeningConfig.CLASSES.Gluttony`: `Bulge` and `Shrink` became `Burst`, `PackFade`, `FadeOut` and new
+    `Timing` keys.
+  - `LobbyClient.ClassAwakening`: `packEvents` rewritten; `shrinkInto` and `bulge` removed; `fadeAway`, `unfade`
+    and `puff` added; `reset` calls `unfade`.
+  - `Gluttony.Effects.Pouch`: the unused `Glow` light removed.
+  - Backup: `ServerStorage.ScriptBackups.2026-12-14_BeforeGluttonyPossession`.
+  - Details in [GLUTTONY_AWAKENING_BRIEF.md](GLUTTONY_AWAKENING_BRIEF.md) §17.
+- **Tested (Studio Play):**
+  - A full run through the "PULL x1 NEW GLUTTONY" row: 16.8 s (was 17.3), events in order, and the essence arrives
+    0.02 s before the chest pulse.
+  - Camera: 4 moves, 100.6°, peak 41°/s. No console errors.
+  - The preview loop resets him and the pack to solid and clears the puffs.
+- **Not tested:**
+  - Frames of the dissolve: Studio's 3D view rendered black in all captures this session.
+  - Phase 4–5 items (panel rows, the other Sins after the shared-code change, LEAVE mid-scene, phones).
+
 ## 2026-12-14 (Aizu + Claude): Gluttony awakening Phase 3, the scene (Lobby v431, not published)
 
 - `Sequences.OneMorePocket` and `GluttonyPreviews` in `LobbyClient.ClassAwakening`:

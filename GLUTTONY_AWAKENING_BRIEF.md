@@ -1,11 +1,13 @@
-# Gluttony awakening: brief (approved 2026-12-14), Phase 0 audit, Phases 1–3
+# Gluttony awakening: brief (approved 2026-12-14), Phase 0 audit, Phases 1–3, possession ending
 
 CAR REPAIR SHOP [ANOMALY]
 EXCLUSIVE CLASS AWAKENING — GLUTTONY: ONE MORE POCKET
 LOBBY CINEMATIC, FIFTH CLASS
 
 Status: written 2026-12-14 by Aizu + Claude. The owner approved it unchanged. Phase 0 audit is in §13, Phase 1 (stage,
-cameras, config) in §14, Phase 2 (the 12 clips, the pouch check) in §15, Phase 3 (the scene) in §16.
+cameras, config) in §14, Phase 2 (the 12 clips, the pouch check) in §15, Phase 3 (the scene) in §16. After Phase 3
+the owner changed the ending: every Sin possesses the player, so Gluttony no longer shrinks into the pouch. He
+dissolves and his essence goes into the player's chest (§17). §1 and §4 G below describe the new ending.
 
 This is the fifth class awakening. It reuses everything built for Lust, Wrath, Pride and Greed
 ([LUST_AWAKENING_HANDOFF.md](LUST_AWAKENING_HANDOFF.md), [WRATH_AWAKENING_HANDOFF.md](WRATH_AWAKENING_HANDOFF.md),
@@ -29,9 +31,10 @@ Gluttony sits on the floor with his legs out, leaning back on a backpack nearly 
 his mouth. When the player binds him, he **stops mid-bite**, looks the player up and down, and grins: you look like
 you could use more room. He gets up with a heave (the huge pack comes up onto his back with him), **waddles over**,
 unclips a small orange **pouch** from his tool belt and **clips it onto the player's belt**, then pats it twice:
-one more pocket. He steps back, pats his belly, and **packs himself away**: he shrinks into the pouch on the
-player's hip like the last thing stuffed into a full bag. The pouch bulges once, warm orange light runs up into the
-player's chest, and the player pats the pouch and settles into a sturdy, contented stance.
+one more pocket. He steps back, pats his belly, and **possesses the player** like every other Sin: he dissolves in
+warm orange puffs (limbs, then body, then head and hat), his pack on the floor dissolves with him, and his orange
+essence streams into the player's chest. The pouch stays on the player's hip as his gift, and the player pats it and
+settles into a sturdy, contented stance.
 
 It should feel **warm, generous, a little greedy for comfort, and funny in a soft way**.
 
@@ -126,14 +129,16 @@ One short caption, no voice, in the same caption style:
 
 It should read as warm and pleased with himself. Not cold like Pride, not angry like Wrath, not sly like Greed.
 
-### G — Transfer: he packs himself away
+### G — Transfer: he possesses the player
+
+(Changed after Phase 3 at the owner's request: every Sin possesses the player. The first version had him shrink into
+the pouch; see §17.)
 
 1. He steps back half a pace and pats his belly once, satisfied.
-2. He **shrinks into the pouch**: his body scales down and draws toward the player's hip in a warm orange stream,
-   hat and pack last, like the last thing stuffed into a full bag. (A local `Model:ScaleTo` on the clone; Phase 0
-   checks it on his R6 rig and accessories. Fallback: an orange dust fade drawn toward the pouch.)
-3. The pouch **bulges once** (a quick scale pulse), glows orange, and the glow runs up into the player's chest.
-4. One short pulse in the chest. The player pats the pouch twice, breathes out, and settles into a sturdy stance,
+2. He **dissolves** in small orange puffs, the same way Lust, Wrath, Pride and Greed fade: arms and legs first, then
+   his body, then his head and hat. His pack, left on the floor, puffs and fades with him.
+3. His **orange essence streams from his body into the player's chest**.
+4. One short pulse in the chest, exactly as the essence arrives. The pouch stays on the player's belt. The player pats the pouch twice, breathes out, and settles into a sturdy stance,
    feet apart, a hand resting on the pouch.
 5. Last beat: a small orange glint on the pouch's clasp.
 
@@ -177,7 +182,7 @@ Built with the PoseBuilder pipeline in `ServerStorage.ClassAwakeningAuthoring` (
 | `GluttonyAwakeningRise` | R6 | showcase pose → freeze mid-bite → finger up → grin → hands to the floor → heave up → pack bounce → belt hitch. Markers `Notice`, `Push`, `Up` |
 | `GluttonyWaddleWalk` | R6 | slow in-place loop, side-to-side rock, hands patting the belt |
 | `GluttonyPocket` | R6 | stop, look at the belt, unclip the pouch, clip it on, tug, two pats. Markers `Unclip`, `Clip`, `Line`, `Pat` |
-| `GluttonyPackAway` | R6 | step back, belly pat, hold while he shrinks. Markers `Shrink`, `Pulse` |
+| `GluttonyPackAway` | R6 | step back, belly pat, proud hold while he dissolves. Markers `Shrink`, `Pulse` (kept from the shrink version, not used by the scene) |
 | `PlayerPocketWait` R15 / R6 | both | a little unsure, glancing at the big pack |
 | `PlayerPocketReaction` R15 / R6 | both | looks down at the belt, holds still while he clips it, touches the pouch. Starts at `Unclip` |
 | `PlayerGluttonyReaction` R15 / R6 | both | pulse, two pats on the pouch, a breath out, sturdy stance. Markers `Pulse`, `Settle` |
@@ -656,3 +661,63 @@ bench rise and handshake. A first run was 18.0 s; moving the `Final` camera move
 - Respawn or LEAVE mid-scene, the real server x10, and phone text.
 - A frame-by-frame look at the streak and the bulge. The captures are slower than these effects; only their timing and
   the end state were checked.
+
+## 17. The possession ending (2026-12-14, Lobby v433, not published)
+
+After Phase 3 the owner asked for the same rule as the other four: **every Sin possesses the player**. In v431
+Gluttony shrank into the pouch instead. The ending is now a possession; everything before it (the rise, the walk,
+the pouch on your belt) is unchanged.
+
+Backup: `ServerStorage.ScriptBackups.2026-12-14_BeforeGluttonyPossession` (`ClassAwakening`, `ClassAwakeningConfig`).
+
+### What changed
+
+- **`ClassAwakeningConfig.CLASSES.Gluttony`:**
+  - Removed `Bulge` and `Shrink`.
+  - Added `Burst = "PackPuff"`, `PackFade` (0.6 s) and `FadeOut` with Greed's three groups (limbs at 1.0, torso at
+    1.2, head and accessories at 1.45).
+  - `Timing`: removed `ShrinkAt`, `ShrinkTime`, `PackAt`, `PackTime`, `BulgeAt`, `GlowAt`. Added `PatAt` 0.85,
+    `PackFadeAt` 1.0, `TrailAt` 1.1, `Gone` 2.0. Changed `TrailRun` to 0.6, `ReactionAt` to 1.15, `FinalAt` to 2.2
+    and `ClaspAt` to 2.9.
+- **`LobbyClient.ClassAwakening`:**
+  - `packEvents` rewritten. He steps back and pats his belly (`Pat`). His limbs, body and head fade in turn, each
+    with an orange puff. The pack on the floor puffs and fades (`Pack` sound). The essence streak runs from his torso
+    to your chest (`Wisp`), and your reaction's `Pulse` lands as it arrives. Then `Final`, then the clasp glint on
+    the pouch.
+  - Removed `shrinkInto` and `bulge`. Added `fadeAway`, which saves each part's transparency before fading it, and
+    `unfade`, which puts them back and clears the puffs. Also added `puff`. `reset` calls `unfade`, so the preview
+    loop starts each run with him and the pack solid.
+- **`Gluttony.Effects.Pouch`:** removed the unused `Glow` light and its `BulgeScale` and `GlowBrightness`
+  attributes.
+- Clips are unchanged. `GluttonyPackAway` already has the step back, the belly pat and a proud hold; the dissolve
+  plays over the hold.
+
+### The new ending, in order (times from the scene start, measured in Play)
+
+| Time | What happens |
+| --- | --- |
+| ~9.8 | `Release`: the camera moves to `Transfer` (1.5 s), as before |
+| 9.8–10.7 | He steps back and pats his belly (`Pat`) |
+| 10.8 | His arms and legs start to fade with orange puffs; his pack on the floor puffs and fades (`Pack`) |
+| 10.9 | The orange essence leaves his torso for your chest (`Wisp`); you start the reaction |
+| 11.0 / 11.2 | His body, then his head and hat, fade with puffs |
+| 11.4 | The pack is gone |
+| 11.5 | The essence reaches your chest: chest pulse (`Pulse`), heartbeat stops. He is fully gone by 11.7 |
+| 12.0 | The camera moves to `Final` (1.6 s); your pats on the pouch |
+| 12.7 | Glint on the pouch clasp |
+| ~13.2 | Title, you in the sturdy idle |
+| 16.8 | Fade out and cleanup |
+
+**Length:** 16.8 s (was 17.3 s).
+
+### Checks (Studio Play)
+
+- **Full run** through the panel's "PULL x1 NEW GLUTTONY" row, recorded every frame:
+  - Events in the order above. The essence arrives at 11.51 and the chest pulse fires at 11.53.
+  - Camera: 4 moves, 100.6° in all, peak 41°/s. No zoom in and out, no swing back.
+  - Console: no errors, only the usual Studio DataStore messages.
+- **Preview loop** of the pack-away (`Loop = true`, two loops): in each loop his torso goes solid → fading → gone,
+  and the pack handle 0 → 1. After `reset` he, his hat and the pack are back at 0 transparency, and the puffs are
+  removed. Cancel removes the holder.
+- **Not seen yet:** frames of the dissolve. Studio's 3D view rendered black in every capture this session (Edit and
+  Play; only the UI showed), so only timing and transparency were checked. The owner should watch one run.

@@ -2,6 +2,16 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-14 (Aizu + Claude): Gluttony awakening approved, Phase 0 audit (nothing changed in the place)
+
+- Owner approved [GLUTTONY_AWAKENING_BRIEF.md](GLUTTONY_AWAKENING_BRIEF.md) unchanged; the audit is its §13.
+- Findings: he must stand up **without his pack** (the 4-stud pack runs into Lust's showcase wherever he stands near
+  his seat), so the pack stays on the floor and is the last thing pulled into the pouch. Stand point (-68.5, 68.72) is
+  clear at every size. The pouch clips on the **front-right of the belt** with one hand (the side of the hip is where
+  the player's arm hangs; his left hand is 0.8–1.2 short), clean on your avatar, default R15 and R6. `Model:ScaleTo`
+  shrinks him and the pack cheaply (0.14 ms per call). His right hand is held up beside his face, not at his mouth.
+- Next: Phase 1 (stage, calm cameras, config entry).
+
 ## 2026-12-14 (Aizu + Claude): Gluttony awakening brief (waiting for approval)
 
 - New [GLUTTONY_AWAKENING_BRIEF.md](GLUTTONY_AWAKENING_BRIEF.md): "One More Pocket". Gluttony (Epic, `Gluttony`,

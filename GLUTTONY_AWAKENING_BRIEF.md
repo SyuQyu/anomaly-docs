@@ -1,10 +1,11 @@
-# Gluttony awakening: brief
+# Gluttony awakening: brief (approved 2026-12-14) and Phase 0 audit
 
 CAR REPAIR SHOP [ANOMALY]
 EXCLUSIVE CLASS AWAKENING — GLUTTONY: ONE MORE POCKET
 LOBBY CINEMATIC, FIFTH CLASS
 
-Status: written 2026-12-14 by Aizu + Claude, **waiting for the owner's approval**. Nothing is built yet.
+Status: written 2026-12-14 by Aizu + Claude. The owner approved it unchanged. Phase 0 audit is in §13. Nothing is
+built yet.
 
 This is the fifth class awakening. It reuses everything built for Lust, Wrath, Pride and Greed
 ([LUST_AWAKENING_HANDOFF.md](LUST_AWAKENING_HANDOFF.md), [WRATH_AWAKENING_HANDOFF.md](WRATH_AWAKENING_HANDOFF.md),
@@ -256,3 +257,146 @@ don't claim untested things.
 - **Seated:** he never gets up. He waves the player over, clips the pouch on from the floor, and packs himself away
   where he sits. About 10 s, cheapest, and avoids the R6 floor rise, but there's no walk and it's less of a scene
   than the others.
+
+## 13. Phase 0 audit (2026-12-14, Lobby, Edit and Play, read only)
+
+Nothing in the place was changed. The measuring steps made temporary copies (a Gluttony clone, frozen snapshots of
+Lust's idle, the preview rigs and a copy of your avatar) on the Play client only and removed them in the same session.
+
+### Gluttony showcase model
+
+- `Workspace.RoleBoard.Showcase.Gluttony`, R6 with standard Motor6D joints, HipHeight 0, `Animator` present, name
+  display off. Only `HumanoidRootPart` is anchored, at (-69.87, 1.58, 68.72), facing +X. Only the Torso has CanCollide
+  on. No scripts anywhere in the model.
+- The pivot is at y -1.42 and the floor at y 0.007, so standing up **lifts** the clone 1.42 (Wrath, Pride and Greed
+  drop 0.5 off the bench). `glide` tweens the pivot, so the direction doesn't matter.
+- Three accessories, each a Part with a FileMesh, welded to its body part, none with scripts:
+
+| Accessory | On | Attachment | Size | Notes |
+| --- | --- | --- | --- | --- |
+| `Hat` | Head | `HatAttachment` | 1.5 × 2.0 × 1.5 | |
+| `FuwaFuwaBagBlack` | Torso | `BodyBackAttachment` | 3.2 wide × 4.0 tall × 4.0 deep | the pack. Standing, it reaches 3.3 behind him and 1.6 to each side |
+| `Mechanic's Tool Belt` | Torso | `WaistCenterAttachment` | 2.4 × 1.2 × 1.3 | sticks out 0.77 in front of his torso centre |
+
+- The face is the classic decal (7076096). `Head.NameTag` is a BillboardGui (Title "GLUTTONY" E8821E, Tagline
+  "The quartermaster." A3A19C), 1.7 above the head.
+- Both arms have `RightGripAttachment` / `LeftGripAttachment`, so Greed's `gripOf` works for the pouch.
+
+### Showcase pose
+
+`ShowcasePose`: 29 keyframes, 7 s loop, priority Action, Cubic / CubicV2 / Linear easing, no markers. Sampled in Play
+(the real track, `137627629972168`):
+
+- sitting on the floor, legs straight out and tilted up 15° (feet at x -67.8), torso leaning **back** 8° on the pack,
+  head tilted up 11–14°;
+- **the right hand is up beside his face**, at head height, about 0.8 forward and 0.8 to his right (1.15 from the
+  mouth). Between 2.1 and 3.6 s it drops to his side by his hip, then comes back up. It reads as holding a snack up,
+  not eating it: a straight R6 arm can't reach his own mouth anyway;
+- the left hand rests low by his left leg the whole time;
+- the head turns a little to his right while the hand is down.
+
+So the brief's "mid-bite" becomes **"the snack halfway up"**: he freezes with the hand up by his face, then lowers
+it. The first frame of the rise clip must match this pose exactly.
+
+### The floor and the neighbours
+
+- Raycast grid x -72..-58, z 62..76 (colliding parts only): the floor is flat at y 0.007 everywhere except the bench
+  (Greed's bench frame from about z 71). The snow layer (y 0.47) is visual only; everyone's feet sit in it, as in the
+  other scenes.
+- Boxes over their whole idle loops: Lust's showcase (standing south of him) reaches up to z 68.28 at x -71.86..
+  -69.48. Greed's arms reach down to z 69.91. Behind Gluttony that leaves a gap only **1.6 wide**.
+- **The pack is the problem.** Standing anywhere near his seat, the pack (3.2 wide, 3.3 deep behind him) runs into
+  Lust's showcase (box test over 8 frames of her idle). Moving north runs into Greed and the bench instead. With the
+  pack on his back he would have to stand at x -66 or further forward on your avatar (x -65 at the largest size): a
+  4–5 stud slide while getting up. The seated pack already touches Lust's box in the showcase as it is today.
+- **Without the pack**, standing at **(-68.5, 68.72)** is clear at every player size (0.95, 1.159 and 1.4). That is
+  between his hips and his feet, which is where someone sitting with legs out naturally stands up.
+
+**Change to the brief:** he wriggles out of the straps and **leaves the pack on the floor** where it is, gives it a
+pat, and gets up. The pack is unwelded and anchored in place on this client only (tested: it stays put). It comes back
+at the end: **the pack is the last thing pulled into the pouch**, which makes the "always room for one more" joke land
+harder. This also keeps the 4-stud pack out of the walk and the pouch beat.
+
+### The pouch reach
+
+Solved with Gluttony's real R6 joint chain (straight arm, grip 1.58 × scale from the shoulder joint, shoulders at
+3.5 × scale) against three real bodies standing on a mark at (-63.5, 68.72) facing -X: **your avatar** (copied in
+Play, Gluttony at 1.159), the panel's **R15 rig** (1.042) and **R6 rig** (0.95). Body clearance is a box test of his
+torso, head, hat, tool belt, legs and both arms against every part and accessory of the player.
+
+- **On the side of the hip: no.** That is exactly where the player's own hanging arm is, and a straight R6 arm only
+  gets down to belt height when it's almost hanging, so he'd be pressed against the player. 0 clean poses on any body.
+- **On the front-right of the belt: yes.** The pouch point is found by a raycast onto the player's front surface
+  (your avatar wears a coat-like body accessory 0.82 in front of centre, so it goes on the coat). Clean poses:
+
+| Player | Pouch height | Gluttony stands (in front / to the player's right) | His arm | Lean | Heads apart |
+| --- | --- | --- | --- | --- | --- |
+| Your R15 avatar | 2.48 | 2.1 / 1.7 | 32° forward, 15° in | 0° (10° and 30° also clean) | 2.62 |
+| Default R15 | 2.34 | 1.5 / 2.1 | 34° forward | 0° (10° also clean) | 2.61 |
+| R6 dummy | 2.25 | 1.6 / 1.9 | 42° forward | 0° (10° also clean) | 2.52 |
+
+- **Two hands don't reach.** His left hand falls 0.8–1.2 short of the pouch. **Change to the brief:** the right hand
+  clips it on and tugs; the left hand stays on his own tool belt (where the pouch came from); then two pats with the
+  right hand.
+- The offset to the player's right is the same as Greed's handshake side, so `PocketMark` works like `DealMark`. Your
+  avatar's coat pushes him 0.5 further out than the default rig, so Phase 1–2 decide between a `ReferenceScale` mark
+  and placing him from the raycast pouch point at run time.
+
+### The shrink
+
+Tested on a moving copy of him (showcase animation playing):
+
+- `Model:ScaleTo` from 1 to 0.03 in 60 steps: works, **0.14 ms per call**, the hat and tool belt stay welded and
+  scale with him (their mesh scales follow), and the animation keeps playing. Down to 0.001 also works.
+- The detached pack in its own model: `ScaleTo` works too (0.005 ms per call), mesh scale and part size both follow.
+- So the shrink is one `ScaleTo` per frame for about 1 s plus a `PivotTo` toward the pouch: cheap enough for phones.
+  The orange-dust fallback isn't needed.
+
+### Proposed marks (confirmed in Phase 1)
+
+| Mark | Position (floor) | Notes |
+| --- | --- | --- |
+| `GluttonyStart` | his showcase pivot (-69.87, 68.72) | seated |
+| `PackMark` | the pack's seated position | reference only; the pack stays there |
+| `StandMark` | about (-68.5, 68.72) | clear without the pack at every size |
+| `PocketMark` | about 1.5–2.1 in front of the player and 1.7–2.1 to their right, facing +X | `ReferenceScale` or computed from the pouch point |
+| `PlayerMark` | about (-63.5, 68.72), facing -X | open floor, 7 studs clear of Lust's showcase |
+
+- The walk from `StandMark` to `PocketMark` is about 3.5 studs: a few slow waddle steps.
+- **Length estimate:** fade in 1 + snack and notice 1.5 + getting up 1.5 + walk 2.2 + pouch 3.5 + shrink 2 + title
+  3 ≈ **14.7 s**, against the 13 s target and Lust's 13.7. Phase 3 tightens the pouch beat and the walk.
+
+### What the shared code already covers
+
+- **Reusable as it is:** `prepare`, `route` with `ReferenceScale`, `glide` and `standAt` (now upward), `walk`, `say`,
+  `heartbeat` / `calm`, `chestPulse`, `glint`, `setEmitters`, the title, cleanup, `FindAll`, `Hold`, `Release`,
+  `PreviewSets`, `CanPlay`.
+- **From Greed:** `gripOf`, `handOf`, and the coin's template-and-weld pattern (`makeCoin`, `coinTo`) for the pouch;
+  `glassBurst` with `Entry.Burst` if the shrink gets a small orange puff.
+- **New for Gluttony:** the pouch template in `Gluttony.Effects`; a helper that finds the pouch point on the proxy
+  (raycast onto the front-right of the belt) and welds the pouch there; leaving the pack (unweld, anchor); the shrink
+  (`ScaleTo` + `PivotTo` toward the pouch, the pack last); the pouch bulge (a quick scale pulse on the pouch);
+  `Sequences` entry and `GluttonyPreviews`; the config entry `CLASSES.Gluttony` with `Stage` "Gluttony".
+- **Preview panel:** the "no scene" row moves from Gluttony to Envy (Rare).
+- **The gacha:** nothing class-specific, no change.
+
+### Sounds
+
+- **Reusable, already gated:**
+  - `Lust.Grab` / `Pride.Rustle` (Cloth Rustle 5): wriggling out of the straps and getting up;
+  - `Wrath.Grab` (Body Grabs 8): the clip tug;
+  - `Greed.Catch` (Keys Handling Small Ring With Metal Clinks Grab 3): a fallback for the buckle;
+  - `Lust.Drone` (AIR DRONE 02, APM) and `Pride.Pad` (Deep Ticking Bassy Hum 2): pad fallbacks, slowed;
+  - Step (the snow stomp, lower for his weight), Beat, Pulse, Wisp, Shimmer, Title.
+- **To find and gate in Phase 3:** a warm Pad; Notice (a short paper or wrapper rustle); Clip (a buckle or clip snap);
+  Pat (a soft leather pat); Pack (a soft stuffing whoosh, cloth into a bag).
+
+### Risks for later phases
+
+- **Getting up with no knees:** a rock forward, hands to the floor, and a 1.42 lift while the legs swing down. It has
+  to read as a heave, not a float. Phase 2 checks the legs never go through the floor.
+- **The pouch on coats and big accessories:** the raycast puts it on the outer surface, but a long coat or a skirt
+  can still hide it. The pouch is sized to read at the `Pouch` shot on a phone.
+- **His right arm across the player's body:** clean in the box test at 15° inward on your avatar. Phase 2 checks it
+  through the whole clip.
+- **Length:** about 14.7 s before tightening.

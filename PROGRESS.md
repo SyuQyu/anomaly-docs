@@ -2,6 +2,22 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-14 (Aizu + Claude): Gluttony awakening Phase 1, stage, calm cameras, config (Lobby v423, not published)
+
+- Backup `ServerStorage.ScriptBackups.2026-12-14_BeforeGluttonyAwakening` (`ClassAwakeningConfig`).
+- New stage `Workspace.RoleBoard.Awakening.Gluttony`: `Stage` (GluttonyStart, PackMark, StandMark, PocketMark with
+  `ReferenceScale` 1.159, PlayerMark at (-63.5, 68.72) facing -X) and `Cameras` (Open, Rise, Pouch, Transfer, Final).
+- Cameras all on the south side, turning one way only: 4 moves, 100° in all, peak 41°/s, each 1.4 s or longer, framing
+  only tightens. Checked in Edit with the owner's avatar on `PlayerMark` and a standing copy of him at the owner's scale.
+- `ClassAwakeningConfig.CLASSES.Gluttony` added (Sequence `OneMorePocket`, 12 animation IDs at 0). The sequence isn't
+  written yet, so `CanPlay("Gluttony")` is false in Studio and live.
+- Tested: config loads, every mark/camera/clip it names exists; Play: his showcase loop still plays, `CanPlay` true
+  for the four finished Sins and false for Gluttony, no new console errors.
+- Fixed a slip of mine: stepping his showcase animation on the real model in Edit left him posed in the saved place;
+  his Motor6Ds were replaced with fresh copies and his bounding box matches the Phase 0 record again.
+- Not tested: the shots in a running scene (Phase 3), the scaled `PocketMark` on R15/R6 (Phase 2 box test).
+- Details: [GLUTTONY_AWAKENING_BRIEF.md](GLUTTONY_AWAKENING_BRIEF.md) §14.
+
 ## 2026-12-14 (Pandu + Claude): overhaul round 1 (warehouse rows, anomaly chance, one customer at a time, battery charging)
 
 All in the Gameplay place, in Studio, **not saved yet, not published**. List: [OVERHAUL_BACKLOG.md](OVERHAUL_BACKLOG.md).

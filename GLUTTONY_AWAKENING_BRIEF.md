@@ -1,11 +1,11 @@
-# Gluttony awakening: brief (approved 2026-12-14) and Phase 0 audit
+# Gluttony awakening: brief (approved 2026-12-14), Phase 0 audit and Phase 1
 
 CAR REPAIR SHOP [ANOMALY]
 EXCLUSIVE CLASS AWAKENING — GLUTTONY: ONE MORE POCKET
 LOBBY CINEMATIC, FIFTH CLASS
 
-Status: written 2026-12-14 by Aizu + Claude. The owner approved it unchanged. Phase 0 audit is in §13. Nothing is
-built yet.
+Status: written 2026-12-14 by Aizu + Claude. The owner approved it unchanged. Phase 0 audit is in §13, Phase 1 (stage,
+cameras, config) in §14.
 
 This is the fifth class awakening. It reuses everything built for Lust, Wrath, Pride and Greed
 ([LUST_AWAKENING_HANDOFF.md](LUST_AWAKENING_HANDOFF.md), [WRATH_AWAKENING_HANDOFF.md](WRATH_AWAKENING_HANDOFF.md),
@@ -400,3 +400,86 @@ Tested on a moving copy of him (showcase animation playing):
 - **His right arm across the player's body:** clean in the box test at 15° inward on your avatar. Phase 2 checks it
   through the whole clip.
 - **Length:** about 14.7 s before tightening.
+
+## 14. Phase 1: stage, cameras, config (2026-12-14, Lobby v423, not published)
+
+Backup: `ServerStorage.ScriptBackups.2026-12-14_BeforeGluttonyAwakening` (`ClassAwakeningConfig`).
+
+### Stage
+
+`Workspace.RoleBoard.Awakening.Gluttony`, built from Greed's markers (anchored, invisible, collision, touch and query
+off). Marks sit at y 0.14 like Greed's, so `floorOf` gives y 0.04 on the 0.007 floor.
+
+| Mark | Position | Facing | Notes |
+| --- | --- | --- | --- |
+| `Stage.GluttonyStart` | (-69.87, 68.72) | +X | his seated pivot |
+| `Stage.PackMark` | (-71.13, 68.71) | +X | the pack's centre in his seated pose (sampled from the showcase animation). Reference only: the pack is anchored where it is |
+| `Stage.StandMark` | (-68.50, 68.72) | +X | clear without the pack at every size (§13) |
+| `Stage.PocketMark` | (-65.60, 67.02) | +X | 2.1 in front of the player and 1.7 to their right, `ReferenceScale` 1.159 (your avatar) |
+| `Stage.PlayerMark` | (-63.50, 68.72) | -X | open floor |
+
+`PocketMark` scales with the Sin like Greed's `DealMark`. Scaled down, it lands at 1.9 / 1.5 for a default R15 and
+1.7 / 1.4 for R6, which is closer than the clean poses found in §13 (1.5 / 2.1 and 1.6 / 1.9). Phase 2 runs the
+paired box test at the scaled spot on all three bodies and, if it isn't clean, places him from the raycast pouch
+point at run time instead.
+
+### Cameras (calm from the start)
+
+All five sit on the south side of the line between him and the player and turn one way only (south-east → south →
+south-south-west → south-west), so the camera never crosses the action or swings back. The pouch is on the front-right
+of the player's belt, which faces the camera from `Pouch` on.
+
+| Shot | Position | Looks at | FOV | Frames |
+| --- | --- | --- | --- | --- |
+| `Open` (start, cut) | (-64.4, 2.9, 66.2) | (-69.7, 2.0, 69.0) | 38 | him seated, snack hand up, close. The player is out of frame; Lust's showcase is trimmed at the right edge |
+| `Rise` | (-60.2, 4.1, 61.0) | (-66.3, 3.0, 68.0) | 46 | the player on the left, him getting up at `StandMark` and his whole walk |
+| `Pouch` | (-63.9, 4.0, 60.8) | (-64.5, 3.2, 67.9) | 48 | both in profile, heads and belts in frame |
+| `Transfer` | (-64.9, 4.0, 60.8) | (-64.0, 3.2, 68.3) | 42 | the player and the pouch; he's in the foreground while he shrinks |
+| `Final` | (-66.7, 2.7, 63.9) | (-63.5, 3.6, 68.6) | 50 | the player from the front-right, slightly low, the whole head and hat in frame |
+
+Moves (config `CLASSES.Gluttony.Camera`), measured from the markers:
+
+| Move | Time | Turn | Peak turn speed | Travel | Peak travel speed |
+| --- | --- | --- | --- | --- | --- |
+| Open → Rise | 1.8 s | 21° | 19°/s | 6.8 | 5.9 studs/s |
+| Rise → Pouch | 1.4 s | 36° | 41°/s | 3.7 | 4.2 studs/s |
+| Pouch → Transfer | 1.5 s | 12° | 12°/s | 1.0 | 1.0 studs/s |
+| Transfer → Final | 1.6 s | 31° | 31°/s | 3.8 | 3.7 studs/s |
+
+4 moves, 100° in all (Greed's calm version: 139°, peak 60°/s), all Sine InOut and 1.4 s or longer. The framing tightens
+steadily (7.9 → 6.4 → 5.8 → 5.4 studs of height in view at the subject, Rise to Final), so there's no zoom in and back out.
+
+**How the shots were checked:** in Edit, with your own avatar (built from your avatar description, R15) standing on
+`PlayerMark`, Gluttony's showcase animation stepped to his seated pose, and a standing copy of him at your scale (1.159)
+on `StandMark` and `PocketMark`. `screen_capture` crops about 28% off the real frame, so the captures used a wider FOV
+to match the real one. Every temporary object was removed. Not yet checked in a real Play run; Phase 3 measures the
+moves again in Play with the scene running.
+
+### Config
+
+`ClassAwakeningConfig.CLASSES.Gluttony`:
+
+- `Sequence = "OneMorePocket"` (not written yet, so `CanPlay("Gluttony")` stays false even in Studio, and live keeps
+  skipping him), `Assets = "Gluttony"`, `Showcase = "Gluttony"`, `Stage = "Gluttony"`, colour E8821E.
+- `Marks`: Player `PlayerMark`, Meet `PocketMark`, Stand `StandMark`, Pack `PackMark`.
+- `Copy`: EPIC CLASS ACQUIRED / GLUTTONY / THE QUARTERMASTER / ALWAYS ROOM FOR ONE MORE. `Lines`: the three captions
+  from §4 F.
+- `Animations`: all 12 at 0. `Clips`: Rise, Walk, Pocket, PackAway on him; Wait, PocketReaction, GluttonyReaction,
+  Sturdy on the player proxy (R15 and R6).
+- `WalkSpeed` 2.4, `WalkTurn` 8, `RiseMove` 0.8 s (a 1.42 lift instead of the bench drop), `Pack`
+  `FuwaFuwaBagBlack`, `Pouch` `Pouch`.
+- `Timing` and `Sounds` follow Greed's shape as starting values; Phase 3 sets them from the clips.
+
+### Checks
+
+- The config loads; every mark and camera it names exists; every clip maps to an animation slot (12).
+- Play: his showcase still plays its loop (seated, track 137627629972168); `CanPlay` is true for Lust, Wrath, Pride
+  and Greed in Studio and false for Gluttony. Console: only the usual Studio DataStore errors.
+
+### A slip, fixed
+
+Stepping his showcase animation in Edit on the real model left his limbs posed in the saved place (the other
+showcases are saved in rest pose), and the joints kept a cached pose that re-enabling them brought back. Fixed by
+replacing his six Motor6Ds with fresh copies (same names, parts, C0 and C1) and placing each part from its joint. His
+pivot and bounding box now match the Phase 0 numbers to four decimals (centre -71.1426, 1.5960, 68.7165; size 4.0000 ×
+6.0320 × 4.0946), and the showcase plays normally in Play. Later phases pose copies only, never the real model.

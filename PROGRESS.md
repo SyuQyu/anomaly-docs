@@ -2,6 +2,16 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-14 (Aizu + Claude): Greed awakening brief "The Deal" (waiting for approval, no Studio change)
+
+- New: [GREED_AWAKENING_BRIEF.md](GREED_AWAKENING_BRIEF.md). Greed (`Regular`) flips a gold coin, swaggers over,
+  shakes the player's hand and leaves the coin in their palm, then spills away into falling gold. Title in D9A93A:
+  GREED / THE REGULAR / EVERYTHING HAS A PRICE.
+- Facts checked read-only in Studio: the showcase model (R6, seated leaning forward, hair on `HatAttachment`, chain on
+  `NeckAttachment`, money pouch on `WaistCenterAttachment`), the pose loop, the gacha weight (1, Legendary), the
+  neighbouring stages.
+- README item 21 added. Next: owner approval, then Phase 0.
+
 ## 2026-12-14 (Aizu + Claude): Pride awakening Phase 6, docs and final report (Lobby v401, not published)
 
 - New: [PRIDE_AWAKENING_FINAL_REPORT_ID.md](PRIDE_AWAKENING_FINAL_REPORT_ID.md), the Indonesian final report (same

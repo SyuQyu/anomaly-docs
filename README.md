@@ -64,7 +64,7 @@ Read in this order:
     stays as his gift; brief, audit and phase notes: [GLUTTONY_AWAKENING_BRIEF.md](GLUTTONY_AWAKENING_BRIEF.md)).
     Done (Lobby v435, not published), clips not published yet. Final report (Indonesian):
     [GLUTTONY_AWAKENING_FINAL_REPORT_ID.md](GLUTTONY_AWAKENING_FINAL_REPORT_ID.md). Next: Envy (brief approved,
-    Phase 0 done: [ENVY_AWAKENING_BRIEF.md](ENVY_AWAKENING_BRIEF.md)), then Sloth.
+    Phases 0–1 done, Lobby v437: [ENVY_AWAKENING_BRIEF.md](ENVY_AWAKENING_BRIEF.md)), then Sloth.
 23. [SCRATCHED_CARS_HANDOFF.md](SCRATCHED_CARS_HANDOFF.md): the scratched-paint job (inspect the paint, rub each
     scratch off in a close-up, Polish compound stock). Play-tested, fixes re-played. Not saved.
 

@@ -2,6 +2,27 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-14 (Aizu + Claude): Envy awakening Phase 1, stage, cameras, config (Lobby v437, not published)
+
+- Backup `ServerStorage.ScriptBackups.2026-12-14_BeforeEnvyAwakening`.
+- New stage `Workspace.RoleBoard.Awakening.Envy`:
+  - marks: `EnvyStart`, `SideMark` (-70.6, 87.0), `EchoMark` (-67.0, 87.0, `ReferenceScale` 1.159) and `PlayerMark`
+    (-64.0, 87.0);
+  - five cameras on the north side, turning one way: 4 moves, 103°, peak 42°/s, each move 1.5 s or longer, framing
+    tightening after the wide shot.
+- New `ClassAwakeningConfig.CLASSES.Envy`:
+  - `Sequence` "TheEcho" (not written yet, so live and Studio both skip him);
+  - Rare title copy, 12 animation slots at 0, `Path = { "SideMark" }`, mask settings.
+- New empty `ClassAwakeningAssets.Envy` folders (`Clips`, `Effects`, `Audio`).
+- Tested in Play:
+  - shot framing by projecting heads, feet, hands and the mask through each camera's real FOV on 16:9 and on a
+    phone, with your avatar on the mark and a temporary Envy copy (deleted);
+  - raycasts: no blockers;
+  - `CanPlay` true for the five finished Sins and false for Envy and Sloth;
+  - Envy's showcase still loops; console clean apart from DataStore messages.
+- Not checked: the shots by eye. Studio 3D captures went black again, so this waits for Phase 3.
+- Details: [ENVY_AWAKENING_BRIEF.md](ENVY_AWAKENING_BRIEF.md) §14.
+
 ## 2026-12-14 (Aizu + Claude): Envy awakening, brief approved, Phase 0 audit (Lobby, read only, nothing changed)
 
 - The owner approved [ENVY_AWAKENING_BRIEF.md](ENVY_AWAKENING_BRIEF.md) unchanged. The Phase 0 audit is in its §13.

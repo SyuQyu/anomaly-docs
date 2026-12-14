@@ -1,10 +1,11 @@
-# Envy awakening: brief (approved 2026-12-14), Phase 0 audit
+# Envy awakening: brief (approved 2026-12-14), Phase 0 audit, Phase 1
 
 CAR REPAIR SHOP [ANOMALY]
 EXCLUSIVE CLASS AWAKENING — ENVY: THE ECHO
 LOBBY CINEMATIC, SIXTH CLASS
 
-Status: written 2026-12-14 by Aizu + Claude. The owner approved it unchanged. Phase 0 audit is in §13. The audit
+Status: written 2026-12-14 by Aizu + Claude. The owner approved it unchanged. Phase 0 audit is in §13, Phase 1
+(stage, cameras, config) in §14. The audit
 changed three things, already written into §1, §2, §4 and §7: he looks off to the north, not at Pride; he keeps his
 arms folded and sidesteps north before the walk, because his hanging arms would go through Sloth; and the marks move
 0.9 studs north.
@@ -392,3 +393,83 @@ Tested on a copy of him in Play:
 - **Mirroring across rigs:** the player clip is R15 or R6 and his is R6, so the copy has to look like the same move on
   different bodies. Phase 2 checks both pairs side by side.
 - **Length:** about 13.9 s before trimming.
+
+## 14. Phase 1: stage, cameras, config (2026-12-14, Lobby v437, not published)
+
+Backup: `ServerStorage.ScriptBackups.2026-12-14_BeforeEnvyAwakening` (`ClassAwakeningConfig`).
+
+### Stage
+
+`Workspace.RoleBoard.Awakening.Envy`, built from Gluttony's markers: anchored, invisible, and collision, touch and
+query off. Marks sit at y 0.14, so `floorOf` gives y 0.04 on the 0.007 floor.
+
+| Mark | Position | Facing | Notes |
+| --- | --- | --- | --- |
+| `Stage.EnvyStart` | (-71.07, 86.12) | +X | his showcase pivot, reference only |
+| `Stage.SideMark` | (-70.60, 87.00) | +X | the sidestep; the first point of `Path`, not scaled, so it stays clear of Sloth |
+| `Stage.EchoMark` | (-67.00, 87.00) | +X | 3.0 in front of the player, `ReferenceScale` 1.159 (your avatar). Scaled down it lands 2.7 in front of a default R15 (1.042) and 2.46 in front of R6 (0.95) |
+| `Stage.PlayerMark` | (-64.00, 87.00) | -X | open snow |
+
+`route` already walks Sin pivot → `Path` → `Meet`, so the sidestep needs no new code. Envy grows from scale 1 towards
+the player's scale over the whole walk, so at `SideMark` he is about 1.03. Phase 2 re-runs the Sloth test at that
+size.
+
+### Cameras (calm from the start)
+
+All five are on the north side of the line between him and the player, and the view turns one way only (yaw 136° →
+126° → 87° → 78° → 36°: from looking south-west round to looking east-north-east). The camera never crosses the action
+or swings back.
+
+| Shot | Position | Looks at | FOV | Frames |
+| --- | --- | --- | --- | --- |
+| `Open` (start, cut) | (-66.6, 4.5, 90.4) | (-70.8, 4.25, 86.4) | 40 | his mask and folded arms, close (4.5 studs of height in view). Sloth asleep in the lower right; the Christmas tree behind |
+| `Approach` | (-61.0, 5.2, 96.2) | (-67.4, 3.7, 86.8) | 48 | wide (9.9): his start, the sidestep, the walk and the player on the right, all full height |
+| `Echo` | (-66.0, 4.0, 96.4) | (-65.5, 3.8, 87.0) | 44 | both side-on at chest height, heads to knees (7.6), his raised hand in frame |
+| `Transfer` | (-67.0, 4.3, 94.8) | (-65.3, 4.3, 87.0) | 42 | the player and the hanging mask (6.2) |
+| `Final` | (-69.4, 3.3, 90.8) | (-64.2, 4.4, 87.0) | 46 | the player from the front-left, slightly low, the whole head in frame (5.6) |
+
+Moves (config `CLASSES.Envy.Camera`), measured from the markers, all Sine InOut:
+
+| Move | Time | Turn | Peak turn speed | Travel | Peak travel speed |
+| --- | --- | --- | --- | --- | --- |
+| Open → Approach | 2.2 s | 13° | 9°/s | 8.1 | 5.8 studs/s |
+| Approach → Echo | 1.6 s | 38° | 37°/s | 5.1 | 5.1 studs/s |
+| Echo → Transfer | 1.5 s | 9° | 10°/s | 1.9 | 2.0 studs/s |
+| Transfer → Final | 1.6 s | 42° | 42°/s | 4.8 | 4.7 studs/s |
+
+4 moves, 103° in all (Gluttony 100°), peak 42°/s, every move 1.5 s or longer. After the wide `Approach` the framing
+tightens every time (9.9 → 7.6 → 6.2 → 5.6 studs of height), so there's no zoom in and back out.
+
+**How the shots were checked:** in Play, your avatar (R15, 7.1 tall with hair) was anchored on `PlayerMark` facing -X,
+and a temporary copy of Envy at your scale (1.159) stood on `EchoMark`. Each shot's key points were projected through
+its real FOV on a 16:9 screen and on a phone (844 × 390): heads, feet, his raised hand, the hanging mask, his start
+and the sidestep. Everything needed is inside 92 % of the frame on both. Then a raycast from each camera to each
+point: nothing blocks any of them except the snow layer over the feet (as in every scene). The copy was deleted and
+your avatar released. **Not looked at by eye yet:** Studio's 3D captures went black again after the Phase 0 ones, so
+Phase 3 checks the shots on screen with the scene running.
+
+### Config
+
+`ClassAwakeningConfig.CLASSES.Envy`:
+
+- `Sequence = "TheEcho"` (not written yet, so `CanPlay("Envy")` stays false even in Studio, and live keeps skipping
+  him), `Assets = "Envy"`, `Showcase = "Envy"`, `Stage = "Envy"`, colour 2E8A4C.
+- `Marks`: Player `PlayerMark`, Meet `EchoMark`, Side `SideMark`. `Path = { "SideMark" }`.
+- `Copy`: RARE CLASS ACQUIRED / ENVY / THE COPYCAT / NICE TRICK. MINE NOW. `Lines`: the three captions from §4 E.
+- `Animations`: all 12 at 0. `Clips`: Turn, Walk, Echo, Fade on him; Wait, Lead, EnvyReaction, Folded on the player
+  proxy (R15 and R6).
+- `WalkSpeed` 2.2, `WalkTurn` 8, `Mask` "Accessory (Cracked MaskAccessory)", `MaskHold` 0.4 s, `MaskFade` 0.5 s,
+  `Burst` "EnvyPuff", and `FadeOut` copied from Gluttony (limbs, torso, head; Phase 3 keeps the mask out of the last
+  group).
+- `Timing` and `Sounds` follow Gluttony's shape as starting values (steps pitched up, 1.02–1.15, for lighter feet);
+  Phase 3 sets them from the clips.
+- New empty asset folders `ReplicatedStorage.ClassAwakeningAssets.Envy.Clips / Effects / Audio`.
+
+### Checks
+
+- The config loads. Every mark, path point and camera it names exists. All 12 clips map to an animation slot. The
+  showcase model and the mask accessory it names exist.
+- Play: `CanPlay` is true for Lust, Wrath, Pride, Greed and Gluttony in Studio, and false for Envy and Sloth. Envy's
+  showcase still plays its loop (134485816146010). The marks are invisible, with no collision, touch or query. Console:
+  only the usual Studio DataStore messages.
+- Nothing posed the real Envy or Sloth; only copies.

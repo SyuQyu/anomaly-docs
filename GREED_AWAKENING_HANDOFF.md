@@ -5,7 +5,7 @@ Fourth class awakening ("The Deal"). The brief and the Phase 0 audit are in
 [LUST_AWAKENING_HANDOFF.md](LUST_AWAKENING_HANDOFF.md), [WRATH_AWAKENING_HANDOFF.md](WRATH_AWAKENING_HANDOFF.md),
 [PRIDE_AWAKENING_HANDOFF.md](PRIDE_AWAKENING_HANDOFF.md).
 
-Status: Phase 4 done (Lobby v418, not published). A new Greed plays the cinematic in Studio. In live,
+Status: Phase 4 done, camera calmed (Lobby v420, not published). A new Greed plays the cinematic in Studio. In live,
 `CanPlay("Regular")` is false while its 12 animation IDs are 0, so players skip it until the owner publishes them.
 
 ## Stage (Phase 1)
@@ -40,9 +40,9 @@ The walk from `StandMark` to `DealMark` is about 3.9 studs, with no waypoints (`
 | Camera | Eye | Looks at | FOV | Shot |
 | --- | --- | --- | --- | --- |
 | `Establish` | -56.0, 5.5, 79.0 | -67.0, 3.0, 72.3 | 50 | wide: Greed on the bench, the player on the right |
-| `Pitch` | -59.8, 6.0, 74.2 | -71.2, 4.3, 72.1 | 36 | over the player's left shoulder onto Greed and the coin flip |
+| `Pitch` | -62.6, 5.4, 79.0 | -70.6, 3.4, 72.4 | 38 | opening shot (moved 2026-12-14, see "Camera calm-down"): Greed centred for the coin flip, Pride left, Gluttony right, the player just out of frame |
 | `Rise` | -63.0, 4.8, 81.5 | -66.8, 3.9, 72.5 | 48 | side: Greed standing at the left, the player at the right |
-| `Approach` | -56.5, 7.0, 66.5 | -66.2, 3.4, 72.2 | 50 | high, from behind the player: Greed walking toward them |
+| `Approach` | -56.5, 7.0, 66.5 | -66.2, 3.4, 72.2 | 50 | not used since the camera calm-down (the walk stays on `Rise`) |
 | `Deal` | -64.5, 4.9, 79.8 | -64.4, 4.4, 72.0 | 44 | side two-shot of the handshake |
 | `Transfer` | -66.8, 5.2, 75.0 | -63.0, 4.7, 72.6 | 48 | the player's front-left: face, chest and the coin hand, away from Greed |
 | `Final` | -67.2, 2.6, 74.2 | -63.0, 4.3, 72.6 | 45 | low angle on the player under the title |
@@ -63,7 +63,7 @@ The walk from `StandMark` to `DealMark` is about 3.9 studs, with no waypoints (`
 | Movement | `Path` {}, `WalkSpeed` 3.0, `WalkTurn` 10, `RiseMove` 0.6 s Sine InOut |
 | Props | `Coin` "Coin" (template in `Greed.Effects`, Phase 3), `Pouch` "MoneyPouchAccessory" |
 | `Scale` | `PerShoulder` 1 / 3.82, `Min` 0.95, `Max` 1.4 (the same as Lust and Wrath) |
-| `Camera` | Start Establish, then Pitch, Rise, Approach, Deal, Transfer, Final |
+| `Camera` | Start Pitch (cut under black), then Rise 1.6 s, Deal 1.4 s, Transfer 1.5 s, Final 1.6 s (all Sine InOut). Pitch and Approach moves removed in the camera calm-down |
 
 `Timing`, `FadeOut`, `Pulse`, `GlowOut`, `Sounds`, `CoinFlip` and `Burst` were added in Phase 3 (see "Scene").
 
@@ -189,12 +189,12 @@ scene took **16.4 s**.
 | Time | What happens |
 | --- | --- |
 | 0 | `Pad` fades in (1.6 s) and the screen goes black |
-| about 0.6 | Fade in on `Establish`. The clone holds his showcase idle, synced to the real one. The proxy plays `PlayerDealWait` |
-| about 1.0 | `GreedAwakeningRise`, camera to `Pitch` |
+| about 0.6 | Fade in on `Pitch` (was `Establish`). The clone holds his showcase idle, synced to the real one. The proxy plays `PlayerDealWait` |
+| about 1.0 | `GreedAwakeningRise`, the camera holds |
 | 2.5 | `Flip`: the `Flip` ting; the coin leaves his left hand and arcs (1.4 × scale high, 3 spins, 0.45 s) to his right hand |
 | 2.9 | `Catch`: the clink; the coin is welded to his right hand |
 | 3.4 | `Rustle`, camera to `Rise`, `glide` to `StandMark` (0.6 s) |
-| about 4.4 | `GreedSwaggerWalk` to `DealMark`, camera to `Approach` (three steps) |
+| about 4.4 | `GreedSwaggerWalk` to `DealMark`, the camera holds on `Rise` (three steps) |
 | 5.8 | `GreedDeal`, camera to `Deal`. `Offer`: the proxy switches to `PlayerHandshake` |
 | 7.4 | `Grip`: the handshake sound and the heartbeat |
 | about 8.7 | `Line`: the caption ("Pleasure doing business." / "Keep the change." / "Don't spend it all in one place.") |
@@ -296,6 +296,46 @@ Backup: `ServerStorage.ScriptBackups.2026-12-14_BeforeGreedAwakening` (taken bef
 - **Length:** 16.4 s (Lust 13.7, Wrath 12.6, Pride 17.1). Easy to tighten: `WalkAt`, `DealHold`, `PushAt`.
 - **The coin in the hand:** it sits on the grip attachment, turned flat. On some avatars it may look edge-on.
 - **The two-finger salute:** a straight R6 arm stops about 0.12 short of his brow.
+
+## Camera calm-down (2026-12-14, Lobby v420)
+
+The owner said Greed's camera made them dizzy. Compared with the other scenes it moved the most:
+
+| Scene | Moves | Total turn | Fastest turn |
+| --- | --- | --- | --- |
+| Lust | 4 | 28° | 10°/s |
+| Wrath | 5 | 194° | 101°/s |
+| Pride | 6 | 429° | 205°/s (one move) |
+| Greed before | 6 | 377° | 186°/s |
+| **Greed after** | **4** | **139° measured** | **60°/s measured** |
+
+What was wrong: a zoom in then straight back out (FOV 50 → 36 → 48 in 2 s), the walk shot swinging to the far side
+(96°) and the handshake shot swinging back (118° in 1.0 s), and four moves in a row while Greed was also moving.
+The old `Pitch` shot was also blocked by the player's own avatar (a big hat filled half the frame).
+
+Changes:
+
+- `ClassAwakeningConfig.CLASSES.Regular.Camera`: `Start = "Pitch"`; the `Pitch` and `Approach` moves are gone; Rise
+  1.2 → 1.6 s, Deal 1.0 → 1.4 s, Transfer 1.2 → 1.5 s.
+- `Workspace.RoleBoard.Awakening.Greed.Cameras.Pitch` moved to a clean opening shot (eye -62.6, 5.4, 79.0, looking
+  at -70.6, 3.4, 72.4, FOV 38). The old marker is in the backup.
+- `LobbyClient.ClassAwakening`: `TheDeal` and `GreedPreviews.Rise` only frame `Pitch`/`Approach` when the config has
+  them; `GreedPreviews.Walk` cuts to `Approach` or else `Rise`.
+- Backup: `ServerStorage.ScriptBackups.2026-12-14_BeforeGreedCamera` (ClassAwakening, ClassAwakeningConfig,
+  PitchMarker).
+
+Tests (Studio Play, R15 avatar):
+
+- The new opening shot was checked on a still setup (own avatar on `PlayerMark`, the real seated Greed): Greed
+  centred with room for the coin, no one in front of him, the player just outside the frame.
+- Full scene from `PULL x1  NEW GREED`: shots Pitch → Rise → Deal → Transfer → Final, one cut under black, fastest
+  turn 60°/s (Sine peak during Transfer), fastest travel 5.6 studs/s, 139° in all, FOV change 21 in all (was 41).
+  Greed's head is on screen on every shot except during Transfer (see below).
+- Rise and Walk preview clips play (Rise shows Pitch then Rise, Walk holds on Rise). No client errors.
+
+Not checked by eye: whether it now feels calm. Known, unchanged: during `Transfer` the camera faces the player, so
+Greed's head is at or past the frame edge while he spills into gold. The Studio preview panel leaves the camera in
+Scriptable after a single clip; Pride's clips do the same, so that predates this change (Studio only).
 
 ## Gacha integration (Phase 4)
 

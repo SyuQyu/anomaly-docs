@@ -2,6 +2,16 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-14 (Aizu + Claude): Greed awakening, calmer camera (Lobby v420, not published)
+
+- The owner found Greed's camera dizzying. It made 6 moves (377° in all, up to 186°/s), zoomed in and straight out,
+  and swung across the scene and back. Now 4 moves: opens on a new close shot of Greed (the old one was blocked by
+  the player's avatar), holds through the coin flip and the walk, then slower moves to the handshake, the transfer
+  and the end. Measured in Play: 139° in all, 60°/s at most.
+- Changed: `ClassAwakeningConfig.CLASSES.Regular.Camera`, the `Greed.Cameras.Pitch` marker, and three small guards in
+  `LobbyClient.ClassAwakening` (TheDeal, Rise/Walk previews). Backup `ServerStorage.ScriptBackups.2026-12-14_BeforeGreedCamera`.
+- Not checked by eye yet. Details: [GREED_AWAKENING_HANDOFF.md](GREED_AWAKENING_HANDOFF.md), "Camera calm-down".
+
 ## 2026-12-14 (Aizu + Claude): Greed awakening Phase 4, gacha batches (Lobby v418, not published)
 
 - `ReplicatedStorage.ClassAwakeningAssets.AwakeningPreviewConfig`: new `GREED_DUPLICATE` and four panel rows

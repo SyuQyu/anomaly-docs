@@ -34,8 +34,22 @@ point `PROCEDURES.DeadBattery` at it. Their handlers and controllers are untouch
   switch -> CHARGING, readout 1% .. FULL in about 40-45 s, voltage 10.9 -> 12.6, one win; unclamp: red first refused,
   black then red -> CHARGER OFF, one win; camera, FOV, prompts and HUD restored; no errors. Charger moved to the right
   of the battery and checked by screenshot.
-- Not tested: a full shift from the counter through `ProcedureService` (step 2 run after step 1, the finish and the
-  bay reset), the "still charging" notice, touch, gamepad, phone framing, a second player, sounds by ear.
+- Full shift tested later the same day (3 cars, see PROGRESS): ProcedureService runs both steps, "Still charging: N%"
+  shows on an early E, finish to Repaired 12.6 V and the charger is removed.
+- **Charger model (2026-12-14, later):** the Part-built charger was replaced with a Sketchfab model (Henry Vu, CC BY,
+  see CREDITS.md; asset 126633735873780).
+  - Visible parts: `Shell*` MeshParts welded to the logic `Body`. The Body is now invisible and the size of the box,
+    0.85 x 0.557 x 0.563. `CHARGE.REST_HEIGHT` is 0.28 (half its height).
+  - `Switch` is a small red part over the mesh's ON rocker. The readout `Display` SurfaceGui sits on a new `Screen`
+    part over the analog meter.
+  - `PosLead` and `NegLead` are the clamp MeshParts. Their joint's **C1** holds the clamp rotation, a 25° nose-down
+    tilt and the jaw-tip offset (tip lands 0.25 below the joint point, about on the post). No code reads C1, and C0 is
+    still the code's.
+  - Backup of the old model: `ServerStorage.TemplateBackups.2026-12-14_BeforeChargerMesh`; ProcedureShared backup in
+    `ScriptBackups.2026-12-14_BeforeChargerMesh`.
+  - Tested in a real shift (Saloon): clamps on, switch, 1% .. FULL on the meter, unclamp, Repaired.
+  - After that test the clamps were made 1.5x bigger. That size was checked only in an Edit preview, not in Play.
+- Not tested: touch, gamepad, phone framing, a second player, sounds by ear.
 
 ## Status (old replacement steps, now switched off)
 

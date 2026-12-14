@@ -3,6 +3,17 @@
 Anything that needs credit in the game description or a credits screen goes here. Keep this list complete before
 publishing.
 
+## Battery charger (CC BY 4.0)
+
+"Battery Charger" by Henry Vu (@03HenryV04), licensed under
+[Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/). Credit is **required**.
+
+- Source: https://sketchfab.com/3d-models/battery-charger-d0bf5baae52b45d6b44db4dfe21b729c
+- Uploaded model (group 225192202): 126633735873780 (box, red clamp and black clamp split in Blender; coiled cables
+  and power cord removed)
+- Used as: the look of `ServerStorage.RepairTemplates.BatteryCharger` (Shell* parts, PosLead, NegLead).
+- Credit line: "Battery Charger" by Henry Vu is licensed under Creative Commons Attribution (CC BY 4.0)
+
 ## Warehouse shelving (CC BY 4.0)
 
 "Warehouse Shelving Unit" by jimbogies, licensed under

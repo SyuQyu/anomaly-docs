@@ -32,6 +32,30 @@ Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLI
   0.44–0.62 (hand resting on top/side).
 - Not tested: the pouch prop, shrink, pack and cameras in a running scene (Phase 3).
 - Details: [GLUTTONY_AWAKENING_BRIEF.md](GLUTTONY_AWAKENING_BRIEF.md) §15.
+## 2026-12-14 (Pandu + Claude): full-shift test of battery charging (Gameplay, not saved)
+
+- Two real shifts in Studio: arrival, talk, accept, bay, scan, and `ProcedureService` driving the 2 steps
+  (`ChargeOn` → `ChargeOff`). Both cars (Fairheaven, Roadster) ended Repaired at 12.6 V with the charger removed.
+  Pressing E early on step 2 shows "Still charging: N%".
+- Fixed: the charger sank into Fairheaven's body. It is now dropped onto the surface by a raycast
+  (`BatteryBayService.chargerSpot`), with the spot shared with the client through the `Spot` attribute.
+- Fixed: clamps didn't snap on a straight drag. The drag plane is now at post height
+  (`BatteryChargeController`).
+- Fixed: the camera was too close, so the black lead sat off screen. `ShopClientConfig.BATTERY_CHARGE`
+  CAMERA_BACK is 1.1 and FIELD_OF_VIEW is 54.
+- Fixed: the restock label on the TireDisplay and BatteryStand templates read "Fluids". It now says Tires and
+  Batteries.
+- One customer at a time with shoppers on: Shopper1 left before the service car came.
+- Test-only edits were reverted: `ShiftConfig.FORCE_FAULT` is nil and `RETAIL_UNLOCK_SHIFT` is 2.
+- Not tested: the rescan → pay → car leaves step after the charge.
+- **Charger model replaced** with Sketchfab "Battery Charger" by Henry Vu (CC BY, credit in CREDITS.md).
+  - In Blender: split into the box and the 2 clamps; the coiled cables and power cord were removed. 7.2k triangles.
+  - Uploaded as group asset 126633735873780.
+  - Template rebuilt: logic Body invisible, Shell* meshes on it, clamps as PosLead/NegLead (rotation in the joint C1),
+    readout on the meter, red switch on the ON rocker. `CHARGE.REST_HEIGHT` is 0.28.
+  - Played a real shift: clamps on, switch, 1% .. FULL, unclamp, Repaired, no new errors.
+  - Clamps made 1.5x bigger afterwards; that size was checked in an Edit preview only.
+  - Details in BATTERY_MINIGAME_HANDOFF.md.
 
 ## 2026-12-14 (Aizu + Claude): Gluttony awakening Phase 1, stage, calm cameras, config (Lobby v423, not published)
 

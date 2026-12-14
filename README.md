@@ -62,8 +62,8 @@ Read in this order:
 22. [GLUTTONY_AWAKENING_BRIEF.md](GLUTTONY_AWAKENING_BRIEF.md): the brief for the fifth class awakening, GLUTTONY
     "One More Pocket" (he clips an extra pouch to your belt, then dissolves and possesses you like the other Sins;
     the pouch stays as his gift). Approved; Phases 0–3 (stage, calm cameras, config, the 12 clips, the pouch check
-    and the scene) done, and the ending changed from the shrink into the pouch to a possession (§17; Lobby v433,
-    not published). Next: Phase 4, the preview panel rows.
+    and the scene) done; the ending changed from the shrink into the pouch to a possession (§17); Phase 4, the
+    gacha and preview panel rows, done (§18; Lobby v435, not published). Next: Phase 5, regression.
 23. [SCRATCHED_CARS_HANDOFF.md](SCRATCHED_CARS_HANDOFF.md): the scratched-paint job (inspect the paint, rub each
     scratch off in a close-up, Polish compound stock). Play-tested, fixes re-played. Not saved.
 

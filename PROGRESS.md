@@ -26,6 +26,26 @@ Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLI
 - Decal: "Scratches 3" (7540518319, ropeccool), static, recorded in ASSET_SECURITY_REPORT.md.
 - Details: [SCRATCHED_CARS_HANDOFF.md](SCRATCHED_CARS_HANDOFF.md).
 
+## 2026-12-14 (Aizu + Claude): Gluttony awakening Phase 4, gacha and preview panel (Lobby v435, not published)
+
+- **Panel (`AwakeningPreviewConfig`):**
+  - New pull rows `Pull20`–`Pull24`: x1 new Gluttony, x10 Gluttony at #3, duplicate, Gluttony #2 + Lust #7, and
+    Gluttony #2 + Greed #8.
+  - The "no scene" row moved to Envy (`Pull25`).
+  - GLUTTONY CLIPS and GLUTTONY PLAYER CLIPS (R15 and R6).
+  - Backup: `ServerStorage.ScriptBackups.2026-12-14_BeforeGluttonyGacha`.
+- **Fix (`ClassAwakening.pocketCues`):** the caption only runs when there is an overlay. The pouch-beat clip
+  previews were logging 4 `Caption` errors.
+- **Tested (Studio Play, R15, panel clicks):**
+  - All 12 clip rows returned true and cleaned up (avatar, R6 dummy, Partner OFF, Front camera).
+  - x1 Gluttony: 16.7 s, caption on cue, 0 errors.
+  - x10 at #3: the summary is correct and `Class` stayed empty.
+  - The duplicate and the new Envy have no scene.
+  - Gluttony + Lust plays Gluttony, then Lust. Gluttony + Greed plays Greed first.
+  - Nothing is left behind afterwards.
+- **Not tested:** fade darkness at each swap (not measured), visuals by ear and eye (3D captures render black),
+  and Phase 5. Details in [GLUTTONY_AWAKENING_BRIEF.md](GLUTTONY_AWAKENING_BRIEF.md) §18.
+
 ## 2026-12-14 (Aizu + Claude): Gluttony now possesses the player (Lobby v433, not published)
 
 - **Why:** the owner's rule is that every Sin possesses the player. In v431 Gluttony shrank into the pouch instead.

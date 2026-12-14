@@ -1,4 +1,4 @@
-# Gluttony awakening: brief (approved 2026-12-14), Phase 0 audit, Phases 1–3, possession ending
+# Gluttony awakening: brief (approved 2026-12-14), Phase 0 audit, Phases 1–4, possession ending
 
 CAR REPAIR SHOP [ANOMALY]
 EXCLUSIVE CLASS AWAKENING — GLUTTONY: ONE MORE POCKET
@@ -7,7 +7,7 @@ LOBBY CINEMATIC, FIFTH CLASS
 Status: written 2026-12-14 by Aizu + Claude. The owner approved it unchanged. Phase 0 audit is in §13, Phase 1 (stage,
 cameras, config) in §14, Phase 2 (the 12 clips, the pouch check) in §15, Phase 3 (the scene) in §16. After Phase 3
 the owner changed the ending: every Sin possesses the player, so Gluttony no longer shrinks into the pouch. He
-dissolves and his essence goes into the player's chest (§17). §1 and §4 G below describe the new ending.
+dissolves and his essence goes into the player's chest (§17). Phase 4 (gacha and preview panel) is in §18. §1 and §4 G below describe the new ending.
 
 This is the fifth class awakening. It reuses everything built for Lust, Wrath, Pride and Greed
 ([LUST_AWAKENING_HANDOFF.md](LUST_AWAKENING_HANDOFF.md), [WRATH_AWAKENING_HANDOFF.md](WRATH_AWAKENING_HANDOFF.md),
@@ -721,3 +721,54 @@ Backup: `ServerStorage.ScriptBackups.2026-12-14_BeforeGluttonyPossession` (`Clas
   removed. Cancel removes the holder.
 - **Not seen yet:** frames of the dissolve. Studio's 3D view rendered black in every capture this session (Edit and
   Play; only the UI showed), so only timing and transparency were checked. The owner should watch one run.
+
+## 18. Phase 4: gacha and preview panel (2026-12-14, Lobby v435, not published)
+
+No gacha or batch code changed. Gluttony goes through the batch system built for Wrath (`FindAll`, `Play` with
+`Hold`, `Release`, `GachaScreen.awaken`), like Greed.
+
+Backup: `ServerStorage.ScriptBackups.2026-12-14_BeforeGluttonyGacha` (`AwakeningPreviewConfig`).
+
+### What changed
+
+- **`AwakeningPreviewConfig`:**
+  - New constants `GLUTTONY_NEW`, `GLUTTONY_DUPLICATE` and `ENVY_NEW`.
+  - Five Gluttony pull rows. The "no scene" row now pulls a new Envy (Rare), because Gluttony has a scene.
+  - GLUTTONY CLIPS (4 rows) and GLUTTONY PLAYER CLIPS (8 rows, R15 and R6).
+- **`LobbyClient.ClassAwakening`, `pocketCues`:** the `Line` caption now runs only when there is an overlay
+  (`if line and scene.Overlay`), the same guard the pack-away uses for `unsay`. Without it, the clip previews of
+  the pouch beat logged `attempt to index nil with 'Caption'` (4 console errors; the previews still finished). This
+  one-line fix had no separate backup; v433 has the line before it.
+
+| Row | Panel button | Fake result |
+| --- | --- | --- |
+| `PULL x1  NEW GLUTTONY` | `Pull20` | new Gluttony |
+| `PULL x10  NEW GLUTTONY AT #3` | `Pull21` | new Gluttony at #3, a duplicate Envy at #6 |
+| `PULL x1  DUPLICATE GLUTTONY` | `Pull22` | duplicate Gluttony |
+| `PULL x10  NEW GLUTTONY #2 + LUST #7` | `Pull23` | both Epic |
+| `PULL x10  NEW GLUTTONY #2 + GREED #8` | `Pull24` | Greed is Legendary, so it plays first |
+| `PULL x1  NEW ENVY (NO SCENE)` | `Pull25` | new Envy |
+
+Clip rows: `GluttonyAwakeningRise`, `GluttonyWaddleWalk`, `GluttonyPocket`, `GluttonyPackAway`; and
+`PlayerPocketWait`, `PlayerPocketReaction`, `PlayerGluttonyReaction`, `PlayerGluttonyIdle` for R15 and R6.
+
+### Tests (Studio Play, R15 avatar, panel clicks)
+
+| Test | Result |
+| --- | --- |
+| Panel | all 6 pull rows and 12 clip rows are built from the config, in order |
+| Clip rows (the panel's call, `Preview("Gluttony", key, options)`) | all 12 returned true: the 4 Gluttony clips on your avatar, the R15 player clips on your avatar, the R6 ones on the R6 dummy. Also PocketReaction on the R6 dummy with Partner OFF and PackAway on the R15 dummy with the Front camera. After each: no holder, no pouch, camera Custom |
+| x1 new Gluttony | one GluttonyClone scene, 16.7 s; the caption "Always room for one more." appears 8.8 s in; 0 console errors |
+| x10 new Gluttony at #3 | one Gluttony scene (16.7 s) after the x10 reveal; summary GLUTTONY / NEW / EPIC · CLASS · NEW at #3, ENVY / +300 XP / RARE · CLASS · DUPLICATE at #6; `Class` empty |
+| x1 duplicate Gluttony | no scene; "GLUTTONY  +300 XP  EPIC · CLASS · DUPLICATE" |
+| Gluttony #2 + Lust #7 | Gluttony (16.7 s), then Lust (13.8 s). The holder swapped straight from GluttonyClone to LustClone. Summary GLUTTONY NEW at #2, LUST NEW at #7 |
+| Gluttony #2 + Greed #8 | Greed first (16.4 s), then Gluttony (16.8 s). Summary GLUTTONY / NEW / EPIC at #2, GREED / NEW / LEGENDARY at #8. Afterwards: no holder, 0 parts hidden, no pouch or pack effects left, and the showcase Gluttony's pack is back on him |
+| x1 new Envy | no scene; "ENVY  NEW  RARE · CLASS · NEW" |
+| Console | after the fix, 0 errors from the cinematic code (only the usual Studio DataStore messages) |
+
+**Not tested:**
+
+- The fade's darkness at each swap. My recorder didn't find the fade frame by name, so I didn't measure it. The
+  batch code is unchanged since Greed's Phase 4, where both swaps were fully black.
+- Visuals and sound by ear: Studio's 3D view still renders black in captures.
+- Phase 5: Lust, Wrath, Pride and Greed alone, respawn and LEAVE mid-scene, a real server pull, phone text.

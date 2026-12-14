@@ -2,6 +2,23 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-14 (Aizu + Claude): Gluttony awakening Phase 3, the scene (Lobby v431, not published)
+
+- `Sequences.OneMorePocket` and `GluttonyPreviews` in `LobbyClient.ClassAwakening`:
+  - he leaves the pack on the floor, gets up and waddles over;
+  - he clips a new pouch onto the front-right of your belt (placed from a belt raycast), shrinks into it, and the pack
+    follows last;
+  - the pouch bulges, glows, and the glow runs to your chest.
+  Backup `ServerStorage.ScriptBackups.2026-12-14_BeforeGluttonyScene`.
+- `Gluttony.Audio`: 12 sounds, 4 new ProSoundEffects ones (Notice, Pat, Clip, Pack), gated and recorded as STATIC
+  ASSET. `Gluttony.Effects`: orange copies of our own templates plus our own `Pouch` model.
+- Tested in Play (the panel's "PULL x1 NEW GLUTTONY" row, three full runs, plus slowed previews of the pack-away):
+  17.3 s; camera 4 moves, 100°, peak 41°/s; no errors. The pouch reads at the front-right of your belt from the
+  `Pouch` camera once his left hand moved to his hip.
+- Not tested yet: panel rows (Phase 4), the other four Sins after the shared-code changes, respawn/LEAVE mid-scene,
+  real server pull, phone (Phase 5).
+- Details: [GLUTTONY_AWAKENING_BRIEF.md](GLUTTONY_AWAKENING_BRIEF.md) §16.
+
 ## 2026-12-14 (Aizu + Claude): Gluttony awakening Phase 2, the 12 clips and the pouch check (Lobby v427, not published)
 
 - New authoring modules `GluttonyClipSpec`, `GluttonyReactionSpec`, `BuildGluttonyClips`; the 12 clips are in

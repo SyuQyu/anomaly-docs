@@ -269,6 +269,52 @@ The owner asked for sound effects. The rules for this set:
   - The sounds have not been listened to; the choice is by library name and description.
   - Owners can change or moderate assets later.
 
+### Gluttony awakening sound effects (2026-12-14, Lobby v431)
+
+Same rules as the Lust, Wrath, Pride and Greed sets:
+
+- No voices.
+- Only `ProSoundEffects` library sounds.
+- Each was inserted only into `ServerStorage.AssetReview.GluttonyAudio`, with no Play during review.
+
+All four candidates were bare `Sound`s:
+
+- 0 descendants, 0 scripts and 0 attributes;
+- no PackageLink;
+- only the insert tool's own tag, which was removed.
+
+Each was preloaded in Edit and reported `IsLoaded = true` with the length below. Then each was moved to
+`ReplicatedStorage.ClassAwakeningAssets.Gluttony.Audio` with a `Source` attribute and SoundGroup `Interface`, and the
+review folder (and the then-empty `AssetReview` folder) was deleted.
+
+| Sound (`Gluttony.Audio`) | ID | Name / creator | Length | Use | Decision |
+|---|---|---|---|---|---|
+| `Notice` | 9117415041 | Plastic Bag Jerk Quick Yank Papery 6 (SFX) / ProSoundEffects | 2.26 s | The snack lowered (cut after 0.5 s, volume 0.35) | **STATIC ASSET** |
+| `Pat` | 9113819837 | Cloth Flap 17 (SFX) / ProSoundEffects | 0.62 s | Pats on the pack and the pouch (volume 0.45) | **STATIC ASSET** |
+| `Clip` | 9113243990 | Bag Buckle Clip 2 (SFX) / ProSoundEffects | 3.05 s | Unclipping and clipping the pouch (cut after 0.35 / 0.7 s, volume 0.5) | **STATIC ASSET** |
+| `Pack` | 9113842150 | Cloth Whooshes Soft Whooshing Pass Bys 1 (SFX) / ProSoundEffects | 3.18 s | Him and the pack being pulled into the pouch (volume 0.45) | **STATIC ASSET** |
+
+These are copies of already gated sounds:
+
+- `Pad`: Greed's pad (Pride's ticking bass hum), slowed to 0.8 and at volume 0.28.
+- `Rustle`, `Step`, `Wisp`, `Beat`, `Pulse`, `Title` and `Glint`.
+
+Not used:
+
+- **A warm pad:** the only long library result was a choral tone, and choral counts as voices, so the brief's fallback
+  (Greed's pad, slowed down) is used instead.
+- **A candy wrapper:** the "wrapper" results were community uploads named after other games. None was inserted.
+
+**Limits:** the sounds haven't been listened to, and owners can change or moderate them later.
+
+**Effects** (`Gluttony.Effects`):
+
+- `ChestPulse`, `Glint`, `PackTrail` (from `CoinTrail`) and `PackPuff` (from `GoldSpill`, drifting up) are copies of
+  our own Greed templates, recoloured orange E8821E and warm white.
+- `Pouch` is our own model of 5 Parts (leather body, flap, orange strap, brass buckle, belt loop), welded with
+  WeldConstraints, with a `Clasp` attachment and a `Glow` PointLight.
+- They use only Roblox's built-in particle textures. No third-party content, 0 scripts.
+
 ### Greed awakening sound effects (2026-12-14, Lobby v417)
 
 Same rules as the Lust, Wrath and Pride sets:

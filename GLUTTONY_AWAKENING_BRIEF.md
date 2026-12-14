@@ -1,11 +1,11 @@
-# Gluttony awakening: brief (approved 2026-12-14), Phase 0 audit, Phases 1–2
+# Gluttony awakening: brief (approved 2026-12-14), Phase 0 audit, Phases 1–3
 
 CAR REPAIR SHOP [ANOMALY]
 EXCLUSIVE CLASS AWAKENING — GLUTTONY: ONE MORE POCKET
 LOBBY CINEMATIC, FIFTH CLASS
 
 Status: written 2026-12-14 by Aizu + Claude. The owner approved it unchanged. Phase 0 audit is in §13, Phase 1 (stage,
-cameras, config) in §14, Phase 2 (the 12 clips, the pouch check) in §15.
+cameras, config) in §14, Phase 2 (the 12 clips, the pouch check) in §15, Phase 3 (the scene) in §16.
 
 This is the fifth class awakening. It reuses everything built for Lust, Wrath, Pride and Greed
 ([LUST_AWAKENING_HANDOFF.md](LUST_AWAKENING_HANDOFF.md), [WRATH_AWAKENING_HANDOFF.md](WRATH_AWAKENING_HANDOFF.md),
@@ -569,3 +569,90 @@ Where he ends up: your avatar 2.39 in front of you and 1.70 to your right; a def
 - Measuring the cameras in a running scene (Phase 3).
 - Your hand pose on very wide coats or skirts. The raycast puts the pouch on the outside, but the hand may hover in
   front of it.
+
+## 16. Phase 3: the scene (2026-12-14, Lobby v431, not published)
+
+Backup: `ServerStorage.ScriptBackups.2026-12-14_BeforeGluttonyScene` (`ClassAwakening`, `ClassAwakeningConfig`).
+
+### What was built
+
+- **`LobbyClient.ClassAwakening`**:
+  - `Sequences.OneMorePocket`, the scene itself.
+  - `GluttonyPreviews` and `PreviewSets.OneMorePocket`, for the panel's clip rows in Phase 4.
+  - **Pouch helpers:** `pouchSpot` / `pocketAt` (the belt raycast and his stand point), `makePouch`, `pouchTo`,
+    `pouchInHand`, `pouchOnPlayer` (slides from his hand to your belt in 0.15 s), `pouchAway`.
+  - **Pack helpers:** `leavePack` (unwelds and anchors the pack where it is, in a holder model) and `packHome`.
+  - **Effects:** `shrinkInto` (`ScaleTo` + `PivotTo` toward the pouch every frame), `streak` (the orange trail),
+    `bulge` (pouch scale pulse, glow and puff), `claspGlint`.
+  - **Cues:** `riseCues`, `pocketCues`, `reactionCues`, `packEvents`.
+  - **Small additions:** `play` and `holdEnd` (holds your clip on its last frame, so you don't drop to rest pose
+    between clips). `reset` now also returns the pouch and the pack, for the preview loop.
+- **`ClassAwakeningConfig.CLASSES.Gluttony`**:
+  - `Timing` set from the clips.
+  - `Pocket` gains `Drop` 0.1 and `Slide` 0.15.
+  - New `Bulge` (×1.35, 0.12 s up and 0.3 s down) and `Shrink` (to 2%, Sine InOut).
+- **`Gluttony.Audio`:** 12 sounds, 4 of them new from ProSoundEffects (Notice, Pat, Clip, Pack). The 4 new ones are
+  recorded in [ASSET_SECURITY_REPORT.md](ASSET_SECURITY_REPORT.md) as STATIC ASSET. Pad: Greed's pad slowed to 0.8 (the
+  only library pad was choral, so it counts as voices).
+- **`Gluttony.Effects`:**
+  - `ChestPulse`, `Glint`, `PackTrail`, `PackPuff`: orange copies of our Greed templates.
+  - `Pouch`: our own 5-part leather pouch with an orange strap, a brass buckle, a `Clasp` attachment and a `Glow` light.
+- `GluttonyReactionSpec`: two `Pat` markers on your reaction pats.
+- `GluttonyClipSpec`: during the pouch beat his left hand now rests on his hip, not his belly. On his belly, it hid the
+  pouch from the `Pouch` camera.
+
+### The scene, in order (times from the scene start, measured in Play)
+
+| Time | What happens |
+| --- | --- |
+| 0 | Pad in, fade, cut to `Open`; he plays his showcase loop |
+| 1.8 | The snack comes down (`Notice`, wrapper rustle) |
+| 3.2 | He shrugs out of the straps (`Rustle`). The pack stays on the floor where it is, then he gives it a pat |
+| 3.9 | `Push`: the camera moves to `Rise` (1.8 s) and `glide` lifts him onto `StandMark` |
+| 5.2 | The waddle (low-pitched snow steps). He grows to your scale on the way to the stand point from the belt raycast |
+| 6.6 | `Pocket` starts; the camera moves to `Pouch` (1.4 s) |
+| 7.4 | `Unclip`: the pouch appears in his right hand (buckle unclick) and you look down |
+| 8.2 | `Clip`: the pouch slides onto the front-right of your belt (buckle click); heartbeat starts |
+| ~8.9 | The caption, one of the three lines |
+| ~9.2, ~9.5 | Two pats (cloth flap) |
+| ~9.8 | `Release`: the camera moves to `Transfer` (1.5 s) |
+| 10.9 | He shrinks into the pouch with an orange streak (`Pack` whoosh); half size at 11.4 |
+| 11.6 | The pack flies in from the seat and shrinks into the pouch, last |
+| 12.4 | The pouch bulges and glows; you start the reaction; an orange glow runs from the pouch to your chest (`Wisp`) |
+| 13.0 | Chest pulse (`Pulse`), heartbeat stops; your two pats on the pouch; the camera moves to `Final` (1.6 s) |
+| 13.2 | Glint on the pouch clasp |
+| 13.7 | Title `EPIC CLASS ACQUIRED / GLUTTONY / THE QUARTERMASTER / ALWAYS ROOM FOR ONE MORE.`, you in the sturdy idle |
+| 17.3 | Fade out and cleanup; back to the summary (`GLUTTONY · NEW`) |
+
+**Length:** 17.3 s from setup to cleanup on your avatar, measured the same way as Greed's 16.4 s. That's longer than
+the brief's 13 s target: getting up from the floor and the pouch beat each take about a second more than Greed's
+bench rise and handshake. A first run was 18.0 s; moving the `Final` camera move and the clasp glint earlier saved
+0.7 s.
+
+### Checks (Studio Play, the panel's "PULL x1 NEW GLUTTONY" row, three full runs)
+
+- **The camera** (recorded every frame):
+  - 4 moves (`Rise`, `Pouch`, `Transfer`, `Final`), 100.4° in all;
+  - peak 41°/s, peak travel 6.0 studs/s (the `Open` → `Rise` pull-back), each move 1.4 s or longer;
+  - no zoom in and out, no swing back.
+- **His position:** he stopped 2.39 in front of you and 1.70 to your right, as in Phase 2. After the clip his hand is
+  0.36 from the pouch centre, which puts it on the pouch's front face.
+- **The shrink:** him to 2% in 0.9 s (half size 0.5 s in), the pack to 2% in 0.75 s, both ending inside the pouch.
+  He and the pack are hidden at the end.
+- **What the captures show:**
+  - **Open:** him seated with the snack.
+  - **Rise:** standing at `StandMark` with the pack left behind on the floor.
+  - **Pouch:** him reaching to the pouch at your belt. With the hip pose, the pouch is visible between you.
+  - **Transfer** (a 0.1× and 0.2× preview of the pack-away): the pouch on your belt, him gone, then the pack flying in.
+  - **After the reaction:** your hand on the pouch.
+- **Console:** no errors from the scene in any run; only the usual Studio DataStore messages.
+- **Leaving:** the holder is removed and you're back at the summary; the showcase Gluttony and his pack are untouched
+  (all of this happens on a local copy).
+
+### Not checked yet (Phase 4–5)
+
+- The panel's Gluttony clip rows and fake pulls, and the "no scene" row moving to Envy.
+- Lust, Wrath, Pride and Greed after the shared-code changes.
+- Respawn or LEAVE mid-scene, the real server x10, and phone text.
+- A frame-by-frame look at the streak and the bulge. The captures are slower than these effects; only their timing and
+  the end state were checked.

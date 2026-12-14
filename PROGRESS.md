@@ -2,6 +2,16 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-14 (Aizu + Claude): Greed awakening Phase 5, regression (Lobby v420, not published)
+
+- No place changes. Lust (13.7 s), Wrath (12.7 s) and Pride (17.3 s) fake pulls unchanged.
+- Real server x10: the first batch rolled a new Greed; the real scene played (16.4 s), summary GREED NEW, server
+  `ClassOwned_Regular` true with `Class` empty. A batch without a new Sin and a real x1 played no scene.
+- Respawn with the coin in the air, mid-handshake and during the title: all clean. LEAVE after the scene: clean.
+  The server never had the scene folder. Greed's text is shorter than Pride's, which fit on a simulated phone.
+- Not tested: other players watching in a live server, an R6 player, a real phone. Details:
+  [GREED_AWAKENING_HANDOFF.md](GREED_AWAKENING_HANDOFF.md), "Regression (Phase 5)".
+
 ## 2026-12-14 (Aizu + Claude): Greed awakening, calmer camera (Lobby v420, not published)
 
 - The owner found Greed's camera dizzying. It made 6 moves (377° in all, up to 186°/s), zoomed in and straight out,

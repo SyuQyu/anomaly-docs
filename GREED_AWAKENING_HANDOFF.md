@@ -5,7 +5,7 @@ Fourth class awakening ("The Deal"). The brief and the Phase 0 audit are in
 [LUST_AWAKENING_HANDOFF.md](LUST_AWAKENING_HANDOFF.md), [WRATH_AWAKENING_HANDOFF.md](WRATH_AWAKENING_HANDOFF.md),
 [PRIDE_AWAKENING_HANDOFF.md](PRIDE_AWAKENING_HANDOFF.md).
 
-Status: Phase 4 done, camera calmed (Lobby v420, not published). A new Greed plays the cinematic in Studio. In live,
+Status: Phase 5 done (Lobby v420, not published). A new Greed plays the cinematic in Studio. In live,
 `CanPlay("Regular")` is false while its 12 animation IDs are 0, so players skip it until the owner publishes them.
 
 ## Stage (Phase 1)
@@ -375,7 +375,33 @@ New constant `GREED_DUPLICATE` and four rows after `PULL x1  NEW GREED`:
 **Note:** Greed + Wrath + Lust in one x10 runs about 43 s before the summary, and Greed + Pride + Wrath + Lust would
 be about 60 s. Both are very rare (several first-time Sins in one x10).
 
+## Regression (Phase 5, Studio Play, R15 avatar, Lobby v420)
+
+No changes to the place in this phase.
+
+| Test | Result |
+| --- | --- |
+| Lust fake x1 | LustClone scene 13.7 s, title LUST 966EA0 (as before) |
+| Wrath fake x1 | WrathClone scene 12.7 s, title WRATH D8392E (as before) |
+| Pride fake x1 | PrideClone scene 17.3 s, title PRIDE 3FC8E8 (as before) |
+| Real server x10 (admin gave 120,000 coins) | **Batch 1 rolled a new Greed at #2** (with new Sloth and Gluttony). The real scene played GreedClone for 16.4 s, then the summary with GREED / NEW at #2. Server: `ClassOwned_Regular` true, `Class` still empty. The showcase Greed at his normal pivot, 0 transparent parts, NameTag on |
+| Real server x10, batch 2 | only a duplicate Sloth; no scene |
+| Real server x1 after reopening | no Sin; no scene |
+| Respawn 1.2 s in (fade-in, before the flip) | clean |
+| Respawn 2.4 s in, **coin in the air** | clean; 0 coins left |
+| Respawn mid-handshake (requested with the caption on) | clean; server had no `ClassAwakening` folder during the scene |
+| Respawn 13.6 s in, **title fully on** | clean; title hidden |
+| Respawn during the walk and the fade (Phase 3), and mid-chain (Phase 4) | clean |
+| LEAVE right after a Greed scene | gacha closed, camera Custom, own character visible, walk speed 16, LobbyHud on, ambience 0.100, nothing hidden on the bench, Greed's NameTag on |
+| Phone text | compared in the same overlay with Pride's lines, which fit on a simulated iPhone 7 in Pride's Phase 5: Greed's longest caption "Don't spend it all in one place." is 203 px against Pride's 210; "EVERYTHING HAS A PRICE." 160 px against "NOTHING ESCAPES YOUR EYE." 184; "THE REGULAR" is shorter than "THE INSPECTOR". So Greed fits too. Not re-run in the Device Simulator |
+| Console | client 0 errors or warnings; server only the usual Studio DataStore errors |
+
+"Clean" means: holder gone, camera Custom, fade and overlay hidden, gacha closed, HUD on, ambience 0.100, nothing
+hidden on the bench, 0 coins, 0 effects, no heartbeat or pad playing, walk speed 16.
+
+**Not tested:** a live server with other players watching (visual only on the puller's client, so they should see
+nothing), an R6 player avatar, and a real phone.
+
 ## Next
 
-- **Phase 5:** regression (Lust, Wrath and Pride unchanged; a real server x10; respawn at more points; LEAVE; server
-  isolation; phone text).
+- **Phase 6:** final docs and the Indonesian final report (`GREED_AWAKENING_FINAL_REPORT_ID.md`).

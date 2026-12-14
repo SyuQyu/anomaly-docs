@@ -63,8 +63,8 @@ Read in this order:
     Pocket" (he clips an extra pouch to your belt, then dissolves and possesses you like the other Sins; the pouch
     stays as his gift; brief, audit and phase notes: [GLUTTONY_AWAKENING_BRIEF.md](GLUTTONY_AWAKENING_BRIEF.md)).
     Done (Lobby v435, not published), clips not published yet. Final report (Indonesian):
-    [GLUTTONY_AWAKENING_FINAL_REPORT_ID.md](GLUTTONY_AWAKENING_FINAL_REPORT_ID.md). Next: Envy (brief written,
-    waiting for approval: [ENVY_AWAKENING_BRIEF.md](ENVY_AWAKENING_BRIEF.md)), then Sloth.
+    [GLUTTONY_AWAKENING_FINAL_REPORT_ID.md](GLUTTONY_AWAKENING_FINAL_REPORT_ID.md). Next: Envy (brief approved,
+    Phase 0 done: [ENVY_AWAKENING_BRIEF.md](ENVY_AWAKENING_BRIEF.md)), then Sloth.
 23. [SCRATCHED_CARS_HANDOFF.md](SCRATCHED_CARS_HANDOFF.md): the scratched-paint job (inspect the paint, rub each
     scratch off in a close-up, Polish compound stock). Play-tested, fixes re-played. Not saved.
 

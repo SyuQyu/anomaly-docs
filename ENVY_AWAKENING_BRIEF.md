@@ -1,11 +1,13 @@
-# Envy awakening: brief (draft 2026-12-14, waiting for the owner's approval)
+# Envy awakening: brief (approved 2026-12-14), Phase 0 audit
 
 CAR REPAIR SHOP [ANOMALY]
 EXCLUSIVE CLASS AWAKENING — ENVY: THE ECHO
 LOBBY CINEMATIC, SIXTH CLASS
 
-Status: written 2026-12-14 by Aizu + Claude. **Not approved yet.** Nothing in Studio has changed for Envy. The owner
-approves this brief (or picks an alternative from §12), then Phases 0–6 follow, one at a time.
+Status: written 2026-12-14 by Aizu + Claude. The owner approved it unchanged. Phase 0 audit is in §13. The audit
+changed three things, already written into §1, §2, §4 and §7: he looks off to the north, not at Pride; he keeps his
+arms folded and sidesteps north before the walk, because his hanging arms would go through Sloth; and the marks move
+0.9 studs north.
 
 This is the sixth class awakening. It reuses everything built for Lust, Wrath, Pride, Greed and Gluttony
 ([LUST_AWAKENING_HANDOFF.md](LUST_AWAKENING_HANDOFF.md), [WRATH_AWAKENING_HANDOFF.md](WRATH_AWAKENING_HANDOFF.md),
@@ -27,9 +29,10 @@ Order of the remaining Sins: **Envy** (Rare), then Sloth (Rare). The owner can c
 
 ## 1. The concept
 
-Envy stands at the end of the row with his arms crossed, glaring sideways at Pride and tapping his foot. When the
-player binds him, **the tapping stops**. His cracked white mask turns slowly from Pride to the player. He uncrosses
-his arms and walks over, never taking his eyes off them.
+Envy stands at the end of the row with his arms folded, glaring off to the side and tapping his foot. When the
+player binds him, **the tapping stops**. His cracked white mask turns slowly to the player. He steps out from beside
+Sloth and walks over with his arms still folded, never taking his eyes off them, and uncrosses them only when he
+stops in front of them.
 
 He stops facing the player and **copies them**. The player shifts their weight; half a beat later he does the same,
 like a mirror. The player raises a hand and looks at it; he does too, half a beat late. On the third gesture there is
@@ -62,7 +65,7 @@ quicker."
 | Perk | `Echo`: when another player finishes a repair, the next repair hold is 3 % shorter (+0.2 %/level), for 45 s. Skill 2 `EchoLink` (LV 3): passes a smaller echo (1.5–2.2 %) to the nearest teammate within 30 studs, 45 s team cooldown |
 | Showcase model | `Workspace.RoleBoard.Showcase.Envy`, R6, attribute `Sin = Envy` |
 | Where | pivot (-71.07, 0.04, 86.12), facing +X. **The last Sin in the row**, standing |
-| Showcase pose | `ShowcasePose`, 18 keyframes, 7 s loop. Standing, arms crossed, turned to glare at Pride (`EnvyGlare`), foot tapping |
+| Showcase pose | `ShowcasePose`, 18 keyframes, 7 s loop, Action. Standing, both forearms held forward at chest height (the R6 version of folded arms), torso turned 16–26° and head 8–50° **to the north**, away from Pride (the older handoff says "at Pride"; measured in Play, it isn't). The right foot taps. Details in §13 |
 | Showcase animation | `134485816146010`. Do not overwrite it |
 | Look | white **cracked mask** on `FaceFrontAttachment`, messy black hair (`HairAttachment`), a black **left shoulder pad**, green mechanic jumpsuit shirt, dark green cargo pants, the "Stare" face |
 | Colour | `#2E8A4C` dark green (`GachaCounterConfig`, name tag) |
@@ -92,17 +95,17 @@ Same as before: the token settles, the UI hides, a fade, the background ducks.
 
 ### B — The tapping stops
 
-1. The local clone starts from his showcase pose: arms crossed, glaring at Pride, foot tapping.
+1. The local clone starts from his showcase pose: arms folded, looking off to the north, foot tapping.
 2. The foot stops mid-tap. A beat of stillness.
-3. His head turns slowly from Pride to the player (about 1 s, no snap), then his body follows.
-4. He uncrosses his arms.
+3. His head turns slowly to the player (40–50°, about 1 s, no snap), then his body follows. The arms stay folded.
 
 ### C — The approach
 
-1. A short, straight, unhurried walk to the player: shoulders a little forward, hands loose, head level and **locked
-   on the player** the whole way.
-2. No circling (that was Pride). Scaled to the player (`ReferenceScale`) like the other walks.
-3. He stops at about 3 studs, facing the player, a little closer than is comfortable.
+1. One sidestep north, about 0.9 studs, to get clear of Sloth (§13).
+2. A short, straight, unhurried walk to the player with his **arms still folded**, shoulders a little forward, head
+   level and **locked on the player** the whole way.
+3. No circling (that was Pride). Scaled to the player (`ReferenceScale`) like the other walks.
+4. He stops at about 3 studs, facing the player, a little closer than is comfortable, and uncrosses his arms.
 
 ### D — The echo (the defining moment)
 
@@ -163,7 +166,8 @@ The same limits as Gluttony (memory: awakening cameras stay calm):
 - Every shot is checked with the owner's own avatar standing on `PlayerMark` (big hats block shots) and with the
   neighbours in place (Sloth on the floor to the south).
 
-Proposed shots, all from the **north side** (open floor, nothing behind him but the row of Sins):
+Proposed shots, all from the **north-east** (open snowy road; from due north the whole Sin row lines up behind him,
+see §13):
 
 - `Open`: his mask and crossed arms, Pride's direction off-frame, for the tapping stop and the head turn.
 - `Approach`: wide enough for the walk, on the same side as the echo shot.
@@ -178,9 +182,9 @@ Built with the PoseBuilder pipeline in `ServerStorage.ClassAwakeningAuthoring` (
 
 | Clip | Rig | Notes |
 | --- | --- | --- |
-| `EnvyAwakeningTurn` | R6 | showcase pose → the foot stops → slow head turn → body turns → arms uncross. Markers `Stop`, `Look`, `Turn` |
-| `EnvyStalkWalk` | R6 | slow in-place loop, shoulders forward, hands loose, head steady |
-| `EnvyEcho` | R6 | three mirrored copies with the delays in §4 D, then the line beat. Markers `Copy1`, `Copy2`, `Copy3`, `Line` |
+| `EnvyAwakeningTurn` | R6 | showcase pose → the foot stops → slow head turn → body turns, arms stay folded → sidestep north. Markers `Stop`, `Look`, `Turn`, `Step` |
+| `EnvyStalkWalk` | R6 | slow in-place loop, **arms folded**, shoulders forward, head steady |
+| `EnvyEcho` | R6 | arms uncross, then three mirrored copies with the delays in §4 D, then the line beat. Markers `Uncross`, `Copy1`, `Copy2`, `Copy3`, `Line` |
 | `EnvyFade` | R6 | lowers the raised hand, holds the tilt while he dissolves. Marker `Pulse` |
 | `PlayerEnvyWait` R15 / R6 | both | uneasy, glancing at him as he comes closer |
 | `PlayerEchoLead` R15 / R6 | both | the three gestures that he copies (weight shift, look at the hand, head tilt). Markers `Lead1`, `Lead2`, `Lead3` |
@@ -195,8 +199,8 @@ in the clips, not in code.
 - Add `Workspace.RoleBoard.Awakening.Envy` with `Stage` (EnvyStart, EchoMark, PlayerMark) and `Cameras` (the shots in
   §5). No `StandMark`: he is already standing.
 - Markers anchored, invisible, collision, touch and query off. Stage parts in 2E8A4C.
-- Proposed start: `PlayerMark` on open snow in front of him, about (-64.5, 0.47, 86.1), facing -X; `EchoMark` about 3
-  studs in front of the player. Phase 0 checks the route stays clear of Sloth.
+- `PlayerMark` on open snow at about (-64.0, 87.0), facing -X; `EchoMark` about 3 studs in front of the player at
+  (-67.0, 87.0); a `SideMark` at (-70.6, 87.0) for the sidestep. Measured in §13.
 - **No props.** The hanging mask is his own `Accessory (Cracked MaskAccessory)`: the sequence unwelds it from the
   local clone and anchors it where it is before it fades. The real Envy is untouched.
 
@@ -261,3 +265,130 @@ don't claim untested things.
   faster, and possesses them. Ties to "steals the trick", but it needs a prop and reads as a mime act.
 - **Short version:** he never walks. The player stands in front of him at the end of the row, the echo happens from
   his spot, and he possesses them. About 10 s, cheapest, but less of a scene than the others.
+
+## 13. Phase 0 audit (2026-12-14, Lobby, Edit and Play, read only)
+
+Nothing in the place was changed. The measuring steps made one temporary copy of Envy on the Play client and removed
+it in the same session. `ServerStorage.AssetReview` doesn't exist, so nothing was under review when Play ran.
+
+**Studio captures work again.** All 3D captures came out black during the Gluttony work; today's Play captures show
+the scene normally, so later phases can check shots by eye again.
+
+### Envy showcase model
+
+- `Workspace.RoleBoard.Showcase.Envy`, R6 with standard Motor6D joints, HipHeight 0, `Animator` present, name display
+  off. Only `HumanoidRootPart` is anchored, at (-71.07, 3.04, 86.12), facing +X. Only the Torso has CanCollide on. No
+  scripts anywhere in the model.
+- His feet are at y 0.04. The colliding floor is at y 0.007 and the snow layer (y 0.47) is visual only, so his feet
+  sit in the snow like everyone else's. Standing already, so no lift or drop when the scene starts.
+- Three accessories, each a 1-stud Part with a SpecialMesh, joined by a plain `Weld`, none with scripts:
+
+| Accessory | On | Attachment | Notes |
+| --- | --- | --- | --- |
+| `Accessory (Cracked MaskAccessory)` | Head | `FaceFrontAttachment` | mesh 131586671650359, 0.47 in front of the head centre, 0.1 up |
+| `AnimeShortHairAccessory9` | Head | `HairAttachment` | handle 2 × 2 × 2 |
+| `Black Left Shoulder Pad` | Left Arm | `LeftShoulderAttachment` | |
+
+- Face decal 8560915 (Stare). `Head.NameTag` BillboardGui: Title "ENVY" 2E8A4C, Tagline "The copycat." A3A19C, 1.7
+  above the head.
+- Both arms have `RightGripAttachment` / `LeftGripAttachment`; the torso has the waist and body attachments.
+
+### Showcase pose
+
+`ShowcasePose`: 18 keyframes, 7 s loop, priority Action. Sampled in Play from the real track (`134485816146010`):
+
+- **He doesn't look at Pride.** The torso is turned 16–26° and the head 8–50° to the north (to his right), towards
+  the open road. Pride is due south of him. The older preview-models handoff says the turn was flipped to face Pride;
+  in the live animation it points the other way. Not changed: the showcase animation stays as it is. For the scene
+  this helps. The player stands east of him, so the head turn is only 40–50°, an easy, calm move.
+- **The arms aren't really crossed.** Both forearms are held forward at chest height, the hands 1.4 in front of the
+  torso and apart (left hand 0.3 low and 0.6 in from the left shoulder, right hand 0.4 high and a little out). From
+  the front it reads as folded arms. A straight R6 arm can't cross further.
+- The right foot taps (it lifts from 0.05 to 0.16 and back). Between 3.6 and 4.7 s the head comes up to 12° and swings
+  towards the front, then back.
+- The first frame of `EnvyAwakeningTurn` must match this pose exactly.
+
+### Sloth, and why the walk changed
+
+Sloth sits on the floor just south of him (box over his loop: x -71.4 to -68.5, z 81.2 to 85.4, up to y 4.1). His
+right arm reaches up to z 85.35 at shoulder height. Tested with a box test (separating axes, real Sloth parts sampled
+over his loop, Envy's arms with ±30° walk swing):
+
+| Envy's arms | At his spot (z 86.12) | Along z 86.12 | Along z 87.0 |
+| --- | --- | --- | --- |
+| Hanging at his sides | 0.47–0.56 into Sloth | into Sloth until x -67.6 | into Sloth until x -68.6 |
+| Folded in front | 0.2 into Sloth (the showcase already has them this close) | into Sloth until x -68.6 | **clear all the way, 0.35–0.5 gap** |
+
+So: **he keeps his arms folded through the turn, sidesteps 0.9 north to z 87.0, and walks east with his arms still
+folded**, uncrossing them only at `EchoMark`. That suits him anyway: closed, watchful. The marks move to z 87.0 so the
+walk is straight.
+
+### Proposed marks (confirmed in Phase 1)
+
+| Mark | Position (floor) | Notes |
+| --- | --- | --- |
+| `EnvyStart` | his showcase pivot (-71.07, 86.12) | standing |
+| `SideMark` | about (-70.6, 87.0) | one sidestep, arms folded |
+| `EchoMark` | about (-67.0, 87.0), facing +X | 3 studs in front of the player, `ReferenceScale` |
+| `PlayerMark` | about (-64.0, 87.0), facing -X | open snow, 4.5 studs clear of Sloth |
+
+- The walk from `SideMark` to `EchoMark` is about 3.6 studs.
+- Your avatar in Play: R15, height scale 0.99, head 5.2 above the feet. Envy's head is at 4.5, so the player looks
+  slightly down at him, which suits the scene.
+- **Length estimate:** fade in 1 + tapping stop and turn 1.5 + sidestep and walk 2.5 + echo 3.2 + line 1 + possession
+  2.2 + title 2.5 ≈ **13.9 s**, against the 12–13 s target. Phase 3 trims the walk and the gaps between gestures.
+
+### The mask and the dissolve
+
+Tested on a copy of him in Play:
+
+- The mask unwelds cleanly: destroy its `Weld`, anchor the handle, and it stays exactly where it was (0 studs moved
+  after 0.5 s) with the head already hidden. Its Transparency fades normally. So "the mask goes last" is: unweld and
+  anchor the mask, run Gluttony's `fadeAway` / `puff` on the rest, then fade the mask and puff it into the streak.
+  `reset` puts the weld back for preview loops.
+- `Model:ScaleTo` on the copy works, **0.19 ms per call**, in case Phase 1 needs `ReferenceScale` on him.
+- A fresh copy has no playing tracks, so the sequence loads its own (as for the others).
+
+### Floor and cameras
+
+- Raycast grid x -72..-60, z 84..90 (colliding parts only, 91 rays): flat at y 0.007 everywhere. Nothing stands on
+  the route.
+- **North of him is an open snowy road.** A camera due north sees the whole Sin row end-on behind him, so Phase 1
+  angles the shots from the north-east, where the row falls out of frame or far behind. The `Echo` shot needs both of
+  them side-on, so it sits north-east and level with their chests.
+- The Studio-only preview panel covers the left of every Play capture; the real scene hides it.
+
+### What the shared code already covers
+
+- **Reusable as it is:** `prepare`, `route` with `ReferenceScale`, `walk`, `say` / `unsay`, `heartbeat` / `calm`,
+  `chestPulse`, `glint`, `setEmitters`, the title, cleanup, `holdEnd`, `FindAll`, `Hold`, `Release`, `PreviewSets`,
+  `CanPlay`.
+- **From Gluttony:** `fadeAway` / `unfade` (saved Transparency), `puff` (with `Entry.Burst`), `streak` (the essence
+  into the chest), the timed `FadeOut` groups, the sorted events timeline and `reset` for preview loops.
+- **New for Envy:** the sidestep (a two-point route: `SideMark`, then `EchoMark`); hanging the mask (unweld, anchor,
+  fade last, put back in `reset`); the `Sequences` entry and `EnvyPreviews`; the config entry `CLASSES.Envy` with
+  `Stage` "Envy" and `Tag` "RARE CLASS ACQUIRED". The echo delays live in the clips, so no timing code.
+- **Preview panel:** the "no scene" row (`OtherSin`, now "PULL x1 NEW ENVY (NO SCENE)") moves to Sloth.
+- **The gacha:** nothing class-specific, no change.
+
+### Sounds
+
+- **Reusable, already gated:**
+  - Pad: `Pad` (Deep Ticking Bassy Hum 2, 9125674114) at a slightly higher speed for a thinner, cooler bed, or Lust's
+    `Drone` (AIR DRONE 02);
+  - Stop: one `Step` (snow stomp), soft;
+  - Turn and the copy swish: `Rustle` (Cloth Rustle 5), the copy played twice, the second quieter;
+  - the dissolve: Gluttony's `Pack` (Cloth Whooshes Soft);
+  - `Wisp`, `Beat`, `Pulse`, `Glint`, `Title`.
+- **To find and gate in Phase 3:** a dry crumble for the mask (plaster or chalk). Fallback if nothing passes the
+  gate: `Shimmer` low and short. A dedicated cool pad is optional.
+
+### Risks for later phases
+
+- **Sloth at the start:** the turn clip must keep the folded arms inside the tested envelope until the sidestep ends.
+  Phase 2 checks every frame of `EnvyAwakeningTurn` against Sloth.
+- **The echo on a phone:** the gestures must be big enough to read at the `Echo` shot: whole-arm raises and a clear
+  head tilt, not finger moves.
+- **Mirroring across rigs:** the player clip is R15 or R6 and his is R6, so the copy has to look like the same move on
+  different bodies. Phase 2 checks both pairs side by side.
+- **Length:** about 13.9 s before trimming.

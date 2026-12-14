@@ -2,6 +2,24 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-14 (Aizu + Claude): Envy awakening, brief approved, Phase 0 audit (Lobby, read only, nothing changed)
+
+- The owner approved [ENVY_AWAKENING_BRIEF.md](ENVY_AWAKENING_BRIEF.md) unchanged. The Phase 0 audit is in its §13.
+- Found in Play:
+  - his showcase pose looks **north**, away from Pride, which is the opposite of what the older handoff says;
+  - the "crossed" arms are forearms held forward;
+  - his hanging arms would go 0.5 into Sloth's arm.
+- Brief updated to match. He keeps his arms folded, sidesteps 0.9 north and walks along z 87.0 (clear by 0.35–0.5),
+  and uncrosses his arms only at `EchoMark`. Proposed marks: `SideMark` (-70.6, 87.0), `EchoMark` (-67.0, 87.0),
+  `PlayerMark` (-64.0, 87.0).
+- Tested on a temporary client copy, removed afterwards:
+  - the mask unwelds and stays put when anchored, and its Transparency fades;
+  - `ScaleTo` takes 0.19 ms per call.
+- Floor flat at 0.007, north side open. Gated sounds to reuse are listed. Still needed: a mask crumble. Length estimate
+  13.9 s, against a 12–13 s target.
+- Studio 3D captures render normally again in Play.
+- Next: Phase 1 (stage, cameras, config).
+
 ## 2026-12-14 (Aizu + Claude): Envy awakening brief written (docs only, waiting for the owner's approval)
 
 - New [ENVY_AWAKENING_BRIEF.md](ENVY_AWAKENING_BRIEF.md): the sixth class awakening, ENVY "The Echo". He stops

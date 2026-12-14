@@ -2,6 +2,23 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-15 (Pandu + Claude): arrival variety, tow-ins and drivers who stay in the car (Gameplay, NOT saved, not published)
+
+- Scratched cars were saved first as Gameplay v711.
+- New: each story customer arrives in one of three ways, `Drive`, `StaysIn` or `Towed`.
+  - `StaysIn`: the car honks, and you talk to the driver through the window.
+  - `Towed`: the existing `TowTruck` brings the car in and drops it.
+  - Weights are in `ShiftConfig.ARRIVALS`; anomalies lean slightly towards the new two. Towed is only for FlatTire,
+    DeadBattery and Overheating.
+- Changed: `ShiftService`, `TowService` (+`Deliver`), `CustomerService`, `ShiftConfig`, `TowConfig`, `CustomerConfig`.
+  New sound `ServerStorage.CustomerTemplates.DriverHorn` (ProSoundEffects 9114402205).
+- Backups: `ScriptBackups.2026-12-15_BeforeArrivalVariety`.
+- Play-tested:
+  - StaysIn accepted, and StaysIn declined.
+  - Towed FlatTire accepted. This found one bug, the truck sinking 2 studs when it parked, which is now fixed.
+- Not tested: anomalous customers in the new arrivals, multiplayer, phones, other car models.
+- Details: [ARRIVAL_VARIETY_HANDOFF.md](ARRIVAL_VARIETY_HANDOFF.md).
+
 ## 2026-12-14 (Aizu + Claude): Envy awakening Phase 4, gacha and preview panel (Lobby v445, not published)
 
 - `AwakeningPreviewConfig` only (backup `ScriptBackups.2026-12-14_BeforeEnvyGacha`): five Envy pull rows (x1, x10 at

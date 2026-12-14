@@ -111,6 +111,16 @@ Audio cannot contain scripts.
   Sound, `PreloadAsync` status Success. It was then moved to `ReplicatedStorage.Shop.HorrorSounds.Boom`
   (SoundGroup `Horror`, Volume 0.9).
 
+## Driver horn audio (2026-12-15, Pandu + Claude)
+
+| Asset | ID / URL | Creator | Descendants | Scripts by class | Script paths | Dependencies | Limits | Decision |
+|---|---|---|---|---|---|---|---|---|
+| Ferrari 308 Car Honking Dual Air Horns 2 (SFX), 1.2 s | [9114402205](https://create.roblox.com/store/asset/9114402205) | ProSoundEffects | 0 (one Sound) | 0 / 0 / 0 | none | SoundId rbxassetid://9114402205 only | it was inserted straight into `ServerStorage.CustomerTemplates` as a bare Sound, not into `AssetReview` | **STATIC ASSET** |
+
+- It loads (`ContentProvider` status Success, TimeLength 1.23 s).
+- It is used as `ServerStorage.CustomerTemplates.DriverHorn` (Volume 0.8, roll-off 12–140), cloned by
+  `CustomerService.honk`.
+
 ## Scratch decal (2026-12-14, Pandu + Claude)
 
 | Asset | ID / URL | Creator | Descendants | Scripts by class | Script paths | Dependencies | Limits | Decision |

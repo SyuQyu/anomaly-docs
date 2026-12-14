@@ -67,6 +67,8 @@ Read in this order:
     Phases 0–4 done, Lobby v445: [ENVY_AWAKENING_BRIEF.md](ENVY_AWAKENING_BRIEF.md)), then Sloth.
 23. [SCRATCHED_CARS_HANDOFF.md](SCRATCHED_CARS_HANDOFF.md): the scratched-paint job (inspect the paint, rub each
     scratch off in a close-up, Polish compound stock). Play-tested, fixes re-played. Saved v711, not published.
+24. [ARRIVAL_VARIETY_HANDOFF.md](ARRIVAL_VARIETY_HANDOFF.md): customers now arrive three ways (drive in, stay in
+    the car and honk, or get towed in by the tow truck); anomalies lean slightly to the new two. Play-tested. Not saved.
 
 Also here (added 2026-11-21):
 

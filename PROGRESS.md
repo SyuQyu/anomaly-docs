@@ -2,6 +2,20 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-14 (Aizu + Claude): Gluttony awakening Phase 2, the 12 clips and the pouch check (Lobby v427, not published)
+
+- New authoring modules `GluttonyClipSpec`, `GluttonyReactionSpec`, `BuildGluttonyClips`; the 12 clips are in
+  `ReplicatedStorage.ClassAwakeningAssets.Gluttony.Clips` (new folder, `Effects` and `Audio` empty for Phase 3).
+  Backup `ServerStorage.ScriptBackups.2026-12-14_BeforeGluttonyClips`.
+- The pouch position now comes from a raycast onto the player's belt at run time (your coat puts it 1.05 out, a plain
+  body 0.5), so the scaled `PocketMark` is only the walk target. Numbers in `CLASSES.Gluttony.Pocket`.
+- Tested in Play on your avatar, the default R15 and the R6 dummy (frozen poses every 0.1 s): his hand lands 0.04–0.11
+  from the aim point at the clip and both pats; worst box overlap 0.10–0.18; heads at least 2.1 apart. Getting up
+  stays above −0.02 with `glide` running; player feet stay above the floor. Your hand on the pouch: R6 0.08, R15
+  0.44–0.62 (hand resting on top/side).
+- Not tested: the pouch prop, shrink, pack and cameras in a running scene (Phase 3).
+- Details: [GLUTTONY_AWAKENING_BRIEF.md](GLUTTONY_AWAKENING_BRIEF.md) §15.
+
 ## 2026-12-14 (Aizu + Claude): Gluttony awakening Phase 1, stage, calm cameras, config (Lobby v423, not published)
 
 - Backup `ServerStorage.ScriptBackups.2026-12-14_BeforeGluttonyAwakening` (`ClassAwakeningConfig`).

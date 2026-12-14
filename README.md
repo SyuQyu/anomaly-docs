@@ -60,8 +60,9 @@ Read in this order:
     Final report (Indonesian): [GREED_AWAKENING_FINAL_REPORT_ID.md](GREED_AWAKENING_FINAL_REPORT_ID.md). Next:
     Gluttony, Envy, Sloth.
 22. [GLUTTONY_AWAKENING_BRIEF.md](GLUTTONY_AWAKENING_BRIEF.md): the brief for the fifth class awakening, GLUTTONY
-    "One More Pocket" (he clips an extra pouch to your belt, then packs himself into it). Approved; Phase 0 and
-    Phase 1 (stage, calm cameras, config; Lobby v423, not published) done. Next: Phase 2, the 12 clips.
+    "One More Pocket" (he clips an extra pouch to your belt, then packs himself into it). Approved; Phases 0–2
+    (stage, calm cameras, config, the 12 clips and the pouch check; Lobby v427, not published) done. Next: Phase 3,
+    the scene.
 
 Also here (added 2026-11-21):
 

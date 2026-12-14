@@ -1,11 +1,11 @@
-# Gluttony awakening: brief (approved 2026-12-14), Phase 0 audit and Phase 1
+# Gluttony awakening: brief (approved 2026-12-14), Phase 0 audit, Phases 1–2
 
 CAR REPAIR SHOP [ANOMALY]
 EXCLUSIVE CLASS AWAKENING — GLUTTONY: ONE MORE POCKET
 LOBBY CINEMATIC, FIFTH CLASS
 
 Status: written 2026-12-14 by Aizu + Claude. The owner approved it unchanged. Phase 0 audit is in §13, Phase 1 (stage,
-cameras, config) in §14.
+cameras, config) in §14, Phase 2 (the 12 clips, the pouch check) in §15.
 
 This is the fifth class awakening. It reuses everything built for Lust, Wrath, Pride and Greed
 ([LUST_AWAKENING_HANDOFF.md](LUST_AWAKENING_HANDOFF.md), [WRATH_AWAKENING_HANDOFF.md](WRATH_AWAKENING_HANDOFF.md),
@@ -483,3 +483,89 @@ showcases are saved in rest pose), and the joints kept a cached pose that re-ena
 replacing his six Motor6Ds with fresh copies (same names, parts, C0 and C1) and placing each part from its joint. His
 pivot and bounding box now match the Phase 0 numbers to four decimals (centre -71.1426, 1.5960, 68.7165; size 4.0000 ×
 6.0320 × 4.0946), and the showcase plays normally in Play. Later phases pose copies only, never the real model.
+
+## 15. Phase 2: the 12 clips and the pouch check (2026-12-14, Lobby v427, not published)
+
+Backup: `ServerStorage.ScriptBackups.2026-12-14_BeforeGluttonyClips` (`ClassAwakeningConfig`).
+
+### Authoring
+
+New in `ServerStorage.ClassAwakeningAuthoring` (same PoseBuilder pipeline as the other Sins):
+
+- `GluttonyClipSpec`: his 4 clips on his own R6 joints. The rise starts from frame 0 of his `ShowcasePose` (the seated
+  pose), and `Reach` records the solved pouch pose.
+- `GluttonyReactionSpec`: the 4 player clips through `ReactionRig`, built for R15 and R6.
+- `BuildGluttonyClips`: builds all 12 into `ReplicatedStorage.ClassAwakeningAssets.Gluttony.Clips` (new folder with
+  empty `Effects` and `Audio` for Phase 3).
+
+| Clip | Length | Markers | What happens |
+| --- | --- | --- | --- |
+| `GluttonyAwakeningRise` | 3.95 s | Notice 0.6, Unstrap 2.05, PackPat 2.42, Push 2.6, Up 3.55 | freezes with the snack up, lowers it, "hang on" hand, looks you up and down, grins; rolls his shoulders out of the straps, pats the pack behind him, both hands to the floor, rises (legs swing down while `glide` lifts him), hitches his belt |
+| `GluttonyWaddleWalk` | 1.1 s loop | — | slow steps, side-to-side rock, both hands patting the belt in time |
+| `GluttonyPocket` | 3.7 s | Unclip 1.0, Clip 1.8, Line 2.45, Pat 2.82, Pat 3.09, Release 3.4 | looks at your belt, tuts, unclips the pouch from his own belt (right hand), holds it by his belly, clips it on, tug, line, two pats, lets go and steps back a little. His left hand stays on his own belt |
+| `GluttonyPackAway` | 2.4 s | Shrink 1.05, Pulse 2.1 | half a step back, a belly pat, then a proud hold while he shrinks |
+| `PlayerPocketWait` R15/R6 | 3.6 s loop | — | unsure; glances at him and at the big pack |
+| `PlayerPocketReaction` R15/R6 | 2.9 s | Clip 0.8, Line 1.45, Touch 2.5 | starts at his `Unclip`; looks down at the belt, lifts the right arm out of his way, looks up at the line, watches the pats, rests a hand on the pouch |
+| `PlayerGluttonyReaction` R15/R6 | 2.6 s | Pulse 0.55, Settle 2.35 | the pulse jolt, two pats on the pouch, a breath out, sturdy stance with a hand on the pouch |
+| `PlayerGluttonyIdle` R15/R6 | 3.2 s loop | — | under the title: hand on the pouch, slow breath, a small pat |
+
+### Placement: from the pouch, not from `PocketMark`
+
+The scaled `PocketMark` couldn't serve all three bodies: your coat puts the pouch 1.05 in front of you, a plain R15 or
+R6 body 0.5. So Phase 3 places him at run time:
+
+1. Raycast the proxy at belt height (R15 `LowerTorso`; R6 torso centre − 0.75), in line with the right leg, from 4 studs
+   in front, onto the first surface (coat or body).
+2. The pouch sits 0.15 out from that surface. His hand aims 0.45 out (it lands on the pouch's front face).
+3. He faces +X like `PocketMark`, his torso placed so the aim point is at `Reach` × his scale in torso space
+   (1.035 right, −0.88 down, 0.776 forward), feet on the floor.
+
+These numbers are now in config: `CLASSES.Gluttony.Pocket` (`Reach`, `HandOut` 0.45, `Depth` 0.15, `BeltDropR6`
+0.75, `Probe` 4). `PocketMark` stays as the walk target and the reference.
+
+Where he ends up: your avatar 2.39 in front of you and 1.70 to your right; a default R15 1.76 / 1.58; R6 1.69 / 1.48.
+
+### Checks (Studio Play, frozen poses sampled every 0.1 s, temporary copies only)
+
+- **The pouch reach** (his right hand's end to the aim point), clip / pat / pat:
+
+| Body | Clip | Pats | Worst box overlap with the player in the whole clip | Heads apart (closest) |
+| --- | --- | --- | --- | --- |
+| Your avatar (1.159) | 0.04 | 0.05, 0.04 | 0.18: his hat box against your fedora box | 2.71 |
+| Default R15 (1.042) | 0.06 | 0.05, 0.06 | 0.14: his arm on your hip as he winds up a pat | 2.16 |
+| R6 dummy (0.95) | 0.11 | 0.11, 0.11 | 0.10: his arm on your torso, same moment | 2.10 |
+
+  The box test uses the bounding boxes of the meshes (your fedora's box includes the antlers), so these are upper
+  bounds. The second half of `GluttonyPackAway` (the shrink) was also clean against every body.
+- **Getting up:** sampled with `glide` running from `Push` over `RiseMove` (0.8 s, Sine InOut) from his seat to
+  `StandMark`. The lowest corner of any limb is −0.02, under the 0.47 snow surface like everyone's feet. The first
+  version dipped to −0.18 because the legs swung down ahead of the lift; the swing now finishes after the lift.
+- **Walk** (scale 1): leg corners between −0.15 and +0.02 (in the snow). **Pack away:** lowest +0.02.
+- **Player feet:** lowest corner 0.01–0.04 across all 4 player clips on all three bodies.
+- **The player's hand on the pouch:** R6 arm tip 0.08 from the pouch. R15 hand centre 0.44 (default) and 0.62 (your
+  avatar, against the coat). Your coat puts the pouch 0.55 further out than on a plain body, so one pose can't hit
+  both exactly. It reads as a hand resting on the pouch (the hand sits on its top and side).
+- One look in Play from the `Pouch` camera, your avatar with his hand on an orange stand-in at the clip moment: the
+  pouch reads at the front-right of your belt and your right arm is out of his way.
+
+### Changed during the checks
+
+- The first pouch pose leaned 8° in and turned toward you: his beanie ran into your fedora (heads 1.8–2.1 apart).
+  Now he stands straight with the arm solved for the reach (29° forward, 17° in) and looks down at a smaller angle.
+- Lifting the pouch now brings it to his own belly, and the pat wind-up is smaller with a slight lean back. Before,
+  both pushed his arm 0.2–0.6 into a plain body.
+- After the release he steps back 0.2 (0.35 in `PackAway`), so your hand doesn't catch his tool belt.
+
+### How the solves were found
+
+- His reach is solved analytically from his R6 joints.
+- Your hand pose was solved by playing one-frame test clips through the Animator on your avatar and the default R15.
+  Setting the joints by hand gave different answers, about 0.3 studs off, because those rigs use AnimationConstraint
+  joints.
+
+### Not done yet
+
+- The pouch prop itself, the welds, the shrink and the pack (Phase 3).
+- Measuring the cameras in a running scene (Phase 3).
+- Your hand pose on very wide coats or skirts. The raycast puts the pouch on the outside, but the hand may hover in
+  front of it.

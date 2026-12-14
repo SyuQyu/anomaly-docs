@@ -2,6 +2,17 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-14 (Aizu + Claude): Envy awakening brief written (docs only, waiting for the owner's approval)
+
+- New [ENVY_AWAKENING_BRIEF.md](ENVY_AWAKENING_BRIEF.md): the sixth class awakening, ENVY "The Echo". He stops
+  tapping his foot at Pride, walks to the player, copies three of their gestures (0.5 s late, 0.25 s late, then in
+  sync), says "Nice trick. Mine now.", and possesses the player; his cracked mask hangs in the air a beat and goes
+  last. The player ends in his arms-crossed pose. Target 12–13 s, Rare title card, 12 clips, no new prop.
+- Facts checked in Studio (Edit, read only): the showcase model, pose, accessories, perk data, floor (snow at 0.47)
+  and neighbours (Sloth 2.8 studs south, open floor north). Nothing in Studio was changed.
+- README item 22 now points to the brief. Next step: the owner approves the brief (or an alternative in §12), then
+  Phase 0.
+
 ## 2026-12-14 (Pandu + Claude): scratched cars, the paint polish job (Gameplay, NOT saved, not published)
 
 - New fault `Scratched` (weight 3, rack 1). The car comes in with 3-5 scratches on one side. The player

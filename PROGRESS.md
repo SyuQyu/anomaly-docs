@@ -1,6 +1,29 @@
-﻿# Car Repair Shop [ANOMALY]: progress log
+# Car Repair Shop [ANOMALY]: progress log
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
+
+## 2026-12-14 (Pandu + Claude): scratched cars, the paint polish job (Gameplay, NOT saved, not published)
+
+- New fault `Scratched` (weight 3, rack 1). The car comes in with 3-5 scratches on one side. The player
+  **Inspects the paint** (prompt at that side), **polishes** each scratch off in a close-up (hold and rub, mouse /
+  finger / gamepad) using 1 **Polish compound** (new part, $20, 2 in starting stock), then **checks the paint** again.
+  Pay 110.
+- New: `ReplicatedStorage.Shop.PaintShared`, `ShopSystem.PaintService`, `ShopClient.PaintPolishController`, templates
+  `ServerStorage.RepairTemplates.ScratchPatch` / `PaintSpot`.
+- Edited: ProcedureShared, RepairShared, TycoonConfig (every part now has a `Description`, used by
+  WorkshopShopController), RepairConfig, ShiftShared, WorkOrderConfig, CustomerConfig, WorkshopService,
+  ProcedureService, CarBodyService, ProcedureController, ObjectiveState, ShiftController, ShopClientConfig,
+  RepairController.
+- Backup: `ServerStorage.ScriptBackups.2026-12-14_BeforeScratchedCars` (16 scripts, plus the first drafts of the 3 new
+  ones).
+- Tested in a real solo shift (forced fault, set back): arrive, accept, park, inspect, polish all 5 with the mouse,
+  stock 2 → 1, verify, release, paid 186. No new console errors.
+- Fixed after that test, compiled but not re-played: the paint prompt was switched off by `ObjectiveHighlight`
+  (`PROMPT_FOCUS.KEYS` now lists `PaintPrompt`); the objective didn't refresh when the scratches appeared; one
+  scratch landed on the underbody; the close-up was too wide.
+- Not tested: touch / gamepad rubbing, multiplayer, other car models, running out of Polish.
+- Decal: "Scratches 3" (7540518319, ropeccool), static, recorded in ASSET_SECURITY_REPORT.md.
+- Details: [SCRATCHED_CARS_HANDOFF.md](SCRATCHED_CARS_HANDOFF.md).
 
 ## 2026-12-14 (Aizu + Claude): Gluttony now possesses the player (Lobby v433, not published)
 

@@ -11,7 +11,7 @@ Appdod already narrowed the map (done the night of 2026-12-11).
 | 1 | **Anomaly system.** Every customer can equally be an anomaly; vary how customers arrive. | half done: each story customer rolls `AnomalyConfig.ANOMALY_CHANCE` (0.4), 1-2 per night (`MIN/MAX_PER_SHIFT`). Arrival variety todo. Customers now come one at a time (service car or shopper, never both) (saved v704) |
 | 2a | **Item sales.** Customer orders at the counter, the PLAYER fetches the item from the stock room and hands it over (customers no longer browse shelves). | done in Studio (saved v704) |
 | 2b | **Battery.** Replace the battery minigame with a charging system. | done, saved v704: clamp the charger on (red + then black -), switch on, about 45 s, unclamp (- then +). See BATTERY_MINIGAME_HANDOFF.md |
-| 2c | **Scratched cars.** New car variant: scratches, repaired by swiping. | todo |
+| 2c | **Scratched cars.** New car variant: scratches, repaired by swiping. | done in Studio, NOT saved: inspect the paint, rub 3-5 scratches off (mouse / touch / gamepad), Polish compound stock. See SCRATCHED_CARS_HANDOFF.md |
 | 3 | **Remove the pointless wandering anomalies.** Make the built-in jumpscares clearer about where they happen. | partly done: Lurker, Apparition, BackLotWatcher, DoorPeek off via `AnomalyConfig.DIRECTOR.DISABLED` (saved v704) |
 | 4 | **Stock room joined to the cashier counter.** The front room (old waiting room, x -137..-105, z 37..51) is the warehouse, next to the office counter. Waiting chairs still there: new waiting spot not decided. | partly done |
 

@@ -111,6 +111,16 @@ Audio cannot contain scripts.
   Sound, `PreloadAsync` status Success. It was then moved to `ReplicatedStorage.Shop.HorrorSounds.Boom`
   (SoundGroup `Horror`, Volume 0.9).
 
+## Scratch decal (2026-12-14, Pandu + Claude)
+
+| Asset | ID / URL | Creator | Descendants | Scripts by class | Script paths | Dependencies | Limits | Decision |
+|---|---|---|---|---|---|---|---|---|
+| Scratches 3 (Decal) | [7540518319](https://create.roblox.com/store/asset/7540518319) | ropeccool | 1 (the Decal) | 0 / 0 / 0 | none | texture image 7540518297; no PackageLink, no attributes | the image itself was only looked at in Studio | **STATIC ASSET** |
+
+- It was inserted into `ServerStorage.AssetReview` and walked. It held one Decal and nothing else.
+- Only the image id 7540518297 is used, on our own `ServerStorage.RepairTemplates.ScratchPatch`.
+- The review copy was deleted.
+
 ## Gacha counter audio (2026-12-10, Aizu + Claude)
 
 - Audio only, no models: nothing was inserted.

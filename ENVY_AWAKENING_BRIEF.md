@@ -1,11 +1,11 @@
-# Envy awakening: brief (approved 2026-12-14), Phase 0 audit, Phases 1–2
+# Envy awakening: brief (approved 2026-12-14), Phase 0 audit, Phases 1–3
 
 CAR REPAIR SHOP [ANOMALY]
 EXCLUSIVE CLASS AWAKENING — ENVY: THE ECHO
 LOBBY CINEMATIC, SIXTH CLASS
 
 Status: written 2026-12-14 by Aizu + Claude. The owner approved it unchanged. Phase 0 audit is in §13, Phase 1
-(stage, cameras, config) in §14, Phase 2 (the 12 clips) in §15. Phase 2 changed the three gestures so they read
+(stage, cameras, config) in §14, Phase 2 (the 12 clips) in §15, Phase 3 (the scene) in §16. Phase 2 changed the three gestures so they read
 side-on with R6 arms (§4 D), and moved `EchoMark` to 3.5 studs. The audit
 changed three things, already written into §1, §2, §4 and §7: he looks off to the north, not at Pride; he keeps his
 arms folded and sidesteps north before the walk, because his hanging arms would go through Sloth; and the marks move
@@ -561,3 +561,97 @@ bigger than the meshes.
 - The sequence (`TheEcho`), the step out with `face`, the hanging mask, puffs, the stream, sounds, captions.
 - The real length, and the cameras measured with the scene running.
 - Seeing the gestures on screen, ideally on a phone, to judge whether the 7° lean and 14° tilt read big enough.
+
+## 16. Phase 3: the scene (2026-12-14, Lobby v443–v444, not published)
+
+Backup: `ServerStorage.ScriptBackups.2026-12-14_BeforeEnvyScene` (`ClassAwakening`, `ClassAwakeningConfig`).
+
+### What was built
+
+- **`Sequences.TheEcho`** in `ClassAwakening`, with the same opening and title as the others.
+  - The tapping stops (`Stop`: one last step and a cloth rustle).
+  - At `Look` the camera starts its pull-back to `Approach`.
+  - At 1.65 s he walks out, facing the player the whole way (`walk`'s `face`).
+  - The echo: `EnvyEcho` and `PlayerEchoLead` start on the same frame.
+  - The possession timeline, then the title.
+- **New helpers:** `cue` (marker hookup), `chestPoint`, `maskHang`, `maskHome`, `maskAway`, `turnCues`, `echoCues`,
+  `envyReactionCues`, `echoEvents`.
+- **Shared code, two small changes:**
+  - `setVisible` / `fadeAway` take an optional accessory to leave visible (the mask);
+  - `streak` uses `Entry.Trail` (Gluttony falls back to `PackTrail`).
+
+  `reset` now also puts the mask back.
+- **Preview set `TheEcho`** (`EnvyPreviews`): Turn, Walk, Echo/Lead (pair), Fade/EnvyReaction (pair), Wait, Folded.
+- **Assets:** `Envy.Effects` (`ChestPulse`, `EnvyTrail`, `EnvyPuff`, `MaskDust`, all green recolours of our own
+  templates) and `Envy.Audio`.
+  - The new sound is `Mask` (Rust Crumbles 2, ProSoundEffects, gated as **STATIC ASSET**; see the asset report).
+  - Everything else is a copy of a gated sound.
+- **Config `CLASSES.Envy`:** `Trail`, `MaskDust`, `WalkSpeed` 2.5, and the timing below.
+
+### The possession timeline (seconds after the echo hold ends)
+
+| Time | What |
+| --- | --- |
+| 0 | `EnvyFade` starts, the camera moves to `Transfer` |
+| 0.6 | caption out |
+| 1.0 | arms and legs puff and fade, `Dissolve` whoosh |
+| 1.1 | first green stream, torso to chest (0.6 s) |
+| 1.2 | torso fades |
+| 1.44 | **the mask is unwelded and anchored**, so it stays where his face was |
+| 1.45 | head, hair and shoulder pad fade; the mask is skipped |
+| 1.8 | your `PlayerEnvyReaction` starts |
+| 1.85 | the mask crumbles: `MaskDust` burst, `Mask` sound, fade 0.5 s, a second stream from the mask to your chest (0.5 s) |
+| 2.35 | the mask stream arrives at the same moment as your `Pulse` marker: chest pulse, heartbeat stops |
+| 2.5 | the camera moves to `Final` |
+| 3.3 | the arms are folding; then `HoldAfter` 0.5 and the title |
+
+### Checks (Studio Play, your avatar, the panel's "PULL x1 NEW ENVY" row, three full runs)
+
+Times are from the moment the scene's holder appears. The third run had the final camera change.
+
+| Moment | Time |
+| --- | --- |
+| Cut to `Open` | 0.58 |
+| `Approach` pull-back (starts at `Look`) | 1.97–4.12 |
+| Walk | 2.85–4.38 (1.5 s) |
+| `Echo` move | 4.40–6.00 |
+| Caption | 8.01 ("Do that again." came up once, a random pick from the three lines) |
+| Possession starts (limbs fade) | 9.76 |
+| Mask hangs | 10.17 |
+| Chest pulse (as the mask stream lands) | 11.06 |
+| Title | 12.52 |
+| Scene over | 16.11 |
+
+- **Length: 15.5 s** from the cut in to the cut out (Gluttony 16.8, Lust 13.6). The first run was 16.1 s; the walk
+  speed (2.2 → 2.5) and the fold wait (3.65 → 3.3) were trimmed. The rest is the echo itself (4.3 s), which is the
+  point of the scene.
+- **Camera:**
+
+| Move | Time | Turn | Peak turn | Peak travel |
+| --- | --- | --- | --- | --- |
+| Open → Approach | 2.15 s | 13° | 10°/s | 6.0 studs/s |
+| Approach → Echo | 1.60 s | 36° | 37°/s | 5.2 studs/s |
+| Echo → Transfer | 1.44 s | 11° | 11°/s | 2.0 studs/s |
+| Transfer → Final | 1.55 s | 42° | 43°/s | 4.8 studs/s |
+
+  4 moves, 102° in all, no cuts except in and out. In the second run the pull-back was cut short by the `Echo` move
+  (the walk is only 1.5 s), so it now starts at the `Look` marker and finishes before he arrives.
+- **Sloth:** measured on the real clone during the run. At most 0.25 into Sloth over the whole scene, during the turn on
+  his spot. That is the live showcase's own overlap (0.26). During the walk it is 0.15 at most, on the first 0.04
+  studs only.
+- **Previews:** all 8 clip routines ran with no error on your avatar, the R15 rig and the R6 rig (24 runs). The `Fade`
+  preview looped twice: each time the mask was welded back on (0.56 from the head centre, as built), every part
+  visible again, and the descendant count the same (no leftovers).
+- **Cleanup:** after each run the holder is gone and the real Envy is visible again. Console: only the usual Studio
+  DataStore messages, no errors.
+- **Seen on screen once:** a frame of the echo from the `Echo` camera, frozen at the moment both hands are up. Envy's
+  right arm and your left hand point at each other on the camera side and it reads as a mirror. All the other Studio
+  captures came out black again (no GUI was covering the screen, so it's Studio's renderer). Everything else above is
+  measured.
+
+### Not checked yet (Phases 4–5)
+
+- The panel rows for Envy, and moving the "no scene" row to Sloth (Phase 4). The current "PULL x1 NEW ENVY (NO SCENE)"
+  row now plays his scene, which is how Phase 3 was tested.
+- Chains with the other Sins, x10, duplicates, respawn, LEAVE, server isolation and phone text (Phase 5).
+- Watching the full scene by eye, especially the hanging mask and whether the 7° lean and 14° tilt read on a phone.

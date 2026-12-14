@@ -2,6 +2,22 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-14 (Aizu + Claude): Envy awakening Phase 3, the scene (Lobby v443–v444, not published)
+
+- New `Sequences.TheEcho` in `ClassAwakening`, with helpers for the mask, the cues and the possession timeline, plus a
+  `TheEcho` preview set. Backup `ScriptBackups.2026-12-14_BeforeEnvyScene`.
+- Shared changes: `setVisible`/`fadeAway` can skip one accessory; `streak` uses `Entry.Trail` (Gluttony unchanged);
+  `reset` puts the mask back.
+- New `Envy.Effects` (green recolours of our own templates) and `Envy.Audio`. One new sound, `Mask` = Rust Crumbles 2
+  (ProSoundEffects 9118760378), gated as STATIC ASSET and recorded in ASSET_SECURITY_REPORT.md.
+- Tested in Play: three full runs from the panel's Envy row, all 8 previews on 3 rigs, preview loops.
+  - Length 15.5 s. Camera: 4 moves, 102°, peak 43°/s.
+  - The mask hangs, crumbles and its stream lands exactly on the chest pulse.
+  - Sloth overlap no worse than the live showcase.
+  - The mask is restored on loops; no errors.
+- One real frame seen (the mirrored hands); other captures still render black.
+- Next: Phase 4 (panel rows; the "no scene" row moves to Sloth).
+
 ## 2026-12-14 (Aizu + Claude): Envy awakening Phase 2, the 12 clips (Lobby v440, not published)
 
 - New in `ServerStorage.ClassAwakeningAuthoring`: `EnvyClipSpec`, `EnvyReactionSpec`, `BuildEnvyClips`. 12 clips built

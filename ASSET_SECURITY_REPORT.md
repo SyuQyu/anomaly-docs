@@ -279,6 +279,40 @@ The owner asked for sound effects. The rules for this set:
   - The sounds have not been listened to; the choice is by library name and description.
   - Owners can change or moderate assets later.
 
+### Envy awakening sound effects (2026-12-14, Lobby v443)
+
+Same rules as the other Sins: no voices, only `ProSoundEffects` library sounds, insert only into
+`ServerStorage.AssetReview.EnvyAudio`, no Play during review.
+
+One new candidate, a bare `Sound`:
+
+- 0 descendants, 0 scripts and 0 attributes;
+- no PackageLink;
+- only the insert tool's own tag, which was removed.
+
+It was preloaded in Edit and reported `IsLoaded = true`. Then it was moved to
+`ReplicatedStorage.ClassAwakeningAssets.Envy.Audio` with a `Source` attribute and SoundGroup `Interface`. The review
+folder and the then-empty `AssetReview` folder were deleted.
+
+| Sound (`Envy.Audio`) | ID | Name / creator | Length | Use | Decision |
+|---|---|---|---|---|---|
+| `Mask` | 9118760378 | Rust Crumbles 2 (SFX) / ProSoundEffects | 3.72 s | His cracked mask crumbling to dust (speed 1.1, volume 0.35, cut after 0.9 s) | **STATIC ASSET** |
+
+Everything else is a copy of an already gated sound:
+
+- `Pad`: the ticking bass hum, sped up to 1.08 for a thinner bed, volume 0.26;
+- `Dissolve`: Gluttony's `Pack` (Cloth Whooshes Soft);
+- `Rustle` (also the echo swish, played twice), `Step` (also the last foot tap), `Wisp`, `Beat`, `Pulse`, `Title`.
+
+Not used: the other crumble results were glass, celery or bone cracks (too violent for this scene) and community uploads
+named after other games. None was inserted.
+
+**Limits:** the sound hasn't been listened to, and owners can change or moderate it later.
+
+**Effects** (`Envy.Effects`): `ChestPulse`, `EnvyTrail` (from `PackTrail`), `EnvyPuff` and `MaskDust` (both from
+`PackPuff`). They are copies of our own Gluttony templates, recoloured dark green 2E8A4C, pale green and the mask's
+grey-white. They use only Roblox's built-in particle textures. No third-party content, 0 scripts.
+
 ### Gluttony awakening sound effects (2026-12-14, Lobby v431)
 
 Same rules as the Lust, Wrath, Pride and Greed sets:

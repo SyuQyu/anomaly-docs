@@ -333,7 +333,7 @@ Tests (Studio Play, R15 avatar):
   Greed's head is on screen on every shot except during Transfer (see below).
 - Rise and Walk preview clips play (Rise shows Pitch then Rise, Walk holds on Rise). No client errors.
 
-Not checked by eye: whether it now feels calm. Known, unchanged: during `Transfer` the camera faces the player, so
+The owner watched it and confirmed it feels good now (2026-12-14). Known, unchanged: during `Transfer` the camera faces the player, so
 Greed's head is at or past the frame edge while he spills into gold. The Studio preview panel leaves the camera in
 Scriptable after a single clip; Pride's clips do the same, so that predates this change (Studio only).
 

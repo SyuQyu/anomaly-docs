@@ -56,13 +56,23 @@ Gameplay place, built 2026-12-14 (Pandu + Claude). Not saved and not published a
 - The objective hint read "Inspect the paint on the right side again." at Verify.
 - Console: no new errors or warnings.
 
-## Bugs found in that test and fixed after it (compiled, NOT re-played)
+## Bugs found in that test and fixed after it (re-played the same day, see below)
 
 - `ObjectiveHighlight` set `MaxActivationDistance = 0` on every car prompt not listed in `PROMPT_FOCUS.KEYS`, so the
   paint prompt could not be used. Fix: `PaintPrompt = true` was added to Inspect / Repair / Verify.
 - The objective stayed on "check the front left tire" because nothing recomputed it when the `Scratches` folder
   replicated. Fix: `ObjectiveState.Watch` now listens for the folder and each patch's `Wear`.
 - One scratch landed on `Body_Underbody`, and the close-up was framed too wide. Fix: `SKIP_PARTS` and `CLUSTER_LENGTH`.
+
+## Re-test after the fixes (solo Studio Play, forced fault, set back)
+
+- On a blue Milano, 3 scratches all landed on `Door_FrontRight_Paint` (none on the underbody), 2.4 studs apart along the car.
+- No manual help was needed this time:
+  - The paint prompt worked at its normal 6-stud reach.
+  - The objective read "Look over the paint on the right side." as soon as the car parked.
+- The close-up now fills the screen with the door. The light scratches show clearly on dark paint.
+- The mouse rubbed all 3 off, the order went to Verified, Polish stock went 2 → 1, and the camera came back.
+- No new console errors. Release was not repeated in this run.
 
 ## Not tested / open
 

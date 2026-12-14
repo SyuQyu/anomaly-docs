@@ -65,7 +65,7 @@ Read in this order:
     and the scene) done, and the ending changed from the shrink into the pouch to a possession (§17; Lobby v433,
     not published). Next: Phase 4, the preview panel rows.
 23. [SCRATCHED_CARS_HANDOFF.md](SCRATCHED_CARS_HANDOFF.md): the scratched-paint job (inspect the paint, rub each
-    scratch off in a close-up, Polish compound stock). Play-tested once; fixes after it not re-played. Not saved.
+    scratch off in a close-up, Polish compound stock). Play-tested, fixes re-played. Not saved.
 
 Also here (added 2026-11-21):
 

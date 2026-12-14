@@ -18,7 +18,8 @@ Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLI
   ones).
 - Tested in a real solo shift (forced fault, set back): arrive, accept, park, inspect, polish all 5 with the mouse,
   stock 2 → 1, verify, release, paid 186. No new console errors.
-- Fixed after that test, compiled but not re-played: the paint prompt was switched off by `ObjectiveHighlight`
+- Fixed after that test and re-played (blue Milano, 3 scratches on the door, prompt and objective worked with no
+  manual help, tight close-up, Verified, stock 2 → 1, no errors): the paint prompt was switched off by `ObjectiveHighlight`
   (`PROMPT_FOCUS.KEYS` now lists `PaintPrompt`); the objective didn't refresh when the scratches appeared; one
   scratch landed on the underbody; the close-up was too wide.
 - Not tested: touch / gamepad rubbing, multiplayer, other car models, running out of Polish.

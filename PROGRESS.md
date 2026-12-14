@@ -2,6 +2,16 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-14 (Aizu + Claude): Greed awakening done, Phase 6 docs (Lobby v420, not published)
+
+- New [GREED_AWAKENING_FINAL_REPORT_ID.md](GREED_AWAKENING_FINAL_REPORT_ID.md) (Indonesian final report: trigger,
+  scene, stage, calmer camera, clips with the paired check, coin, effects and sounds, shared changes, batches, bugs
+  fixed, panel, publish status, tests done and not done, versions and backups).
+- [GREED_AWAKENING_HANDOFF.md](GREED_AWAKENING_HANDOFF.md) marked done; README item 21 updated.
+- Owner action: publish the 12 Greed clips (plus the 13 Pride, 12 Wrath and 12 Lust clips) and send the IDs.
+  Until then live players skip the Greed scene and get the normal gacha.
+- Next Sin: Gluttony.
+
 ## 2026-12-14 (Aizu + Claude): Greed awakening Phase 5, regression (Lobby v420, not published)
 
 - No place changes. Lust (13.7 s), Wrath (12.7 s) and Pride (17.3 s) fake pulls unchanged.

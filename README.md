@@ -56,8 +56,9 @@ Read in this order:
     Final report (Indonesian): [PRIDE_AWAKENING_FINAL_REPORT_ID.md](PRIDE_AWAKENING_FINAL_REPORT_ID.md). Planned
     order after it: Greed, Gluttony, Envy, Sloth.
 21. [GREED_AWAKENING_HANDOFF.md](GREED_AWAKENING_HANDOFF.md): the fourth class awakening, GREED "The Deal" (a coin
-    flip and a handshake; brief and audit: [GREED_AWAKENING_BRIEF.md](GREED_AWAKENING_BRIEF.md)). In progress:
-    Phase 5 done.
+    flip and a handshake; brief and audit: [GREED_AWAKENING_BRIEF.md](GREED_AWAKENING_BRIEF.md)). Done, clips not published yet.
+    Final report (Indonesian): [GREED_AWAKENING_FINAL_REPORT_ID.md](GREED_AWAKENING_FINAL_REPORT_ID.md). Next:
+    Gluttony, Envy, Sloth.
 
 Also here (added 2026-11-21):
 

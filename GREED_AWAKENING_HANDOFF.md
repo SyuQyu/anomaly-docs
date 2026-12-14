@@ -5,7 +5,8 @@ Fourth class awakening ("The Deal"). The brief and the Phase 0 audit are in
 [LUST_AWAKENING_HANDOFF.md](LUST_AWAKENING_HANDOFF.md), [WRATH_AWAKENING_HANDOFF.md](WRATH_AWAKENING_HANDOFF.md),
 [PRIDE_AWAKENING_HANDOFF.md](PRIDE_AWAKENING_HANDOFF.md).
 
-Status: Phase 5 done (Lobby v420, not published). A new Greed plays the cinematic in Studio. In live,
+Status: done, Phases 0–6 (Lobby v420, not published). Final report in Indonesian:
+[GREED_AWAKENING_FINAL_REPORT_ID.md](GREED_AWAKENING_FINAL_REPORT_ID.md). A new Greed plays the cinematic in Studio. In live,
 `CanPlay("Regular")` is false while its 12 animation IDs are 0, so players skip it until the owner publishes them.
 
 ## Stage (Phase 1)
@@ -404,4 +405,6 @@ nothing), an R6 player avatar, and a real phone.
 
 ## Next
 
-- **Phase 6:** final docs and the Indonesian final report (`GREED_AWAKENING_FINAL_REPORT_ID.md`).
+- **Owner:** publish the 12 Greed clips (and the 13 Pride, 12 Wrath, 12 Lust clips) and send the IDs for
+  `ClassAwakeningConfig.CLASSES.Regular.Animations`.
+- **Next Sin:** Gluttony, then Envy, then Sloth. Keep cameras calm (see "Camera calm-down").

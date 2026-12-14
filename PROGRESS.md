@@ -2,6 +2,17 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-14 (Aizu + Claude): Pride awakening Phase 6, docs and final report (Lobby v401, not published)
+
+- New: [PRIDE_AWAKENING_FINAL_REPORT_ID.md](PRIDE_AWAKENING_FINAL_REPORT_ID.md), the Indonesian final report (same
+  format as Lust and Wrath).
+- [PRIDE_AWAKENING_HANDOFF.md](PRIDE_AWAKENING_HANDOFF.md): status done (Phases 0–6); "Next" is now the owner steps,
+  the tuning knobs and the next Sin.
+- README item 20: done, clips not published yet, links the report.
+- No Studio change in this phase.
+- Owner: watch it (panel `PULL x1  NEW PRIDE`), then publish the 13 Pride clips (plus 12 Wrath and 12 Lust) and send
+  the IDs.
+
 ## 2026-12-11 (Aizu + Claude): Pride awakening Phase 5 regression (Lobby v401 unchanged, not published)
 
 - **Lust and Wrath:** both fake x1s play as before (13.7 s and 12.6 s).

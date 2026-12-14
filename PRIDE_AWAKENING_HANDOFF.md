@@ -4,7 +4,8 @@ Third class awakening ("The Appraisal"). The brief and the Phase 0 audit are in
 [PRIDE_AWAKENING_BRIEF.md](PRIDE_AWAKENING_BRIEF.md). It is built on the Lust and Wrath system:
 [LUST_AWAKENING_HANDOFF.md](LUST_AWAKENING_HANDOFF.md), [WRATH_AWAKENING_HANDOFF.md](WRATH_AWAKENING_HANDOFF.md).
 
-Status: Phase 5 done (Lobby v401, not published; Phase 5 changed nothing). A new Pride plays the cinematic in Studio. In live,
+Status: done, Phases 0–6 (Lobby v401, not published). Final report in Indonesian:
+[PRIDE_AWAKENING_FINAL_REPORT_ID.md](PRIDE_AWAKENING_FINAL_REPORT_ID.md). A new Pride plays the cinematic in Studio. In live,
 `CanPlay("Inspector")` is false while its 13 animation IDs are 0, so players skip it until the owner publishes them.
 
 ## Stage (Phase 1)
@@ -403,7 +404,13 @@ Sins in one x10), but if it feels too long, the later scenes in a chain could sk
 
 ## Next
 
-- **Phase 6:** docs and the Indonesian report.
-- **Owner:** watch it (panel: `PULL x1  NEW PRIDE`), then publish the 13 KeyframeSequences in
-  `ReplicatedStorage.ClassAwakeningAssets.Pride.Clips` and send their IDs for
-  `ClassAwakeningConfig.CLASSES.Inspector.Animations`.
+- **Owner:**
+  - watch it in Play (panel: `PULL x1  NEW PRIDE`);
+  - publish the 13 KeyframeSequences in `ReplicatedStorage.ClassAwakeningAssets.Pride.Clips` and send their IDs for
+    `ClassAwakeningConfig.CLASSES.Inspector.Animations`;
+  - the 12 Wrath and 12 Lust clips are still waiting too.
+- **Tuning after watching**, all in `ClassAwakeningConfig.CLASSES.Inspector`:
+  - length (17.1 s): `WalkSpeed`, `WalkAt`, `VerdictHold`;
+  - the crown's 0.45 slide onto the head: `CrownSettle`;
+  - foot slide in the side-step: `WalkSpeed` or the `PrideSideStep` stride in `PrideClipSpec`.
+- **Next Sin:** Greed, then Gluttony, Envy, Sloth. Each starts with a brief for approval.

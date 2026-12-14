@@ -5,8 +5,8 @@ Fourth class awakening ("The Deal"). The brief and the Phase 0 audit are in
 [LUST_AWAKENING_HANDOFF.md](LUST_AWAKENING_HANDOFF.md), [WRATH_AWAKENING_HANDOFF.md](WRATH_AWAKENING_HANDOFF.md),
 [PRIDE_AWAKENING_HANDOFF.md](PRIDE_AWAKENING_HANDOFF.md).
 
-Status: Phase 2 done (Lobby v414, not published). The 12 clips exist; there is no scene yet. `FindAll` skips
-Greed until `Sequences.TheDeal` exists (Phase 3).
+Status: Phase 3 done (Lobby v417, not published). A new Greed plays the cinematic in Studio. In live,
+`CanPlay("Regular")` is false while its 12 animation IDs are 0, so players skip it until the owner publishes them.
 
 ## Stage (Phase 1)
 
@@ -65,7 +65,7 @@ The walk from `StandMark` to `DealMark` is about 3.9 studs, with no waypoints (`
 | `Scale` | `PerShoulder` 1 / 3.82, `Min` 0.95, `Max` 1.4 (the same as Lust and Wrath) |
 | `Camera` | Start Establish, then Pitch, Rise, Approach, Deal, Transfer, Final |
 
-`Timing`, `FadeOut`, `Pulse`, `GlowOut` and `Sounds` come in Phase 3, with the scene.
+`Timing`, `FadeOut`, `Pulse`, `GlowOut`, `Sounds`, `CoinFlip` and `Burst` were added in Phase 3 (see "Scene").
 
 No shared code changed in Phase 1. Backup: `ServerStorage.ScriptBackups.2026-12-14_BeforeGreedAwakening` holds
 ClassAwakening, GachaScreen, ClassAwakeningConfig, AwakeningPreviewConfig and AwakeningPreview.
@@ -176,7 +176,127 @@ Known items for the visual review:
 - **The salute:** a straight R6 arm stops about 0.12 short of his brow, so it reads as a salute from the side of the
   head.
 
+## Scene (Phase 3)
+
+`Sequences.TheDeal` in `LobbyClient.ClassAwakening` uses the same View/camera handoff, proxy, overlay and cleanup
+as the others.
+
+### Timeline
+
+Measured in Play from a fake x1 new Greed (preview panel), in seconds from the moment the holder appears. The whole
+scene took **16.4 s**.
+
+| Time | What happens |
+| --- | --- |
+| 0 | `Pad` fades in (1.6 s) and the screen goes black |
+| about 0.6 | Fade in on `Establish`. The clone holds his showcase idle, synced to the real one. The proxy plays `PlayerDealWait` |
+| about 1.0 | `GreedAwakeningRise`, camera to `Pitch` |
+| 2.5 | `Flip`: the `Flip` ting; the coin leaves his left hand and arcs (1.4 × scale high, 3 spins, 0.45 s) to his right hand |
+| 2.9 | `Catch`: the clink; the coin is welded to his right hand |
+| 3.4 | `Rustle`, camera to `Rise`, `glide` to `StandMark` (0.6 s) |
+| about 4.4 | `GreedSwaggerWalk` to `DealMark`, camera to `Approach` (three steps) |
+| 5.8 | `GreedDeal`, camera to `Deal`. `Offer`: the proxy switches to `PlayerHandshake` |
+| 7.4 | `Grip`: the handshake sound and the heartbeat |
+| about 8.7 | `Line`: the caption ("Pleasure doing business." / "Keep the change." / "Don't spend it all in one place.") |
+| 9.2 | `Release`: the coin moves to the proxy's right hand, a soft clink, camera to `Transfer` |
+| 9.6 | `GreedCoinFade` (fade timeline below) |
+| 12.9 | Title (LEGENDARY CLASS ACQUIRED / GREED in D9A93A / THE REGULAR / EVERYTHING HAS A PRICE.) with the `Title` sting. The pad and sting fade out |
+| 16.4 | Fade to black, cleanup, back to the counter's Reveal shot, and the normal summary |
+
+### Fade timeline
+
+| Time into the fade | What happens |
+| --- | --- |
+| 0.6 | Caption off |
+| 1.6 | `Spill`. `GoldSpill` on his arms and legs, which fade (0.45 s) |
+| 1.7 | The proxy switches to `PlayerGreedReaction` |
+| 1.75 | `Wisp`. The coin fades as a `CoinTrail` runs from the player's palm into their chest (0.45 s) |
+| 1.8 | `GoldSpill` on the torso, which fades (0.5 s) |
+| 2.05 | `GoldSpill` on the head; the head and accessories fade last (0.45 s) |
+| about 2.25 | The reaction's `Pulse` marker: the heartbeat stops, `Pulse`, `ChestPulse` (gold) |
+| 2.6 | Camera to `Final`, the bursts stop emitting |
+| 2.75 | A gold glint on the player's right hand |
+| | The reaction's `Settle` marker moves the proxy into `PlayerGreedIdle` under the title |
+
+All timings are in `ClassAwakeningConfig.CLASSES.Regular`.
+
+### New code
+
+- **The coin** (all local, in the holder, so cleanup removes it):
+  - `makeCoin` clones `Greed.Effects.Coin`, sized to Greed's scale.
+  - `coinTo` welds it to a hand's grip attachment (`RightGripAttachment`, on R6 arms and R15 hands alike).
+  - `coinFlip` flies it from his left hand to his right on an arc while it spins (`CoinFlip` in the config).
+  - `coinTrail` sends the gold trail from the coin to the player's chest and fades the coin.
+  - `coinAway` removes it; `reset` calls it between preview loops.
+- **`handOf`, `gripOf`, `fistGlint`:** small helpers for the hands and the last glint.
+- **`glassBurst`** now takes its template from `Entry.Burst` (Greed uses `GoldSpill`); Pride keeps `GlassBurst` by
+  default.
+- **Previews (`GreedPreviews`):** Rise (with the flip), Walk, Deal / Handshake (`dealPair`, with the coin hand-off),
+  Fade / GreedReaction (`spillPair`), Wait, Confident.
+
+### Assets
+
+- **`Greed.Effects`:** `GoldSpill` (gold haze and falling gold sparks), `ChestPulse` (gold), `Glint` (gold),
+  `CoinTrail` (warm white to gold), and the `Coin` (our own cylinder, Metal, D9A93A).
+- **`Greed.Audio`:**
+  - new and gated: `Shake` and `Spill` (see ASSET_SECURITY_REPORT.md);
+  - copied from Pride: `Pad` (slowed), `Glint`, `Flip` (Pride's `Glint` pitched up), `Catch` (Pride's `Crown`),
+    `Step`, `Rustle`, `Wisp`, `Beat`, `Pulse`, `Title`.
+
+### Preview panel (pulled forward from Phase 4)
+
+- `PULL x1  NEW GREED`;
+- the "no scene" row is now `NEW GLUTTONY` (Greed has a scene);
+- GREED CLIPS and GREED PLAYER CLIPS (R15 and R6).
+
+Backup: `ServerStorage.ScriptBackups.2026-12-14_BeforeGreedAwakening` (taken before Phase 1; Phase 3 changed only
+`ClassAwakening`, `ClassAwakeningConfig` and `AwakeningPreviewConfig`).
+
+### Tests (Phase 3, Studio Play, R15 avatar)
+
+- **Fake x1 new Greed from the panel, run twice in full:**
+  - every cue in order (see the timeline);
+  - the caption "Pleasure doing business.";
+  - the title GREED in D9A93A, THE REGULAR, EVERYTHING HAS A PRICE.;
+  - the summary "GREED / NEW / LEGENDARY · CLASS · NEW";
+  - `Class` stayed empty;
+  - afterwards the real Greed is visible with his NameTag, nothing hidden, no coin left anywhere.
+- **The coin:** made at `Flip`, flies 0.46 s, welded to his right hand at `Catch`, moved to your `RightHand` at
+  `Release`, removed with the holder.
+- **The server during the scene:** no `ClassAwakening` folder.
+- **Previews (cloned module):** all returned `true`:
+  - Rise, Walk, Deal, Fade, Wait and Confident on your avatar;
+  - Handshake on the R6 dummy with Partner OFF;
+  - GreedReaction on the R6 dummy; Handshake on the R15 dummy;
+  - Deal with the Front camera.
+  - Pride's Verdict, Wrath's Grab and Lust's Hug still work.
+  - Camera Custom afterwards, no holder, no coin.
+- **Loop mode (Fade):** exactly one coin at any moment over 12 s of loops. Cancel removed everything.
+- **Respawn during the walk:** the scene stopped in the same frame as the new character. Afterwards:
+  - holder gone, camera Custom;
+  - the real Greed visible with his NameTag;
+  - LobbyHud on, fade hidden, ambience 0.100;
+  - 0 coins, 0 stray effects, no heartbeat playing.
+- **Respawn during the handshake:** the respawn reached the server about 4 s late (tool delay) and landed in the fade;
+  the cleanup was the same and clean.
+- **Console:** no errors from the cinematic code.
+
+**Not tested:**
+
+- visuals and sound by ear (the coin's orientation in the hand and the spill in particular);
+- R6 players;
+- phone text;
+- a real server pull;
+- the batch chains with Lust, Wrath and Pride (Phase 4);
+- the `Deal` camera was framed in Phase 1 for the handshake spot before it moved 0.22; it arrives on cue, but its
+  framing was not re-projected.
+
+### Known items for the visual review
+
+- **Length:** 16.4 s (Lust 13.7, Wrath 12.6, Pride 17.1). Easy to tighten: `WalkAt`, `DealHold`, `PushAt`.
+- **The coin in the hand:** it sits on the grip attachment, turned flat. On some avatars it may look edge-on.
+- **The two-finger salute:** a straight R6 arm stops about 0.12 short of his brow.
+
 ## Next
 
-- **Phase 3:** `Sequences.TheDeal`, the coin prop and its helpers (flip, catch, hand-off to the player's grip),
-  effects (falling gold, coin trail, glint), sounds through the asset gate, and `GreedPreviews`.
+- **Phase 4:** the gacha batch rows (x10, duplicate, Greed with Pride/Wrath/Lust) and their checks.

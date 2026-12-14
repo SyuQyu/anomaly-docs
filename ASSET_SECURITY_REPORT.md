@@ -269,6 +269,50 @@ The owner asked for sound effects. The rules for this set:
   - The sounds have not been listened to; the choice is by library name and description.
   - Owners can change or moderate assets later.
 
+### Greed awakening sound effects (2026-12-14, Lobby v417)
+
+Same rules as the Lust, Wrath and Pride sets:
+
+- No voices.
+- Only `ProSoundEffects` library sounds.
+- Each was inserted only into `ServerStorage.AssetReview.GreedAudio`, with no Play during review.
+
+Both candidates were bare `Sound`s:
+
+- 0 descendants, 0 scripts and 0 attributes;
+- no PackageLink;
+- only the insert tool's own tag, which was removed.
+
+Each was preloaded in Edit and reported `IsLoaded = true` with the length below. Then each was moved to
+`ReplicatedStorage.ClassAwakeningAssets.Greed.Audio` with a `Source` attribute and SoundGroup `Interface`, and the
+review folder (and the then-empty `AssetReview` folder) was deleted.
+
+| Sound (`Greed.Audio`) | ID | Name / creator | Length | Use | Decision |
+|---|---|---|---|---|---|
+| `Shake` | 9114771586 | Handshakes 2 (SFX) / ProSoundEffects | 1.40 s | The handshake grip (volume 0.5) | **STATIC ASSET** |
+| `Spill` | 9113849583 | Coin Throws 2 (SFX) / ProSoundEffects | 2.21 s | Greed spilling away into falling gold (volume 0.4) | **STATIC ASSET** |
+
+These are copies of already gated sounds:
+
+- `Pad`: Pride's pad, slowed to 0.88 and a little quieter (0.3).
+- `Flip`: Pride's `Glint` (the triangle hit), pitched up to 1.35, for the coin flick.
+- `Glint`: Pride's `Glint`, for the glint on the player's fist.
+- `Catch`: Pride's `Crown` (keys with metal clinks), for the coin landing in a hand.
+- `Step`, `Rustle`, `Wisp`, `Beat`, `Pulse` and `Title` (Lust's originals, via Pride).
+
+Not used:
+
+- **A coin flip:** every "coin flip" result was a community upload, several named after other games. None was
+  inserted. The pitched-up triangle hit stands in.
+- **A lounge pad:** the library searches returned dark rumbles and brown noise. Pride's ticking bass hum, slowed down,
+  is used instead.
+
+**Limits:** the sounds haven't been listened to, and owners can change or moderate them later.
+
+**Effects** (`Greed.Effects`: `GoldSpill`, `ChestPulse`, `Glint`, `CoinTrail`) are copies of our own Pride
+templates, recoloured gold D9A93A; `GoldSpill`'s sparks fall instead of rising. The `Coin` is our own cylinder part.
+They use only Roblox's built-in particle textures. No third-party content, 0 scripts.
+
 ### Pride awakening sound effects (2026-12-11, Lobby v400)
 
 Same rules as the Lust and Wrath sets:

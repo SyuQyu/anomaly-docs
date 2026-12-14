@@ -2,6 +2,21 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-14 (Aizu + Claude): Greed awakening Phase 3, the scene (Lobby v417, not published)
+
+- `LobbyClient.ClassAwakening`: new `Sequences.TheDeal`, coin helpers (`makeCoin`, `coinTo`, `coinFlip`, `coinTrail`,
+  `coinAway`), `GreedPreviews` and a `TheDeal` entry in `PreviewSets`. `glassBurst` now reads its template from
+  `Entry.Burst` (Pride unchanged). `reset` also removes the coin.
+- `ClassAwakeningConfig.CLASSES.Regular`: `Timing`, `FadeOut`, `Pulse`, `GlowOut`, `Sounds`, `CoinFlip`, `Burst`.
+- `Greed.Effects`: GoldSpill, ChestPulse, Glint, CoinTrail and our own `Coin` part. `Greed.Audio`: two new gated
+  sounds (Handshakes 2, Coin Throws 2, both **STATIC ASSET**) plus copies of Pride's; see ASSET_SECURITY_REPORT.md.
+- Preview panel: `PULL x1  NEW GREED`, the no-scene row is now Gluttony, Greed clip sections.
+- Tested in Play: the full scene twice (16.4 s, every cue in order, caption, title, summary, `Class` empty, nothing left
+  behind), every Greed preview, the R6 dummy with Partner off, Front camera, loop mode (one coin at a time), Lust /
+  Wrath / Pride previews still fine, respawn mid-scene clean, server sees no holder, no console errors.
+- Not tested: visuals and sound by ear, R6 players, phone text, a real server pull, batch chains (Phase 4). Details in
+  [GREED_AWAKENING_HANDOFF.md](GREED_AWAKENING_HANDOFF.md).
+
 ## 2026-12-14 (Aizu + Claude): Greed awakening Phase 2, the 12 clips (Lobby v414, not published)
 
 - New in `ServerStorage.ClassAwakeningAuthoring`: `GreedClipSpec`, `GreedReactionSpec`, `BuildGreedClips`. Built into

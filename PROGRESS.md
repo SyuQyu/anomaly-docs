@@ -2,6 +2,16 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-14 (Aizu + Claude): Greed awakening Phase 4, gacha batches (Lobby v418, not published)
+
+- `ReplicatedStorage.ClassAwakeningAssets.AwakeningPreviewConfig`: new `GREED_DUPLICATE` and four panel rows
+  (x10 new Greed at #6, duplicate Greed, Greed #2 + Pride #7, Lust #1 + Wrath #4 + Greed #8). No gacha or cinematic
+  code changed. Backup: `ServerStorage.ScriptBackups.2026-12-14_BeforeGreedGacha`.
+- Tested in Studio Play (R15, panel clicks): every row; chained swaps fully black; summaries in batch order;
+  duplicate and Gluttony rows play no scene; respawn mid-chain cuts cleanly and the next scene never starts.
+- Not tested: a real server pull with Greed, visuals and sound by ear. Details:
+  [GREED_AWAKENING_HANDOFF.md](GREED_AWAKENING_HANDOFF.md), "Gacha integration (Phase 4)".
+
 ## 2026-12-14 (Aizu + Claude): Greed awakening Phase 3, the scene (Lobby v417, not published)
 
 - `LobbyClient.ClassAwakening`: new `Sequences.TheDeal`, coin helpers (`makeCoin`, `coinTo`, `coinFlip`, `coinTrail`,

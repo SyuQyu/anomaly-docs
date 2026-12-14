@@ -5,7 +5,7 @@ Fourth class awakening ("The Deal"). The brief and the Phase 0 audit are in
 [LUST_AWAKENING_HANDOFF.md](LUST_AWAKENING_HANDOFF.md), [WRATH_AWAKENING_HANDOFF.md](WRATH_AWAKENING_HANDOFF.md),
 [PRIDE_AWAKENING_HANDOFF.md](PRIDE_AWAKENING_HANDOFF.md).
 
-Status: Phase 3 done (Lobby v417, not published). A new Greed plays the cinematic in Studio. In live,
+Status: Phase 4 done (Lobby v418, not published). A new Greed plays the cinematic in Studio. In live,
 `CanPlay("Regular")` is false while its 12 animation IDs are 0, so players skip it until the owner publishes them.
 
 ## Stage (Phase 1)
@@ -297,6 +297,45 @@ Backup: `ServerStorage.ScriptBackups.2026-12-14_BeforeGreedAwakening` (taken bef
 - **The coin in the hand:** it sits on the grip attachment, turned flat. On some avatars it may look edge-on.
 - **The two-finger salute:** a straight R6 arm stops about 0.12 short of his brow.
 
+## Gacha integration (Phase 4)
+
+No gacha or cinematic code changed. Greed goes through the batch system built for Wrath (`FindAll`, `Play` with
+`Hold`, `Release`, `GachaScreen.awaken`). Greed, Pride and Wrath are all Legendary, so they play in batch order; Lust
+(Epic) plays after them.
+
+Backup: `ServerStorage.ScriptBackups.2026-12-14_BeforeGreedGacha` (`AwakeningPreviewConfig`).
+
+### Preview panel
+
+New constant `GREED_DUPLICATE` and four rows after `PULL x1  NEW GREED`:
+
+| Row | Panel button | `FindAll` order |
+| --- | --- | --- |
+| `PULL x1  NEW GREED` (Phase 3) | `Pull15` | Regular |
+| `PULL x10  NEW GREED AT #6` | `Pull16` | Regular |
+| `PULL x1  DUPLICATE GREED` | `Pull17` | none |
+| `PULL x10  NEW GREED #2 + PRIDE #7` | `Pull18` | Regular, Inspector |
+| `PULL x10  NEW LUST #1 + WRATH #4 + GREED #8` | `Pull19` | Wrath, Regular, Medium |
+| `PULL x1  NEW GLUTTONY (NO SCENE)` | `Pull20` | none |
+
+### Tests (Phase 4, Studio Play, R15 avatar, panel clicks)
+
+| Test | Result |
+| --- | --- |
+| x10 new Greed at #6 | one Greed scene (16.4 s); the summary shows GREED / NEW / LEGENDARY · CLASS · NEW at #6 among the other nine; `Class` empty |
+| x1 duplicate Greed | no scene; "GREED  +300 XP  LEGENDARY · CLASS · DUPLICATE" |
+| Greed #2 + Pride #7 | Greed, then Pride. The holder swapped in the same frame under a fully black fade (0.00). The coin was gone before Pride started. Titles GREED D9A93A then PRIDE 3FC8E8. Summary in batch order (GREED #2, PRIDE #7) |
+| Lust #1 + Wrath #4 + Greed #8 | Wrath → Greed → Lust, both swaps fully black (0.00). Titles WRATH D8392E, GREED D9A93A, LUST 966EA0. Summary in batch order. About 43 s from the first scene to the summary. After: 0 hidden showcase parts, one crown, 0 coins, 0 stray effects, ambience 0.100 |
+| Respawn during Greed's walk in the Greed + Pride batch | Pride never started. Holder gone, camera Custom, fade hidden, gacha closed, HUD on, ambience 0.100. 0 hidden parts, 0 coins, 0 effects, no heartbeat playing |
+| x1 new Gluttony | no scene; "GLUTTONY  NEW  EPIC · CLASS · NEW" |
+| Console | no errors from the cinematic code (client 0 errors or warnings; server only the usual Studio DataStore errors). Server never had a `ClassAwakening` folder |
+
+**Not tested:** a real server pull with Greed; visuals and sound by ear.
+
+**Note:** Greed + Wrath + Lust in one x10 runs about 43 s before the summary, and Greed + Pride + Wrath + Lust would
+be about 60 s. Both are very rare (several first-time Sins in one x10).
+
 ## Next
 
-- **Phase 4:** the gacha batch rows (x10, duplicate, Greed with Pride/Wrath/Lust) and their checks.
+- **Phase 5:** regression (Lust, Wrath and Pride unchanged; a real server x10; respawn at more points; LEAVE; server
+  isolation; phone text).

@@ -57,7 +57,7 @@ Read in this order:
     order after it: Greed, Gluttony, Envy, Sloth.
 21. [GREED_AWAKENING_HANDOFF.md](GREED_AWAKENING_HANDOFF.md): the fourth class awakening, GREED "The Deal" (a coin
     flip and a handshake; brief and audit: [GREED_AWAKENING_BRIEF.md](GREED_AWAKENING_BRIEF.md)). In progress:
-    Phase 3 done.
+    Phase 4 done.
 
 Also here (added 2026-11-21):
 

@@ -2,7 +2,7 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
-## 2026-12-15 (Pandu + Claude): arrival variety, tow-ins and drivers who stay in the car (Gameplay, NOT saved, not published)
+## 2026-12-15 (Pandu + Claude): arrival variety, tow-ins and drivers who stay in the car (Gameplay, saved v715, not published)
 
 - Scratched cars were saved first as Gameplay v711.
 - New: each story customer arrives in one of three ways, `Drive`, `StaysIn` or `Towed`.

@@ -1,7 +1,7 @@
 # Arrival variety: tow-ins and drivers who stay in the car
 
 Gameplay place, built 2026-12-15 (Pandu + Claude). Overhaul backlog Phase 1 item 1 ("vary how customers arrive").
-Not saved and not published at the time of writing.
+Saved as Gameplay v715 on 2026-12-15, not published.
 
 ## What the player sees
 

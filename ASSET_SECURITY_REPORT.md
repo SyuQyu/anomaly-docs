@@ -289,6 +289,29 @@ The owner asked for sound effects. The rules for this set:
   - The sounds have not been listened to; the choice is by library name and description.
   - Owners can change or moderate assets later.
 
+### Gluttony food models (2026-12-15, burger in use)
+
+For the owner's request to replace Gluttony's pouch gift with food. Free Creator Store models, inserted only into
+`ServerStorage.AssetReview.GluttonyFood`, inspected recursively in Edit, no Play during review. Scripts were read as
+text and never run.
+
+| Candidate | ID / URL | Creator | Descendants | Scripts | Dependencies | Decision |
+|---|---|---|---|---|---|---|
+| Burger mesh | 10850988173, https://create.roblox.com/store/asset/10850988173 | Hexacade | 2: MeshPart, Weld (Part1 empty) | none | mesh 16646125, texture 16432575 (Roblox's classic burger mesh); no attributes, values or PackageLink | **STATIC ASSET** |
+| Chicken Drumstick | 16201587672, https://create.roblox.com/store/asset/16201587672 | erwen2009 | 2: Model, MeshPart | none | mesh 16201587484, texture 16201587288; nothing else | **STATIC ASSET** |
+| Sub Sandwich | 88893493861475, https://create.roblox.com/store/asset/88893493861475 | WoIverineF35 | 3: MeshPart, 2 Sound | none | mesh 606289140, texture 606289147; sounds 12544690 / 12517136 (not to be used) | **STATIC ASSET** |
+| Cheese Burger | 299269617, https://create.roblox.com/store/asset/299269617 | CaptainZane01 | 79: Tool, Part, SpecialMesh, 73 Weld, 2 Sound, Script | 1 Script: `Cheezburger.SandwichScript` (readable, 907 chars) | a Tool that plays a sound and adds 1.6 health on use; no `require`, `loadstring` or HttpService | **REJECTED — suspicious or executable third-party content found** (executable script), deleted |
+| Stylized Chicken Drumstick | 101693030838444, https://create.roblox.com/store/asset/101693030838444 | cube3D | 34: ProceduralModel, 2 MeshPart, 26 Part, Folder, GeneratedFolder, 3 ModuleScript | 3 ModuleScripts: `PrimitiveGen.DSL` (49,647 chars), `PrimitiveGen.Runtime`, `PrimitiveGen.Generator` | procedural generator code and colour attributes | **REJECTED — suspicious or executable third-party content found** (executable scripts), deleted |
+
+The insert tool flagged scripts in the two rejected models (it set `Sandboxed` on them); the walk found the same scripts.
+The owner picked the **burger**. Only its MeshPart was copied (no Weld, no tags) into
+`ReplicatedStorage.ClassAwakeningAssets.Gluttony.Effects.Burger` (a Model, `Body` scaled to 0.73 × 0.49 × 0.77,
+non-colliding, massless, a `Grip` attachment, `Source` attribute). The drumstick and the sub sandwich were deleted, and
+so was the `AssetReview` folder.
+
+**Limits:** the meshes and textures were looked at once in Edit (scaled copies in open air, deleted straight after).
+Owners can change or moderate assets later.
+
 ### Sloth awakening sound effects (2026-12-15, Lobby v459)
 
 Same rules as the other Sins: no voices, only `ProSoundEffects` library sounds, insert only into

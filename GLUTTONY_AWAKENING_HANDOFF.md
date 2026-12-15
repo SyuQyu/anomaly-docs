@@ -4,7 +4,7 @@ CLASS AWAKENING — GLUTTONY: ONE MORE POCKET. The fifth Sin, built on the same 
 ([LUST_AWAKENING_HANDOFF.md](LUST_AWAKENING_HANDOFF.md), [WRATH_AWAKENING_HANDOFF.md](WRATH_AWAKENING_HANDOFF.md),
 [PRIDE_AWAKENING_HANDOFF.md](PRIDE_AWAKENING_HANDOFF.md), [GREED_AWAKENING_HANDOFF.md](GREED_AWAKENING_HANDOFF.md)).
 
-Lobby "Mechanic [ANOMALY]" (place 111351856377896), **v435**, saved in Team Create, **not published** (publishing is the
+Lobby "Mechanic [ANOMALY]" (place 111351856377896), **v467** (burger gift, 2026-12-15), saved in Team Create, **not published** (publishing is the
 owner's job). Every measurement, decision and test is in [GLUTTONY_AWAKENING_BRIEF.md](GLUTTONY_AWAKENING_BRIEF.md)
 (§13 Phase 0 audit to §19 Phase 5). This file is the short map. The Indonesian report is
 [GLUTTONY_AWAKENING_FINAL_REPORT_ID.md](GLUTTONY_AWAKENING_FINAL_REPORT_ID.md).
@@ -18,18 +18,22 @@ after the reveal:
 
 1. Gluttony, seated on the floor against his huge pack with a snack up, freezes, looks you up and down and grins.
 2. He wriggles out of his pack (it stays on the floor), pats it, and heaves himself up.
-3. He waddles over, unclips an orange pouch from his own tool belt, clips it onto the front-right of your belt and
-   pats it twice. Caption: one of "Always room for one more." / "Never leave empty-handed." / "Pack heavy. You'll
+3. He waddles over, pulls a **burger** from his hip, holds it out and presses it into your right hand, then pats his
+   own belly twice. Caption: one of "Always room for one more." / "Never leave empty-handed." / "Eat up. You'll
    thank me."
 4. He steps back, pats his belly and **possesses you**. He dissolves in orange puffs (limbs, then body, then head and
    hat), and his pack on the floor fades with him. His orange essence streams into your chest and lands on the chest
    pulse.
-5. The pouch stays on your belt as his gift. You pat it and settle into a sturdy stance. A glint on the clasp, then
+5. The burger stays in your hand as his gift. You look at it, raise it and take a bite (no chewing sound), then settle
+   into a sturdy stance holding it. A glint on the top bun, then
    the title `EPIC CLASS ACQUIRED / GLUTTONY / THE QUARTERMASTER / ALWAYS ROOM FOR ONE MORE.` in E8821E.
 
 Visual only: the server has already granted Gluttony. The scene gives nothing and doesn't equip. Everything lives in a
 local `Workspace.ClassAwakening` holder that only the puller's client has. No voices (the owner's rule; choral counts
 as voices).
+
+**Owner decision 2026-12-15:** no pouch. He gives you food instead: a Toolbox burger (static mesh, gated in
+[ASSET_SECURITY_REPORT.md](ASSET_SECURITY_REPORT.md)). Details in "Burger gift (v467)" below.
 
 **Owner decision during the build:** the first version (v431) had him shrink into the pouch. The owner's rule is that
 **every Sin possesses the player**, so v433 changed the ending to the dissolve and essence (brief §17).
@@ -42,16 +46,17 @@ as voices).
 | Cameras | `Workspace.RoleBoard.Awakening.Gluttony.Cameras`: Open, Rise, Pouch, Transfer, Final |
 | Config | `ReplicatedStorage.ClassAwakeningAssets.ClassAwakeningConfig.CLASSES.Gluttony` (Sequence `OneMorePocket`) |
 | Clips (12 KeyframeSequences) | `ReplicatedStorage.ClassAwakeningAssets.Gluttony.Clips` |
-| Effects | `Gluttony.Effects`: ChestPulse, Glint, PackTrail, PackPuff, Pouch |
+| Effects | `Gluttony.Effects`: ChestPulse, Glint, PackTrail, PackPuff, Burger (in use), Pouch (unused since v467) |
 | Audio (12) | `Gluttony.Audio`: Pad, Notice, Rustle, Pat, Step, Clip, Beat, Pack, Wisp, Pulse, Glint, Title |
 | Scene code | `StarterPlayer.StarterPlayerScripts.LobbyClient.ClassAwakening` (`Sequences.OneMorePocket`, `GluttonyPreviews`, `PreviewSets.OneMorePocket`) |
-| Clip authoring | `ServerStorage.ClassAwakeningAuthoring`: `GluttonyClipSpec`, `GluttonyReactionSpec`, `BuildGluttonyClips` (with the shared `PoseBuilder` and `ReactionRig`) |
+| Clip authoring | `ServerStorage.ClassAwakeningAuthoring`: `GluttonyClipSpec`, `GluttonyReactionSpec`, `BuildGluttonyClips` (with the shared `PoseBuilder`, `ReactionRig` and, since v467, `LiveClip`) |
 | Preview panel rows | `ReplicatedStorage.ClassAwakeningAssets.AwakeningPreviewConfig` |
 
 ### Code added to `ClassAwakening`
 
-- **Pouch:** `pouchSpot` / `pocketAt` (raycasts your belt and places him from the pouch point), `makePouch`,
-  `pouchTo`, `pouchInHand`, `pouchOnPlayer` (a 0.15 s slide from his hand to your belt), `pouchAway`.
+- **Burger (v467, replaced the pouch):** `pocketAt` (places him so his held-out hand meets yours), `makeFood`,
+  `heldIn`, `foodFollow` (welds the burger to a hand and keeps it upright every frame; a 0.25 s slide on the hand-off),
+  `foodInHand`, `foodToPlayer`, `foodStop`, `foodAway`, `foodGlint`.
 - **Pack:** `leavePack` (unwelds and anchors the pack where it is, in a holder model), `packHome`.
 - **Effects:** `streak` (the orange trail), `puff`, `fadeAway` / `unfade` (fades a model and remembers the original
   transparency, so the preview loop can restore it), `claspGlint`.
@@ -61,15 +66,10 @@ as voices).
 
 ### Placement (why he doesn't use `PocketMark` directly)
 
-Coats change where your belt is: your coat put the pouch 1.05 in front of you, a plain body 0.5. So at run time the
-scene raycasts the proxy at belt height:
-
-- R15: at the `LowerTorso`; R6: the torso centre − 0.75;
-- in line with the right leg, from 4 studs in front.
-
-The pouch sits 0.15 out from the surface it hits, and his hand aims 0.45 out. He is placed so his solved arm (`Reach`)
-lands there. The numbers are all in `CLASSES.Gluttony.Pocket`. Result: his hand is 0.04–0.11 from the aim point on
-your avatar, default R15 and R6 (brief §15).
+Since v467 he aims at where your right hand will be, not your belt. `pocketAt` takes your right upper arm's side
+offset and adds `Pocket.Hand` (0.22 out, 0.22 below your root, 0.95 ahead), scaled by your root height over
+`Pocket.RootHeight`. He stands so his held-out arm (`Pocket.Reach`, arm 70° forward) lands there. Measured in Play on
+your R15 avatar: his hand 0.33 from yours at the hand-off, 0.17 a moment later. The old belt raycast is gone.
 
 ## The scene (16.8 s, measured in Play on your R15 avatar)
 
@@ -81,21 +81,48 @@ your avatar, default R15 and R6 (brief §15).
 | 3.9 | `Push`: camera to `Rise` (1.8 s); `glide` lifts him onto `StandMark` |
 | 5.2 | The waddle (low-pitched steps); he grows to your scale on the way |
 | 6.6 | `Pocket`; camera to `Pouch` (1.4 s) |
-| 7.4 | `Unclip`: pouch in his right hand; you look down |
-| 8.2 | `Clip`: the pouch slides onto your belt; heartbeat starts |
+| 7.4 | `Unclip`: the burger appears in his right hand at his hip (`Notice`, papery); you watch it come up |
+| 8.2 | `Clip`: he presses it into your right hand (0.25 s slide, `Rustle`); heartbeat starts |
 | 8.8 | Caption |
-| ~9.2, ~9.5 | Two pats |
+| ~9.2, ~9.5 | He pats his own belly twice |
 | ~9.8 | `Release`: camera to `Transfer` (1.5 s); he steps back and pats his belly |
 | 10.8 | Limbs fade with orange puffs; the pack puffs and fades (`Pack`) |
 | 10.9 | Essence leaves his torso for your chest (`Wisp`); your reaction starts |
 | 11.5 | Chest pulse as the essence arrives; heartbeat stops. He is fully gone by 11.7 |
-| 12.0 | Camera to `Final` (1.6 s); your two pats on the pouch |
-| 12.7 | Glint on the pouch clasp |
-| ~13.2 | Title; you in the sturdy idle |
+| 12.0 | Camera to `Final` (1.6 s); you raise the burger |
+| 12.4 | `Bite` (no sound) |
+| 12.7 | Glint on the top bun |
+| ~13.2 | Title; you in the sturdy idle, holding the burger |
 | 16.8 | Fade out, cleanup, back to the summary `GLUTTONY / NEW / EPIC · CLASS · NEW` |
 
 **Camera:** 4 moves, 100.6° in all, peak 41°/s. Every move is 1.4 s or longer, with no zoom in and out and no swing
 back. It follows the calm rules set after Greed (memory `awakening-cameras-stay-calm`).
+
+## Burger gift (v467, 2026-12-15)
+
+Owner request: no pouch; he gives food from the Toolbox, you hold it and take a bite.
+
+- **Asset:** `Gluttony.Effects.Burger`, a Model with one MeshPart `Body` (Toolbox burger by Hexacade, 10850988173,
+  STATIC ASSET in [ASSET_SECURITY_REPORT.md](ASSET_SECURITY_REPORT.md)), 0.73 × 0.49 × 0.77, non-colliding, massless.
+  Scaled with `scene.Scale` like the pouch was.
+- **Config** (`CLASSES.Gluttony`): `Food = "Burger"` (was `Pouch`), `FoodHold = { Out = 0.35, Up = 0.1 }` (burger
+  centre past the fingertips, in burger sizes), `Pocket = { Reach, Hand, RootHeight, Slide = 0.25 }`. Third caption is
+  now "Eat up. You'll thank me.".
+- **Clips rebuilt with `LiveClip`** (24 fps bake, per-part lag, breathing overlay) so they move less stiffly:
+  `GluttonyPocket` (hip, lift, offer, press, let go, belly pats) and all 8 player clips. Same lengths and the same
+  marker times as before, except `PlayerGluttonyReaction`'s two `Pat` markers became one `Bite` at 1.45 s.
+  `GluttonyAwakeningRise`, `GluttonyWaddleWalk` and `GluttonyPackAway` are unchanged (still `PoseBuilder`).
+- **Upright burger:** a weld alone tipped the burger 80° when his arm rose, so `foodFollow` re-aims the weld each
+  frame from the hand's position, facing the holder's front. One connection, in `scene.Connections`, gone on cleanup.
+- **Bite pose:** solved with math FK on a default R15 rig (no rig stepping in Edit): right upper arm `{30, 45, -20}`,
+  elbow 105-108°. In Play the burger centre was 0.65 from the mouth point at the `Bite` marker (burger half-depth
+  about 0.37).
+- **Tested in Play (your R15 avatar):** full x1 run with captures of the hand-off and the bite; panel rows Pocket,
+  PackAway, Reaction R15/R6, Idle R15 and PocketReaction R6 (burger seen in each, cleaned up after); a respawn while
+  you hold the burger (no burger or weld left, lobby normal); console clean.
+- **Not tested:** a real R6 player, other avatar sizes, by eye at full speed (only frozen captures), a phone.
+- **Camera:** unchanged. During the bite it sits 78° to your right, so your raised arm is in front of part of your
+  face; the burger at your mouth is visible.
 
 ## Gacha and preview panel
 
@@ -150,7 +177,7 @@ Plus GLUTTONY CLIPS and GLUTTONY PLAYER CLIPS (R15 / R6).
   and the pouch beat are the long parts. Tighten in config if wanted: `Timing.PushAt`, `WalkAt`, `PocketHold`.
 - **`GLUTTONY` in the title** has 14 design px to spare. A wider font or a longer future Sin name would need a smaller
   `TextSize` or `TextScaled` on `Title.Stack.ClassName`.
-- **Wide coats and skirts:** the raycast puts the pouch on the outside, but your resting hand may hover in front of it.
+- **Bigger or smaller avatars:** the hand-off aim scales with root height; the 0.25 s slide hides small gaps.
 - `GluttonyPackAway` still has the `Shrink` and `Pulse` markers from the shrink version. The scene doesn't use them.
 - **Keeper prompt:** late in Phase 5 the gacha keeper's E prompt stopped responding once. A follow-up couldn't
   reproduce it in 12 tries, and no game code touches prompts (brief §19). If a player reports it, check
@@ -158,7 +185,7 @@ Plus GLUTTONY CLIPS and GLUTTONY PLAYER CLIPS (R15 / R6).
 
 ## Owner actions
 
-1. **Publish the 12 Gluttony clips:**
+1. **Publish the 12 Gluttony clips** (rebuilt in v467, so publish these, not older copies):
    - right-click each KeyframeSequence in `ReplicatedStorage.ClassAwakeningAssets.Gluttony.Clips`, then Save to Roblox
      (Jothem Studio group);
    - send the 12 IDs for `ClassAwakeningConfig.CLASSES.Gluttony.Animations`.
@@ -178,6 +205,7 @@ Plus GLUTTONY CLIPS and GLUTTONY PLAYER CLIPS (R15 / R6).
 | v431 | Phase 3: the scene (shrink ending) |
 | v433 | Possession ending |
 | v435 | Phase 4: panel rows; the preview caption fix |
+| v467 | Burger gift instead of the pouch; LiveClip rebuild of the hand-off and player clips |
 
 Phases 5 and 6 changed nothing in the place.
 
@@ -186,7 +214,8 @@ Backups in `ServerStorage.ScriptBackups`:
 - `2026-12-14_BeforeGluttonyClips`;
 - `2026-12-14_BeforeGluttonyScene`;
 - `2026-12-14_BeforeGluttonyPossession`;
-- `2026-12-14_BeforeGluttonyGacha`.
+- `2026-12-14_BeforeGluttonyGacha`;
+- `2026-12-15_BeforeGluttonyBurger` (ClassAwakening, config, the three Gluttony authoring modules, the old 12 clips).
 
 ## Next
 

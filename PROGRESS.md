@@ -2,6 +2,25 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-15 (Aizu + Claude): Gluttony gives a burger instead of a pouch; Envy clips loosened, Lobby v467
+
+- **Gluttony (v467):** no more pouch. He pulls a Toolbox burger (`Gluttony.Effects.Burger`, Hexacade 10850988173,
+  STATIC ASSET in [ASSET_SECURITY_REPORT.md](ASSET_SECURITY_REPORT.md)) from his hip and presses it into your right
+  hand, then pats his own belly. After the possession you raise it and take a bite (marker `Bite`, no chewing sound)
+  and hold it under the title. `ClassAwakening`: pouch functions replaced by food functions; `pocketAt` aims at your
+  hand. Config `CLASSES.Gluttony`: `Food`, `FoodHold`, new `Pocket` fields, third caption "Eat up. You'll thank me."
+  `GluttonyPocket` and all 8 player clips rebuilt with `LiveClip`. Backup `2026-12-15_BeforeGluttonyBurger`.
+- **Envy (v463):** owner said the animation was stiff. New authoring module `ClassAwakeningAuthoring.LiveClip`
+  (24 fps bake, per-part lag, breathing overlay, procedural walk). All 12 Envy clips rebuilt, same lengths and markers.
+  Backup `2026-12-15_BeforeEnvyLoosen`.
+- **Tested in Play:** Gluttony x1 full run (hands 0.17–0.33 apart at the hand-off, burger 0.65 from the mouth point at
+  the bite, frozen captures of both), six Gluttony clip rows, respawn while holding the burger, console clean. Envy x1
+  full run 16.1 s, no errors; clip checks in [ENVY_AWAKENING_HANDOFF.md](ENVY_AWAKENING_HANDOFF.md).
+- **Not tested:** watching either scene by eye at full speed, a real R6 player, other avatar sizes, a phone.
+- **Owner:** the clips to publish for Envy and Gluttony are these rebuilt ones. Docs:
+  [GLUTTONY_AWAKENING_HANDOFF.md](GLUTTONY_AWAKENING_HANDOFF.md) "Burger gift",
+  [ENVY_AWAKENING_HANDOFF.md](ENVY_AWAKENING_HANDOFF.md) "Looser clips", Indonesian reports §16.
+
 ## 2026-12-15 (Aizu + Claude): Sloth awakening done (Phase 6: handoff and final report), Lobby v460
 
 - New [SLOTH_AWAKENING_HANDOFF.md](SLOTH_AWAKENING_HANDOFF.md) (the short map: what it does, paths, timeline, tests,

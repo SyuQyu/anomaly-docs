@@ -238,6 +238,27 @@ Baris baru di panel "AWAKENING PREVIEW":
   - `2026-12-14_BeforeGluttonyPossession`;
   - `2026-12-14_BeforeGluttonyGacha`.
 
+## 16. Hadiah burger menggantikan kantong (v467, 2026-12-15)
+
+Permintaan owner: jangan kasih kantong, kasih makanan dari Toolbox; pemain memegangnya dan menggigitnya.
+
+- **Aset:** `Gluttony.Effects.Burger`, burger Toolbox (Hexacade, 10850988173), lolos gerbang keamanan sebagai STATIC
+  ASSET (lihat ASSET_SECURITY_REPORT.md). Kandidat yang ada skripnya ditolak dan dihapus.
+- **Adegan:** Gluttony mengambil burger dari pinggulnya (bunyi kertas `Notice`), mengulurkannya dan menekannya ke
+  tangan kanan pemain (geser 0,25 dtk, `Rustle`), lalu menepuk perutnya sendiri dua kali. Setelah dirasuki, pemain
+  melihat burger, mengangkatnya ke mulut dan menggigit (marker `Bite`, tanpa suara kunyah), lalu berdiri tegap sambil
+  memegangnya di bawah judul. Kilau sekarang di roti atas. Caption ketiga: "Eat up. You'll thank me."
+- **Kode:** fungsi pouch diganti `makeFood`, `heldIn`, `foodFollow` (burger tetap tegak, mengikuti tangan tiap frame),
+  `foodInHand`, `foodToPlayer`, `foodStop`, `foodAway`, `foodGlint`. `pocketAt` sekarang membidik tangan pemain
+  (`Pocket.Hand`, `Pocket.RootHeight`), bukan sabuk.
+- **Klip:** `GluttonyPocket` dan ke-8 klip pemain dibangun ulang dengan `LiveClip` (lebih luwes). Lengan Gluttony
+  terulur 70° supaya tangannya bertemu tangan pemain.
+- **Tes di Play (avatar R15 kamu):** jarak tangan saat serah terima 0,33 lalu 0,17; burger 0,65 dari titik mulut saat
+  gigitan; baris panel Pocket, PackAway, Reaction R15/R6, Idle R15, PocketReaction R6 jalan dan bersih; respawn saat
+  memegang burger bersih; konsol bersih.
+- **Belum dites:** pemain R6 asli, ukuran avatar lain, ditonton langsung di kecepatan penuh, HP.
+- **Lobby v467**, backup `2026-12-15_BeforeGluttonyBurger`. Klip yang harus dipublish owner adalah versi v467.
+
 ## 15. Berikutnya
 
 Envy, lalu Sloth. Pipeline sama, aturan kamera tenang yang sama, dan setiap Sin berakhir dengan merasuki pemain.

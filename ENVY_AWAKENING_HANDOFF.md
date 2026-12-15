@@ -147,6 +147,31 @@ responding" open item. Details: brief §18, [GACHA_COUNTER_HANDOFF.md](GACHA_COU
 - A real phone, and the Device Simulator.
 - The `Mask` sound by ear.
 
+## Looser clips (v463, 2026-12-15)
+
+Owner note: Envy's animation looked stiff. All 4 of his clips and all 8 player clips were rebuilt; same lengths, same
+marker names and times, so the scene code didn't change.
+
+- **New authoring module `ServerStorage.ClassAwakeningAuthoring.LiveClip`.** `LiveClip.Bake(spec, joints, root, bases)`
+  samples the spec at 24 fps with linear keys, so the motion between poses is baked in. Each key can set:
+  - `Lag` per part (head and forearms arrive a few hundredths of a second late, which gives follow-through);
+  - `Ease` / `Dir` for the motion *arriving* at that key (Sine, Quad, Cubic, Linear);
+  - `Markers`, or a clip-level `Markers = { Name = time }`.
+  A clip can add `Live(t)`, a moving overlay (breathing, small head drift) multiplied on top, so holds aren't frozen,
+  or `Sample(t)` for a fully procedural loop. `LiveClip.Wave(t, period, phase)` is the helper.
+- **`EnvyClipSpec`:** breathing overlay; in-between arm poses (tight, wide, swing, over, creep); the walk is a
+  procedural `stalk(t)` (legs 6 ± 16°, torso bob, roll and yaw, head counter, a small fold bounce, swing foot lifts
+  up to 0.2).
+- **`EnvyReactionSpec`:** per-rig groups for lag (head, arms, forearms), breathing, and new in-between poses
+  (`watchDrift`, `leanSwing`, `leanHold`, `reach`, `tiltPast`, `recoil`, `foldIn`).
+- **`BuildEnvyClips`** bakes with `LiveClip`. Keyframes now 25–106 per clip (were under 20).
+- **Checks against the old clips** (same setup): Turn vs Sloth overlap −0.31 (same); Echo gaps to the player 0.69 (R6)
+  and 0.56 (R15 default, the raise overshoot; still no contact); feet within 0.02 of the old ranges. Head peak speed
+  dropped: Turn 130 → 98°/s, Echo 133 → 116°/s, player reaction 299 → 266°/s. One full x1 run in Play: 16.1 s, no
+  errors. Not watched by eye at full speed.
+- Backup `ScriptBackups.2026-12-15_BeforeEnvyLoosen` (the three modules and the old `Clips` folder).
+- Gluttony's hand-off and player clips use the same module since v467.
+
 ## Known items for the visual review
 
 - **Length 15.5 s**, against the 12–13 s target (Lust 13.7, Wrath 12.6, Pride 17.3, Greed 16.4, Gluttony 16.8). Most of
@@ -158,7 +183,7 @@ responding" open item. Details: brief §18, [GACHA_COUNTER_HANDOFF.md](GACHA_COU
 
 ## Owner actions
 
-1. **Publish the 12 Envy clips:**
+1. **Publish the 12 Envy clips** (rebuilt in v463, so publish these):
    - right-click each KeyframeSequence in `ReplicatedStorage.ClassAwakeningAssets.Envy.Clips`, then Save to Roblox
      (Jothem Studio group);
    - send the 12 IDs for `ClassAwakeningConfig.CLASSES.Envy.Animations`.
@@ -178,6 +203,7 @@ responding" open item. Details: brief §18, [GACHA_COUNTER_HANDOFF.md](GACHA_COU
 | v444 | Mask sound attributes |
 | v445 | Phase 4: panel rows |
 | v448 | Phase 5: the respawn camera fix in `GachaCounter` and `SupplyCounter` |
+| v463 | Looser clips: all 12 rebuilt with `LiveClip` |
 
 Phase 6 changed nothing in the place.
 
@@ -186,7 +212,8 @@ Backups in `ServerStorage.ScriptBackups`:
 - `2026-12-14_BeforeEnvyClips`;
 - `2026-12-14_BeforeEnvyScene`;
 - `2026-12-14_BeforeEnvyGacha`;
-- `2026-12-14_BeforeRespawnCameraFix`.
+- `2026-12-14_BeforeRespawnCameraFix`;
+- `2026-12-15_BeforeEnvyLoosen`.
 
 ## Next
 

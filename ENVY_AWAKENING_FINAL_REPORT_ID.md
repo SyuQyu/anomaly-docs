@@ -244,6 +244,19 @@ Pull Envy memakai Sloth duplikat sebagai pengisi, jadi Envy duplikat tidak muncu
   - `2026-12-14_BeforeEnvyGacha`;
   - `2026-12-14_BeforeRespawnCameraFix`.
 
+## 16. Klip dibuat lebih luwes (v463, 2026-12-15)
+
+Owner bilang animasi Envy terlalu kaku. Ke-4 klip Envy dan ke-8 klip pemain dibangun ulang. Panjang, nama marker dan
+waktunya sama, jadi kode adegan tidak berubah.
+
+- Modul baru `ServerStorage.ClassAwakeningAuthoring.LiveClip`: bake 24 fps, `Lag` per bagian (kepala dan lengan bawah
+  sedikit terlambat), easing per key, overlay `Live(t)` untuk napas supaya pose diam tetap hidup, dan `Sample(t)` untuk
+  loop prosedural (jalan Envy).
+- Cek dibanding klip lama: tumpang tindih dengan Sloth tetap −0,31; jarak ke pemain saat echo 0,69 (R6) dan 0,56
+  (R15), tidak bersentuhan; kaki selisih ≤ 0,02. Kecepatan puncak kepala turun (Turn 130 → 98°/s, Echo 133 → 116°/s,
+  reaksi pemain 299 → 266°/s). Satu run x1 di Play: 16,1 dtk, tanpa error. Belum ditonton langsung di kecepatan penuh.
+- Backup `2026-12-15_BeforeEnvyLoosen`. Klip yang harus dipublish owner adalah versi v463 ini.
+
 ## 15. Berikutnya
 
 Sloth, Sin terakhir. Pipeline sama, aturan kamera tenang yang sama, dan setiap Sin berakhir dengan merasuki pemain.

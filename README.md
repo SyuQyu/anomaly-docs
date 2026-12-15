@@ -60,9 +60,9 @@ Read in this order:
     Final report (Indonesian): [GREED_AWAKENING_FINAL_REPORT_ID.md](GREED_AWAKENING_FINAL_REPORT_ID.md). Next:
     Gluttony, Envy, Sloth.
 22. [GLUTTONY_AWAKENING_HANDOFF.md](GLUTTONY_AWAKENING_HANDOFF.md): the fifth class awakening, GLUTTONY "One More
-    Pocket" (he clips an extra pouch to your belt, then dissolves and possesses you like the other Sins; the pouch
-    stays as his gift; brief, audit and phase notes: [GLUTTONY_AWAKENING_BRIEF.md](GLUTTONY_AWAKENING_BRIEF.md)).
-    Done (Lobby v435, not published), clips not published yet. Final report (Indonesian):
+    Pocket" (he presses a burger into your hand, then dissolves and possesses you like the other Sins; you take a bite
+    and keep it as his gift; the pouch was replaced in v467; brief, audit and phase notes:
+    [GLUTTONY_AWAKENING_BRIEF.md](GLUTTONY_AWAKENING_BRIEF.md)). Done (Lobby v467, not published), clips not published yet. Final report (Indonesian):
     [GLUTTONY_AWAKENING_FINAL_REPORT_ID.md](GLUTTONY_AWAKENING_FINAL_REPORT_ID.md). Next: Envy (item 25), then Sloth.
 23. [SCRATCHED_CARS_HANDOFF.md](SCRATCHED_CARS_HANDOFF.md): the scratched-paint job (inspect the paint, rub each
     scratch off in a close-up, Polish compound stock). Play-tested, fixes re-played. Saved v711, not published.

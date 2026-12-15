@@ -23,7 +23,7 @@ Appdod already narrowed the map (done the night of 2026-12-11).
 - Replace footsteps.
 - Flashlight.
 - Car and NPC pathfinding is stiff and erratic; a car entering the shop got stuck and then errored.
-  **Stuck car fixed 2026-12-15 (NOT saved):** a traffic cone (`Workspace.Traffic.Traffic`) at the bay 1 door blocked
+  **Stuck car fixed 2026-12-15 (saved v729):** a traffic cone (`Workspace.Traffic.Traffic`) at the bay 1 door blocked
   every physics car backing into bay 1, so after ~39 s it gave up and the fallback slid it in. The cone moved to the
   pillar between the bays. NPC pathfinding stiffness is still open.
 - Car collision: cars must not pass through NPCs or players.

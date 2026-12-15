@@ -2,7 +2,7 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
-## 2026-12-15 (Pandu + Claude): car stuck entering bay 1 fixed (Gameplay, NOT saved, not published)
+## 2026-12-15 (Pandu + Claude): car stuck entering bay 1 fixed (Gameplay, saved v729, not published)
 
 - Phase 2, Aizu's note "a car entering the shop got stuck and then errored".
 - **Cause:** a decor traffic cone (`Workspace.Traffic.Traffic`) stood in front of bay 1's door. Every physics car

@@ -1,4 +1,4 @@
-# Sloth awakening: brief (approved 2026-12-15), Phases 0–5
+# Sloth awakening: brief (approved 2026-12-15), all phases done
 
 CAR REPAIR SHOP [ANOMALY]
 EXCLUSIVE CLASS AWAKENING — SLOTH: THE LONG WATCH
@@ -16,6 +16,8 @@ space he already takes between Envy and Wrath. Phase 3 (the scene) is in §16: i
 Phase 4 (the preview panel) is in §17: the old "NEW SLOTH (NO SCENE)" row became "NEW BANNER (NO SCENE)".
 Phase 5 (regression) is in §18: the other six scenes are unchanged, five mid-scene respawns and LEAVE are clean,
 and nothing in the place changed.
+Phase 6 wrote the handoff ([SLOTH_AWAKENING_HANDOFF.md](SLOTH_AWAKENING_HANDOFF.md)) and the Indonesian final report
+([SLOTH_AWAKENING_FINAL_REPORT_ID.md](SLOTH_AWAKENING_FINAL_REPORT_ID.md)).
 
 This is the seventh and last class awakening. It reuses everything built for the other six
 ([LUST_AWAKENING_HANDOFF.md](LUST_AWAKENING_HANDOFF.md), [WRATH_AWAKENING_HANDOFF.md](WRATH_AWAKENING_HANDOFF.md),

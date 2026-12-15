@@ -72,8 +72,13 @@ Read in this order:
     your gestures, a beat late, then in sync, then possesses you; his cracked mask goes last; brief, audit and phase
     notes: [ENVY_AWAKENING_BRIEF.md](ENVY_AWAKENING_BRIEF.md)). Done (Lobby v448, not published), clips not published
     yet. v448 also fixes the camera sticking to the dead character after a respawn at the gacha or supply counter.
-    Final report (Indonesian): [ENVY_AWAKENING_FINAL_REPORT_ID.md](ENVY_AWAKENING_FINAL_REPORT_ID.md). Next: Sloth,
-    the last Sin (brief approved, Phases 0–5 done, Lobby v460: [SLOTH_AWAKENING_BRIEF.md](SLOTH_AWAKENING_BRIEF.md)).
+    Final report (Indonesian): [ENVY_AWAKENING_FINAL_REPORT_ID.md](ENVY_AWAKENING_FINAL_REPORT_ID.md). Next: Sloth
+    (item 26).
+26. [SLOTH_AWAKENING_HANDOFF.md](SLOTH_AWAKENING_HANDOFF.md): the seventh and last class awakening, SLOTH "The Long
+    Watch" (he never gets up: he looks, nearly rises, points at you, then dissolves where he sits and drifts into your
+    chest in a slow arc; brief, audit and phase notes: [SLOTH_AWAKENING_BRIEF.md](SLOTH_AWAKENING_BRIEF.md)). Done
+    (Lobby v460, not published), clips not published yet. Final report (Indonesian):
+    [SLOTH_AWAKENING_FINAL_REPORT_ID.md](SLOTH_AWAKENING_FINAL_REPORT_ID.md). All seven Sins now have an awakening.
 
 Also here (added 2026-11-21):
 

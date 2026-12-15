@@ -2,6 +2,15 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-15 (Aizu + Claude): Sloth awakening done (Phase 6: handoff and final report), Lobby v460
+
+- New [SLOTH_AWAKENING_HANDOFF.md](SLOTH_AWAKENING_HANDOFF.md) (the short map: what it does, paths, timeline, tests,
+  owner actions) and [SLOTH_AWAKENING_FINAL_REPORT_ID.md](SLOTH_AWAKENING_FINAL_REPORT_ID.md) (Indonesian). README item 26.
+- Nothing in the place changed. All seven Sins now have an awakening.
+- **Owner:** publish the 12 Sloth clips (`ClassAwakeningAssets.Sloth.Clips`, Save to Roblox, send the IDs for
+  `CLASSES.NightOwl.Animations`) along with the other six Sins' clips, watch one Sloth run (panel row
+  `PULL x1  NEW SLOTH`), then publish the place. Until the IDs are in, live skips the scene and the gacha works as normal.
+
 ## 2026-12-15 (Aizu + Claude): Sloth awakening Phase 5 (regression), Lobby v460, no changes
 
 - The other six scenes play as before from their panel rows (lengths within 0.1 s of Envy's Phase 5 numbers); Sloth's

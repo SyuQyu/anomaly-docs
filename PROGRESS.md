@@ -2,6 +2,13 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-15 (Aizu + Claude): Daily Rewards phone layout (Lobby, saved v495, not published)
+
+- New `StarterGui.DailyScreen.PhonePanel` (860 x 330 design, own `Fit` UIScale sized to the screen): today's reward as one large card, seven small day markers, full-width CLAIM REWARD, countdown, CLOSE. Shown instead of the desktop register when `Content.Fit.Scale < 0.5`.
+- `LobbyClient.DailyScreen`: renders both layouts, claim animation runs on whichever is visible; `DailyRewardConfig`: `LOOK.Phone.Margin`, `COPY.PhoneToday` / `COPY.Mark`; the v494 compact text table was removed.
+- Tested (Device Simulator, Galaxy A06 705 x 338): opens, claimable / claimed / Day 7 states render, claim works, text 15-36 px, CLAIM 55 px tall. Identity / record / bonus text and CLOSE height were raised after that run (computed 13.4 px and 46 px, not re-measured). Desktop checked unchanged. Not verified: iPhone 17 Pro (simulator clicks did not reach the buttons, so the screen was never opened there), real phone.
+- Backup: `ServerStorage.ScriptBackups.2026-12-15_BeforeDailyPhoneLayout`.
+
 ## 2026-12-15 (Aizu + Claude): Daily Rewards redesigned as the Weekly Allowance register (Lobby, saved v494, not published)
 
 - Flat 2D printed-form look for `StarterGui.DailyScreen` only: paper panel, ink rules, JOTHEM AUTO REPAIR / WEEKLY ALLOWANCE header, RECORD NO. 01/07 (from `DailyDay`, no server change), seven connected register columns with our own line-art icons, rust TODAY state, CLAIMED strip, WEEKLY BONUS on Day 7, flat rust CLAIM REWARD, NEXT RESET countdown, paper note and hazard strip.

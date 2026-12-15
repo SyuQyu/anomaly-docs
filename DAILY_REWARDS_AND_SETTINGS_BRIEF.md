@@ -33,10 +33,13 @@ look (v476 light smoky, v489 dark scratched, v491 rust). Settings keeps the v491
   Today, Locked, ItemAmount, Stamp, Note). Reward table untouched.
 - **Controller (`LobbyClient.DailyScreen`):** draws icons and states from config, slides the CLAIMED strip and punches
   the amount after a claim, both skipped when `Setting_ReduceMotion` is on.
-- **Phone:** single row kept. Measured on a Galaxy A06 (705 x 338 viewport): the canvas has only 248 px of height
-  after the topbar inset, so the panel is height-limited; two rows would make every label smaller, not bigger. Compact
-  mode hides the stamp and note and raises in-card text (Unit 16 -> 21, Amount 40 -> 46, etc.), but on that phone the
-  unit labels still render near 7 px and CLAIM / CLOSE are under 44 px tall. A dedicated phone layout is an open item.
+- **Phone (Lobby v495):** when `Content.Fit.Scale < LOOK.CompactFit` (0.5) the controller hides `Content` and shows
+  `StarterGui.DailyScreen.PhonePanel` instead. It is its own 860 x 330 paper panel sized to the real screen (its `Fit`
+  UIScale = the free width/height after the topbar inset and `LOOK.Phone.Margin`), so it is not squeezed into the
+  1600 x 900 canvas. Layout: header (identity, title, RECORD NO., CLOSE), a large `TodayCard` on the left (today's
+  reward, rust TODAY head, WEEKLY BONUS on Day 7, CLAIMED strip), a row of seven `MarkerTemplate` day markers (number,
+  icon, rust outline on today, faded when claimed), a 552 x 70 CLAIM REWARD button and the countdown. Galaxy A06
+  (705 x 338): scale 0.79, amount 36 px, unit 15 px, CLAIM 435 x 55, CLOSE about 46 px tall; every label at least 13 px.
 - **Tested (Studio, `TestOffsetSeconds`):** claim Day 1 (+100), duplicate refused, missed day restarts at Day 1,
   Days 2-7 (Energy Drink no coins, +200, +250, Flare, Day 7 FreePulls 0 -> 1), cycle restart to Day 1, all card
   states and button text, strip slide + punch. **Not tested:** Reduce Motion path, free pull spent at the gacha after

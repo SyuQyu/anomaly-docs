@@ -259,3 +259,28 @@ To add a level: add a row to `SHELF_LEVELS` and a `<Item>_L4` template for each 
 - Known: pressing 1–4 for a dialogue option right after the work-order clipboard pops open can select a tool instead.
 - Studio-only test hook `ServerStorage.RetailDebug` (BindableFunction, not reachable by players): Spawn, ForceNext,
   Force (anomaly with a shopper context), SetSlot, HybridChance, Decor (Roundtrip / FakeLock / Unlock / Snapshot).
+
+## Build mode switched off (2026-12-15, Pandu + Claude)
+
+- **Request (Aizu):** "build mode apus aja, simpen aja code nya". Remove build mode from play but keep the code.
+- **One switch:** `ReplicatedStorage.Shop.DecorationConfig.BUILD_ENABLED = false`. Off-message:
+  `BUILD_OFF_TEXT` ("Furniture is not available right now.").
+- **What the switch does when it is off:**
+  - `BuildModeController.Start` hides the HUD `Build` button and binds neither **B** nor D-pad Up.
+    `Toggle()` does nothing.
+  - `WorkshopShopController` skips the DECOR tab in the laptop shop.
+  - `DecorationService.Buy` refuses with the off-message.
+  - The `DecorAction` remote refuses every action except `Cancel`.
+- **What stays:**
+  - All the code, `StarterGui.BuildModeUI`, `DecorTemplates` and the `Build` button instance.
+  - Furniture already placed keeps loading from the save and keeps its effects (shelves, lights, comfort tips).
+- **To bring it back:** set `BUILD_ENABLED = true`. Nothing else needs to change.
+- **Backup:** `ServerStorage.ScriptBackups.2026-12-15_BeforeBuildOff` (DecorationService, DecorationConfig,
+  BuildModeController, WorkshopShopController).
+- **Tested (solo Play):**
+  - The HUD shows only TOOLS and LIGHT. Pressing B opens nothing, and `BuildModeUI` stays disabled.
+  - The laptop tabs are PARTS, SUPPLIER, GARAGE, STAFF, SECURITY, DEFENSE.
+  - `DecorAction` "Place" and "Store" are refused.
+  - The 5 placed furniture models still load. No new errors.
+- **Not tested:** gamepad, phone, and a save that holds furniture still in storage (it stays stored, and there is
+  no way to place it while build mode is off).

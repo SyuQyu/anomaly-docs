@@ -2,6 +2,20 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-15 (Pandu + Claude): build mode switched off, code kept (Gameplay, NOT saved, not published)
+
+- Phase 2, Aizu's "build mode apus aja, simpen aja code nya".
+- One switch: `DecorationConfig.BUILD_ENABLED = false`.
+  - It hides the HUD BUILD button and unbinds B and D-pad Up.
+  - It drops the DECOR tab from the laptop shop.
+  - The server refuses decor purchases and every `DecorAction` except Cancel.
+- The code, the UI and placed furniture stay. Set the switch to `true` to bring build mode back.
+- Backup: `ScriptBackups.2026-12-15_BeforeBuildOff`.
+- Tested in Play: no BUILD button, B does nothing, the laptop shows 6 tabs without DECOR, the remote refuses
+  Place and Store, and the 5 placed furniture models still load. No new errors.
+- Not tested: gamepad, phone.
+- Details: RETAIL_DECOR_HANDOFF.md, "Build mode switched off".
+
 ## 2026-12-15 (Pandu + Claude): broom no longer sinks into the floor while walking (Gameplay, saved v732, not published)
 
 - Phase 2, Aizu's "bug: holding the broom".

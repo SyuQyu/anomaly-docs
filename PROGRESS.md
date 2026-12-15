@@ -2,6 +2,23 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-15 (Pandu + Claude): car stuck entering bay 1 fixed (Gameplay, NOT saved, not published)
+
+- Phase 2, Aizu's note "a car entering the shop got stuck and then errored".
+- **Cause:** a decor traffic cone (`Workspace.Traffic.Traffic`) stood in front of bay 1's door. Every physics car
+  backing into bay 1 saw it and stopped as `Blocked`. After about 39 s the kinematic fallback slid the car in.
+  - Bay 1 before the fix: 10/10 templates fell back.
+  - Bay 2 was fine.
+- **Fix:** the cone moved to (-81.2, 79), the pillar between the bays. No script changed. Backup:
+  `ScriptBackups.2026-12-15_BeforeConeMove`.
+- **Tested in Play** with the same `BayRoute` + `DriveAlong` code:
+  - Bay 1: Estate, Roadster, Negotiator and Urban parked physically in 24–27 s, 0.17–0.21 studs off.
+  - Bay 2: Murphy and Milano parked physically.
+  - No fallback and no errors.
+- **Not tested:** the full customer flow, departure, and the other 6 templates in bay 1.
+- No error was reproduced for the "then errored" part.
+- Details: PHYSICS_VEHICLE_HANDOFF.md, "Bay 1 blocked by a traffic cone".
+
 ## 2026-12-15 (Pandu + Claude): customers wait in the workshop (Gameplay, saved v728, not published)
 
 - Backlog item 4. The front room became the stock room, but customers still sat there on invisible seats.

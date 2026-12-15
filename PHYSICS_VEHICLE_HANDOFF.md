@@ -11,6 +11,34 @@ Status on 2026-11-27 (Aizu + Claude), Gameplay place, not published:
   `assets/vehicles/physics_convert.lua` (SaloonPhysics as reference). Only flat-tyre customers still use the old
   cars and the old mover.
 
+## Bay 1 blocked by a traffic cone (2026-12-15, Pandu + Claude)
+
+- **Symptom (Aizu):** a car entering the shop got stuck, then jumped in.
+- **Cause:** the decor cone `Workspace.Traffic.Traffic` stood at (-80.8, 73.8), 3.5 studs outside bay 1's door.
+  - Bay 1's opening is z 59.1–74.8, between the rails at x -84.3.
+  - On the last reverse leg, every physics car's scan saw the cone behind it. The car went to `Yielding`, then
+    `Blocked`, and after about 39 s the kinematic fallback (`PhysicsFallback`) slid it into the bay.
+- **Fix:** no code changed. The cone moved to (-81.2, 79), in front of the pillar between the two bays
+  (z 74.8–83.1). Backup: `ServerStorage.ScriptBackups.2026-12-15_BeforeConeMove`.
+- **Harness:** a temp server Script spawned each template at `CustomerVehicleStop` and set
+  `CustomerState = VehicleMovingToBay`. It drove `VehicleService.BayRoute` legs through `DriveAlong` at 9 forward and
+  7 reverse, the same as `moveToBay`.
+
+| Run | Before | After |
+| --- | --- | --- |
+| Bay 1, all 10 templates | 10/10 `Blocked` on leg 3, fallback, 48–52 s | Estate, Roadster, Negotiator, Urban: physical, 24–27 s, 0.17–0.21 off, ≤0.5° |
+| Bay 2 | Estate, Roadster, Saloon, Riverside, Kiri: physical, 27–31 s, 0.17–0.19 off | Murphy, Milano: physical, 29 s |
+
+- No script errors in any run.
+- The "then errored" part of the report was not reproduced: no error fired during a stuck run.
+- **Not tested:**
+  - the full customer flow after the move;
+  - departure;
+  - a player standing in the apron;
+  - the remaining 6 templates in bay 1 after the move.
+- **Watch out:** anything placed on the apron in front of the bay doors (x -84 to -60) blocks the physics bay legs.
+  Build mode's `Blocked.Bays` zone does not cover the apron.
+
 ## Parking height, freeze and top supports (2026-12-03, Aizu + Claude)
 
 - **Bay height.** Templates have their pivot at tyre contact, but `CustomerVehicleStop` and `Bay1-3CarSpot` are at Y 0.2

@@ -2,6 +2,22 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-15 (Aizu + Claude): lobby bottom bar is now an icon row, Lobby v481
+
+- Owner asked for the bottom bar to look like their reference: white hand-drawn icons with a typewriter label under
+  each, on a black brush strip. `LobbyHud.BottomBar` is now an `ImageLabel` (black brush `99070951188211`) holding
+  icon buttons in this order: Settings, Daily, Quick Play, Find a Car, and Rejoin when a shift is waiting.
+- Daily and Settings moved here from the top bar; `TopbarHud.Actions` is gone (the coins stay). The red dot on Daily
+  still shows when a reward is waiting.
+- Icons are our own art, drawn by script: [art/lobby-icons](art/lobby-icons) (`make_icons.py`), uploaded as images
+  118847697019182 (Settings), 72737770096597 (Daily), 91125871979879 (Quick Play), 70526432971697 (Find a Car),
+  111525976421853 (Rejoin). The reference game's icons were not copied.
+- Labels: Special Elite 20, `EDEAE3`, title case (`LobbyCopy.Hud` and the two configs changed; rejoin reads
+  "Rejoin m:ss"). Code: `DailyScreen` / `SettingsScreen` now find their button in `LobbyHud.BottomBar`.
+- Tested in Studio Play: row shows, labels fit, Daily and Settings open their screens, Find a Car opens the car
+  list. Quick Play and Rejoin were not clicked (they start matchmaking). Not checked on a phone. Backup:
+  `ScriptBackups.2026-12-15_BeforeIconBar`. Not published.
+
 ## 2026-12-15 (Aizu + Claude): scratch pattern removed from Daily Rewards and Settings, Lobby v479
 
 - Owner preferred it without scratches. All four `Scuff` overlays (both panels, day card template, CLAIM button)

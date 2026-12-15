@@ -2,7 +2,7 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
-## 2026-12-15 (Pandu + Claude): build mode switched off, code kept (Gameplay, NOT saved, not published)
+## 2026-12-15 (Pandu + Claude): build mode switched off, code kept (Gameplay, saved v733, not published)
 
 - Phase 2, Aizu's "build mode apus aja, simpen aja code nya".
 - One switch: `DecorationConfig.BUILD_ENABLED = false`.

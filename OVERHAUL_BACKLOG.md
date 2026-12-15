@@ -18,7 +18,7 @@ Appdod already narrowed the map (done the night of 2026-12-11).
 ## Phase 2: Aizu's notes
 
 - Build mode: remove from play, keep the code (Aizu 10:21: "build mode apus aja, simpen aja code nya").
-  **Done 2026-12-15 (NOT saved):** switched off with `DecorationConfig.BUILD_ENABLED = false`; set it to `true`
+  **Done 2026-12-15 (saved v733):** switched off with `DecorationConfig.BUILD_ENABLED = false`; set it to `true`
   to bring build mode back (RETAIL_DECOR_HANDOFF.md, "Build mode switched off").
 - Jumpscares feel stiff and not scary; jumpscare sounds are generic.
 - NPC jumpscares that are not tied to the car anomaly (neck stretching, odd behaviour).

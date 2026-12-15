@@ -246,3 +246,28 @@ Done and passing:
 - Cleanliness value / appeal effect: **not implemented** (optional in the brief; it would interact with
   DecorationService Appeal).
 - Audio settings sliders: not built (the pause menu has no settings yet). The SoundGroups are ready for them.
+
+## Broom held steady while walking (2026-12-15, Pandu + Claude)
+
+- **Bug (Aizu, "holding the broom"):**
+  - Standing still, the broom head sat on the floor.
+  - Walking, the walk animation swung the right arm, and the broom swung with the hand. Its head went down to
+    y -1.11, about 1.1 studs into the floor, and 1.4 studs sideways.
+  - In first person it looked like a stick poking out of the floor.
+- **Fix:**
+  - When the broom is equipped, `MaintenanceService.holdBroom` waits up to 2 s for the tool's `RightGrip` weld.
+  - It then sets `Part0` to the `HumanoidRootPart` and `C0` to `MaintenanceConfig.BROOM_HOLD.OFFSET`. That offset
+    is the idle pose (hand × `RightGrip.C0`) measured relative to the root.
+  - The arm still animates, but the broom no longer follows it.
+  - The sweep swing (`CleaningController.swing` tweens `Tool.Grip`, which drives `C1`) still works.
+- **Backup:** `ServerStorage.ScriptBackups.2026-12-15_BeforeBroomHold` (MaintenanceService, MaintenanceConfig).
+- **Tested (solo Play):**
+  - The first equip from the rack, an unequip and re-equip from the server, and a re-equip from the client all
+    attach to the root.
+  - Walking forward and strafing: head y 0.26–0.27, side drift at most 0.46. Before the fix: -1.11..0.28, drift 1.42.
+  - A Grip swing moves the head 0.69 studs and returns exactly.
+  - No errors.
+- **Not tested:**
+  - other players watching a sweeper;
+  - avatars of very different size (the offset was measured on a 1.04-scale avatar);
+  - jumping and climbing stairs with the broom.

@@ -30,7 +30,9 @@ Appdod already narrowed the map (done the night of 2026-12-11).
   (flat-tyre cars, fallback, delivery and tow trucks) now brakes and waits for a living, standing person in its path,
   and goes on after 20 s. Physics cars already yielded. See PHYSICS_VEHICLE_HANDOFF.md "Cars stop for people".
 - Cinematic tutorial at the start.
-- Bug: holding the broom.
+- Bug: holding the broom. **Fixed 2026-12-15 (NOT saved):** walking swung the arm, so the broom head dipped 1.1 studs
+  into the floor and slid sideways. The broom's `RightGrip` is now attached to the HumanoidRootPart at the idle pose,
+  so it stays on the floor while walking (CLEANING_AUDIO_HANDOFF.md).
 - Car jack: fix the motion and the model.
 - Diagnosis UI becomes a dynamic tablet.
 - Each day is a story: day 1 has its own tasks, and the player must serve N customers before the shift can end

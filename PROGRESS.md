@@ -2,6 +2,22 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-15 (Pandu + Claude): broom no longer sinks into the floor while walking (Gameplay, NOT saved, not published)
+
+- Phase 2, Aizu's "bug: holding the broom".
+- Walking swung the right arm, so the held broom's head dipped 1.1 studs into the floor and slid sideways.
+- Fix in `MaintenanceService` (new `holdBroom`) and `MaintenanceConfig.BROOM_HOLD`:
+  - On equip, the broom's `RightGrip` is re-attached to the HumanoidRootPart at the idle pose.
+  - The sweep swing (a `Tool.Grip` tween) still works.
+  - Backup: `ScriptBackups.2026-12-15_BeforeBroomHold`.
+- Tested in Play:
+  - Walking and strafing keep the head at y 0.26–0.27 (it was down to -1.11).
+  - Re-equip works from both the server and the client.
+  - The swing still moves the broom.
+  - No errors.
+- Not tested: other players' view, very different avatar sizes, jumping.
+- Details: CLEANING_AUDIO_HANDOFF.md, "Broom held steady while walking".
+
 ## 2026-12-15 (Pandu + Claude): cars stop for people (Gameplay, saved v731, not published)
 
 - Phase 2, Aizu's note "cars must not pass through NPCs or players".

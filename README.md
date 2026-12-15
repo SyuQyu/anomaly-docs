@@ -82,7 +82,7 @@ Read in this order:
     (Lobby v460, not published), clips not published yet. Final report (Indonesian):
     [SLOTH_AWAKENING_FINAL_REPORT_ID.md](SLOTH_AWAKENING_FINAL_REPORT_ID.md). All seven Sins now have an awakening.
 27. [DAILY_REWARDS_AND_SETTINGS_BRIEF.md](DAILY_REWARDS_AND_SETTINGS_BRIEF.md): two lobby screens, a 7-day Daily
-    Rewards calendar and a tabbed Settings list. **Built in Lobby v476** in the owner's reference look (dark scratched since v489; was light smoky
+    Rewards calendar and a tabbed Settings list. **Built in Lobby v476**; since v494 / v498 both are flat 2D printed workshop documents (earlier: dark scratched v489, light smoky
     panel, Montserrat, red accent); see the brief's "As built" section. Gameplay copy of the contract modules still
     to sync.
 28. [NPC_SCARES_HANDOFF.md](NPC_SCARES_HANDOFF.md): customers scare one player without being anomalies (neck

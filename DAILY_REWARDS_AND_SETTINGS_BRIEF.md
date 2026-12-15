@@ -9,10 +9,32 @@ plan only; nothing is built yet. Written 2026-12-15 by Aizu + Claude from two re
 Both screens share one look, so they feel like one family. The look follows the owner's references and the lobby
 button rule from earlier today ([UI_DESIGN_SYSTEM.md](UI_DESIGN_SYSTEM.md) "Paint button rule").
 
+## Latest Settings visual revision: workshop control sheet (Lobby v498, 2026-12-16)
+
+Owner-approved direction: Settings is now a flat 2D printed workshop control sheet in the same print family as the
+Weekly Allowance register (paper, ink, rust, Montserrat, thin rules, hazard stripes). It supersedes the v491 dark
+scratched Settings look. Layout differs on purpose: three tabs on a dark ink band and full-width control rows.
+
+- **Hierarchy (`StarterGui.SettingsScreen.Content.Panel`, 1400 x 720):** `Edge`, `Grain`, `InnerRule`, `Identity`,
+  `IdentityRule`, `Title`, `Subtitle`, `Stamp` (rust oval, `Ring`), `CloseButton` (ink fill, `Inner` line), `HeaderHazard`,
+  `Sheet` (`Tabs`, `TabRule`, `List`), templates, `FooterRule`, `FooterLeft`, `FooterHazard`, `FooterRight`.
+- **Phone (`StarterGui.SettingsScreen.PhonePanel`, 900 x 340, own `Fit`):** shown when `Content.Fit.Scale < 0.5`.
+  Header, CLOSE, hazard, tab band, scrolling list (80-tall rows). Galaxy A06: scale 0.76, text >= 13.7 px, touch
+  targets about 46 px.
+- **Rows and keys (unchanged):** Audio: Ambience `MusicVolume`, Sound effects `SfxVolume`, Interface and scenes
+  `UiVolume` (sliders). Display: Reduce motion `ReduceMotion`. Gameplay: Awakening scenes `AwakeningScenes`
+  (PLAY 0 / SKIP 1), Daily reward pop-up `DailyPopup`. Same `SetSetting` remote and server clamp/rate limit.
+- **Behaviour added:** Esc and gamepad B close the screen; the CLOSE label reads `CLOSE [ESC]`, `CLOSE [B]` or
+  `CLOSE` from `PreferredInput`; an unconfirmed save rolls back to the saved attribute after `CONFIRM_SECONDS`.
+- **Tokens:** `SettingsConfig.LOOK` (tab, choice, icon ids, close keys, phone margin); instance colours: row
+  `2C2A26`, row rule `4A473F`, tile `1B1A17`, slider track `4A4740`, thumb `F2EEE3`, light text `E8E2CF`, muted
+  `B5AE98`.
+- **Tested / not tested:** see PROGRESS 2026-12-16.
+
 ## Latest visual revision: Weekly Allowance register (Lobby v494, 2026-12-15)
 
 Owner-approved direction: a flat 2D printed workshop allowance register. It replaces every earlier Daily Rewards
-look (v476 light smoky, v489 dark scratched, v491 rust). Settings keeps the v491 dark look. Functionality is unchanged.
+look (v476 light smoky, v489 dark scratched, v491 rust). Settings moved to the same print family in v498 (section above). Functionality is unchanged.
 
 - **Hierarchy (`StarterGui.DailyScreen.Content.Panel`, 1240 x 740):** `Edge` (UIStroke 3 px ink), `Grain`
   (`99310308346139` tinted `5C5647`, 0.86), `InnerRule`, `Identity`, `Title`, `Subtitle`, `RecordLabel`, `DayOf`

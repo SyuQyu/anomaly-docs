@@ -2,6 +2,39 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-16 (Aizu + Claude): Settings as a printed workshop control sheet (Lobby, saved v498, not published)
+
+- Owner reference + "Settings editorial redesign" prompt. `StarterGui.SettingsScreen` now uses the Daily Rewards
+  "Weekly Allowance" print family: paper `C5BEA8`, ink `24221D`, one rust accent `B4472C`, Montserrat only, flat 2D.
+  The v491 dark scratched Settings look is superseded.
+- Desktop `Content.Panel` (1400 x 720): `Edge` (ink 4 px), `Grain`, `InnerRule`, `Identity` + `IdentityRule`, `Title`
+  (ExtraBold 92), spaced `Subtitle`, rust oval `Stamp` with `Ring`, `CloseButton` (ink fill, light inner line,
+  "CLOSE [ESC]"), `HeaderHazard`, dark `Sheet` (tab band + `TabRule` + `List`), `FooterRule`, `FooterLeft`
+  ("J O T H E M   S T U D I O"), `FooterHazard`, `FooterRight` ("G O O D   W O R K .").
+- Templates: `TabTemplate` (`Inner` list with `Icon` + `Label`, `Divider`), `RowTemplate` 110 tall (`Tile` with
+  `Icon`, uppercase `Title`, wrapping `Detail`, right `Control`), `CheckTemplate` (paper box, rust `Check` image),
+  `ChoiceTemplate` (rust when picked), `SliderTemplate` (rust fill, cream thumb, SemiBold percent).
+- New `PhonePanel` (900 x 340, own `Fit`) for screens where the desktop canvas would drop below 0.5 scale: header,
+  CLOSE, hazard, tab band, scrolling list with 80-tall rows. Same row/control code builds both.
+- Our own icons (PIL, `art/settings-sheet/make_settings_icons.py`): Speaker 81074998399957, Monitor 86209075662257,
+  Gamepad 129731405028276, Wind 128786632512479, Sliders 82529420683826, Motion 139141429649508,
+  Eye 131346257064511, Calendar 83020911073367, Check 105166162388893.
+- `SettingsConfig`: icons per tab/row, new copy (prompt text; Reduce motion says "Fewer animations in menus and
+  panels." because it does not touch camera sway), `CONFIRM_SECONDS` 1.5, `LOOK.Icons`, `LOOK.CloseKeys`
+  (Escape, ButtonB), `LOOK.Phone`; `Number` and the dark-skin colours removed. Saved keys and remote unchanged.
+- `LobbyClient.SettingsScreen`: builds both panels, Esc / ButtonB closes, CLOSE label follows
+  `UserInputService.PreferredInput`, phone fit, and a save that the server never confirms rolls back to the saved
+  attribute after 1.5 s. Server, `PlayerDataConfig`, `PlayerDataService`, PaintUI, DailyScreen untouched.
+  Backup `ServerStorage.ScriptBackups.2026-12-15_BeforeSettingsEditorialRedesign`.
+- Tested in Studio Play, PC 1222 x 684: all three tabs; Ambience slider 0 / 50 / 100% (saved, `Ambience` group
+  0 / 1 / 2); PLAY/SKIP saved on the server; Daily pop-up off/on saved; Reduce Motion on (hover stays 1.0) and off
+  (hover 1.05); Esc closes; no script errors. Galaxy A06 (705 x 338) simulator: phone panel shown, scale 0.76, all text
+  13.7 px or more, CLOSE and tabs 45.7 px tall, Audio and Gameplay tabs look right.
+- Not tested: taps on phone controls (the simulator's scripted clicks miss them, so only the tab switch was done);
+  iPhone; real phone; the rollback path (no rejected save produced); gamepad; respawn with Settings open; Sound
+  effects and Interface at each step; awakening SKIP and the Daily pop-up flow end to end after this change.
+- Known: Esc also opens Roblox's own menu (engine-reserved key), so one Esc closes Settings and opens that menu.
+
 ## 2026-12-15 (Pandu + Claude): NPC scares, not tied to anomalies (Gameplay, NOT saved, not published)
 
 - Phase 2, Aizu's "NPC jumpscares that are not tied to the car anomaly". The owner decided they are scares only, not

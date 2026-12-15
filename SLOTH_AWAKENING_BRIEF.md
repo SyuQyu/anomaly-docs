@@ -1,4 +1,4 @@
-# Sloth awakening: brief (approved 2026-12-15), Phases 0–4
+# Sloth awakening: brief (approved 2026-12-15), Phases 0–5
 
 CAR REPAIR SHOP [ANOMALY]
 EXCLUSIVE CLASS AWAKENING — SLOTH: THE LONG WATCH
@@ -14,6 +14,8 @@ Phase 2 (the 12 clips) is in §15: the almost-rise became a lean forward over hi
 space he already takes between Envy and Wrath. Phase 3 (the scene) is in §16: it runs **16.6 s**, longer than the
 11–12 s target, and the caption line "Wake me if it's interesting." was dropped because it was too long to read.
 Phase 4 (the preview panel) is in §17: the old "NEW SLOTH (NO SCENE)" row became "NEW BANNER (NO SCENE)".
+Phase 5 (regression) is in §18: the other six scenes are unchanged, five mid-scene respawns and LEAVE are clean,
+and nothing in the place changed.
 
 This is the seventh and last class awakening. It reuses everything built for the other six
 ([LUST_AWAKENING_HANDOFF.md](LUST_AWAKENING_HANDOFF.md), [WRATH_AWAKENING_HANDOFF.md](WRATH_AWAKENING_HANDOFF.md),
@@ -719,3 +721,42 @@ gacha code needed nothing: `FindAll` already finds a new `NightOwl` role, and `C
 
 - The other six Sins' rows again, respawn and LEAVE during the scene, server isolation with two players, phone text.
 - Watching the full scene by eye.
+
+## 18. Phase 5: regression (2026-12-15, Studio Play, R15 avatar, Lobby v460, no changes)
+
+Nothing in the place changed in this phase, so there is no new version or backup.
+
+| Test | Result |
+| --- | --- |
+| Lust fake x1 | LustClone, holder 13.7 s (Envy §18: 13.7) |
+| Wrath fake x1 | WrathClone, 12.7 s (12.6) |
+| Pride fake x1 | PrideClone, 17.3 s (17.3) |
+| Greed fake x1 | GreedClone, 16.4 s (16.4) |
+| Gluttony fake x1 | GluttonyClone, 16.9 s (16.8) |
+| Envy fake x1 | EnvyClone, 16.1 s, title ENVY #2E8A4C, THE COPYCAT, RARE CLASS ACQUIRED, NICE TRICK. MINE NOW. |
+| Sloth fake x1 | SlothClone, 17.2 s, title SLOTH #788C96, THE NIGHT OWL, RARE CLASS ACQUIRED, SAW YOU COMING. |
+| Sloth new / duplicate / x10 / chained with Envy and Lust / new banner | see §17 |
+| Respawn 2.0 s in (close-up, he looks up) | clean |
+| Respawn 5.2 s in (the snow press) | clean |
+| Respawn 9.3 s in (caption up) | clean |
+| Respawn 11.0 s in (his body fading, the arc in flight) | clean; no mist, trail or puff left |
+| Respawn 14.0 s in (title fully on) | clean; title hidden |
+| After each respawn | walked back to the keeper and pressed E: the gacha opened every time (the Envy Phase 5 camera fix holds) |
+| The server during the 11.0 s run (watched every 0.25 s for 35 s) | no `ClassAwakening` folder, no clone, Sloth's 9 showcase parts unchanged; `ClassOwned_NightOwl` false and `Class` empty (fake pulls grant nothing) |
+| LEAVE right after a full Sloth scene | clean; gacha closed, your own character visible (0 hidden parts) |
+| Phone text | measured on the live, stylesheet-styled labels (TextBounds divided by the screen's `Fit` scale, in design pixels). The method reproduces Envy's numbers exactly (ENVY 227, LUST 225, GLUTTONY 450, THE COPYCAT 199, NICE TRICK. MINE NOW. 253). Sloth: `SLOTH` 285 of 464, `THE NIGHT OWL` 237, `SAW YOU COMING.` 202, `RARE CLASS ACQUIRED` 225. Captions "Saw you coming." 195 and "Don't get up." 151 of 600, one line each. On a compact screen the title and caption grow by their `TouchScale` (1.7 / 1.6) as a whole, so the ratios stay the same. Not run in the Device Simulator |
+| Console | 0 errors from the game; only the usual Studio DataStore messages (the only errors were from my own test logger) |
+
+"Clean" means, compared with a snapshot of the idle lobby taken before the tests: the holder is gone, the camera is
+Custom and follows the new character (its Humanoid, in `Workspace`), walk speed 16, the awakening overlay and title are
+hidden, the same ScreenGuis are on, the two looping ambience sounds are at 0.100 as before, none of the board's 160
+parts or decals changed transparency (Sloth included), no new part on the board, no Sloth-named effect in the
+workspace and no Sloth sound playing.
+
+### Not tested
+
+- Two real players: Studio's MCP runs one client. The server check above shows nothing of the scene reaches the
+  server, which is what keeps other players out of it.
+- A real x10 on the server that rolls a new Sloth (it is random; the fake pulls use the same reveal path).
+- An R6 player avatar (R6 only on the preview dummy), a real phone, and the whole scene watched by eye and ear.
+

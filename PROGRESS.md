@@ -2,6 +2,18 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-15 (Aizu + Claude): Sloth awakening Phase 5 (regression), Lobby v460, no changes
+
+- The other six scenes play as before from their panel rows (lengths within 0.1 s of Envy's Phase 5 numbers); Sloth's
+  title reads SLOTH / THE NIGHT OWL in 788C96.
+- Respawns 2.0, 5.2, 9.3, 11.0 and 14.0 s into Sloth's scene: all clean against a snapshot of the idle lobby, and the
+  keeper's E reopened the gacha each time. LEAVE right after a full scene: clean.
+- The server never sees the scene (no holder, no clone, Sloth's showcase unchanged during it).
+- Phone text: SLOTH 285 of 464 design px, captions 195 and 151 of 600, measured the same way as Envy (the method
+  reproduces Envy's numbers).
+- Not tested: two real players, a real server roll of a new Sloth, an R6 player avatar, a real phone, watching by eye.
+  Details: [SLOTH_AWAKENING_BRIEF.md](SLOTH_AWAKENING_BRIEF.md) §18. Next: Phase 6 (handoff and final report).
+
 ## 2026-12-15 (Aizu + Claude): Sloth awakening Phase 4 (preview panel), Lobby v460
 
 - `AwakeningPreviewConfig`: five Sloth pull rows (new x1, new x10 at #6, duplicate, Sloth + Envy, Sloth + Lust), a

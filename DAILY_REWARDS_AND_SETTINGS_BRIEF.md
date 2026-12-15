@@ -9,6 +9,31 @@ plan only; nothing is built yet. Written 2026-12-15 by Aizu + Claude from two re
 Both screens share one look, so they feel like one family. The look follows the owner's references and the lobby
 button rule from earlier today ([UI_DESIGN_SYSTEM.md](UI_DESIGN_SYSTEM.md) "Paint button rule").
 
+## As built (Lobby v476, 2026-12-15)
+
+The first build used the lobby's dark paint skin. The owner said to copy the reference instead, design **and font**,
+so both screens were rebuilt in the reference look. Where this section and the plan below differ, this section wins.
+
+- **Look:** light smoky panel, Montserrat (ExtraBold title and amounts, Bold labels), black CLOSE plate, wide red CLAIM,
+  light grey day cards, a dark `CLAIMED` strip on claimed days, a red outline on today. Settings uses the same skin:
+  black icon tiles, red open tab and chosen option, a white box with a red fill for checkboxes, a red slider fill.
+  Tokens: [UI_DESIGN_SYSTEM.md](UI_DESIGN_SYSTEM.md) "Exception: Daily Rewards and Settings".
+- **Cards** show `+amount` and the unit (`+100 COINS`, `+1 ENERGY DRINK`, `+1 FLARE`, `+1 FREE PULL`); day 7 has the
+  red line `BIG DAY`. Day 7 is one free-pull credit (`Daily.FreePulls`, max 99); the next single pull at the gacha
+  costs 0 coins. No banner cosmetic.
+- **Settings rows:** Audio: Ambience, Sound effects, Interface and scenes (sliders, new `Ambience` and `Effects`
+  SoundGroups). Display: Reduce motion. Gameplay: Awakening scenes (PLAY / SKIP), Daily reward pop-up. Dropped: Film
+  grain, Camera sensitivity, Hide lobby HUD, the "Short" awakening option.
+- **Code:** `DailyRewardConfig` / `SettingsConfig` (`LOOK` holds the colours), `LobbyClient.DailyScreen` /
+  `SettingsScreen`, `ServerScriptService.DailyRewards.DailyRewardServer`, `PlayerData.Remotes.ClaimDaily`.
+  Backups: `ScriptBackups.2026-12-15_BeforeDailyAndSettings`, `..._BeforeReferenceSkin`.
+- **Tested in Studio Play:** claim days 1–7 (clock offset), same-day refusal, missed day and day 8 reset, free pull at
+  the gacha, pop-up rules, every settings control saving, Reduce Motion, SKIP awakening; after the reskin, both screens
+  looked at again, a real claim (+100 coins, card flips, COME BACK TOMORROW), tabs and choices recolour.
+- **Not tested:** phone layout (Device Simulator), the real UTC midnight rollover, respawn with a screen open, a live
+  server. `PlayerDataConfig` and `PlayerDataService` are **not yet copied to the Gameplay place** (they must stay
+  identical; the old Gameplay copy ignores the new keys, so nothing breaks meanwhile).
+
 ## 1. What the references show
 
 ### Daily Rewards reference

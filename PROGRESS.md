@@ -2,6 +2,20 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-15 (Aizu + Claude): Daily Rewards and Settings built, in the reference look, Lobby v476
+
+- Built both lobby screens from the brief: `ClaimDaily` server flow, 7-day streak (missed day restarts), day 7 free
+  pull credit used by the gacha, `Setting_*` keys applied (three volume groups, Reduce Motion, awakening PLAY/SKIP,
+  daily pop-up), HUD buttons DAILY (red dot) and SETTINGS in `TopbarHud.Actions`.
+- First pass was skinned in the lobby's dark paint style. Owner: copy the screenshot, design and font. Rebuilt in the
+  reference look: light smoky panel, Montserrat, black CLOSE, red CLAIM, grey cards with dark CLAIMED strips, red
+  outline on today; Settings in the same skin. Rule exception written in [UI_DESIGN_SYSTEM.md](UI_DESIGN_SYSTEM.md).
+- Details, tests and gaps: [DAILY_REWARDS_AND_SETTINGS_BRIEF.md](DAILY_REWARDS_AND_SETTINGS_BRIEF.md) "As built".
+- Tested in Studio Play: all 7 days, resets, free pull, every setting, a real claim after the reskin; console clean
+  apart from the usual Studio DataStore warnings.
+- **Open:** copy `PlayerDataConfig` + `PlayerDataService` to the Gameplay place (WAJIB IDENTIK); phone check in Device
+  Simulator; real midnight rollover; live server. Not published.
+
 ## 2026-12-15 (Aizu + Claude): brief for Daily Rewards and Settings (lobby), nothing built
 
 - New [DAILY_REWARDS_AND_SETTINGS_BRIEF.md](DAILY_REWARDS_AND_SETTINGS_BRIEF.md), from two reference screenshots the

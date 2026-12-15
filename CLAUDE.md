@@ -64,6 +64,9 @@ Every new screen, panel, label or button copies the look that is already in the 
 - **Start from an existing piece:** clone or copy from a matching panel (the procedure card
   `StarterGui.ProcedureUI.Panel` for small cards) and keep its sizes and spacing.
 - Details: [UI_DESIGN_SYSTEM.md](UI_DESIGN_SYSTEM.md), section "Hands-on repair overlays".
+- **Exception:** the lobby Daily Rewards and Settings screens copy the owner's reference (Montserrat, light smoky
+  panel, red accent). Keep them that way; see [UI_DESIGN_SYSTEM.md](UI_DESIGN_SYSTEM.md) "Exception: Daily Rewards
+  and Settings".
 
 ## Third-party asset security gate (Toolbox / Creator Store)
 

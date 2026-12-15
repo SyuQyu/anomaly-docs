@@ -79,9 +79,10 @@ Read in this order:
     chest in a slow arc; brief, audit and phase notes: [SLOTH_AWAKENING_BRIEF.md](SLOTH_AWAKENING_BRIEF.md)). Done
     (Lobby v460, not published), clips not published yet. Final report (Indonesian):
     [SLOTH_AWAKENING_FINAL_REPORT_ID.md](SLOTH_AWAKENING_FINAL_REPORT_ID.md). All seven Sins now have an awakening.
-27. [DAILY_REWARDS_AND_SETTINGS_BRIEF.md](DAILY_REWARDS_AND_SETTINGS_BRIEF.md): plan for two lobby screens, a 7-day
-    Daily Rewards calendar and a tabbed Settings list, in one light paper skin. Brief only, waiting on the owner's
-    decisions D1–D7.
+27. [DAILY_REWARDS_AND_SETTINGS_BRIEF.md](DAILY_REWARDS_AND_SETTINGS_BRIEF.md): two lobby screens, a 7-day Daily
+    Rewards calendar and a tabbed Settings list. **Built in Lobby v476** in the owner's reference look (light smoky
+    panel, Montserrat, red accent); see the brief's "As built" section. Gameplay copy of the contract modules still
+    to sync.
 
 Also here (added 2026-11-21):
 

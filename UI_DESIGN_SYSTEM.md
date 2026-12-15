@@ -96,6 +96,20 @@ uppercase, no letter spacing, aligned left** with the same margin everywhere.
   `TextXAlignment` Left on the button (PaintUI copies it to the label).
 - Backup: `ScriptBackups.2026-12-15_BeforePaintButtonStyle`.
 
+### Exception: Daily Rewards and Settings (2026-12-15, owner decision)
+
+`StarterGui.DailyScreen` and `StarterGui.SettingsScreen` copy the owner's reference screenshot exactly instead of the
+lobby paint look. Do not "fix" them back to TypeSheet / paint buttons.
+
+- **Font:** Montserrat (`rbxasset://fonts/families/Montserrat.json`) set directly on `FontFace`, no `Type*` tags and
+  no `TypeLink`. ExtraBold for titles and amounts, Bold for labels and buttons, Medium for descriptions, SemiBold for
+  the countdown.
+- **Surface:** flat `F4F4F4` panel with a grey `UIGradient` (`Smoke`) and the grain tile at 0.9 transparency.
+- **Colours:** text `1C1C1C`, secondary `5C5C5C` / `666666`, faded `8C8C8C`, accent red `D2332B` / `D3352D`, dark
+  plates `1E1E1E` (CLOSE, icon tiles) and `3A3A3A` (CLAIMED strip, COME BACK TOMORROW).
+- **Buttons:** flat rectangles with centred white Bold text (CLOSE, CLAIM, tabs, choices). They keep the `PaintButton`
+  tag only for hover and press scale.
+
 The type scale below (Oswald / RobotoMono / Source Sans) is for the in-game paperwork and devices in the Gameplay
 place, not for Lobby UI.
 

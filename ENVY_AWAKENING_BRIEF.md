@@ -1,11 +1,14 @@
-# Envy awakening: brief (approved 2026-12-14), Phase 0 audit, Phases 1–3
+# Envy awakening: brief (approved 2026-12-14), Phase 0 audit, Phases 1–5
 
 CAR REPAIR SHOP [ANOMALY]
 EXCLUSIVE CLASS AWAKENING — ENVY: THE ECHO
 LOBBY CINEMATIC, SIXTH CLASS
 
-Status: written 2026-12-14 by Aizu + Claude. The owner approved it unchanged. Phase 0 audit is in §13, Phase 1
-(stage, cameras, config) in §14, Phase 2 (the 12 clips) in §15, Phase 3 (the scene) in §16. Phase 2 changed the three gestures so they read
+Status: written 2026-12-14 by Aizu + Claude. The owner approved it unchanged. **Done (Lobby v448, not published):
+handoff [ENVY_AWAKENING_HANDOFF.md](ENVY_AWAKENING_HANDOFF.md), Indonesian report
+[ENVY_AWAKENING_FINAL_REPORT_ID.md](ENVY_AWAKENING_FINAL_REPORT_ID.md).** Phase 0 audit is in §13, Phase 1
+(stage, cameras, config) in §14, Phase 2 (the 12 clips) in §15, Phase 3 (the scene) in §16, Phase 4 (panel) in §17,
+Phase 5 (regression and the respawn camera fix) in §18. Phase 2 changed the three gestures so they read
 side-on with R6 arms (§4 D), and moved `EchoMark` to 3.5 studs. The audit
 changed three things, already written into §1, §2, §4 and §7: he looks off to the north, not at Pride; he keeps his
 arms folded and sidesteps north before the walk, because his hanging arms would go through Sloth; and the marks move

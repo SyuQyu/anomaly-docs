@@ -2,6 +2,17 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-15 (Aizu + Claude): Envy awakening Phase 6, docs (done; Lobby v448, not published)
+
+- New [ENVY_AWAKENING_HANDOFF.md](ENVY_AWAKENING_HANDOFF.md) (the short map: what it does, paths, the scene timeline,
+  tests, owner actions) and [ENVY_AWAKENING_FINAL_REPORT_ID.md](ENVY_AWAKENING_FINAL_REPORT_ID.md) (Indonesian final
+  report). README item 25; the brief's header points to both.
+- Nothing changed in the place.
+- Owner actions: publish the 12 clips in `ClassAwakeningAssets.Envy.Clips` and send the IDs for
+  `CLASSES.Envy.Animations`; watch one run (panel row `PULL x1  NEW ENVY`); publish the place (it also ships the
+  respawn camera fix).
+- Next: Sloth, the last Sin.
+
 ## 2026-12-15 (Aizu + Claude): Envy awakening Phase 5, regression, and a respawn camera fix (Lobby v448, not published)
 
 - **Fix in shared code:** `LobbyClient.GachaCounter` (`Finish`) and `LobbyClient.SupplyCounter` (`finish`). A respawn

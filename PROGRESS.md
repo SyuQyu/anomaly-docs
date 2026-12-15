@@ -2,7 +2,7 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
-## 2026-12-15 (Pandu + Claude): customers wait in the workshop (Gameplay, NOT saved, not published)
+## 2026-12-15 (Pandu + Claude): customers wait in the workshop (Gameplay, saved v728, not published)
 
 - Backlog item 4. The front room became the stock room, but customers still sat there on invisible seats.
 - Customers who leave their car now sit on the existing workshop bench `Workspace.Garage.Seat`, in the corner by the

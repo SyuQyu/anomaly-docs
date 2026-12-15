@@ -2,6 +2,29 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-15 (Pandu + Claude): carried flashlight visible and brighter, blackout light removed (Gameplay, NOT saved, not published)
+
+- Phase 2, Aizu's "Flashlight". A check in Play found three problems with the F flashlight from 2026-12-09:
+  - Both parts of `ReplicatedStorage.Shop.HandFlashlight` were at Transparency 1, so nothing showed in the hand.
+    No script sets this; it was changed by hand at some point and not recorded.
+  - The `Beam` SpotLight at brightness 4 made almost no difference inside the lit shop.
+  - HorrorController's old blackout light (`Shop.Flashlight`) still turned on with the generator off and stacked
+    with this one (open item from 2026-12-09).
+- **Changed:**
+  - `HandFlashlight` Handle and Lens: Transparency 0.
+  - `Beam`: brightness 12, angle 45 (was 4 and 55). Range 48 and shadows unchanged.
+  - `ShopClient.HorrorController`: removed `stepFlashlight`, `setFlashlight`, `watchPower` and their two
+    variables, and the `task.spawn(watchPower)` call. The blackout no longer adds its own light; players use F.
+  - Not removed: the unused template `ReplicatedStorage.Shop.Flashlight` and the `FLASHLIGHT` / `FLASHLIGHT_STEP`
+    keys in `GeneratorShared`. Nothing references them now.
+  - Backup: `ServerStorage.ScriptBackups.2026-12-15_BeforeFlashlightFix` (HorrorController, HandFlashlight).
+- **Tested in Play (solo):**
+  - F shows the flashlight lower-left in first person, and its beam lights a clear spot on the door.
+  - The hand copy on the character stays hidden in first person (LocalTransparencyModifier 1).
+  - With the generator's `Running` attribute set to false, the camera holds only `HandFlashlight` (no old light).
+  - No new errors.
+- **Not tested:** third person / other players seeing the visible model, phone.
+
 ## 2026-12-15 (Aizu + Claude): Daily Rewards and Settings on a dark scratched panel (Lobby, saved v489, not published)
 
 - Owner reference: dark scratched surface, thin light inset border, one rule line. Both `StarterGui.DailyScreen` and `StarterGui.SettingsScreen` panels: background `121211`, grain `99310308346139` (`BDBDB8`, 0.74), new `Border` frame (UIStroke) and `Rule` frame; smoke layers and the gradient removed.

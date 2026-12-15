@@ -26,6 +26,8 @@ Appdod already narrowed the map (done the night of 2026-12-11).
   **Done 2026-12-15 (saved v734):** per-floor player footsteps (concrete, asphalt, metal, grass) from the Kenney
   CC0 pack replace Roblox's plastic loop (CLEANING_AUDIO_HANDOFF.md, "Per-floor player footsteps").
 - Flashlight.
+  **Done 2026-12-15 (NOT saved):** the carried flashlight is visible again, its beam is brighter (12), and the
+  old blackout light no longer stacks with it (PROGRESS.md, 2026-12-15).
 - Car and NPC pathfinding is stiff and erratic; a car entering the shop got stuck and then errored.
   **Stuck car fixed 2026-12-15 (saved v729):** a traffic cone (`Workspace.Traffic.Traffic`) at the bay 1 door blocked
   every physics car backing into bay 1, so after ~39 s it gave up and the fallback slid it in. The cone moved to the

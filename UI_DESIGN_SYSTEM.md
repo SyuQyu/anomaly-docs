@@ -111,16 +111,13 @@ lobby paint look. Do not "fix" them back to TypeSheet / paint buttons.
 - **Font:** Montserrat (`rbxasset://fonts/families/Montserrat.json`) set directly on `FontFace`, no `Type*` tags and
   no `TypeLink`. ExtraBold for titles and amounts, Bold for labels and buttons, Medium for descriptions, SemiBold for
   the countdown.
-- **Surface:** flat `F4F4F4` panel with a grey `UIGradient` (`Smoke`) and the grain tile at 0.9 transparency.
-- **Dirt (owner request, Lobby v478):** black smoke and scuffs over the panel, all at ZIndex 0, panel
-  `ClipsDescendants` on.
-  - `SmokeLow`: smoke image `77913340854192`, `0E0E0E`, 0.45, rising from the bottom (62 % of the height).
-  - `SmokeHigh`: the same image turned 180°, 0.8, along the top.
-  - No scratch/scuff layer: tried in v478, removed in v479 at the owner's request.
-  - The countdown sits on the smoke, so it is `F2F2F2`.
-  - Both images passed the asset gate: [ASSET_SECURITY_REPORT.md](ASSET_SECURITY_REPORT.md).
-- **Colours:** text `1C1C1C`, secondary `5C5C5C` / `666666`, faded `8C8C8C`, accent red `D2332B` / `D3352D`, dark
-  plates `1E1E1E` (CLOSE, icon tiles) and `3A3A3A` (CLAIMED strip, COME BACK TOMORROW).
+- **Surface (owner request, Lobby v489):** dark panel `121211` with the scratched grain tile `99310308346139` tinted
+  `BDBDB8` at 0.74 transparency (the scratches show), a thin inset `Border` frame (12 px in, `UIStroke` `D3D3D0`, 0.35,
+  1.5 px) and a 1 px `Rule` (`9A9A97`, 0.45) under the header. The old light smoky skin (v476 to v488) and its
+  `Smoke`/`SmokeLow`/`SmokeHigh` layers were removed; backup in `ServerStorage.ScriptBackups.2026-12-15_BeforeDarkPanels`.
+- **Colours:** text `E6E3DC`, secondary `9E9E9B`, faded `62625E` / `4E4E4B`, accent red `D2332B` / `D3352D`, cards,
+  rows, tabs and choices `2A2A27` / `33332F`, slider track `4A4A46`, CLOSE is a light `D3D3D0` plate with `141413` text,
+  CLAIMED strip `3A3A3A`. Code-driven colours live in `DailyRewardConfig.LOOK` and `SettingsConfig.LOOK`.
 - **Buttons:** flat rectangles with centred white Bold text (CLOSE, CLAIM, tabs, choices). They keep the `PaintButton`
   tag only for hover and press scale.
 

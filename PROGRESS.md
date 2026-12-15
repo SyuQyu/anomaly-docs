@@ -2,6 +2,13 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-15 (Aizu + Claude): Daily Rewards and Settings on a dark scratched panel (Lobby, saved v489, not published)
+
+- Owner reference: dark scratched surface, thin light inset border, one rule line. Both `StarterGui.DailyScreen` and `StarterGui.SettingsScreen` panels: background `121211`, grain `99310308346139` (`BDBDB8`, 0.74), new `Border` frame (UIStroke) and `Rule` frame; smoke layers and the gradient removed.
+- Text and cards switched to light-on-dark (cards/rows/tabs `2A2A27`, text `E6E3DC`); CLOSE is now a light plate. `DailyRewardConfig.LOOK` and `SettingsConfig.LOOK` colours updated to match. Details in UI_DESIGN_SYSTEM "Exception: Daily Rewards and Settings".
+- Tested in a PC playtest: Daily opens and reads clearly (today card red outline, BIG DAY red), Settings Audio sliders and Display checkbox look right. Not tested: claimed state after a claim, phone.
+- Backup: `ServerStorage.ScriptBackups.2026-12-15_BeforeDarkPanels`.
+
 ## 2026-12-15 (Aizu + Claude): drifting darker bar smoke, Awakening Preview close button (Lobby, not published)
 
 - Bar smoke: second layer `StarterGui.LobbyHud.BarStripBack` (same image 137941323908348, 840x140, ZIndex 0) under `BarStrip` makes it darker. New `LobbyClient.BarSmoke` (started from LobbyClient) tweens both layers sideways forever (Sine, reverses); values in `ReplicatedStorage.Matchmaking.BarSmokeConfig` (`LAYERS[name] = {Drift, Time}`).

@@ -2,6 +2,19 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-15 (Aizu + Claude): Sloth awakening approved, Phase 0 audit (read only)
+
+- The owner approved [SLOTH_AWAKENING_BRIEF.md](SLOTH_AWAKENING_BRIEF.md) unchanged. Audit in §13; nothing changed in
+  the place (measurement copies were Play-only and deleted).
+- No code change needed for a Sin who never walks: with no `ReferenceScale` on his `Meet` mark, `prepare` keeps his
+  clone on his own spot. Config key `NightOwl`, folders named `Sloth`.
+- He is wedged in: −0.26 into Envy (north), −0.08 into the bench frame's box (south), 0.02 from Wrath. His clips must
+  never move his arms outwards. Scaling his clone to the player (1.159) would put him 0.84 into Envy, so **no scale**.
+- Player mark (-66.0, 83.32): 1.61 to Sloth and 1.90 to Envy with the owner's avatar. Cameras from the **north-east**:
+  due north Envy hides him (4 of 11 points), due south Wrath does; north-east hides nothing.
+- Sounds: everything reused except a snow press, which Phase 3 looks for through the asset gate.
+- Next: Phase 1 (stage, cameras, config).
+
 ## 2026-12-15 (Aizu + Claude): Sloth awakening brief (draft, waiting for approval)
 
 - New [SLOTH_AWAKENING_BRIEF.md](SLOTH_AWAKENING_BRIEF.md): SLOTH "The Long Watch", the seventh and last Sin. He never

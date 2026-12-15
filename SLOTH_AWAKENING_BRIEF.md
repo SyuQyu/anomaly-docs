@@ -1,12 +1,14 @@
-# Sloth awakening: brief (draft for approval)
+# Sloth awakening: brief (approved 2026-12-15), Phase 0 audit
 
 CAR REPAIR SHOP [ANOMALY]
 EXCLUSIVE CLASS AWAKENING — SLOTH: THE LONG WATCH
 LOBBY CINEMATIC, SEVENTH AND LAST CLASS
 
-Status: written 2026-12-15 by Aizu + Claude, **waiting for the owner's approval**. Facts in §2 were read in Studio
-(Edit, read only; his pose was computed from the keyframes, not played on the real model). Phase 0 will measure the
-rest in Play.
+Status: written 2026-12-15 by Aizu + Claude. **The owner approved it unchanged.** Facts in §2 were read in Studio
+(Edit, read only; his pose was computed from the keyframes, not played on the real model). The Phase 0 audit is in
+§13. It decided four things, already written into §5 and §7: his clone is **not scaled** (it would push him into
+Envy), your mark is due east of him at (-66.0, 83.32), the cameras stand on the north-east side, and the folders are
+named `Sloth` while the config key stays `NightOwl`.
 
 This is the seventh and last class awakening. It reuses everything built for the other six
 ([LUST_AWAKENING_HANDOFF.md](LUST_AWAKENING_HANDOFF.md), [WRATH_AWAKENING_HANDOFF.md](WRATH_AWAKENING_HANDOFF.md),
@@ -169,8 +171,8 @@ The same limits as Gluttony and Envy (memory: awakening cameras stay calm):
 - Every shot is checked with the owner's own avatar standing on `PlayerMark` (big hats block shots) and with the
   neighbours in place (Envy standing to the north, Wrath on the bench to the south).
 - He is low and the player is standing, so the shots sit lower than the others (around his eye line or a little
-  above), angled so the row of Sins doesn't line up behind him. Phase 0 picks the side (north-east, as for Envy, or
-  south-east).
+  above). **Shots from the north-east** (§13): from due north Envy blocks him, from due south Wrath and the bench do;
+  from the north-east nothing is in the way and the other Sins are far in the background.
 
 Proposed shots:
 
@@ -183,8 +185,8 @@ Proposed shots:
 ## 6. Animation set
 
 Built with the PoseBuilder pipeline in `ServerStorage.ClassAwakeningAuthoring` (new `SlothClipSpec`,
-`SlothReactionSpec`, `BuildSlothClips`; reuse `ReactionRig`) into `ReplicatedStorage.ClassAwakeningAssets.NightOwl.Clips`
-(folder name to match the class ID, checked in Phase 0 against how the others resolve `Assets`).
+`SlothReactionSpec`, `BuildSlothClips`; reuse `ReactionRig`) into `ReplicatedStorage.ClassAwakeningAssets.Sloth.Clips`
+(`Assets = "Sloth"`; the clone is then named `SlothClone`).
 
 | Clip | Rig | Notes |
 | --- | --- | --- |
@@ -201,16 +203,18 @@ Built with the PoseBuilder pipeline in `ServerStorage.ClassAwakeningAuthoring` (
 
 ## 7. Stage and props
 
-- Add `Workspace.RoleBoard.Awakening.NightOwl` (or `.Sloth`; Phase 0 checks how `Stage` is looked up) with marks
-  `SlothStart` (his own spot) and `PlayerMark`, and `Cameras` (the shots in §5). No `Meet`, `Path` or `SideMark`: he
-  never moves.
+- Add `Workspace.RoleBoard.Awakening.Sloth` with `Stage` (`SlothStart`, `PlayerMark`) and `Cameras` (the shots in
+  §5). Config: `CLASSES.NightOwl` with `Stage`/`Assets = "Sloth"`, `Showcase = "NightOwl"`,
+  `Marks = {Player = "PlayerMark", Meet = "SlothStart"}`, `Path = {}`. `SlothStart` gets **no** `ReferenceScale`, so
+  `prepare` puts his clone exactly on his own spot (§13).
 - Markers anchored, invisible, collision, touch and query off. Stage parts in 788C96.
-- `PlayerMark` on the open snow in front of him, facing -X, at about 4–4.5 studs from his torso (2.5–3 past his feet),
-  so the gap is wide enough for the slow arc to read. Phase 0 sets it with the owner's avatar.
-- **Scale:** the other Sins grew to the player's size while walking. Sloth doesn't walk, so his clone is scaled once,
-  under the opening fade, with his seat kept on the snow. Phase 0 checks `Model:ScaleTo` on the seated clone.
+- `PlayerMark` at **(-66.0, 83.32)** on the snow (y 0.47), facing -X: 4.47 studs from his torso, 2.9 past his feet.
+  Measured with the owner's avatar: 1.61 to Sloth and 1.90 to Envy at the closest (§13).
+- **No scale.** The other Sins grew to the player's size while walking. Scaling Sloth's clone to 1.159 would push him
+  0.84 into Envy (1.40 at 1.3), so he stays at his showcase size. He never touches the player, so nothing needs to
+  match.
 - **No props.** The breath puffs and the mist are small local emitters, made in Edit as templates in
-  `NightOwl.Effects` and cloned at run time.
+  `Sloth.Effects` and cloned at run time.
 
 ## 8. Local only (same as before)
 
@@ -278,3 +282,117 @@ only copies in Edit, and don't claim untested things.
   up close. Closer to the others, but the player has never walked in a scene before (new walk clips for R15 and R6),
   and it loses the joke that he never comes to you.
 - **Shorter:** keep only the head lift, "I see you" and the possession (about 9–10 s).
+
+## 13. Phase 0 audit (2026-12-15, Lobby v448, Edit and Play, read only)
+
+Nothing in the place was changed. Measurement copies (`ZZSlothAudit`, `ZZPlayerAudit`) were made on the Play client
+only and deleted; Edit was checked afterwards (no leftovers, Sloth's pivot unchanged). His animation was never played on
+the real model in Edit.
+
+### How the scene code finds him
+
+- `prepare` looks up `RoleBoard.Awakening.<Stage>`, `RoleBoard.Showcase.<Showcase>` and the assets folder by name
+  from the config entry, so the config key `NightOwl` (the gacha ID) can point at folders named `Sloth`. The clone is
+  named `<Assets>Clone`.
+- It needs a `Player` mark, a `Meet` mark, every name in `Path` and every camera shot. `Path` can be empty.
+- `HugAt` (where the Sin ends up) is the `Meet` mark's offset from the player mark, scaled by
+  `scale / ReferenceScale`. With **no `ReferenceScale` on `SlothStart`**, the ratio is 1 and `HugAt` is exactly his
+  own spot. So a Sin who never walks needs no code change in `prepare`; the sequence simply doesn't call `walk`.
+
+### His pose, live (Play, the real showcase, 40 samples over the 10 s loop)
+
+- Matches the keyframe computation in §2: seated in the snow (lowest corner 0.04, highest 4.08 with the hood), head at
+  (-69.60, 2.73, 83.30) looking down 57° and a little south, goggles at (-69.43, 2.77, 83.28) over his eyes.
+- **Goggles and hood:** each is an ordinary accessory (`Handle`, `SpecialMesh`, `AccessoryWeld`), no scripts. Neither
+  needs to move in the chosen concept. They fade with the head group.
+- **To look at the player** his head has to come up about 80–90° (from 57° down to 20–35° up, depending on the
+  player's height: the owner's avatar is 7.2 tall with hat and antlers, the default R15 about 5). Over 1.2 s that is
+  about 70°/s at the neck, still slow. Straightening his slumped torso a little as he looks up keeps the neck angle
+  natural.
+
+### Neighbours (oriented-box test, his parts against theirs, worst over the loop)
+
+| Neighbour | Gap | Where |
+| --- | --- | --- |
+| Envy (north) | **−0.26** | Sloth's right arm against Envy's torso/leg box. The same overlap Envy's audit found; it is the live showcase |
+| Garage bench frame (south) | **−0.08** | his left arm against `Seat Frames` (a mesh box, so the real mesh probably clears) |
+| Bench cushion | 0.07 | |
+| Wrath (on the bench) | 0.02 | |
+
+He is wedged in on both sides. **Rule for the clips:** his arms must never move outwards (north or south). The
+almost-rise presses the hands down beside his hips or slightly back; "I see you" raises the right hand inwards to his
+face, then forward to the player.
+
+### Scaling the clone
+
+| Scale | Cost | Into Envy | Seat |
+| --- | --- | --- | --- |
+| 1.0 | — | 0.24 | on the snow |
+| 1.159 (the owner's avatar) | 0.48 ms | **0.84** | raised 0.46 by the pivot (the pivot is 3 below the root) |
+| 1.3 | 0.13 ms | **1.40** | raised 0.74 |
+
+Scaling is cheap but would push him well into Envy, and would need a downward correction to keep his seat on the snow.
+**Decision: no scale.** He stays at his showcase size; he never touches the player.
+
+### The player's mark
+
+The snow (`snow.Drop`, top y 0.47) covers everything in front of him. A copy of the owner's avatar (R15, 7.21 tall with
+fedora, antlers and skis; its skis/brim reach 1.24 in front of the root) was placed facing him:
+
+| Mark x (z 83.32) | Gap to Sloth | Gap to Envy |
+| --- | --- | --- |
+| −67.0 | 0.68 | 1.01 |
+| −66.5 | 1.18 | 1.46 |
+| **−66.0** | **1.61** | **1.90** |
+| −65.5 | 2.08 | 2.34 |
+
+**Chosen: (-66.0, 83.32)**, 4.47 from his torso. Room for the slow arc, and the default R15 and the R6 dummy are smaller,
+so they get more room.
+
+### Camera side
+
+Sight lines from candidate cameras to 11 points on Sloth and 21 on the player (head to feet), tested against the
+boxes of every showcase Sin's parts (the Sins can't be hit by raycasts: `CanQuery` is off) and against the world:
+
+| Camera (player on the chosen mark) | Sloth hidden | Player hidden |
+| --- | --- | --- |
+| due north (-67.8, 3.9, 94.0) | **4 of 11, by Envy** | 0 |
+| due south (-67.8, 3.9, 72.6) | **2 of 11, by Wrath** (and the bench covers his seat) | 0 |
+| north-east, low (-60.5, 4.2, 91.5) | 0 | 0 |
+| east-north-east (-58.0, 4.2, 89.0) | 0 | 0 |
+| north-east, high (-61.0, 8.5, 91.5) | 0 | 0 |
+| south-east (-60.5, 4.2, 75.0) | 0 | 0 |
+| east-south-east (-58.0, 4.2, 77.5) | 0 | 0 |
+| close and low, for `Open` (-65.5, 2.4, 85.5) | 0 | 0 |
+
+From the south-east, Envy stands directly behind both of them in the frame. From the north-east, the bench with Wrath
+and Pride are behind them, 13–16 studs away, and the near side is open snow. **Decision: shots from the north-east**,
+like Envy's. Framing a 7.2-stud player and a seated Sloth together at FOV 44 needs about 11 studs of distance; the
+phone (844 × 390) is wide, so the height is the limit. Phase 1 checks every shot on 16:9 and the phone.
+
+### Sounds and effects to reuse
+
+Already in the game and gated:
+
+| Cue in §9 | Reuse |
+| --- | --- |
+| Pad | 9125674114 (Pride/Greed/Gluttony/Envy pad), slower, about 0.72 |
+| Glint | 9116223893 (Pride/Greed/Gluttony `Glint`) |
+| Settle | 9113819837 "Cloth Flap 17" (Gluttony `Pat`) |
+| Point | 9113837941 (`Rustle`), quiet |
+| Mist | 9113842150 (Gluttony `Pack` / Envy `Dissolve`), slower |
+| Heartbeat, Pulse, Wisp, Title | 9125402735, 9125404320, 9125647212, 9125484367 |
+| Snow (hands pressing in) | **none yet.** Phase 3 looks for one through the asset gate. Fallback: the shared `Step` (9125965053), quiet |
+
+Effects: the breath puffs and the mist start from Envy's `MaskDust` (a pale haze) and `EnvyPuff`, slowed down and
+recoloured; `EnvyTrail` for the slow stream; `ChestPulse`; Gluttony's `Glint` for the goggle lenses. All our own
+templates.
+
+### Risks for later phases
+
+- The almost-rise and "I see you" must keep his arms inside his current width (Envy −0.26, bench −0.08).
+- The opening clip starts from frame 0 of his showcase loop, but the live loop can be anywhere in its 10 s. The
+  breathing difference is small (0.07 studs, 4°); the blend from the idle track hides it, as for the others.
+- The player is much taller than him: the look up, the point and the slow arc all go upwards. The `Watch` shot has to
+  hold both heads without a tilt that loses his seat.
+

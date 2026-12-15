@@ -43,6 +43,8 @@ Appdod already narrowed the map (done the night of 2026-12-11).
   **Done 2026-12-15 (saved v736):** the tire-job jack is the red trolley jack; its arm lifts the car, the saddle
   stays on the jack point and the handle pumps (PROGRESS.md, 2026-12-15).
 - Diagnosis UI becomes a dynamic tablet.
+  **Done 2026-12-15 (NOT saved):** on-screen tablet with tabs, a car diagram that lights up the faulty zone,
+  OK / CHECK / FAULT chips, bars and fault-code chips (PROGRESS.md, 2026-12-15).
 - Each day is a story: day 1 has its own tasks, and the player must serve N customers before the shift can end
   (quota idea: miss the minimum or call anomalies wrong and the night is lost).
 - Gameplay is still monotonous: more events (after Phase 1).

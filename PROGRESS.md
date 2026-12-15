@@ -2,6 +2,55 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-15 (Pandu + Claude): the diagnosis scanner is now a tablet (Gameplay, NOT saved, not published)
+
+- Phase 2, Aizu's "Diagnosis UI becomes a dynamic tablet". The owner picked an on-screen tablet (not a 3D one held
+  in the hand), so it stays readable on phones.
+- **Template:** `StarterGui.DiagnosticUI.Scanner` was rebuilt as a tablet (800 x 480). The name is the same, so
+  `PROCEDURE_BLOCKERS` and the hide lists still work.
+  - It keeps the old look: brush frame, grain, Special Elite / Josefin Sans, and the RESCAN / BACK paint buttons.
+  - `Screen.Header`: brand, then the vehicle and plate, then a link lamp (amber while scanning, green when done) and the
+    battery icon.
+  - `Screen.Tabs`: `TabTemplate` is cloned once per page (STATUS / VEHICLE / EVIDENCE; EVIDENCE only when the scan has
+    evidence). Tap or click a tab, or press F2 / Y to cycle as before. `TabKey` shows the key.
+  - `Body.StatusPage`:
+    - `Car.Diagram` is a top-down car whose `Engine` and `Battery` zones light up with the worst state of their
+      systems. A non-OK zone pulses. A sweep line runs over the car while it scans.
+    - `Systems.SystemTemplate` gives one row per system: name, value, a bar for numbers (battery V, engine °C) and an
+      OK / CHECK / FAULT chip.
+    - `Codes.List.CodeTemplate` gives one red chip per fault code, or NONE.
+  - `Body.ListPage` holds the old line rows for VEHICLE and EVIDENCE.
+  - `Screen.Footer` holds the scan status, the progress bar and the buttons.
+- **Server (`WorkshopService`):** `readings()` now also sends `States`, worked out by the new `systemStates(car)`:
+  - Battery: at or below `BAD_BATTERY_MAX` is FAULT, below the new `RepairConfig.SCAN_BATTERY_WARN` (12.2) is CHECK.
+  - Engine: at or above `BAD_ENGINE_TEMP_MIN` is FAULT, at or above `GOOD_ENGINE_TEMP` is CHECK.
+  - Oil and electrical: anything other than `ShiftConfig.OIL_NORMAL` / `ELECTRICAL_NORMAL` is CHECK. So "LOW
+    VOLTAGE" and the anomaly's "ACTIVE  NO SOURCE" show amber.
+  - The thresholds stay on the server. The client only colours what it is sent.
+- **Client:** `ScannerController` was rewritten for the tablet. Behaviour is the same: scan timing (`SCAN_SECONDS`
+  x ReadTime), keys, distance auto-close and the rescan remote.
+  - New `ShopClientConfig` keys: `SCAN_SYSTEMS` (rows, zones, bar ranges), `SCAN_RECORD_STATES`, `SCAN_STATE_COLORS`
+    (7BC47F / C19B53 / C2493F), `SCAN_STATE_RANK`, `SCAN_TAB_ACTIVE`, `SCAN_BAR_SECONDS`, `SCAN_SWEEPS`, `SCAN_PULSE_*`,
+    `SCAN_TOP_RESERVE` (78) and `SCAN_RESERVE_MIN_SCALE` (0.8).
+  - The tablet sits below the objective banner. On short screens (phones) it gives that space up and fills the
+    height instead.
+  - The ORDER CHECK row (Hint class) is now a row with a chip: match is OK, plate or mileage off is CHECK, both off is
+    FAULT.
+- **Copy (`ShiftShared.COPY.Scanner`):** `Tabs`, `States`, `Header`.
+- **Backup:** `ServerStorage.ScriptBackups.2026-12-15_BeforeDiagnosticTablet` (old DiagnosticUI, ScannerController,
+  ShopClientConfig, ShiftShared, WorkshopService, RepairConfig).
+- **Tested:**
+  - `systemStates` on mock cars: healthy, dead battery, charging, overheat, cooling, the anomaly, and empty.
+  - In Play, with a spawned Sedan and `ScanResult` fired from a temp Script:
+    - Rows appear one by one, bars fill, and the zones go red and pulse (battery case and overheat case).
+    - The fault code chip shows. F2 cycles STATUS > VEHICLE > EVIDENCE. Backspace closes. No errors.
+  - iPhone XR landscape preview: scale 0.81, readable.
+- **Not tested:**
+  - A real scan through the prompt with a real order (the server path was run in parts, not end to end).
+  - Tapping tabs on a real phone.
+  - Gamepad.
+  - On phones the tablet may still cover the objective banner, the same as the old scanner did.
+
 ## 2026-12-15 (Pandu + Claude): tire-job car jack is now a trolley jack that pumps and lifts (Gameplay, saved v736, not published)
 
 - Phase 2, Aizu's "Car jack: fix the motion and the model". The jack placed under the car for a tire job was an

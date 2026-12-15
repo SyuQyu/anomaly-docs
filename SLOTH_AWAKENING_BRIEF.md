@@ -1,4 +1,4 @@
-# Sloth awakening: brief (approved 2026-12-15), Phases 0–1
+# Sloth awakening: brief (approved 2026-12-15), Phases 0–2
 
 CAR REPAIR SHOP [ANOMALY]
 EXCLUSIVE CLASS AWAKENING — SLOTH: THE LONG WATCH
@@ -10,6 +10,8 @@ Status: written 2026-12-15 by Aizu + Claude. **The owner approved it unchanged.*
 Envy), your mark is due east of him at (-66.0, 83.32), the cameras stand on the north-east side, and the folders are
 named `Sloth` while the config key stays `NightOwl`. Phase 1 (stage, cameras, config) is in §14: it moved
 the shots round from the north-east to about 55° north of east, because from the north-east you stand in front of him.
+Phase 2 (the 12 clips) is in §15: the almost-rise became a lean forward over his hands, which keeps him inside the
+space he already takes between Envy and Wrath.
 
 This is the seventh and last class awakening. It reuses everything built for the other six
 ([LUST_AWAKENING_HANDOFF.md](LUST_AWAKENING_HANDOFF.md), [WRATH_AWAKENING_HANDOFF.md](WRATH_AWAKENING_HANDOFF.md),
@@ -192,7 +194,7 @@ Built with the PoseBuilder pipeline in `ServerStorage.ClassAwakeningAuthoring` (
 | Clip | Rig | Notes |
 | --- | --- | --- |
 | `SlothAwakeningLook` | R6 | from frame 0 of his showcase pose: one more breath, then the slow head lift and the long look. Markers `Breath`, `Lift`, `Glint`, `Ready` |
-| `SlothNotToday` | R6 | hands plant, arms straighten, the seat lifts about an inch, hold, sink back, shoulders drop. Markers `Plant`, `Up`, `Drop` |
+| `SlothNotToday` | R6 | hands plant beside his thighs, he leans forward over them and his seat lifts about an inch, hold, sink back, shoulders drop. Markers `Plant`, `Up`, `Drop` (§15) |
 | `SlothSeeYou` | R6 | two fingers to the goggles, point at the player, the hand drops to his knee, then still for the line. Markers `Eyes`, `Point`, `Line` |
 | `SlothDrift` | R6 | the head rolls back, he settles; a tiny last breath while he dissolves. Marker `Pulse` |
 | `PlayerSlothWait` R15 / R6 | both | standing, a little puzzled, leaning in slightly to see if he's awake |
@@ -487,4 +489,91 @@ captures; the other scenes look the same.
 - `CanPlay` and the gacha trigger both need `Sequences[entry.Sequence]`, and `TheLongWatch` doesn't exist yet, so
   nothing can start a half-built Sloth scene.
 - His and Envy's pivots are unchanged. Nothing posed the real Sloth; the only thing moved was your own Play character.
+
+## 15. Phase 2: the 12 clips (2026-12-15, Lobby v454, not published)
+
+Backup: `ServerStorage.ScriptBackups.2026-12-15_BeforeSlothClips` (`ClassAwakeningConfig` and the Sloth stage).
+
+### Authoring
+
+New in `ServerStorage.ClassAwakeningAuthoring` (same PoseBuilder pipeline as the other Sins):
+
+- `SlothClipSpec`: his 4 clips on his own R6 joints. His showcase pose reads as plain joint angles (body 26° forward,
+  head 31° down and 14° to his left, arms 22° forward, legs out flat), and every pose is written from those numbers.
+  `body(sit, lift, forward)` sits him up or lifts him **around his seat**: the torso turns about the hip line and moves
+  so the seat stays where it is, and the legs turn back by the same angle so they stay flat on the snow. The computed
+  asleep pose matches his showcase frame 0 exactly (0.04° on the head, 0 elsewhere), so the first clip starts without a
+  jump.
+- `SlothReactionSpec`: the 4 player clips through `ReactionRig`, built for R15 and R6.
+- `BuildSlothClips`: builds all 12 into `ReplicatedStorage.ClassAwakeningAssets.Sloth.Clips`. Always built from a fresh
+  copy of the authoring folder (Edit caches modules), deleted afterwards.
+- The config needed no change: Phase 1 already named all 12 clips.
+
+| Clip | Length | Markers | What happens |
+| --- | --- | --- | --- |
+| `SlothAwakeningLook` | 3.4 s | Breath 0.6, Lift 1.1, Glint 2.9, Ready 3.2 | one breath, a small dip, then the head comes up slowly from 61° down to 24° up while he sits up 8° |
+| `SlothNotToday` | 2.5 s | Plant 0.45, Up 0.95, Drop 1.6 | hands down beside his thighs; he leans forward over them and his seat lifts 0.13; hold; he sinks back further than before, shoulders down, eyes lower |
+| `SlothSeeYou` | 3.0 s | Eyes 0.6, Point 1.25, Line 2.3 | the right hand comes up beside his goggles, then points at you, then drops to his knee; still for the line |
+| `SlothDrift` | 2.6 s | Pulse 2.0 | the head rolls back, he settles; a tiny last breath at the pulse |
+| `PlayerSlothWait` R15/R6 | 3.6 s loop | — | leaning in and looking down at him, a small head tilt and weight shift |
+| `PlayerSeenReaction` R15/R6 | 2.2 s | Glance 0.5 | a look back over your left shoulder (towards the camera side), then back at him, a little thrown |
+| `PlayerSlothReaction` R15/R6 | 3.6 s | Pulse 0.55, Blink 1.55, Stretch 2.3, Settle 3.35 | the pulse jolt, a heavy blink (head droops, snaps up), a slow stretch with both arms overhead, then weight back and arms loose |
+| `PlayerSlothIdle` R15/R6 | 3.6 s loop | — | under the title: weight back, slow breath, a small head tilt |
+
+### Checks (Studio Play, clips played through the Animator on copies and frozen every 0.05 s)
+
+The real Sloth was never posed; a copy stood on his spot (his original hidden on that client only for the captures).
+Bodies for the player clips: **your avatar** (a copy, on `PlayerMark`), the panel's **R15 rig** and **R6 rig**. The
+overlap test is the oriented-box test of every part of his against every part of the neighbours. His head is measured
+as a 1.2 box, the size of the visible head (the R6 head part is a 2 × 1 × 1 box, much wider than the mesh).
+
+- **He stays inside the space he already takes.** Worst gap over each clip, against his showcase pose:
+
+| | Envy | Wrath | Bench frame | Bench cushion |
+| --- | --- | --- | --- | --- |
+| His showcase loop (the copy, one moment of the live loop) | −0.32 | −0.06 | −0.08 | 0.07 |
+| `SlothAwakeningLook` | −0.27 | −0.06 | −0.08 | 0.07 |
+| `SlothNotToday` | −0.26 | −0.04 | −0.08 | 0.07 |
+| `SlothSeeYou` | −0.28 | +0.01 | −0.08 | 0.07 |
+| `SlothDrift` | −0.25 | +0.01 | −0.08 | 0.07 |
+
+  All of it is his right arm against Envy's leg and his left arm against Wrath's hanging right arm, as in the showcase.
+- **What changed to get there** (the first build was worse):
+  - Sitting up turns his shoulders back towards both neighbours, so he sits up only 6–8° (not 16°), and his upper body
+    shifts 0.1–0.13 forward over the seat while he does (the seat is inside the snow layer, so the slide doesn't show).
+  - The first almost-rise planted the hands behind his hips and pushed straight up: −0.31 into Wrath, because his left
+    shoulder sits right under Wrath's arm. Now he plants his hands beside his thighs and **leans forward over them** as he
+    lifts (like anyone getting up), and his arms stay where they are in the world while his body rises between them.
+    That clears both neighbours better than the showcase does.
+  - The point was 28° off; now 128° forward and 12° inwards, 0.5° from a point between your chest and a default R15
+    chest (3.5° from yours, 3.4° from R15's).
+  - The hand to the goggles: a straight R6 arm can't bend to the face, so the hand comes up beside his goggles. The
+    arm just touches the side of his head (box gap −0.05), and from the `Watch` camera it covers his face like a hand
+    held to the eyes.
+- **His head lift is slow.** The first version reached 171°/s: each eased key segment peaks at 3× its average. Now the
+  lift is one ease-in (0.4 s), a steady middle (0.9 s) and one ease-out (0.5 s), with the in-between poses placed so the
+  speed never jumps: **peak 71°/s** (Phase 0 estimated about 70). The other clips peak at 48, 63 and 41°/s.
+- **His gaze lands on you:** at the look, 2° from your avatar's head and 4° from a default R15 head; while pointing,
+  2° from both.
+- **His seat stays on the snow:** lowest point 0.04 in every frame of all four clips. Never closer than 1.2 to your
+  avatar.
+- **The player clips, on all three bodies:** feet between −0.03 and 0.04 (on the floor, under the snow layer); at least
+  1.5 from Envy and 1.4 from Sloth (Sloth held at his point, the closest pose). The glance turns your face from 112° away
+  from the `Watch` camera to 29°, so the camera sees your face as you look back. The stretch puts the hands overhead on
+  R15 (0.9 above the head centre on the default rig); R6 arms pivot just under the shoulder top, so on R6 the hands end
+  beside the head, the usual R6 look.
+- **Looked at by eye** from the `Watch` camera with your avatar on the mark: the look (his goggles and face turned up
+  to you, you looking down at him), the lean forward of the almost-rise, the hand at his eyes, the point with your
+  glance (your face turned to the camera).
+
+### Not done yet (Phase 3)
+
+- **The point is foreshortened from `Watch`.** It aims at you, almost along the line of sight, so it reads as "his arm
+  comes forward" more than a sharp point. Phase 3 judges it with the scene running and may hold the point a little
+  longer or move `Watch` a few degrees.
+- The almost-rise is small (0.13 lift and the lean). The snow press sound and a little snow puff at the hands should
+  sell it.
+- Clip lengths add up to about 11.3 s before the possession and the title, so Phase 3 overlaps them (the next clip
+  starts during the previous one's hold) to reach the 11–12 s target, or as close as reads well.
+- The sequence (`TheLongWatch`), effects, sounds, captions, and the shots measured with the scene running.
 

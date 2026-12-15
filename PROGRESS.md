@@ -2,6 +2,22 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-15 (Aizu + Claude): Sloth awakening Phase 2 (the 12 clips), Lobby v454
+
+- New `ServerStorage.ClassAwakeningAuthoring.SlothClipSpec`, `SlothReactionSpec`, `BuildSlothClips`; the 12 clips are
+  in `ReplicatedStorage.ClassAwakeningAssets.Sloth.Clips` (his 4 on R6, the player's 4 for R15 and R6). Backup
+  `ScriptBackups.2026-12-15_BeforeSlothClips`.
+- He sits up and lifts around his seat, so it never leaves the snow. The almost-rise became a lean forward over his
+  hands: planting behind his hips and pushing straight up went 0.31 into Wrath.
+- Tested in Play on copies (clips frozen every 0.05 s): every clip stays inside his showcase's own overlap with Envy
+  (−0.25 to −0.28, showcase −0.32) and Wrath (−0.06 or better); head lift peak 71°/s (the first build was 171°/s);
+  gaze 2° from your head; the point 3.5° from your chest; your glance turns your face to the `Watch` camera. Player clips
+  on your avatar, default R15 and R6: feet on the floor, ≥ 1.5 from Envy, ≥ 1.4 from Sloth. Four key poses looked at by
+  eye from `Watch`.
+- Not tested: the clips in the running scene. The point is foreshortened from `Watch`; Phase 3 judges it.
+  Details in [SLOTH_AWAKENING_BRIEF.md](SLOTH_AWAKENING_BRIEF.md) §15.
+- Next: Phase 3 (the scene, effects, sounds).
+
 ## 2026-12-15 (Aizu + Claude): Sloth awakening Phase 1 (stage, cameras, config), Lobby v450
 
 - New `Workspace.RoleBoard.Awakening.Sloth`: `Stage.SlothStart` (his pivot, no `ReferenceScale`) and

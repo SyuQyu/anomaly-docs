@@ -73,7 +73,7 @@ Read in this order:
     notes: [ENVY_AWAKENING_BRIEF.md](ENVY_AWAKENING_BRIEF.md)). Done (Lobby v448, not published), clips not published
     yet. v448 also fixes the camera sticking to the dead character after a respawn at the gacha or supply counter.
     Final report (Indonesian): [ENVY_AWAKENING_FINAL_REPORT_ID.md](ENVY_AWAKENING_FINAL_REPORT_ID.md). Next: Sloth,
-    the last Sin (brief approved, Phases 0–1 done, Lobby v450: [SLOTH_AWAKENING_BRIEF.md](SLOTH_AWAKENING_BRIEF.md)).
+    the last Sin (brief approved, Phases 0–2 done, Lobby v454: [SLOTH_AWAKENING_BRIEF.md](SLOTH_AWAKENING_BRIEF.md)).
 
 Also here (added 2026-11-21):
 

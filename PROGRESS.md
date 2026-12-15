@@ -2,6 +2,28 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-15 (Pandu + Claude): customers wait in the workshop (Gameplay, NOT saved, not published)
+
+- Backlog item 4. The front room became the stock room, but customers still sat there on invisible seats.
+- Customers who leave their car now sit on the existing workshop bench `Workspace.Garage.Seat`, in the corner by the
+  cleaning rack (x -104..-94, z 108). They face the bays and are seen by CCTV Cam01 and Cam05.
+- No script changed.
+  - `ShopSetup.Office.Waiting` Chair1–3 now sit exactly on the bench's left three seats, keeping their tags,
+    attributes and prompts. The Model's WorldPivot moved with them.
+  - `Markers.CustomerRoutes.ToWaiting` 1–3 now run from the open floor to the front of the bench:
+    (-106, 100), (-101.5, 104), (-100.7, 105.6).
+- The bench's own four Seats (Disabled, untagged) are left as they were. Three of them overlap our chairs.
+- Backup: `ServerStorage.ScriptBackups.2026-12-15_BeforeWaitingSpot` (the old Waiting model and route).
+- The scare cue work below was saved as v727.
+- Tested in Play: a customer was accepted at the window, rode to the bay and walked to the bench. They sat on Chair1
+  40 s after accepting, and "Call to the window" was offered. Pathfinding to the bench works from both bays. No new
+  errors.
+- Not tested: "Call to the window" and the walk back to the bench, three customers at once, and build-mode
+  reachability with decorations.
+- Not changed:
+  - The radio is still at the office counter.
+  - The wall clock and the `WaitingRoom` area label are still in the stock room.
+
 ## 2026-12-15 (Pandu + Claude): scare cues, jumpscares warn from their object (Gameplay, NOT saved, not published)
 
 - Backlog item 3, second half.

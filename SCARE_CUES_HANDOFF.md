@@ -1,7 +1,7 @@
 # Scare cues: jumpscares warn from the object that causes them
 
 Gameplay place, built 2026-12-15 (Pandu + Claude). Overhaul backlog Phase 1 item 3, second half ("make the built-in
-jumpscares clearer about where they happen"). Not saved and not published at the time of writing.
+jumpscares clearer about where they happen"). Saved as v727, not published.
 
 ## Problem
 

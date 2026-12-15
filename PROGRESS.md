@@ -2,6 +2,18 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-15 (Aizu + Claude): brief for Daily Rewards and Settings (lobby), nothing built
+
+- New [DAILY_REWARDS_AND_SETTINGS_BRIEF.md](DAILY_REWARDS_AND_SETTINGS_BRIEF.md), from two reference screenshots the
+  owner sent: a 7-day login calendar with one CLAIM button, and a tabbed settings list (icon, title, description,
+  checkbox / choice / slider). Both in one light paper skin with a red accent, sizes on the 1600 × 900 lobby canvas,
+  buttons per the new Paint button rule.
+- Found while auditing: no daily reward code exists; `Settings` (`MusicVolume`, `SfxVolume`, `CameraSensitivity`) is
+  saved and mirrored as `Setting_*` attributes, but nothing applies it yet. Only one SoundGroup (`Interface`) exists.
+- The profile changes touch `PlayerDataConfig` and `PlayerDataService`, which must stay identical in both places.
+- **Owner:** answer decisions D1–D7 in the brief (skin, title font, centred CLAIM, pop-up before the tutorial,
+  reward table and free pull, missed-day rule, settings list). Button restyle stays lobby only for now.
+
 ## 2026-12-15 (Aizu + Claude): every lobby button matches the RESUME reference, Lobby v469
 
 - Owner asked for one consistent button style like their RESUME reference (dark bold text on a light brush, left,

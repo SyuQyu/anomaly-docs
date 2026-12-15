@@ -2,6 +2,16 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-15 (Aizu + Claude): Sloth awakening Phase 4 (preview panel), Lobby v460
+
+- `AwakeningPreviewConfig`: five Sloth pull rows (new x1, new x10 at #6, duplicate, Sloth + Envy, Sloth + Lust), a
+  SLOTH CLIPS section and a SLOTH PLAYER CLIPS section (R15 and R6). Backup `ScriptBackups.2026-12-15_BeforeSlothGacha`.
+- The old "PULL x1  NEW SLOTH (NO SCENE)" row now plays his scene, so it became "PULL x1  NEW BANNER (NO SCENE)": a
+  new Rust banner, which must not start a scene.
+- Tested in Play by clicking every new row: all 12 clips finish; x1 and x10 play Sloth; the duplicate and the banner
+  play nothing; Sloth + Envy plays Sloth then Envy; Sloth + Lust plays Lust first. Nothing left behind, console clean.
+- Details: [SLOTH_AWAKENING_BRIEF.md](SLOTH_AWAKENING_BRIEF.md) §17. Next: Phase 5 (regression). Not published.
+
 ## 2026-12-15 (Aizu + Claude): Sloth awakening Phase 3 (the scene), Lobby v459
 
 - New `Sequences.TheLongWatch` and `SlothPreviews` in `LobbyClient.ClassAwakening`, plus helpers (`arc`, breath and

@@ -1,4 +1,4 @@
-# Sloth awakening: brief (approved 2026-12-15), Phases 0–3
+# Sloth awakening: brief (approved 2026-12-15), Phases 0–4
 
 CAR REPAIR SHOP [ANOMALY]
 EXCLUSIVE CLASS AWAKENING — SLOTH: THE LONG WATCH
@@ -13,6 +13,7 @@ the shots round from the north-east to about 55° north of east, because from th
 Phase 2 (the 12 clips) is in §15: the almost-rise became a lean forward over his hands, which keeps him inside the
 space he already takes between Envy and Wrath. Phase 3 (the scene) is in §16: it runs **16.6 s**, longer than the
 11–12 s target, and the caption line "Wake me if it's interesting." was dropped because it was too long to read.
+Phase 4 (the preview panel) is in §17: the old "NEW SLOTH (NO SCENE)" row became "NEW BANNER (NO SCENE)".
 
 This is the seventh and last class awakening. It reuses everything built for the other six
 ([LUST_AWAKENING_HANDOFF.md](LUST_AWAKENING_HANDOFF.md), [WRATH_AWAKENING_HANDOFF.md](WRATH_AWAKENING_HANDOFF.md),
@@ -666,8 +667,55 @@ Times are from the moment the scene's holder appears. Second run, after the trim
 
 ### Not checked yet (Phases 4–5)
 
-- The panel rows for Sloth, and the "no scene" row (it now plays his scene, so Phase 4 renames or replaces it).
+- The panel rows for Sloth, and the "no scene" row (it now plays his scene, so Phase 4 renames or replaces it). Done
+  in §17.
 - Chains with the other Sins, x10, duplicates, respawn, LEAVE, server isolation and phone text (Phase 5).
 - Watching the full scene by eye: whether the glint and the snow puff read on a phone, and whether the foreshortened
   point reads from `Watch`.
 
+## 17. Phase 4: gacha and preview panel (2026-12-15, Lobby v460, not published)
+
+Only `ClassAwakeningAssets.AwakeningPreviewConfig` changed. Backup `ScriptBackups.2026-12-15_BeforeSlothGacha`. The
+gacha code needed nothing: `FindAll` already finds a new `NightOwl` role, and `CanPlay` passes once
+`Sequences.TheLongWatch` exists (Phase 3).
+
+### Rows added
+
+| Row | Result |
+|---|---|
+| PULL x1  NEW SLOTH | `{ SLOTH_NEW }` |
+| PULL x10  NEW SLOTH AT #6 | Sloth at #6, Envy duplicates at #4 and #9 as filler |
+| PULL x1  DUPLICATE SLOTH | `{ SLOTH_OLD }` |
+| PULL x10  NEW SLOTH #2 + ENVY #7 | both Rare, so they play in batch order: Sloth, then Envy (no Envy duplicate in this one) |
+| PULL x10  NEW SLOTH #2 + LUST #7 | Lust is Epic, so Lust plays first although Sloth comes earlier |
+| PULL x1  NEW BANNER (NO SCENE) | `{ Kind = "Banner", Id = "Rust", New = true }`, a new result that is not a role |
+
+- The old `OtherSin` row ("PULL x1  NEW SLOTH (NO SCENE)") is gone: every gacha role is a Sin with a scene now, so it
+  became the new-banner row (key `NoScene`), as §10 proposed. It still checks that only a new class starts a scene.
+- **SLOTH CLIPS:** SlothAwakeningLook, SlothNotToday, SlothSeeYou, SlothDrift (`Class = "NightOwl"`).
+- **SLOTH PLAYER CLIPS:** PlayerSlothWait, PlayerSeenReaction, PlayerSlothReaction, PlayerSlothIdle, each R15 and R6.
+- A check over the config: every pull row has a result list and every result list has a row (139 rows).
+
+### Checks (Studio Play, your avatar, every row clicked in the real panel)
+
+- **All 12 clip rows** played and finished: "Playing …" then "Done: …" for each, R15 on your avatar and R6 on the R6
+  dummy. No warning or error.
+- **Pull rows** (times from the click, gacha counter open):
+
+| Row | Scenes started | Finished |
+|---|---|---|
+| NEW SLOTH x1 | Sloth at 3.0 s | 20.1 s |
+| NEW SLOTH AT #6 | Sloth at 5.0 s | 22.1 s |
+| DUPLICATE SLOTH | none | 2.1 s |
+| NEW SLOTH #2 + ENVY #7 | Sloth at 5.0 s, Envy at 22.1 s | 38.2 s |
+| NEW SLOTH #2 + LUST #7 | Lust at 4.9 s, Sloth at 18.7 s | 35.8 s |
+| NEW BANNER (NO SCENE) | none; the result card reads "RUST · NEW", "COMMON · BANNER · NEW" | 2.0 s |
+
+- After all six: no clone left in the workspace, console only the usual Studio DataStore messages.
+- The three longest labels reach the edge of the torn-paper button art, like the existing x10 rows; the text itself
+  fits the button (`TextFits` true on every row). The panel is Studio only.
+
+### Not checked yet (Phase 5)
+
+- The other six Sins' rows again, respawn and LEAVE during the scene, server isolation with two players, phone text.
+- Watching the full scene by eye.

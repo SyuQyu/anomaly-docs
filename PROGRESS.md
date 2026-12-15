@@ -35,7 +35,7 @@ Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLI
   effects and Interface at each step; awakening SKIP and the Daily pop-up flow end to end after this change.
 - Known: Esc also opens Roblox's own menu (engine-reserved key), so one Esc closes Settings and opens that menu.
 
-## 2026-12-15 (Pandu + Claude): NPC scares, not tied to anomalies (Gameplay, NOT saved, not published)
+## 2026-12-15 (Pandu + Claude): NPC scares, not tied to anomalies (Gameplay, saved v740, not published)
 
 - Phase 2, Aizu's "NPC jumpscares that are not tied to the car anomaly". The owner decided they are scares only, not
   clues: any customer can do them, and only the scared player sees them.

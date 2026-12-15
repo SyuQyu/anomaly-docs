@@ -87,7 +87,7 @@ Read in this order:
     to sync.
 28. [NPC_SCARES_HANDOFF.md](NPC_SCARES_HANDOFF.md): customers scare one player without being anomalies (neck
     stretches when you look, head turns to follow you, a copy stands behind you). Not clues. Play-tested with Force.
-    NOT saved yet.
+    Saved v740.
 
 Also here (added 2026-11-21):
 

@@ -1,7 +1,7 @@
 # NPC scares: customers that frighten you without being anomalies
 
 Gameplay place, built 2026-12-15 (Pandu + Claude). Overhaul backlog Phase 2: "NPC jumpscares that are not tied to the
-car anomaly (neck stretching, odd behaviour)". NOT saved yet, not published.
+car anomaly (neck stretching, odd behaviour)". Saved v740, not published.
 
 ## Rule (owner decision 2026-12-15)
 

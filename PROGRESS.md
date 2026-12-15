@@ -2,6 +2,19 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-15 (Aizu + Claude): Sloth awakening brief (draft, waiting for approval)
+
+- New [SLOTH_AWAKENING_BRIEF.md](SLOTH_AWAKENING_BRIEF.md): SLOTH "The Long Watch", the seventh and last Sin. He never
+  gets up: he wakes slowly, almost rises and gives up, points two fingers from his goggles to you ("I see you"), then
+  dissolves where he sits and his essence drifts slowly across into your chest. You blink, stretch and settle into his
+  stillness. Target 11–12 s, no walk, no prop.
+- Facts read in Studio (Edit, read only; his pose computed from the keyframes, not played on the real model): ID
+  `NightOwl`, Rare, R6, sitting on the snow with his legs out and head hanging (10 s loop), Envy 2.8 north, the
+  garage bench end about 1.9 south, open snow in front.
+- Open question for the owner: all seven gacha roles are Sins, so the panel's "no scene" row would become a new
+  banner (or be removed).
+- Nothing changed in the place. Next: the owner's approval, then Phase 0.
+
 ## 2026-12-15 (Aizu + Claude): Envy awakening Phase 6, docs (done; Lobby v448, not published)
 
 - New [ENVY_AWAKENING_HANDOFF.md](ENVY_AWAKENING_HANDOFF.md) (the short map: what it does, paths, the scene timeline,

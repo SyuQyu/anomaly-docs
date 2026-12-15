@@ -2,6 +2,42 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-15 (Pandu + Claude): tire-job car jack is now a trolley jack that pumps and lifts (Gameplay, NOT saved, not published)
+
+- Phase 2, Aizu's "Car jack: fix the motion and the model". The jack placed under the car for a tire job was an
+  8-Part red block scissor jack. It was tiny and looked unlike the held jack. The user's own jack mesh is a single
+  piece, so it cannot move; the owner picked the red trolley jack instead.
+- **Model:** `ServerStorage.RepairTemplates.CarJack` is now built from the parts of the decor trolley jack
+  `ReplicatedStorage.Shop.DecorTemplates.HydraulicJack` (already a STATIC ASSET in the asset report). No new asset.
+  - Scaled 0.7. All 58 parts are anchored, non-colliding, non-query, non-touch and massless.
+  - Four sub-models: `Body` (static), `Arm` (rotates), `SaddleSet` (stays level, follows the arm tip) and `Handle`
+    (pumps). The main saddle plate is `SaddleSet.Saddle` and holds the old four sounds.
+  - Geometry is stored as attributes on the template: `ArmPivot`, `Tip`, `SaddleTop` and `HandlePivot`, all in the
+    jack's own frame (X toward the car, origin on the floor under the arm pivot).
+- **RepairService:**
+  - `poseJack` was rewritten. The arm angle comes from the jack point's height, and the whole jack slides so the
+    saddle always stays under the jack point, which makes it roll in a little as it rises.
+  - The jack stands out from the side of the car.
+  - `onPump` stamps `lift.pumpAt`, and the handle dips `JACK_PUMP_ANGLE` (30°) and comes back over
+    `JACK_PUMP_SECONDS` (0.3).
+  - New `jackShape` reads the template once per lift.
+  - Lifts with a hoist (bay lift) are unchanged.
+- **RepairConfig:** new `JACK_PUMP_ANGLE = 30`, `JACK_PUMP_SECONDS = 0.3`, `JACK_ARM_MIN = -4` and
+  `JACK_ARM_MAX = 70`.
+- **Backup:** `ServerStorage.ScriptBackups.2026-12-15_BeforeTrolleyJack` (old CarJack, RepairService, RepairConfig).
+- **Tested in Play** (a Sedan spawned on the floor and `RepairService.PlayWheel` called from a temp Script):
+  - The jack appears under `Jack_FL`, facing out from the car.
+  - The cup rim meets the jack point at rest and after 3 and 6 pumps.
+  - The car lifts and the wheel comes off at pump 6 (step 2 opens).
+  - The handle dips to 30° on each pump and returns to 0.
+  - Backspace on step 2 keeps the car up with the jack under it (same as before).
+  - FR works on the other side. No errors.
+- **Not tested:**
+  - The full job through the nuts and lowering, and the jack clearing after it.
+  - How smooth it looks to another player's client. The car and jack are still moved by the server each frame,
+    as before.
+  - Phone.
+
 ## 2026-12-15 (Aizu + Claude): workshop details on Daily Rewards and Settings (Lobby, saved v491, not published)
 
 - Settings row tiles: amber numbers 01/02/03 counted per tab (SettingsScreen builds them from `SettingsConfig.COPY.Number`); the `Mark` letters were removed from `SettingsConfig.ROWS`.

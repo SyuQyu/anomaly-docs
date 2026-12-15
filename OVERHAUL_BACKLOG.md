@@ -40,6 +40,8 @@ Appdod already narrowed the map (done the night of 2026-12-11).
   into the floor and slid sideways. The broom's `RightGrip` is now attached to the HumanoidRootPart at the idle pose,
   so it stays on the floor while walking (CLEANING_AUDIO_HANDOFF.md).
 - Car jack: fix the motion and the model.
+  **Done 2026-12-15 (NOT saved):** the tire-job jack is the red trolley jack; its arm lifts the car, the saddle
+  stays on the jack point and the handle pumps (PROGRESS.md, 2026-12-15).
 - Diagnosis UI becomes a dynamic tablet.
 - Each day is a story: day 1 has its own tasks, and the player must serve N customers before the shift can end
   (quota idea: miss the minimum or call anomalies wrong and the night is lost).

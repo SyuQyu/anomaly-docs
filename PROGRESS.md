@@ -2,6 +2,11 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-15 (Aizu + Claude): scratch pattern removed from Daily Rewards and Settings, Lobby v479
+
+- Owner preferred it without scratches. All four `Scuff` overlays (both panels, day card template, CLAIM button)
+  deleted; the black smoke stays. Checked in Studio Play. Not published.
+
 ## 2026-12-15 (Aizu + Claude): smoke and dirt on Daily Rewards and Settings, Lobby v478
 
 - Owner wanted the white panels less plain: dirty, with black smoke. Both panels now have black smoke rising from

@@ -122,8 +122,9 @@ Audio cannot contain scripts.
 
 - Inserted into `ServerStorage.AssetReview.UiTextures`, walked, no Play during the review. Image ids read from
   `game:GetObjects` on the decal (not guessed); all four load (`PreloadAsync` Success).
-- Only the two images are used, on our own ImageLabels: `SmokeLow` / `SmokeHigh` (smoke) and `Scuff` in
-  `StarterGui.DailyScreen` and `StarterGui.SettingsScreen`. All four review copies were deleted.
+- Only the smoke image is in use, on our own ImageLabels `SmokeLow` / `SmokeHigh` in `StarterGui.DailyScreen` and
+  `StarterGui.SettingsScreen`. The scuff image was used in Lobby v478 and removed in v479 (owner preferred no
+  scratches); nothing references it now. All four review copies were deleted.
 
 ## Driver horn audio (2026-12-15, Pandu + Claude)
 

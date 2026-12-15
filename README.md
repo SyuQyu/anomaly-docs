@@ -85,6 +85,9 @@ Read in this order:
     Rewards calendar and a tabbed Settings list. **Built in Lobby v476** in the owner's reference look (dark scratched since v489; was light smoky
     panel, Montserrat, red accent); see the brief's "As built" section. Gameplay copy of the contract modules still
     to sync.
+28. [NPC_SCARES_HANDOFF.md](NPC_SCARES_HANDOFF.md): customers scare one player without being anomalies (neck
+    stretches when you look, head turns to follow you, a copy stands behind you). Not clues. Play-tested with Force.
+    NOT saved yet.
 
 Also here (added 2026-11-21):
 

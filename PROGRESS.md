@@ -2,6 +2,24 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-15 (Pandu + Claude): NPC scares, not tied to anomalies (Gameplay, NOT saved, not published)
+
+- Phase 2, Aizu's "NPC jumpscares that are not tied to the car anomaly". The owner decided they are scares only, not
+  clues: any customer can do them, and only the scared player sees them.
+- There are three: `Neck` (the neck stretches when you look), `Turn` (the head follows you past the shoulder) and
+  `Behind` (a copy of the customer stands behind you until you turn).
+- New:
+  - `NpcScareShared`
+  - `NpcScare` assets folder and remote
+  - `NpcScareService` (server picker, every 12 s, 20% chance, 150 s per-player gap, 240 s per-NPC cooldown,
+    `HorrorService.Ready` gate)
+  - `NpcScareController` (client)
+- Small additions: `HorrorService.Claim` and `HorrorController.Shake`.
+- Three ProSoundEffects audio ids. See ASSET_SECURITY_REPORT.md.
+- All three were tested in Play with `Force` on the StandIn template. The automatic picker in a real shift, real
+  customers and the feel are not tested.
+- Details: [NPC_SCARES_HANDOFF.md](NPC_SCARES_HANDOFF.md).
+
 ## 2026-12-15 (Aizu + Claude): Daily Rewards phone layout (Lobby, saved v495, not published)
 
 - New `StarterGui.DailyScreen.PhonePanel` (860 x 330 design, own `Fit` UIScale sized to the screen): today's reward as one large card, seven small day markers, full-width CLAIM REWARD, countdown, CLOSE. Shown instead of the desktop register when `Content.Fit.Scale < 0.5`.

@@ -22,6 +22,8 @@ Appdod already narrowed the map (done the night of 2026-12-11).
   to bring build mode back (RETAIL_DECOR_HANDOFF.md, "Build mode switched off").
 - Jumpscares feel stiff and not scary; jumpscare sounds are generic.
 - NPC jumpscares that are not tied to the car anomaly (neck stretching, odd behaviour).
+  **Done 2026-12-15 (NOT saved):** Neck / Turn / Behind scares on any customer, seen only by the scared player,
+  not clues (NPC_SCARES_HANDOFF.md).
 - Replace footsteps.
   **Done 2026-12-15 (saved v734):** per-floor player footsteps (concrete, asphalt, metal, grass) from the Kenney
   CC0 pack replace Roblox's plastic loop (CLEANING_AUDIO_HANDOFF.md, "Per-floor player footsteps").

@@ -821,3 +821,16 @@ were there.
   - The old primitive bag is in `ServerStorage.ScriptBackups.2026-12-03_BeforeBagModel`.
 - **Cleanup check:** after deleting `AssetReview.TrashBag`, a place-wide search found no copy of `Runtime`,
   `ScreenBuilder`, `InputBindingPlatform` or `GarbageBagWhite`.
+
+## NPC scare audio (2026-12-15, Pandu + Claude)
+
+| Asset | ID / URL | Creator | Descendants | Scripts by class | Script paths | Dependencies | Limits | Decision |
+|---|---|---|---|---|---|---|---|---|
+| Bow Stretches Wood Creaking Ripping Tearing 5 (SFX), 2.4 s | [9125405388](https://create.roblox.com/store/asset/9125405388) | ProSoundEffects | 0 (SoundId only) | 0 / 0 / 0 | none | none | not inserted; the id is set on our own Sound | **STATIC ASSET** |
+| Bone Cracks 10 (SFX), 0.6 s | [9113542363](https://create.roblox.com/store/asset/9113542363) | ProSoundEffects | 0 (SoundId only) | 0 / 0 / 0 | none | none | same | **STATIC ASSET** |
+| Bone Cracks 2 (SFX), 1.7 s (loads as 1.1 s) | [9113540587](https://create.roblox.com/store/asset/9113540587) | ProSoundEffects | 0 (SoundId only) | 0 / 0 / 0 | none | none | same | **STATIC ASSET** |
+
+- All three load in Play (`IsLoaded`).
+- They live in `ReplicatedStorage.Shop.NpcScare.Sounds` as `Stretch`, `Snap` and `Turn`.
+- `Sting` there reuses the existing horror Sting id (1837950656). That is not a new asset.
+- Bone-crack sound only: no blood or gore visuals.

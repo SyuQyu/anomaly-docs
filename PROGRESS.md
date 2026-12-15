@@ -2,7 +2,7 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
-## 2026-12-15 (Pandu + Claude): tire-job car jack is now a trolley jack that pumps and lifts (Gameplay, NOT saved, not published)
+## 2026-12-15 (Pandu + Claude): tire-job car jack is now a trolley jack that pumps and lifts (Gameplay, saved v736, not published)
 
 - Phase 2, Aizu's "Car jack: fix the motion and the model". The jack placed under the car for a tire job was an
   8-Part red block scissor jack. It was tiny and looked unlike the held jack. The user's own jack mesh is a single

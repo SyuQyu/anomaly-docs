@@ -2,6 +2,13 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-15 (Aizu + Claude): drifting darker bar smoke, Awakening Preview close button (Lobby, not published)
+
+- Bar smoke: second layer `StarterGui.LobbyHud.BarStripBack` (same image 137941323908348, 840x140, ZIndex 0) under `BarStrip` makes it darker. New `LobbyClient.BarSmoke` (started from LobbyClient) tweens both layers sideways forever (Sine, reverses); values in `ReplicatedStorage.Matchmaking.BarSmokeConfig` (`LAYERS[name] = {Drift, Time}`).
+- Awakening Preview (Studio-only tool): `Panel.CloseButton` (X just right of the panel) hides it; `AwakeningPreview.OpenButton` (paint button, left middle) brings it back. A fake pull now restores the panel only if it was open.
+- Tested in a PC playtest: smoke offsets move, X closes, the tab reopens. Not tested: phone.
+- Backup: `ServerStorage.ScriptBackups.2026-12-15_BeforePreviewClose`.
+
 ## 2026-12-15 (Pandu + Claude): per-floor player footsteps (Gameplay, NOT saved, not published)
 
 - Phase 2, Aizu's "replace footsteps".

@@ -105,6 +105,14 @@ lobby paint look. Do not "fix" them back to TypeSheet / paint buttons.
   no `TypeLink`. ExtraBold for titles and amounts, Bold for labels and buttons, Medium for descriptions, SemiBold for
   the countdown.
 - **Surface:** flat `F4F4F4` panel with a grey `UIGradient` (`Smoke`) and the grain tile at 0.9 transparency.
+- **Dirt (owner request, Lobby v478):** black smoke and scuffs over the panel, all at ZIndex 0, panel
+  `ClipsDescendants` on.
+  - `SmokeLow`: smoke image `77913340854192`, `0E0E0E`, 0.45, rising from the bottom (62 % of the height).
+  - `SmokeHigh`: the same image turned 180°, 0.8, along the top.
+  - `Scuff`: scuff image `128917415075592`, `2A2A2A`, 0.78, Crop, over the whole panel; also on each day card (0.82)
+    and the CLAIM button (black, 0.7).
+  - The countdown sits on the smoke, so it is `F2F2F2`.
+  - Both images passed the asset gate: [ASSET_SECURITY_REPORT.md](ASSET_SECURITY_REPORT.md).
 - **Colours:** text `1C1C1C`, secondary `5C5C5C` / `666666`, faded `8C8C8C`, accent red `D2332B` / `D3352D`, dark
   plates `1E1E1E` (CLOSE, icon tiles) and `3A3A3A` (CLAIMED strip, COME BACK TOMORROW).
 - **Buttons:** flat rectangles with centred white Bold text (CLOSE, CLAIM, tabs, choices). They keep the `PaintButton`

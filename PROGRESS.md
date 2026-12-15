@@ -2,6 +2,17 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-15 (Aizu + Claude): smoke and dirt on Daily Rewards and Settings, Lobby v478
+
+- Owner wanted the white panels less plain: dirty, with black smoke. Both panels now have black smoke rising from
+  the bottom, a fainter band along the top, and scratch/scuff marks (also on the day cards and the CLAIM button).
+  The countdown turned light to stay readable on the smoke.
+- Two Creator Store images (smoke 77913340854192, scuffs 128917415075592) went through the asset gate as STATIC
+  ASSET; two more candidates were opaque and not used. All review copies deleted.
+  [ASSET_SECURITY_REPORT.md](ASSET_SECURITY_REPORT.md), tokens in [UI_DESIGN_SYSTEM.md](UI_DESIGN_SYSTEM.md).
+- Checked in Studio Play: both screens, text readable, console clean apart from the usual Studio DataStore
+  warnings. Not checked on a phone. Not published.
+
 ## 2026-12-15 (Aizu + Claude): Daily Rewards and Settings built, in the reference look, Lobby v476
 
 - Built both lobby screens from the brief: `ClaimDaily` server flow, 7-day streak (missed day restarts), day 7 free

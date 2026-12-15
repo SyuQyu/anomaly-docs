@@ -111,6 +111,20 @@ Audio cannot contain scripts.
   Sound, `PreloadAsync` status Success. It was then moved to `ReplicatedStorage.Shop.HorrorSounds.Boom`
   (SoundGroup `Horror`, Volume 0.9).
 
+## Lobby UI smoke and scuff images (2026-12-15, Aizu + Claude)
+
+| Asset | ID / URL | Creator | Descendants | Scripts by class | Script paths | Dependencies | Limits | Decision |
+|---|---|---|---|---|---|---|---|---|
+| Transparent Smoke Texture (Decal) | [82905265171097](https://create.roblox.com/store/asset/82905265171097) | AverageRobloxDev2 | 0 (the Decal) | 0 / 0 / 0 | none | image 77913340854192; no PackageLink, no attributes, no values | image only looked at in Studio | **STATIC ASSET** |
+| png-klev-club-p-tekstura-potertosti-png-3 (Decal, scuffs) | [129061109989998](https://create.roblox.com/store/asset/129061109989998) | KrampusDemo30 | 0 (the Decal) | 0 / 0 / 0 | none | image 128917415075592; no PackageLink, no attributes, no values | image only looked at in Studio | **STATIC ASSET** |
+| Cloud2 (Decal) | [18867803115](https://create.roblox.com/store/asset/18867803115) | C3N0 | 0 | 0 / 0 / 0 | none | image 18867803065 | not used: opaque image, no alpha | **STATIC ASSET** |
+| scratches on surface (Decal) | [16054234783](https://create.roblox.com/store/asset/16054234783) | totaroki1010 | 0 | 0 / 0 / 0 | none | image 16054234737 | not used: opaque image, no alpha | **STATIC ASSET** |
+
+- Inserted into `ServerStorage.AssetReview.UiTextures`, walked, no Play during the review. Image ids read from
+  `game:GetObjects` on the decal (not guessed); all four load (`PreloadAsync` Success).
+- Only the two images are used, on our own ImageLabels: `SmokeLow` / `SmokeHigh` (smoke) and `Scuff` in
+  `StarterGui.DailyScreen` and `StarterGui.SettingsScreen`. All four review copies were deleted.
+
 ## Driver horn audio (2026-12-15, Pandu + Claude)
 
 | Asset | ID / URL | Creator | Descendants | Scripts by class | Script paths | Dependencies | Limits | Decision |

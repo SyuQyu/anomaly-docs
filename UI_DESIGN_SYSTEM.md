@@ -103,6 +103,13 @@ buttons. Buttons sit edge to edge (no gap), each 108 × 116 (Rejoin 130): an 84 
 Elite 17 label (`EDEAE3`, title case) at the bottom, over the strip. New lobby shortcuts go into this row with an icon drawn by
 `art/lobby-icons/make_icons.py` in the same style.
 
+### Exception: Daily Rewards register (2026-12-15, owner decision, Lobby v494)
+
+`StarterGui.DailyScreen` is now a flat 2D printed "Weekly Allowance" register: aged paper `C5BEA8`, ink `24221D`,
+one rust accent `B4472C`, Montserrat only, no gradients, shadows or perspective. Tokens live in
+`DailyRewardConfig.LOOK`; details in [DAILY_REWARDS_AND_SETTINGS_BRIEF.md](DAILY_REWARDS_AND_SETTINGS_BRIEF.md)
+"Latest visual revision". The section below now describes SettingsScreen only (Daily left that look in v494).
+
 ### Exception: Daily Rewards and Settings (2026-12-15, owner decision)
 
 `StarterGui.DailyScreen` and `StarterGui.SettingsScreen` copy the owner's reference screenshot exactly instead of the

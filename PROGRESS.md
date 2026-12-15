@@ -2,6 +2,13 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-15 (Aizu + Claude): Daily Rewards redesigned as the Weekly Allowance register (Lobby, saved v494, not published)
+
+- Flat 2D printed-form look for `StarterGui.DailyScreen` only: paper panel, ink rules, JOTHEM AUTO REPAIR / WEEKLY ALLOWANCE header, RECORD NO. 01/07 (from `DailyDay`, no server change), seven connected register columns with our own line-art icons, rust TODAY state, CLAIMED strip, WEEKLY BONUS on Day 7, flat rust CLAIM REWARD, NEXT RESET countdown, paper note and hazard strip.
+- Changed: DailyScreen instances, `LobbyClient.DailyScreen` (render, icons, strip slide, Reduce Motion gate, compact text), `DailyRewardConfig` COPY/LOOK (reward table and rules untouched). Settings, BottomBar, TypeSheet, PaintUI and server code untouched.
+- Tested with `TestOffsetSeconds`: Day 1-7 grants, duplicate refused, missed day restart, Day 7 free pull, cycle restart, states and animation. Galaxy A06 Device Simulator: fits, but text is small and CLAIM/CLOSE are under 44 px (height-limited, see brief). Not tested: Reduce Motion path, gamepad, respawn with screen open, live server.
+- Backup: `ServerStorage.ScriptBackups.2026-12-15_BeforeDailyRewardsEditorialRedesign`. Brief: "Latest visual revision".
+
 ## 2026-12-15 (Pandu + Claude): the diagnosis scanner is now a tablet (Gameplay, saved v738, not published)
 
 - Phase 2, Aizu's "Diagnosis UI becomes a dynamic tablet". The owner picked an on-screen tablet (not a 3D one held

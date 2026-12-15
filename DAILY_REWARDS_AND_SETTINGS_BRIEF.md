@@ -9,6 +9,39 @@ plan only; nothing is built yet. Written 2026-12-15 by Aizu + Claude from two re
 Both screens share one look, so they feel like one family. The look follows the owner's references and the lobby
 button rule from earlier today ([UI_DESIGN_SYSTEM.md](UI_DESIGN_SYSTEM.md) "Paint button rule").
 
+## Latest visual revision: Weekly Allowance register (Lobby v494, 2026-12-15)
+
+Owner-approved direction: a flat 2D printed workshop allowance register. It replaces every earlier Daily Rewards
+look (v476 light smoky, v489 dark scratched, v491 rust). Settings keeps the v491 dark look. Functionality is unchanged.
+
+- **Hierarchy (`StarterGui.DailyScreen.Content.Panel`, 1240 x 740):** `Edge` (UIStroke 3 px ink), `Grain`
+  (`99310308346139` tinted `5C5647`, 0.86), `InnerRule`, `Identity`, `Title`, `Subtitle`, `RecordLabel`, `DayOf`
+  (record value `01/07`), `Stamp` (rotated text with a rust UIStroke), `CloseButton` (ink outline), `HeaderRule` +
+  `HeaderRuleThin`, `Days` (UIListLayout, no padding), `CardTemplate`, `ClaimButton` (flat rust, Sheen removed),
+  `Countdown`, `Note` (rotated paper note), `HazardRule`, `Hazard` (tiled stripe `123872035931035`).
+- **Card template (163 x 330):** `Edge`, `Head` (46 tall, with `DayLabel`), `Icon` (64), `Amount`, `Unit`, `Bonus`
+  (rust strip, Day 7 only), `StatusRule`, `Status` (TODAY / LOCKED), `Strip` (CLAIMED, slides up), `Frame` (today
+  outline), `Motion`.
+- **States:** claimable today = rust head, rust outline, TODAY. Claimed = darker paper, faded ink, icon 0.6, `Strip`.
+  Today claimed = claimed look with a faint rust outline. Future = ink head, LOCKED. Day 7 = WEEKLY BONUS strip.
+- **Icons:** our own line art, `art/daily-register/make_daily_icons.py` (Coins `88961369173508`, EnergyDrink
+  `99311806328370`, Flare `127765514487258`, FreePull `113638586714285`, Hazard `123872035931035`). No Toolbox assets.
+- **Font:** Montserrat only (ExtraBold title/amount/record, Bold labels/buttons, SemiBold subtitle/countdown).
+- **Tokens:** all in `DailyRewardConfig.LOOK` (PaperBase `C5BEA8`, Ink `24221D`, InkSecondary `5C5647`, FadedInk
+  `8E8672`, Rust `B4472C`, CardPaper `CEC7B1`, ClaimedPaper `BBB49D`, ClaimedHeader `7D7562`, ClaimedStrip `3A3631`,
+  DoneButton `5C5647`, Icons, StripIn, Compact). Copy in `DailyRewardConfig.COPY` (new: Identity, Subtitle, Record,
+  Today, Locked, ItemAmount, Stamp, Note). Reward table untouched.
+- **Controller (`LobbyClient.DailyScreen`):** draws icons and states from config, slides the CLAIMED strip and punches
+  the amount after a claim, both skipped when `Setting_ReduceMotion` is on.
+- **Phone:** single row kept. Measured on a Galaxy A06 (705 x 338 viewport): the canvas has only 248 px of height
+  after the topbar inset, so the panel is height-limited; two rows would make every label smaller, not bigger. Compact
+  mode hides the stamp and note and raises in-card text (Unit 16 -> 21, Amount 40 -> 46, etc.), but on that phone the
+  unit labels still render near 7 px and CLAIM / CLOSE are under 44 px tall. A dedicated phone layout is an open item.
+- **Tested (Studio, `TestOffsetSeconds`):** claim Day 1 (+100), duplicate refused, missed day restarts at Day 1,
+  Days 2-7 (Energy Drink no coins, +200, +250, Flare, Day 7 FreePulls 0 -> 1), cycle restart to Day 1, all card
+  states and button text, strip slide + punch. **Not tested:** Reduce Motion path, free pull spent at the gacha after
+  this change, respawn with the screen open, gamepad, real UTC midnight, live server.
+
 ## As built (Lobby v476, 2026-12-15)
 
 The first build used the lobby's dark paint skin. The owner said to copy the reference instead, design **and font**,

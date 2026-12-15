@@ -99,8 +99,8 @@ uppercase, no letter spacing, aligned left** with the same margin everywhere.
 ### Lobby icon bar (2026-12-15, owner reference)
 
 `LobbyHud.BottomBar` is a row of icon buttons on a black brush strip (`99070951188211`, `0B0B0B`), not paint
-buttons. Each button is 138 × 118 (Rejoin 160): a 72 px white hand-drawn icon on top and a Special Elite 20 label
-(`EDEAE3`, title case) at the bottom, over the strip. New lobby shortcuts go into this row with an icon drawn by
+buttons. Buttons sit edge to edge (no gap), each 108 × 116 (Rejoin 130): an 84 px white hand-drawn icon on top and a Special
+Elite 17 label (`EDEAE3`, title case) at the bottom, over the strip. New lobby shortcuts go into this row with an icon drawn by
 `art/lobby-icons/make_icons.py` in the same style.
 
 ### Exception: Daily Rewards and Settings (2026-12-15, owner decision)

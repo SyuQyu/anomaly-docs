@@ -2,6 +2,23 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-15 (Aizu + Claude): tighter icon bar, Shop button teleports to the supply counter, Lobby v482
+
+- Icon row packed tight like the owner's reference: buttons 108 wide with no gap, 84 px icons, labels Special
+  Elite 17. Order: Settings, Daily, Shop, Quick Play, Find a Car (Rejoin when offered).
+- New **Shop** button (basket icon 116454549035322, drawn by `art/lobby-icons/make_icons.py`). Pressing it fades the
+  screen briefly and teleports the player to the front of the supply counter, facing it. Walking onto the pad opens
+  the counter as before.
+  - Marker `Workspace.SupplyBoard.ShopArrival` (invisible, tag `LobbyDestination`, attribute `Destination = "Shop"`),
+    placed just outside `SupplyBoard.Zone.Trigger` so the counter doesn't auto-open on arrival.
+  - `ReplicatedStorage.LobbyTravel` (`LobbyTravelConfig`, RemoteFunction `Travel`); server
+    `ServerScriptService.LobbyTravel.LobbyTravelServer` checks the id, a 2 s cooldown, alive character, not in a car
+    (`LobbyCar`), then `PivotTo` with a small random spread. Client `LobbyClient.LobbyTravel` (fade on
+    `TransitionGui.Black`, camera turned to face the counter); blocked while any lobby screen is open.
+  - New destinations: add another tagged marker and a `BUTTONS` entry in the config.
+- Tested in Studio Play: Shop teleports in front of the counter, the counter opens when walking in, cooldown and a bad
+  argument are refused. Not tested: two players arriving at once, refusal while in a car room, phone. Not published.
+
 ## 2026-12-15 (Aizu + Claude): lobby bottom bar is now an icon row, Lobby v481
 
 - Owner asked for the bottom bar to look like their reference: white hand-drawn icons with a typewriter label under

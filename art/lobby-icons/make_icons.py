@@ -101,11 +101,21 @@ def rejoin():
     d.polygon([tip, b1, b2], fill=255)
     return rough(im, 5, 2)
 
-for name, fn in [("Settings", gear), ("Daily", calendar), ("QuickPlay", play), ("FindCar", car), ("Rejoin", rejoin)]:
+def shop():
+    im, d = canvas()
+    d.arc([300, 150, 724, 560], start=180, end=360, fill=255, width=70)
+    d.polygon([(110, 400), (914, 400), (820, 870), (204, 870)], fill=255)
+    d.rectangle([110, 400, 914, 470], fill=255)
+    for x in (300, 420, 540, 660):
+        d.polygon([(x, 510), (x + 50, 510), (x + 40, 820), (x + 10, 820)], fill=0)
+    d.rectangle([170, 640, 860, 670], fill=0)
+    return rough(im, 6, 2)
+
+for name, fn in [("Settings", gear), ("Daily", calendar), ("QuickPlay", play), ("FindCar", car), ("Rejoin", rejoin), ("Shop", shop)]:
     save(fn(), name)
 
-sheet = Image.new("RGBA", (256 * 5 + 60, 300), (40, 38, 36, 255))
-for i, name in enumerate(["Settings", "Daily", "QuickPlay", "FindCar", "Rejoin"]):
+sheet = Image.new("RGBA", (256 * 6 + 70, 300), (40, 38, 36, 255))
+for i, name in enumerate(["Settings", "Daily", "Shop", "QuickPlay", "FindCar", "Rejoin"]):
     sheet.alpha_composite(Image.open(f"{OUT}/{name}.png"), (10 + i * 266, 20))
 sheet.save(sys.argv[2])
 print("ok")

@@ -2,7 +2,7 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
-## 2026-12-15 (Pandu + Claude): carried flashlight visible and brighter, blackout light removed (Gameplay, NOT saved, not published)
+## 2026-12-15 (Pandu + Claude): carried flashlight visible and brighter, blackout light removed (Gameplay, saved v735, not published)
 
 - Phase 2, Aizu's "Flashlight". A check in Play found three problems with the F flashlight from 2026-12-09:
   - Both parts of `ReplicatedStorage.Shop.HandFlashlight` were at Transparency 1, so nothing showed in the hand.

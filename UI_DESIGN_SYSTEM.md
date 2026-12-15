@@ -45,11 +45,11 @@ Two fonts only: **Special Elite for things you look at, Josefin Sans for things 
 
 | Tag (StyleRule `.Tag`) | Font | Use for |
 | --- | --- | --- |
-| `TypeDisplay` | Special Elite | screen titles, big numbers, coin amounts, labels on paint buttons, small caps tags, odds numbers |
+| `TypeDisplay` | Special Elite | screen titles, big numbers, coin amounts, small caps tags, odds numbers |
 | `TypeTitle` | Josefin Sans SemiBold | headings, names, the keeper's dialogue line, name tags over heads |
 | `TypeBody` | Josefin Sans Regular | hints, descriptions, list detail lines |
 | `TypeQuote` | Josefin Sans Regular Italic | quoted or flavour lines |
-| `TypeButton` | Josefin Sans Bold | plain (non-paint) buttons and badges |
+| `TypeButton` | Josefin Sans Bold | **every button label** (paint and plain, since 2026-12-15), badges |
 
 How it works in the Lobby (place 111351856377896):
 
@@ -69,6 +69,32 @@ How it works in the Lobby (place 111351856377896):
     with explicit fonts.
   - **Cosmetic name styles:** `CosmeticConfig.FontOf`. They are meant to differ.
 - To change a font everywhere, change the attribute on `TypeSheet`.
+
+### Paint button rule (2026-12-15, Aizu + Claude, owner decision)
+
+Every lobby button looks like the owner's RESUME reference: a light brush or plate, **dark Josefin Sans Bold,
+uppercase, no letter spacing, aligned left** with the same margin everywhere.
+
+- **Proportions** (from height `h`): left margin `round(0.45 h)`, right `round(0.2 h)`, top `round(0.06 h)` (Josefin
+  sits high), text size ≈ `0.37 h`. The margin is a `UIPadding` named `ButtonPadding` on the label.
+- **Tiers** (attribute `PaintTier` on each button):
+
+| Tier | Height | Text | Margin | Buttons |
+| --- | --- | --- | --- | --- |
+| Hero | 92 | 34 | 41 | PULL x1 / x10, class BUY (price block stays Special Elite: big numbers) |
+| Large | 84 | 30 | 38 | supply counter SHOP / LEAVE / INVENTORY |
+| Medium | 60 | 22 | 27 | top-right LEAVE / ODDS / COSMETICS / CLOSE (gacha, class, supply) |
+| Small | 50 | 18 | 22 | Back / OK, Buy / Take, row actions, tabs, QUICK PLAY / FIND A CAR / rejoin bar, R$ button, car panel CLASS / ITEMS fields |
+| Compact | 42 | 16 | 19 | car panel START / GET OUT / mode / privacy, rejoin and VIP prompts, REFRESH, JOIN (size kept so the compact car panel doesn't reflow) |
+| List | 40 | 14 | 18 | Awakening Preview rows (Studio only; long rows wrap) |
+| Chip | 42 | 16 | centred | room size 1–6 |
+
+- **Text:** button labels go through `PaintUI.Button(text)` (uppercase, no spacing). `PaintUI.Spaced` is now only for
+  headers and captions.
+- **ImageButton paint buttons** (`Label` child): tag `TypeButton`, default `FontFace`.
+- **TextButton paint buttons** (`PaintLabel` child): explicit `FontFace` Josefin Sans Bold on the button and the label,
+  `TextXAlignment` Left on the button (PaintUI copies it to the label).
+- Backup: `ScriptBackups.2026-12-15_BeforePaintButtonStyle`.
 
 The type scale below (Oswald / RobotoMono / Source Sans) is for the in-game paperwork and devices in the Gameplay
 place, not for Lobby UI.

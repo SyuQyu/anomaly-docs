@@ -2,6 +2,24 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-15 (Aizu + Claude): every lobby button matches the RESUME reference, Lobby v469
+
+- Owner asked for one consistent button style like their RESUME reference (dark bold text on a light brush, left,
+  balanced margin). All 36 lobby paint buttons now use Josefin Sans Bold, uppercase without letter spacing, aligned
+  left with a margin of 0.45 × height, in fixed size tiers (Hero 92, Large 84, Medium 60, Small 50, Compact 42, List
+  40, Chip). Table and rules: [UI_DESIGN_SYSTEM.md](UI_DESIGN_SYSTEM.md) "Paint button rule"; CLAUDE.md font rule
+  updated (Special Elite is no longer used on button labels).
+- Code: new `PaintUI.Button(text)`; button labels in `GachaScreen`, `SupplyScreen`, `SupplyCounter` and `RoleScreen`
+  use it instead of `PaintUI.Spaced`. Headers keep the spacing.
+- Screens: GachaScreen (top-right, PULL buttons, summary, cosmetics CLOSE), RoleScreen (LEAVE, BUY, R$), SupplyScreen,
+  CounterScreen (menu, back, tabs, rows), LobbyHud (bottom bar, car panel, server list, rejoin, VIP prompt),
+  AwakeningPreview rows. Backup `ScriptBackups.2026-12-15_BeforePaintButtonStyle`.
+- Tested in Play (Studio window): gacha counter, cosmetics, class screen, car panel, bottom bar, server list; console
+  clean. The supply counter was only checked by opening its screen directly (its prompt was off in this test), so its
+  shop rows weren't populated.
+- Not tested: a phone or the Device Simulator (the compact layouts scale these buttons), the Gameplay place (not
+  changed; its buttons still use the old style).
+
 ## 2026-12-15 (Aizu + Claude): Gluttony gives a burger instead of a pouch; Envy clips loosened, Lobby v467
 
 - **Gluttony (v467):** no more pouch. He pulls a Toolbox burger (`Gluttony.Effects.Burger`, Hexacade 10850988173,

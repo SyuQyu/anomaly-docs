@@ -43,9 +43,12 @@ shared memory, kept in sync with https://github.com/SyuQyu/anomaly-docs. Read [R
 Every new screen, panel, label or button copies the look that is already in the game. Don't invent a new style.
 
 - **Fonts:** only two. Special Elite is for things you *look at*; Josefin Sans is for things you *read*.
-  - **Special Elite:** titles, big numbers, labels on paint buttons, tags, signs and plates.
-  - **Josefin Sans:** SemiBold for headings and names, Regular for lines, hints and descriptions, Bold for plain
-    buttons.
+  - **Special Elite:** titles, big numbers, tags, signs and plates.
+  - **Josefin Sans:** SemiBold for headings and names, Regular for lines, hints and descriptions, Bold for every
+    button label.
+  - **Buttons** (owner decision 2026-12-15): dark Josefin Sans Bold, uppercase, no letter spacing, left-aligned with a
+    left margin of 0.45 × height, one of the size tiers in [UI_DESIGN_SYSTEM.md](UI_DESIGN_SYSTEM.md) "Paint button
+    rule". Use `PaintUI.Button(text)` for the label text.
   - **Lobby screens:** the font comes from the shared stylesheet `ReplicatedStorage.TypeSheet`.
     - Tag the label `TypeDisplay`, `TypeTitle`, `TypeBody`, `TypeQuote` or `TypeButton`.
     - Leave `FontFace` at its default.

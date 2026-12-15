@@ -68,6 +68,8 @@ Read in this order:
     scratch off in a close-up, Polish compound stock). Play-tested, fixes re-played. Saved v711, not published.
 24. [ARRIVAL_VARIETY_HANDOFF.md](ARRIVAL_VARIETY_HANDOFF.md): customers now arrive three ways (drive in, stay in
     the car and honk, or get towed in by the tow truck); anomalies lean slightly to the new two. Play-tested. Saved v715, not published.
+25. [SCARE_CUES_HANDOFF.md](SCARE_CUES_HANDOFF.md): box, bin and generator jumpscares now warn from the object itself
+    (3D knock / rattle / sputter, the object shakes, only nearby lights flicker). Play-tested by server call. Not saved.
 25. [ENVY_AWAKENING_HANDOFF.md](ENVY_AWAKENING_HANDOFF.md): the sixth class awakening, ENVY "The Echo" (he copies
     your gestures, a beat late, then in sync, then possesses you; his cracked mask goes last; brief, audit and phase
     notes: [ENVY_AWAKENING_BRIEF.md](ENVY_AWAKENING_BRIEF.md)). Done (Lobby v448, not published), clips not published

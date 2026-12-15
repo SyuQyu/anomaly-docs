@@ -2,6 +2,24 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-15 (Pandu + Claude): scare cues, jumpscares warn from their object (Gameplay, NOT saved, not published)
+
+- Backlog item 3, second half.
+- The box, bin and generator scares now build up from the object itself, instead of the room-wide Warn sound and
+  flicker.
+  - A 3D cue plays at the object: `BoxKnock`, `BinRattle` or `GenSputter`, from the new
+    `ReplicatedStorage.Shop.HorrorCues`.
+  - The object shakes, and only lights within 16 studs flicker.
+  - The build-up lasts 1.4–2.2 s.
+- Changed: `HorrorShared` (`CUE`, `Build`), `HorrorService` (`Scare`/`Opportunity` take a source), `HorrorController`
+  (`cue`), `DeliveryService`, `GeneratorService`. Backups: `ScriptBackups.2026-12-15_BeforeScareCues`.
+- New audio, all STATIC ASSET: Apartment Bumps 1 (9113134439) and Metal Drum Drag 5 (9116624884), both
+  ProSoundEffects. The generator cue reuses its FailSound id.
+- Tested in Play: bin, generator and box scares fired from the server. Sound at the object, shake, figure 1.5–2 s
+  later, everything restored, no errors.
+- Not tested: the real triggers during a shift, loudness by ear, multiplayer.
+- Details: [SCARE_CUES_HANDOFF.md](SCARE_CUES_HANDOFF.md).
+
 ## 2026-12-15 (Aizu + Claude): tighter icon bar, Shop button teleports to the supply counter, Lobby v482
 
 - Icon row packed tight like the owner's reference: buttons 108 wide with no gap, 84 px icons, labels Special

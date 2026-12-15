@@ -126,6 +126,17 @@ Audio cannot contain scripts.
   `StarterGui.SettingsScreen`. The scuff image was used in Lobby v478 and removed in v479 (owner preferred no
   scratches); nothing references it now. All four review copies were deleted.
 
+## Scare cue audio (2026-12-15, Pandu + Claude)
+
+| Asset | ID / URL | Creator | Descendants | Scripts by class | Script paths | Dependencies | Limits | Decision |
+|---|---|---|---|---|---|---|---|---|
+| Apartment Bumps 1 (SFX), 3.4 s | [9113134439](https://create.roblox.com/store/asset/9113134439) | ProSoundEffects | 0 (one Sound) | 0 / 0 / 0 | none | SoundId only | inserted as a bare Sound into ServerStorage, then moved | **STATIC ASSET** |
+| Metal Drum Drag 5 (SFX), 4.2 s | [9116624884](https://create.roblox.com/store/asset/9116624884) | ProSoundEffects | 0 (one Sound) | 0 / 0 / 0 | none | SoundId only | same as above | **STATIC ASSET** |
+
+- Both load (`ContentProvider` Success).
+- They live in `ReplicatedStorage.Shop.HorrorCues` as `BoxKnock` and `BinRattle`.
+- `GenSputter` there reuses the generator's existing FailSound id (114199296929959). That is not a new asset.
+
 ## Driver horn audio (2026-12-15, Pandu + Claude)
 
 | Asset | ID / URL | Creator | Descendants | Scripts by class | Script paths | Dependencies | Limits | Decision |

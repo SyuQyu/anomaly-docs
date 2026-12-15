@@ -832,3 +832,8 @@ them; the awakening removes prompts only from its own copy of your avatar). So I
 test session: a dozen recorder threads were left running and several tool-driven module copies were loaded. No
 change was made. If a player ever reports the keeper not responding, start with
 `ProximityPromptService.PromptShown` on their client.
+
+**Cause found and fixed (Envy Phase 5, Lobby v448):** it was a real bug, not the test session. A respawn with the
+gacha (or supply) counter open left the camera on the dead character's Humanoid, which froze the camera and stopped
+every prompt from showing. It depended on timing, which is why the follow-up didn't reproduce it. See
+[ENVY_AWAKENING_BRIEF.md](ENVY_AWAKENING_BRIEF.md) §18.

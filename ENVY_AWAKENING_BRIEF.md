@@ -696,4 +696,59 @@ the panel builds its rows from it.
 
 ### Not checked yet (Phase 5)
 
-- Regression of the other Sins' rows, respawn, LEAVE mid-scene, server isolation, phone text sizes.
+- ~~Regression of the other Sins' rows, respawn, LEAVE, server isolation, phone text sizes.~~ Done in §18.
+
+## 18. Phase 5: regression (2026-12-14/15, Studio Play, R15 avatar, Lobby v448)
+
+One fix in shared code (below). Nothing else changed.
+
+| Test | Result |
+| --- | --- |
+| Lust fake x1 | LustClone, 13.7 s, title LUST 966EA0 (as before) |
+| Wrath fake x1 | WrathClone, 12.6 s, title WRATH D8392E (as before) |
+| Pride fake x1 | PrideClone, 17.3 s, title PRIDE 3FC8E8 (as before) |
+| Greed fake x1 | GreedClone, 16.4 s, title GREED D9A93A (as before) |
+| Gluttony fake x1 | GluttonyClone, 16.8 s, title GLUTTONY E8821E (as before) |
+| Envy new / duplicate / x10 / chained | see §17 |
+| Respawn 3.5 s in (the walk) | clean |
+| Respawn 8.6 s in (caption up) | clean |
+| Respawn 10.35 s in (the mask hanging in the air) | clean; the showcase mask is still welded to his face |
+| Respawn 10.9 s in (the mask crumbling, streams in flight) | clean; no dust, puff or trail left |
+| Respawn 13.6 s in (title on) | clean; title hidden |
+| The server during the respawn runs | no `ClassAwakening`, no clone, no effects; its Envy mask untouched |
+| LEAVE right after a full Envy scene | clean; your own character visible (0 hidden parts) |
+| **Real server x10** (admin panel gave 120,000 coins) | batch 1: new Gluttony #7, his scene played. Batch 2: new Sloth, no scene. **Batch 3: new Lust #5, Envy #6, Pride #7: Pride, then Lust, then Envy played back to back** (16.2 + 12.6 + 15.0 s). Server: `ClassOwned_Envy` true, `Class` still empty, 0 scene objects |
+| Phone text | measured on the live labels (TextBounds divided by the screen's `Fit` scale, in design pixels). `ENVY` 227 of 464 (LUST 225, GLUTTONY 450). `THE COPYCAT` 199. `NICE TRICK. MINE NOW.` 253. `RARE CLASS ACQUIRED` 225. Widest caption 244 of 600, one line. The shortest title set so far. Not re-run in the Device Simulator |
+| Console | 0 errors; only the usual Studio DataStore messages |
+
+"Clean" means: the holder is gone, the camera is Custom and follows your new character, the fade, caption and title
+are hidden, the gacha is closed, the HUD is on, the ambience is at 0.100, walk speed is 16, nothing around the board is
+hidden, the showcase Envy has his mask (welded, not anchored, opaque) and his NameTag, 0 Envy effects remain and no
+heartbeat, pad, title or mask sound is playing.
+
+### Bug found and fixed: the camera stuck on the dead character after a respawn
+
+- **What happened:** after a respawn with the gacha screen open (during a scene or not), the camera stayed where it
+  was and the keeper's prompt never showed. A test prompt made next to the character didn't show either.
+- **Cause:** `GachaCounter.Finish` put back the `CameraSubject` it saved on entry if it "still had a parent". On a
+  respawn that is the old, dead Humanoid: its model still has a parent for a moment. So the camera followed a
+  character no longer in the world, and ProximityPrompts (which go by the camera subject) stopped showing.
+  `SupplyCounter`'s `finish` had the same lines.
+- **Fix:** both now put the saved subject back only if it is still in `Workspace`; otherwise they use the current
+  character's Humanoid. Backup `ScriptBackups.2026-12-14_BeforeRespawnCameraFix`.
+- **Checked after the fix:** two mid-scene respawns (8.6 s and 10.35 s), each time the subject was the new Humanoid,
+  in `Workspace`, camera Custom, following you; then the keeper's prompt opened the gacha with E. A respawn with the
+  supply counter's camera active: same result.
+- This was also the cause of Gluttony's open item (GLUTTONY_AWAKENING_BRIEF.md §19), which the follow-up there
+  couldn't reproduce because it depends on timing.
+- **Test-tool note:** the MCP Luau tool puts the camera type back to what it was when the command started. A command
+  that starts mid-scene and ends after it leaves the camera Scriptable. Respawn tests were run from background
+  threads so no command was open across a scene.
+
+### Not tested
+
+- A live server with other players watching (the scene is only on the puller's client).
+- An R6 player avatar (R6 only on the preview dummy).
+- A real phone, and the scene by eye and ear: Studio's 3D view rendered black in captures this session.
+- The supply counter respawn was checked once, with its camera active; its own screen was still opening.
+

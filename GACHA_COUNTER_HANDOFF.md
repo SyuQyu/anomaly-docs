@@ -68,6 +68,11 @@ change there is a `CanOpen` option: no lobby car, and the Role screen, Supply sc
 - It is the same design as the supply counter's, with its own step name. It is unbound on LEAVE and on respawn.
 - Before entering, `CameraType`, `CFrame`, `FieldOfView` and `CameraSubject` are saved, and they are put back on
   exit.
+  - **Fix 2026-12-14 (Lobby v448):** `GachaCounter.Finish` and `SupplyCounter`'s `finish` put back the saved
+    `CameraSubject` only if it is still in `Workspace`; otherwise they use the current character's Humanoid. Before,
+    a respawn with the counter open put the camera back on the *dead* character's Humanoid (its model still has a
+    parent for a moment), so the camera froze and no ProximityPrompt showed any more, the keepers included.
+    Backup `ScriptBackups.2026-12-14_BeforeRespawnCameraFix`. Details: ENVY_AWAKENING_BRIEF.md §18.
 - The Lobby has no player control module to switch off, so movement is frozen by saving and zeroing `WalkSpeed`,
   `JumpHeight` and `JumpPower`, as at the supply counter.
 - **Cinematic API (2026-12-10, used by the Lust Awakening):**

@@ -2,6 +2,22 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-15 (Aizu + Claude): Envy awakening Phase 5, regression, and a respawn camera fix (Lobby v448, not published)
+
+- **Fix in shared code:** `LobbyClient.GachaCounter` (`Finish`) and `LobbyClient.SupplyCounter` (`finish`). A respawn
+  with either counter open left the camera on the dead character's Humanoid: the camera froze and no prompt showed
+  any more (keepers included). Now the saved `CameraSubject` is restored only if it is still in `Workspace`, else the
+  new Humanoid. Backup `ScriptBackups.2026-12-14_BeforeRespawnCameraFix`. This explains Gluttony's "keeper stopped
+  responding" open item. GACHA_COUNTER_HANDOFF.md updated.
+- Regression in Play: the other five Sins' fake pulls play as before (lengths within 0.1 s, same title colours); five
+  mid-Envy-scene respawns (walk, caption, mask hanging, mask crumbling, title) are clean, the server untouched; LEAVE
+  after a full scene is clean.
+- Real server x10 (admin coins): one batch rolled new Lust, Envy and Pride, which played Pride, Lust, Envy back to
+  back; `ClassOwned_Envy` true, `Class` unchanged.
+- Envy title text fits with the most room of any Sin so far (ENVY 227 of 464 design px).
+- Not tested: other players watching, an R6 avatar, a real phone, the scene by eye. Details: ENVY_AWAKENING_BRIEF.md §18.
+- Next: Phase 6 (handoff and Indonesian report).
+
 ## 2026-12-15 (Pandu + Claude): arrival variety, tow-ins and drivers who stay in the car (Gameplay, saved v715, not published)
 
 - Scratched cars were saved first as Gameplay v711.

@@ -16,7 +16,7 @@ Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLI
 - Tested in a PC playtest: smoke offsets move, X closes, the tab reopens. Not tested: phone.
 - Backup: `ServerStorage.ScriptBackups.2026-12-15_BeforePreviewClose`.
 
-## 2026-12-15 (Pandu + Claude): per-floor player footsteps (Gameplay, NOT saved, not published)
+## 2026-12-15 (Pandu + Claude): per-floor player footsteps (Gameplay, saved v734, not published)
 
 - Phase 2, Aizu's "replace footsteps".
 - **Sounds:** Roblox's plastic footstep loop is muted and replaced by one-shot steps that depend on the floor

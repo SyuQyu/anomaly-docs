@@ -23,7 +23,7 @@ Appdod already narrowed the map (done the night of 2026-12-11).
 - Jumpscares feel stiff and not scary; jumpscare sounds are generic.
 - NPC jumpscares that are not tied to the car anomaly (neck stretching, odd behaviour).
 - Replace footsteps.
-  **Done 2026-12-15 (NOT saved):** per-floor player footsteps (concrete, asphalt, metal, grass) from the Kenney
+  **Done 2026-12-15 (saved v734):** per-floor player footsteps (concrete, asphalt, metal, grass) from the Kenney
   CC0 pack replace Roblox's plastic loop (CLEANING_AUDIO_HANDOFF.md, "Per-floor player footsteps").
 - Flashlight.
 - Car and NPC pathfinding is stiff and erratic; a car entering the shop got stuck and then errored.

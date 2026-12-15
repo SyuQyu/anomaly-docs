@@ -2,7 +2,7 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
-## 2026-12-15 (Pandu + Claude): cars stop for people (Gameplay, NOT saved, not published)
+## 2026-12-15 (Pandu + Claude): cars stop for people (Gameplay, saved v731, not published)
 
 - Phase 2, Aizu's note "cars must not pass through NPCs or players".
 - Physics cars already yielded. The old kinematic mover did not: it drives flat-tyre cars, fallback cars, and the

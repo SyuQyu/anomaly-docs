@@ -11,6 +11,45 @@ Status on 2026-11-27 (Aizu + Claude), Gameplay place, not published:
   `assets/vehicles/physics_convert.lua` (SaloonPhysics as reference). Only flat-tyre customers still use the old
   cars and the old mover.
 
+## Cars stop for people (2026-12-15, Pandu + Claude)
+
+- **Problem (Aizu):** cars drove through NPCs and players.
+- **Audit:**
+  - Physics legs (arrival, bay, release) were already fine. `CustomerCars` collides with `Default` and `StaffNpc`,
+    and `PhysicsDriver`'s scan yields for a body.
+  - The old kinematic mover (`VehicleService.DriveAlong` when `ShouldDrive` is false) passed through people. It
+    drives flat-tyre cars, any car after `PhysicsFallback`, the delivery truck and the tow truck. While driving, its
+    parts are in `DrivingCar`, which collides with nothing.
+- **Fix, in the kinematic branch of `DriveAlong` only:**
+  - Every `PEOPLE_CHECK_SECONDS` (0.15) it checks a box `PEOPLE_LOOKAHEAD` (3) studs deep in front of the car (behind
+    it when reversing). The box is the car's width plus `PEOPLE_SIDE` (0.5) on each side.
+  - It reacts to a part whose Model has a living Humanoid that is not sitting and is not inside the car.
+  - When one is found, the pace eases to 0 (`PEOPLE_BRAKE_RATE` 8) and the car gets the `WaitingForPeople`
+    attribute. The pace comes back once the box is clear.
+  - After `PEOPLE_GIVE_UP` (20) s of waiting in one leg, it stops checking and drives on, so a player standing still
+    can't stall the shift.
+  - The car still doesn't push people physically: a kinematic car that collides would fling them.
+- **Files:** `VehicleService` (`peopleShape`, `personIn`) and `VehicleConfig` (`PEOPLE_*`). Backup:
+  `ServerStorage.ScriptBackups.2026-12-15_BeforeCarYield`.
+
+### Tested (solo Play, server)
+
+| Case | Result |
+| --- | --- |
+| Kinematic Estate, player ahead, forward | stopped 2.8 studs short, went on when the player stepped aside, arrived |
+| Kinematic Estate, player behind, reverse | stopped 3.6 short, arrived |
+| Kinematic Saloon, staff Mechanic NPC ahead (lookahead 5, first run) | stopped 5.4 short, arrived |
+| Kinematic Estate, player never moves | waited 20 s, then drove through, arrived in 29 s |
+| Physics Saloon, player ahead | `Yielding` → `Blocked` 3.3 short, player pushed 0.00, `Driving` again once clear |
+
+- No errors.
+- **Not tested:**
+  - delivery and tow trucks with someone in the way;
+  - a customer NPC walking;
+  - multiplayer;
+  - a person approaching from the side mid-turn. The box only looks along the car's current heading.
+- **Not added:** a horn while waiting.
+
 ## Bay 1 blocked by a traffic cone (2026-12-15, Pandu + Claude)
 
 - **Symptom (Aizu):** a car entering the shop got stuck, then jumped in.

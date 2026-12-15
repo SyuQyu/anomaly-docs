@@ -2,6 +2,26 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-15 (Pandu + Claude): cars stop for people (Gameplay, NOT saved, not published)
+
+- Phase 2, Aizu's note "cars must not pass through NPCs or players".
+- Physics cars already yielded. The old kinematic mover did not: it drives flat-tyre cars, fallback cars, and the
+  delivery and tow trucks, and collides with nothing.
+- `VehicleService.DriveAlong`'s kinematic branch now brakes for a living, standing Humanoid within 3 studs in front
+  of the car (behind it when reversing) and waits until the way is clear.
+  - After 20 s of waiting it gives up and drives on.
+  - The car carries the `WaitingForPeople` attribute while it waits.
+  - Tunables are `VehicleConfig.PEOPLE_*`. Backup: `ScriptBackups.2026-12-15_BeforeCarYield`.
+- Tested in Play:
+  - Player ahead stopped the car 2.8 studs short; player behind (reverse) 3.6 short. The car went on when the
+    player stepped aside.
+  - A staff NPC stopped it too.
+  - With the player never moving, it gave up at 20 s.
+  - A physics car stopped 3.3 short without pushing the player.
+  - No errors.
+- Not tested: the trucks, walking customers, multiplayer, and people coming from the side in a turn.
+- Details: PHYSICS_VEHICLE_HANDOFF.md, "Cars stop for people".
+
 ## 2026-12-15 (Pandu + Claude): car stuck entering bay 1 fixed (Gameplay, saved v729, not published)
 
 - Phase 2, Aizu's note "a car entering the shop got stuck and then errored".

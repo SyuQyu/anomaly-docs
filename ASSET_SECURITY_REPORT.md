@@ -289,6 +289,39 @@ The owner asked for sound effects. The rules for this set:
   - The sounds have not been listened to; the choice is by library name and description.
   - Owners can change or moderate assets later.
 
+### Sloth awakening sound effects (2026-12-15, Lobby v459)
+
+Same rules as the other Sins: no voices, only `ProSoundEffects` library sounds, insert only into
+`ServerStorage.AssetReview.SlothSnow`, no Play during review.
+
+No library sound is described as a hand pressing into snow. Searches for snow crunch / press / compress / impact
+returned mostly community uploads (rejected unseen by the library rule, none inserted) and a few `ProSoundEffects`
+items. Two were inserted, each a bare `Sound`:
+
+- 0 descendants, 0 scripts, 0 attributes, no PackageLink;
+- only the insert tool's own tag, which was removed from the production copy.
+
+Both were preloaded in Edit and reported `IsLoaded = true`.
+
+| Candidate | ID | Name / creator | Length | Decision |
+|---|---|---|---|---|
+| `Snow` (used) | 9119310193 | Snowball Hit Nylon Jacket 5 (SFX) / ProSoundEffects, category Snow, "thuddy" | 1.20 s | **STATIC ASSET** |
+| (not used) | 9118770616 | Sand Silt 1 (SFX) / ProSoundEffects, soft falling with clumps | 1.97 s | **STATIC ASSET**, not used, deleted from the place |
+
+The used sound was copied to `ReplicatedStorage.ClassAwakeningAssets.Sloth.Audio.Snow` (volume 0.3, speed 0.85,
+`Source` attribute, SoundGroup `Interface`). The review folder and the then-empty `AssetReview` folder were deleted.
+
+Everything else in `Sloth.Audio` is a copy of an already gated sound: `Pad` (the ticking bass hum at speed 0.72),
+`Glint` (Large Metal Triangle 6, speed 0.9), `Settle` (Cloth Flap 17, Gluttony's `Pat`), `Point` (Cloth Rustle 5),
+`Dissolve` (Cloth Whooshes Soft, speed 0.8), `Wisp` (speed 0.85), `Beat`, `Pulse`, `Title`.
+
+**Limits:** the sounds haven't been listened to; the choice is by library name and description. Owners can change or
+moderate assets later.
+
+**Effects** (`Sloth.Effects`): `ChestPulse`, `SlothMist` (from `EnvyPuff`), `SlothTrail` (from `EnvyTrail`) and
+`Glint` (from Gluttony's), recoloured grey-blue and cool white; `BreathPuff` and `SnowPuff` are new emitters made in
+Edit. All use only Roblox's built-in particle textures. No third-party content, 0 scripts.
+
 ### Envy awakening sound effects (2026-12-14, Lobby v443)
 
 Same rules as the other Sins: no voices, only `ProSoundEffects` library sounds, insert only into

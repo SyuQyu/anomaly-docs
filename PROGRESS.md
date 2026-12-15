@@ -2,6 +2,22 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-15 (Aizu + Claude): Sloth awakening Phase 3 (the scene), Lobby v459
+
+- New `Sequences.TheLongWatch` and `SlothPreviews` in `LobbyClient.ClassAwakening`, plus helpers (`arc`, breath and
+  snow puffs, the goggle glint, cues). No shared code changed. Backup `ScriptBackups.2026-12-15_BeforeSlothScene`.
+- New `ClassAwakeningAssets.Sloth.Effects` (mist, arc trail, chest pulse, glint, breath puff, snow puff) and
+  `Sloth.Audio` (all reused gated sounds plus one new one, `Snow`: Snowball Hit Nylon Jacket 5, ProSoundEffects,
+  STATIC ASSET, recorded in [ASSET_SECURITY_REPORT.md](ASSET_SECURITY_REPORT.md)). Config timing in `CLASSES.NightOwl`.
+- Tested in Play with your avatar from the gacha counter (two full runs): **16.6 s** cut in to cut out (Envy 15.5,
+  Gluttony 16.8; the brief's target was 11–12); the arc lands exactly on the chest pulse; 3 camera moves, peak 48°/s;
+  cleanup clean; console clean. All 8 previews on your avatar, R15 and R6 (24 runs) passed; the looping preview
+  resets cleanly. The long caption line was dropped (only 0.2 s readable).
+- Not tested: phone, chains, respawn, LEAVE (Phase 5); the whole scene watched by eye. The panel's "NEW SLOTH (NO
+  SCENE)" row now plays his scene, so Phase 4 changes it. Details in
+  [SLOTH_AWAKENING_BRIEF.md](SLOTH_AWAKENING_BRIEF.md) §16.
+- Next: Phase 4 (gacha and preview panel).
+
 ## 2026-12-15 (Aizu + Claude): Sloth awakening Phase 2 (the 12 clips), Lobby v454
 
 - New `ServerStorage.ClassAwakeningAuthoring.SlothClipSpec`, `SlothReactionSpec`, `BuildSlothClips`; the 12 clips are

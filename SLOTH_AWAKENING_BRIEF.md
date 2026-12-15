@@ -1,4 +1,4 @@
-# Sloth awakening: brief (approved 2026-12-15), Phases 0–2
+# Sloth awakening: brief (approved 2026-12-15), Phases 0–3
 
 CAR REPAIR SHOP [ANOMALY]
 EXCLUSIVE CLASS AWAKENING — SLOTH: THE LONG WATCH
@@ -11,7 +11,8 @@ Envy), your mark is due east of him at (-66.0, 83.32), the cameras stand on the 
 named `Sloth` while the config key stays `NightOwl`. Phase 1 (stage, cameras, config) is in §14: it moved
 the shots round from the north-east to about 55° north of east, because from the north-east you stand in front of him.
 Phase 2 (the 12 clips) is in §15: the almost-rise became a lean forward over his hands, which keeps him inside the
-space he already takes between Envy and Wrath.
+space he already takes between Envy and Wrath. Phase 3 (the scene) is in §16: it runs **16.6 s**, longer than the
+11–12 s target, and the caption line "Wake me if it's interesting." was dropped because it was too long to read.
 
 This is the seventh and last class awakening. It reuses everything built for the other six
 ([LUST_AWAKENING_HANDOFF.md](LUST_AWAKENING_HANDOFF.md), [WRATH_AWAKENING_HANDOFF.md](WRATH_AWAKENING_HANDOFF.md),
@@ -576,4 +577,97 @@ as a 1.2 box, the size of the visible head (the R6 head part is a 2 × 1 × 1 bo
 - Clip lengths add up to about 11.3 s before the possession and the title, so Phase 3 overlaps them (the next clip
   starts during the previous one's hold) to reach the 11–12 s target, or as close as reads well.
 - The sequence (`TheLongWatch`), effects, sounds, captions, and the shots measured with the scene running.
+
+## 16. Phase 3: the scene (2026-12-15, Lobby v459, not published)
+
+Backup: `ServerStorage.ScriptBackups.2026-12-15_BeforeSlothScene` (`ClassAwakening`, `ClassAwakeningConfig`).
+
+### What was built
+
+- **`Sequences.TheLongWatch`** in `ClassAwakening`, with the same opening, hiding, ducking, title and cleanup as the
+  others.
+  1. Cut to `Open` on him asleep; a breath puff.
+  2. `SlothAwakeningLook`: another breath puff at `Breath`; his head comes up; at `Glint` the goggles glint (the
+     camera is still on the close-up).
+  3. Right after the glint the camera pulls back to `Watch` (2.2 s) and reveals you.
+  4. `SlothNotToday`: at `Plant` a little snow puff at each hand and the snow thud; at `Drop` a cloth flop and a
+     tired breath puff.
+  5. `SlothSeeYou`: a soft swish as the hand comes to the goggles; at `Point` your `PlayerSeenReaction` starts (the
+     glance over your shoulder) and the heartbeat begins; at `Line` the caption.
+  6. The possession timeline below, then the title.
+- **New helpers:** `oneShot` (a one-off particle burst that cleans itself up), `breathPuff`, `snowPress`,
+  `goggleGlint`, `arc` (the essence along a curve instead of a straight line), `lookCues`, `notTodayCues`,
+  `seeYouCues`, `slothReactionCues`, `driftEvents`. **No shared code was changed**; Sloth's code only adds.
+- **Preview set `TheLongWatch`** (`SlothPreviews`): Look, NotToday, SeeYou/Seen (pair), Drift/SlothReaction (pair),
+  Wait, Settled.
+- **Assets:** `Sloth.Effects` (`ChestPulse`, `SlothMist`, `SlothTrail`, `Glint`, `BreathPuff`, `SnowPuff`) and
+  `Sloth.Audio` (`Pad`, `Glint`, `Snow`, `Settle`, `Point`, `Dissolve`, `Wisp`, `Beat`, `Pulse`, `Title`). The one new
+  sound is `Snow` (Snowball Hit Nylon Jacket 5, ProSoundEffects, **STATIC ASSET**; see the asset report). No breathing
+  or other voice sounds: the breath is a visual puff only.
+- **Config `CLASSES.NightOwl`:** effect names, `BreathAt` / `GlintAt` offsets, `SnowTop` 0.5, `ArcHeight` 1.4,
+  `PuffLife` 2.5, the slower `FadeOut` (legs, arms, torso, head, 0.25 s apart, 0.7 s each) and the timing below.
+  `Lines` is now "Saw you coming." and "Don't get up.".
+
+### The possession timeline (seconds after `DriftAt`)
+
+| Time | What |
+| --- | --- |
+| 0 | `SlothDrift` starts (his head rolls back), the camera moves to `Transfer` |
+| 0.6 | caption out |
+| 0.9 | legs fade in grey-blue mist, `Dissolve` (slowed) |
+| 1.0 | **the arc**: his essence leaves his torso, rises 1.4 above the midpoint and comes down into your chest over 1.2 s, `Wisp` |
+| 1.15 / 1.4 / 1.65 | arms, torso, then head with goggles and hood fade, each in mist |
+| 1.65 | your `PlayerSlothReaction` starts |
+| 2.2 | the arc lands as your `Pulse` marker fires: chest pulse, the heartbeat stops |
+| 2.6 / 2.7 | his clip stops; the camera moves to `Final` |
+| 3.6 | timeline ends; the title comes in 0.2 s later, just before your stretch |
+
+### Checks (Studio Play, your avatar, the panel's Sloth pull row at the gacha counter)
+
+Times are from the moment the scene's holder appears. Second run, after the trims:
+
+| Moment | Time |
+| --- | --- |
+| Cut to `Open` | 0.56 |
+| Goggle glint | 4.23 |
+| `Watch` pull-back | 4.33–6.38 |
+| Snow press | 5.19 |
+| Point and your glance, heartbeat | 7.95 |
+| Caption | 9.10 |
+| Mist starts | 10.69 |
+| Arc leaves him | 10.79 |
+| Chest pulse (arc lands) | 12.00 |
+| Title | 13.81 |
+| Scene over | 17.18 |
+
+- **Length: 16.6 s** from cut in to cut out. The first run was 17.7 s; the pull-back now starts right after the glint
+  and the next clips start a little earlier, but no beat was cut. That is longer than the 11–12 s target: the slow head
+  lift (71°/s at most), the almost-rise and the point are each around 2.5–3.4 s. For comparison Envy is 15.5 s and
+  Gluttony 16.8 s.
+- **The arc lands exactly on the pulse** in both runs (10.79 + 1.2 = 11.99, pulse at 12.00).
+- **Camera:**
+
+| Move | Time | Turn | Peak turn |
+| --- | --- | --- | --- |
+| Open → Watch | 2.05 s (2.2 configured) | 21° | 15°/s |
+| Watch → Transfer | 1.24 s of visible motion (1.6 configured) | 7° | 7°/s |
+| Transfer → Final | 1.89 s | 60° | 48°/s |
+
+  3 moves, one direction, no cuts except in and out.
+- **Previews:** all 8 routines ran on your avatar, the R15 rig and the R6 rig (24 runs), no error, nothing left in the
+  workspace afterwards. `Drift` looped twice: every part came back visible after each loop and the mist bursts did not
+  pile up.
+- **Cleanup:** after the scene the holder is gone, the real Sloth is visible again, no puff, glint, trail or clone is
+  left. Console: only the usual Studio DataStore messages.
+- **Seen on screen:** the mist dissolving his legs as the arc leaves his torso, and the `Transfer` frame after he has
+  gone (preview at quarter speed). Everything else is measured.
+- **Caption length:** "Wake me if it's interesting." came up in the second run and was only fully on screen for about
+  0.2 s before fading, so it was dropped. The two remaining lines type in 0.5–0.6 s and stay about 1.3 s.
+
+### Not checked yet (Phases 4–5)
+
+- The panel rows for Sloth, and the "no scene" row (it now plays his scene, so Phase 4 renames or replaces it).
+- Chains with the other Sins, x10, duplicates, respawn, LEAVE, server isolation and phone text (Phase 5).
+- Watching the full scene by eye: whether the glint and the snow puff read on a phone, and whether the foreshortened
+  point reads from `Watch`.
 

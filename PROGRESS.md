@@ -2,7 +2,7 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
-## 2026-12-15 (Pandu + Claude): broom no longer sinks into the floor while walking (Gameplay, NOT saved, not published)
+## 2026-12-15 (Pandu + Claude): broom no longer sinks into the floor while walking (Gameplay, saved v732, not published)
 
 - Phase 2, Aizu's "bug: holding the broom".
 - Walking swung the right arm, so the held broom's head dipped 1.1 studs into the floor and slid sideways.

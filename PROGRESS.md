@@ -2,6 +2,12 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-15 (Aizu + Claude): lobby icon bar sits on dark smoke (Lobby, saved v486, not published)
+
+- `StarterGui.LobbyHud.BarStrip` (ImageLabel, 780x150, bottom centre, ZIndex 1 behind `BottomBar` ZIndex 2) now shows our own smoke image `137941323908348`, made by `art/lobby-icons/make_smoke.py` (`SmokeStrip.png`). The black brush strip is gone; `BottomBar` itself has ImageTransparency 1.
+- Tried and dropped the same day: full-screen haze (`BottomSmoke`) and brush + halo (`BarHaze`); both kept in `ServerStorage.ScriptBackups.2026-12-15_BeforeSmokeFloor` / `_BeforeSmokeStrip`.
+- Tested: PC playtest, icons and labels readable on snow and dark floor. Not tested: phone.
+
 ## 2026-12-15 (Pandu + Claude): build mode switched off, code kept (Gameplay, saved v733, not published)
 
 - Phase 2, Aizu's "build mode apus aja, simpen aja code nya".

@@ -67,6 +67,9 @@ Every new screen, panel, label or button copies the look that is already in the 
 - **Exception:** lobby Daily Rewards (v494) and Settings (v498) are flat 2D printed workshop documents: paper, ink,
   one rust accent, Montserrat only. Keep them that way; see [UI_DESIGN_SYSTEM.md](UI_DESIGN_SYSTEM.md) "Exception:
   Daily Rewards and Settings print family".
+- **Text size lock (lobby):** `ReplicatedStorage.TextLock` caps every PlayerGui text at its design size so Roblox's
+  Text Size setting cannot overflow fixed layouts. New text is covered automatically; set attribute `TextFree = true`
+  only where the box can grow. Tunables in `TextLock.TextLockConfig`.
 
 ## Third-party asset security gate (Toolbox / Creator Store)
 

@@ -2,6 +2,32 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-16 (Aizu + Claude): Lobby text no longer grows past its boxes on phones (Lobby, saved v500, not published)
+
+- Owner tested on an iPhone 14 Pro Max: HUD labels ran into each other ("SettingsDaily", "Quick PlayFind a Car"),
+  crew rows overlapped, and the Class screen text spilled over every box.
+- Cause: Roblox's **Text Size** setting (`GuiService.PreferredTextSize`, Larger / Largest) enlarges every
+  non-`TextScaled` text while frames, images and UIScale stay the same, so fixed layouts overflow. The text was about
+  1.3-1.5x larger relative to the icons in the owner's screenshots. Scripts cannot set this property, and Studio's
+  in-game Text Size control did not respond, so it was reproduced by scaling every TextSize by 1.35 on an
+  iPhone 13 Pro Max simulator (closest device to the 14 Pro Max).
+- Fix: new `ReplicatedStorage.TextLock` (started first in `LobbyClient`). It clones its child template
+  `UITextSizeConstraint` "TextLock" into every TextLabel / TextButton / TextBox under PlayerGui (skips `TextScaled`,
+  items that already have their own constraint, and items with attribute `TextFree = true`) and keeps
+  `MaxTextSize = ceil(TextSize x product of ancestor UIScales x GROW)`. The cap is measured in rendered pixels after
+  UIScale (measured: TextSize 40 under UIScale 0.5 is capped by Max 10, not by Max 20), so the module re-locks when a
+  UIScale's Scale or a label's TextSize changes (batched with `task.defer`). Tunables in `TextLock.TextLockConfig`
+  (`GROW` 1 = no growth past the design size).
+- Effect: the design size is the ceiling, whatever the player's Text Size. The setting no longer makes lobby text
+  bigger (trade-off: accessibility growth is off in fixed layouts; set `TextFree` on a label whose box can grow).
+- Tested in Studio Play on the iPhone 13 Pro Max simulator: 782 of 782 text items locked with the expected cap,
+  layout at default Text Size unchanged, no errors. Backup `ServerStorage.ScriptBackups.2026-12-16_BeforeTextLock`.
+- Not tested: a real phone with Text Size at Larger / Largest (needs a publish by the owner). Gameplay place not
+  changed (it likely has the same problem). World BillboardGui / SurfaceGui text is not covered.
+- Still open, found while measuring: on a phone the Class, Gacha, Supply and Counter screens are the 1600 x 900
+  desktop canvas shrunk to about 0.37-0.41, so their text renders at 4.5-7 px (Daily and Settings have phone panels
+  and stay at 13.7 px or more). They need phone layouts like Daily and Settings.
+
 ## 2026-12-16 (Aizu + Claude): Settings as a printed workshop control sheet (Lobby, saved v498, not published)
 
 - Owner reference + "Settings editorial redesign" prompt. `StarterGui.SettingsScreen` now uses the Daily Rewards

@@ -2,6 +2,13 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-15 (Aizu + Claude): workshop details on Daily Rewards and Settings (Lobby, saved v490, not published)
+
+- Settings row tiles: amber numbers 01/02/03 counted per tab (SettingsScreen builds them from `SettingsConfig.COPY.Number`); the `Mark` letters were removed from `SettingsConfig.ROWS`.
+- CLOSE on both screens is now an outline with no fill. Rust accents replace the bright red (instances plus `DailyRewardConfig.LOOK` Accent/FadedAccent/ClaimInk and `SettingsConfig.LOOK` TabOpen/ChoicePicked). Blueprint corner brackets added to both borders.
+- Tested in a PC playtest: Settings Audio tab and Daily Rewards both shown. Not tested: phone, claimed state.
+- Backup: `ServerStorage.ScriptBackups.2026-12-15_BeforeWorkshopPanels`.
+
 ## 2026-12-15 (Pandu + Claude): carried flashlight visible and brighter, blackout light removed (Gameplay, saved v735, not published)
 
 - Phase 2, Aizu's "Flashlight". A check in Play found three problems with the F flashlight from 2026-12-09:

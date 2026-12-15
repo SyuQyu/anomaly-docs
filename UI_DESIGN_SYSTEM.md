@@ -118,6 +118,11 @@ lobby paint look. Do not "fix" them back to TypeSheet / paint buttons.
 - **Colours:** text `E6E3DC`, secondary `9E9E9B`, faded `62625E` / `4E4E4B`, accent red `D2332B` / `D3352D`, cards,
   rows, tabs and choices `2A2A27` / `33332F`, slider track `4A4A46`, CLOSE is a light `D3D3D0` plate with `141413` text,
   CLAIMED strip `3A3A3A`. Code-driven colours live in `DailyRewardConfig.LOOK` and `SettingsConfig.LOOK`.
+- **Workshop details (owner request, Lobby v490):** accents moved from bright red to rust (`B4472C` fills: CLAIM,
+  open tab, picked choice, check mark, slider fill; `D0653F` text and today outline: DAY X OF 7, BIG DAY).
+  Settings rows show amber (`E0A030`) numbers 01, 02, 03 per tab instead of letters (`SettingsConfig.COPY.Number`).
+  CLOSE is an outline only (`Outline` UIStroke `9A9A97`, 0.3, 1.5 px, no fill). The `Border` has 22 px corner
+  brackets (`Border.Corners`) like a blueprint frame.
 - **Buttons:** flat rectangles with centred white Bold text (CLOSE, CLAIM, tabs, choices). They keep the `PaintButton`
   tag only for hover and press scale.
 

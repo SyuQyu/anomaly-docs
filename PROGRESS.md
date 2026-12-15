@@ -2,6 +2,27 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-15 (Pandu + Claude): per-floor player footsteps (Gameplay, NOT saved, not published)
+
+- Phase 2, Aizu's "replace footsteps".
+- **Sounds:** Roblox's plastic footstep loop is muted and replaced by one-shot steps that depend on the floor
+  (concrete, asphalt, metal, grass).
+  - They come from Kenney "Impact Sounds" (CC0), downloaded with the owner's OK.
+  - The 13 sounds are uploaded to group 225192202 and all were Approved.
+  - Toolbox footsteps were all rips from other games, so they were rejected. The licensed libraries had none.
+- **New:**
+  - `ReplicatedStorage.Shop.FootstepSounds` (templates).
+  - `FootstepConfig` (material map, stride 4.6, jitter).
+  - `ShopClient.FootstepController`, started from `ShopClient`.
+  - Backup: `ScriptBackups.2026-12-15_BeforeFootsteps`.
+- **Tested in Play:**
+  - All 13 load, and the default loop stays muted.
+  - Concrete steps every 0.28 s and stop when you stop.
+  - Asphalt pitches lower, grass and metal are picked correctly.
+  - Respawn is clean. No new errors.
+- **Not tested:** by ear, two players, phone.
+- Details: CLEANING_AUDIO_HANDOFF.md, "Per-floor player footsteps". Credits: CREDITS.md.
+
 ## 2026-12-15 (Aizu + Claude): lobby icon bar sits on dark smoke (Lobby, saved v486, not published)
 
 - `StarterGui.LobbyHud.BarStrip` (ImageLabel, 780x150, bottom centre, ZIndex 1 behind `BottomBar` ZIndex 2) now shows our own smoke image `137941323908348`, made by `art/lobby-icons/make_smoke.py` (`SmokeStrip.png`). The black brush strip is gone; `BottomBar` itself has ImageTransparency 1.

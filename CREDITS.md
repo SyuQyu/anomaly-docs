@@ -143,3 +143,16 @@ credit is not required. The licence does forbid redistributing the raw FBX files
 - **Uploads:** each clip is uploaded per character to group 225192202. Five of them also have an upper-body seated
   version (Sitting Idle is seated only, as `SitRest`).
 - **Animation ids:** listed in `assets/mixamo_clips/manifest.json` (local tool folder, not in this repo).
+
+## Player footsteps (CC0, Kenney)
+
+- **Source:** "Impact Sounds" by Kenney (www.kenney.nl), https://kenney.nl/assets/impact-sounds, released 2019-12-19.
+- **Licence:** Creative Commons Zero (CC0). Credit is optional; we credit Kenney anyway.
+- **Uploaded** as audio to group 225192202 on 2026-12-15. All 13 passed moderation (Approved).
+- **In game:** `ReplicatedStorage.Shop.FootstepSounds`.
+
+| Sounds | Asset ids | Kenney file |
+| --- | --- | --- |
+| Concrete1-5 | 93800531989580, 76196071828630, 108412607123732, 101992414185225, 87686653344583 | footstep_concrete_000-004 |
+| Metal1-4 | 73949560409043, 74803741570464, 105305693420218, 129133659893872 | impactMetal_light_000-003 |
+| Grass1-4 | 121579066631440, 130061168200904, 71514545772346, 123869445757283 | footstep_grass_000-003 |

@@ -271,3 +271,41 @@ Done and passing:
   - other players watching a sweeper;
   - avatars of very different size (the offset was measured on a 1.04-scale avatar);
   - jumping and climbing stairs with the broom.
+
+## Per-floor player footsteps (2026-12-15, Pandu + Claude)
+
+- **Request (Aizu):** "replace footsteps". Roblox's default `Running` loop (`action_footsteps_plastic`) sounded the
+  same on every floor.
+- **Sounds:** `ReplicatedStorage.Shop.FootstepSounds`, three folders of Sound templates in the Footsteps SoundGroup
+  (roll-off 6–45).
+  - `Concrete` ×5, volume 0.55.
+  - `Metal` ×4, volume 0.3.
+  - `Grass` ×4, volume 0.5.
+  - All from Kenney "Impact Sounds" (CC0). Ids are in CREDITS.md and the asset report.
+- **Config:** `ReplicatedStorage.Shop.FootstepConfig`.
+  - `MATERIALS` maps each floor material to a surface and a pitch. Asphalt plays concrete at 0.88; CorrodedMetal
+    and DiamondPlate play metal; Ground and Mud play grass.
+  - Any other material uses `DEFAULT_SURFACE` (Concrete).
+  - Other tunables: `STRIDE` 4.6 studs per step, `MIN_SPEED` 1.5, pitch jitter ±7 %, volume jitter up to −12 %,
+    and a landing step after falling faster than 18.
+- **Client:** `ShopClient.FootstepController`, started from `ShopClient`.
+  - It tracks every player's character, including other players.
+  - It clones the templates into the root, and mutes that root's default `Running` sound (and keeps it at 0).
+  - One Heartbeat, connected only while a character is tracked, counts the horizontal distance walked on the
+    ground and plays a random, non-repeating sound for the floor under the feet every `STRIDE`.
+  - Everything is removed on `CharacterRemoving`.
+  - NPC footsteps are unchanged.
+- **Backup:** `ServerStorage.ScriptBackups.2026-12-15_BeforeFootsteps` (ShopClient). FootstepController,
+  FootstepConfig and FootstepSounds are new.
+- **Tested (solo Play):**
+  - All 13 sounds load, and the default `Running` volume stays 0.
+  - Walking on concrete: one step every 0.27–0.28 s at walk speed 16.6. Stepping stops at once when you stop.
+  - Asphalt plays concrete at 0.86–0.93 pitch, and grass terrain plays grass.
+  - A temporary DiamondPlate pad and the metal kerb rails play metal.
+  - Respawn: one `FootstepSounds` folder on the new root, `Running` still muted.
+  - No new errors.
+- **Not tested:**
+  - Heard by ear: the choice and the volumes are by file name and level only.
+  - Two players (another player's steps).
+  - Phone.
+  - Jumping (jump is off in this game), so the landing step is unexercised.

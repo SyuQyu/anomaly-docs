@@ -126,6 +126,22 @@ Audio cannot contain scripts.
   `StarterGui.SettingsScreen`. The scuff image was used in Lobby v478 and removed in v479 (owner preferred no
   scratches); nothing references it now. All four review copies were deleted.
 
+## Footstep audio (2026-12-15, Pandu + Claude)
+
+- **Toolbox search first.** "footstep concrete / metal / grass" in the Creator Store returned community uploads
+  ripped from other games: Half-Life 2, CS:GO, SCP: Containment Breach, Gorilla Tag, Day of Defeat, Minecraft and
+  Mini World. All were **REJECTED — suspicious or executable third-party content found** (unclear rights). None
+  was inserted.
+- **No licensed alternative.** The licensed libraries (ProSoundEffects, APMOfficial, Roblox) have no human
+  footsteps on concrete, asphalt or metal, only creatures, robots and music.
+- **What we used instead:** our own uploads of Kenney "Impact Sounds" (CC0), downloaded from kenney.nl with the
+  owner's OK.
+  - 13 `.ogg` files, uploaded through Open Cloud to group 225192202.
+  - Audio files only, so there are no scripts or instances to inspect. All are moderation Approved and all load
+    in Play (13/13 `IsLoaded`).
+  - Asset ids are in CREDITS.md, "Player footsteps".
+  - **Decision: STATIC ASSET.**
+
 ## Scare cue audio (2026-12-15, Pandu + Claude)
 
 | Asset | ID / URL | Creator | Descendants | Scripts by class | Script paths | Dependencies | Limits | Decision |

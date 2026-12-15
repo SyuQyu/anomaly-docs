@@ -2,7 +2,7 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
-## 2026-12-15 (Aizu + Claude): workshop details on Daily Rewards and Settings (Lobby, saved v490, not published)
+## 2026-12-15 (Aizu + Claude): workshop details on Daily Rewards and Settings (Lobby, saved v491, not published)
 
 - Settings row tiles: amber numbers 01/02/03 counted per tab (SettingsScreen builds them from `SettingsConfig.COPY.Number`); the `Mark` letters were removed from `SettingsConfig.ROWS`.
 - CLOSE on both screens is now an outline with no fill. Rust accents replace the bright red (instances plus `DailyRewardConfig.LOOK` Accent/FadedAccent/ClaimInk and `SettingsConfig.LOOK` TabOpen/ChoicePicked). Blueprint corner brackets added to both borders.

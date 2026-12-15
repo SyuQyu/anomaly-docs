@@ -2,6 +2,23 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-15 (Aizu + Claude): Sloth awakening Phase 1 (stage, cameras, config), Lobby v450
+
+- New `Workspace.RoleBoard.Awakening.Sloth`: `Stage.SlothStart` (his pivot, no `ReferenceScale`) and
+  `Stage.PlayerMark` (-66.0, 83.32) facing him, at y 0.14 like Envy's (the snow layer doesn't collide; the floor is
+  0.007). `Cameras`: `Open`, `Watch`, `Transfer`, `Final`.
+- Cameras moved from the north-east to about 55° from east: from the north-east your avatar stood in front of him (a
+  sweep of 216 points on him: 21 hidden at 45°, 6–8 at 55°, all by Envy on the arm that already sits in Envy). 3 moves,
+  88°, peak 47°/s, each 1.6 s or longer, one direction only. Positions, framing and numbers in
+  [SLOTH_AWAKENING_BRIEF.md](SLOTH_AWAKENING_BRIEF.md) §14.
+- New `ClassAwakeningConfig.CLASSES.NightOwl` (Sequence `TheLongWatch`, not written yet, so `CanPlay` stays false and
+  real pulls still show only the card), scale fixed at 1, the 12 clip slots at 0. New empty
+  `ClassAwakeningAssets.Sloth.Clips / Effects / Audio`. Backup `ScriptBackups.2026-12-15_BeforeSlothAwakening`.
+- Tested in Play with the owner's avatar on the mark: every shot captured and projected on 16:9 and a phone; config
+  loads; names resolve; showcase pivots unchanged. Not tested: the shots with the real clips, the default R15 and R6
+  bodies, the running scene (Phase 3).
+- Next: Phase 2 (the 12 clips).
+
 ## 2026-12-15 (Aizu + Claude): Sloth awakening approved, Phase 0 audit (read only)
 
 - The owner approved [SLOTH_AWAKENING_BRIEF.md](SLOTH_AWAKENING_BRIEF.md) unchanged. Audit in §13; nothing changed in

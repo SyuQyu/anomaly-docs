@@ -1,4 +1,4 @@
-# Sloth awakening: brief (approved 2026-12-15), Phase 0 audit
+# Sloth awakening: brief (approved 2026-12-15), Phases 0–1
 
 CAR REPAIR SHOP [ANOMALY]
 EXCLUSIVE CLASS AWAKENING — SLOTH: THE LONG WATCH
@@ -8,7 +8,8 @@ Status: written 2026-12-15 by Aizu + Claude. **The owner approved it unchanged.*
 (Edit, read only; his pose was computed from the keyframes, not played on the real model). The Phase 0 audit is in
 §13. It decided four things, already written into §5 and §7: his clone is **not scaled** (it would push him into
 Envy), your mark is due east of him at (-66.0, 83.32), the cameras stand on the north-east side, and the folders are
-named `Sloth` while the config key stays `NightOwl`.
+named `Sloth` while the config key stays `NightOwl`. Phase 1 (stage, cameras, config) is in §14: it moved
+the shots round from the north-east to about 55° north of east, because from the north-east you stand in front of him.
 
 This is the seventh and last class awakening. It reuses everything built for the other six
 ([LUST_AWAKENING_HANDOFF.md](LUST_AWAKENING_HANDOFF.md), [WRATH_AWAKENING_HANDOFF.md](WRATH_AWAKENING_HANDOFF.md),
@@ -171,8 +172,8 @@ The same limits as Gluttony and Envy (memory: awakening cameras stay calm):
 - Every shot is checked with the owner's own avatar standing on `PlayerMark` (big hats block shots) and with the
   neighbours in place (Envy standing to the north, Wrath on the bench to the south).
 - He is low and the player is standing, so the shots sit lower than the others (around his eye line or a little
-  above). **Shots from the north-east** (§13): from due north Envy blocks him, from due south Wrath and the bench do;
-  from the north-east nothing is in the way and the other Sins are far in the background.
+  above). **Shots from the north-north-east, about 55° from east** (§13, corrected in §14): from due north Envy
+  blocks him, from due south Wrath and the bench do, and from the north-east (45°) the player stands in front of him.
 
 Proposed shots:
 
@@ -208,7 +209,8 @@ Built with the PoseBuilder pipeline in `ServerStorage.ClassAwakeningAuthoring` (
   `Marks = {Player = "PlayerMark", Meet = "SlothStart"}`, `Path = {}`. `SlothStart` gets **no** `ReferenceScale`, so
   `prepare` puts his clone exactly on his own spot (§13).
 - Markers anchored, invisible, collision, touch and query off. Stage parts in 788C96.
-- `PlayerMark` at **(-66.0, 83.32)** on the snow (y 0.47), facing -X: 4.47 studs from his torso, 2.9 past his feet.
+- `PlayerMark` at **(-66.0, 83.32)**, facing -X: 4.47 studs from his torso, 2.9 past his feet. The snow layer
+  (top y 0.47) doesn't collide; the real floor is y 0.007, so the mark sits at y 0.14 like Envy's (§14).
   Measured with the owner's avatar: 1.61 to Sloth and 1.90 to Envy at the closest (§13).
 - **No scale.** The other Sins grew to the player's size while walking. Scaling Sloth's clone to 1.159 would push him
   0.84 into Envy (1.40 at 1.3), so he stays at his showcase size. He never touches the player, so nothing needs to
@@ -395,4 +397,94 @@ templates.
   breathing difference is small (0.07 studs, 4°); the blend from the idle track hides it, as for the others.
 - The player is much taller than him: the look up, the point and the slow arc all go upwards. The `Watch` shot has to
   hold both heads without a tilt that loses his seat.
+
+## 14. Phase 1: stage, cameras, config (2026-12-15, Lobby v450, not published)
+
+Backup: `ServerStorage.ScriptBackups.2026-12-15_BeforeSlothAwakening` (`ClassAwakeningConfig`).
+
+### Stage
+
+`Workspace.RoleBoard.Awakening.Sloth`, copied from Envy's markers: anchored, invisible, and collision, touch and
+query off. Colour 788C96. The snow (`Workspace.Model.snow.Drop`, top y 0.47) doesn't collide; the floor under it is y
+0.007. So the marks sit at y 0.14 and `floorOf` gives y 0.04, like Envy's. Your avatar stood there with its feet at
+0.07.
+
+| Mark | Position | Facing | Notes |
+| --- | --- | --- | --- |
+| `Stage.SlothStart` | (-70.47, 83.32) | +X | his showcase pivot, reference only, **no `ReferenceScale`** |
+| `Stage.PlayerMark` | (-66.00, 83.32) | -X | open snow |
+
+### Cameras
+
+**What changed from Phase 0:** the north-east camera (45° from east) was clear of the other Sins, but you stand in
+front of him from there. Your back and arm hid his head and goggles in the capture (the Phase 0 test counted only the
+Sins as blockers). A sweep round him counted 216 sample points inside his parts and blocked each sight line by Envy's
+and your parts:
+
+| Angle from east | Hidden | By |
+| --- | --- | --- |
+| 35° | 75 / 216 | you (head, goggles, hood) |
+| 45° | 21 / 216 | you 16, Envy 5 |
+| **55°** | **6–8 / 216** | **Envy only: his right arm, the part that already sits inside Envy** |
+| 62° | 15 / 216 | Envy |
+| 80° | 55 / 216 | Envy (torso, head) |
+
+So the two-shots stand about 55° round from east. `Open` is close and low, between you and him, with you behind the
+camera; `Final` is in front of you on the left, after he has gone.
+
+| Shot | Position | Looks at | FOV | Frames |
+| --- | --- | --- | --- | --- |
+| `Open` (start, cut) | (-66.5, 2.0, 86.0) | (-70.0, 1.95, 83.6) | 40 | him asleep, close and low: hood, goggles, slumped body, legs towards the camera. Envy's hip on the left, Wrath and Pride behind. You are out of frame on 16:9 and on a phone |
+| `Watch` | (-61.7, 4.0, 92.3) | (-68.0, 3.6, 83.3) | 46 | both side-on, you head to feet, him whole, a clear gap between you; Envy on the left |
+| `Transfer` | (-63.0, 4.7, 91.4) | (-67.3, 4.3, 83.3) | 44 | you from the knees up and his head and body, with the gap for the slow arc between |
+| `Final` | (-69.4, 4.4, 88.8) | (-66.0, 4.6, 83.3) | 46 | you from the front-left, face and hat in frame, to the waist; a sliver of Envy's hand in the bottom-left corner |
+
+Moves (config `CLASSES.NightOwl.Camera`), all Sine InOut:
+
+| Move | Time | Turn | Peak turn speed | Travel | Peak travel speed |
+| --- | --- | --- | --- | --- | --- |
+| Open → Watch | 2.2 s | 21° | 15°/s | 8.2 | 5.8 studs/s |
+| Watch → Transfer | 1.6 s | 7° | 7°/s | 1.7 | 1.7 studs/s |
+| Transfer → Final | 2.0 s | 60° | 47°/s | 6.9 | 5.4 studs/s |
+
+3 moves, 88° in all, peak 47°/s, every move 1.6 s or longer. The view turns one way only (yaw −146° → −125° → −118° →
+−58°), and the camera stays on the north side of the line between you and him. `Open` → `Watch` is the one pull back
+(a reveal from his close-up to the two of you); after it the framing only tightens. The paths between the shots hit
+nothing, and the camera never comes closer than 1.4 studs to a Sin (Envy's arm, at `Final`).
+
+**How the shots were checked:** in Play, your avatar (R15, 7.3 tall with hat, antlers and cat) was anchored on
+`PlayerMark` facing -X. Each shot was held on the client camera and captured. Every part centre and top of you and
+him was projected through the real FOV on 16:9 and on a phone (844 × 390), and the corners of every part of yours
+were checked against `Open` on the phone. Hidden parts were counted as in the table above. **Not checked:** the real
+clips (your arm in the captures is your lobby idle; `PlayerSlothWait` will hold it lower), the default R15 and the R6
+dummy (both smaller, so they hide less), and the shots with the scene running (Phase 3). The captures show only about
+72 % of the real view, so the real frame is a little wider. The showcase name labels (ENVY, SLOTH...) appear in the
+captures; the other scenes look the same.
+
+### Config
+
+`ClassAwakeningConfig.CLASSES.NightOwl`:
+
+- `Sequence = "TheLongWatch"`. It isn't written yet, so `CanPlay("NightOwl")` and the gacha trigger both stay false
+  and a real Sloth pull keeps showing only the card.
+- `Assets = "Sloth"`, `Showcase = "NightOwl"`, `Stage = "Sloth"`, colour 788C96.
+- `Marks`: Player `PlayerMark`, Meet `SlothStart`. `Path = {}`.
+- `Scale = { PerShoulder = 1 / 3.82, Min = 1, Max = 1 }`: always 1. With no `ReferenceScale`, `HugAt` is his own spot.
+- `Copy`: RARE CLASS ACQUIRED / SLOTH / THE NIGHT OWL / SAW YOU COMING. `Lines`: "Saw you coming.", "Don't get
+  up.", "Wake me if it's interesting."
+- `Animations`: all 12 at 0. `Clips`: Look, NotToday, SeeYou, Drift on him; Wait, Seen, SlothReaction, Settled on the
+  player proxy (R15 and R6).
+- Effect names for Phase 3: `Breath` "BreathPuff", `Glint` "GoggleGlint", `Trail` "SlothTrail", `Burst` "SlothMist".
+  `FadeOut` is slower than Envy's: legs, arms, torso, then head and accessories, each over 0.7 s, starting 0.3 s apart.
+- `Timing`, `Pulse`, `GlowOut` and `Sounds` are starting values in Envy's shape, slower; Phase 3 sets them from the
+  clips.
+- New empty asset folders `ReplicatedStorage.ClassAwakeningAssets.Sloth.Clips / Effects / Audio`.
+
+### Checks
+
+- The config loads (7 classes). Every mark and camera it names exists. All 12 clips map to an animation slot. The
+  showcase model and the asset folder exist.
+- `CanPlay` and the gacha trigger both need `Sequences[entry.Sequence]`, and `TheLongWatch` doesn't exist yet, so
+  nothing can start a half-built Sloth scene.
+- His and Envy's pivots are unchanged. Nothing posed the real Sloth; the only thing moved was your own Play character.
 

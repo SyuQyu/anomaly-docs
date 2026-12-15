@@ -2,7 +2,7 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
-## 2026-12-15 (Pandu + Claude): the diagnosis scanner is now a tablet (Gameplay, NOT saved, not published)
+## 2026-12-15 (Pandu + Claude): the diagnosis scanner is now a tablet (Gameplay, saved v738, not published)
 
 - Phase 2, Aizu's "Diagnosis UI becomes a dynamic tablet". The owner picked an on-screen tablet (not a 3D one held
   in the hand), so it stays readable on phones.

@@ -1,4 +1,4 @@
-# Story nights and difficulty modes (2026-12-16, Pandu + Claude, not saved yet, not published)
+# Story nights and difficulty modes (2026-12-16, Pandu + Claude, saved Gameplay v752 + Lobby v528, not published)
 
 The lobby car now picks a difficulty instead of a plain "night shift". Each difficulty is a short run of nights.
 Each night has a customer quota, a mistake limit and a closing time. Losing one night ends the run.

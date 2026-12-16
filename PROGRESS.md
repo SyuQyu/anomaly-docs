@@ -2,7 +2,7 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
-## 2026-12-16 (Pandu + Claude): Easy / Medium / Hard story nights with quota and game over (Lobby + Gameplay, not saved yet, not published)
+## 2026-12-16 (Pandu + Claude): Easy / Medium / Hard story nights with quota and game over (Lobby + Gameplay, saved Gameplay v752 + Lobby v528, not published)
 
 - Lobby car modes are now Easy (3 nights), Medium (4), Hard (5) and Endless. `MatchConfig.MODES` was changed in both
   places, and the hash matches (2028148158). The labels are in `LobbyCopy.Hud.Modes`.

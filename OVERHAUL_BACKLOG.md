@@ -56,7 +56,7 @@ Appdod already narrowed the map (done the night of 2026-12-11).
   OK / CHECK / FAULT chips, bars and fault-code chips (PROGRESS.md, 2026-12-15).
 - Each day is a story: day 1 has its own tasks, and the player must serve N customers before the shift can end
   (quota idea: miss the minimum or call anomalies wrong and the night is lost).
-  **Built 2026-12-16 (not saved yet):** Easy / Medium / Hard modes of 3 / 4 / 5 nights. Each night has a quota,
+  **Done 2026-12-16 (saved v752, lobby v528):** Easy / Medium / Hard modes of 3 / 4 / 5 nights. Each night has a quota,
   strikes and a closing time, and every job type can appear from night 1 (STORY_MODES_HANDOFF.md).
 - Gameplay is still monotonous: more events (after Phase 1).
 

@@ -96,7 +96,7 @@ Read in this order:
 31. [FIRST_NIGHT_TUTORIAL_HANDOFF.md](FIRST_NIGHT_TUTORIAL_HANDOFF.md) "Cinematic step shots": each
     First Night step opens with a short letterboxed camera shot of its target, skippable. Saved v749.
 32. [STORY_MODES_HANDOFF.md](STORY_MODES_HANDOFF.md): lobby picks Easy / Medium / Hard (3 / 4 / 5 nights). Each
-    night has a customer quota, a strike limit and a closing time, and a lost night sends the crew back to the lobby. Not saved yet.
+    night has a customer quota, a strike limit and a closing time, and a lost night sends the crew back to the lobby. Saved v752 / lobby v528.
 
 Also here (added 2026-11-21):
 

@@ -21,7 +21,7 @@ Appdod already narrowed the map (done the night of 2026-12-11).
   **Done 2026-12-15 (saved v733):** switched off with `DecorationConfig.BUILD_ENABLED = false`; set it to `true`
   to bring build mode back (RETAIL_DECOR_HANDOFF.md, "Build mode switched off").
 - Jumpscares feel stiff and not scary; jumpscare sounds are generic.
-  **Done 2026-12-16 (NOT saved):** the figure lunges in, faces you, twitches and screams in a ghost or monster
+  **Done 2026-12-16 (saved v745):** the figure lunges in, faces you, twitches and screams in a ghost or monster
   voice. Build-ups end on a riser (SCARE_REWORK_HANDOFF.md).
 - NPC jumpscares that are not tied to the car anomaly (neck stretching, odd behaviour).
   **Done 2026-12-15 (saved v740):** Neck / Turn / Behind scares on any customer, seen only by the scared player,

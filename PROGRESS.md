@@ -2,7 +2,7 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
-## 2026-12-16 (Pandu + Claude): jumpscares reworked so they are less stiff, with new sounds (Gameplay, NOT saved, not published)
+## 2026-12-16 (Pandu + Claude): jumpscares reworked so they are less stiff, with new sounds (Gameplay, saved v745, not published)
 
 - Phase 2 item: Aizu's note "jumpscares feel stiff and not scary; sounds are generic".
 - **What was wrong.** In Play, the figure popped in 2.4 studs away and stayed glued to the camera. Its face often did

@@ -1,7 +1,7 @@
 # Jumpscare rework: the figure lunges, twitches and screams in its own voice
 
 Gameplay place, built 2026-12-16 (Pandu + Claude). This is the overhaul backlog Phase 2 item "Jumpscares feel stiff
-and not scary; jumpscare sounds are generic". NOT saved yet, and not published.
+and not scary; jumpscare sounds are generic". Saved v745, not published.
 
 ## What was wrong (seen in Play before the change)
 

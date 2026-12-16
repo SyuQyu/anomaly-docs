@@ -90,7 +90,7 @@ Read in this order:
     Saved v740.
 29. [SCARE_REWORK_HANDOFF.md](SCARE_REWORK_HANDOFF.md): jumpscares lunge in from a distance, face you, twitch,
     and scream in a ghost or monster voice from licensed APM / Pro Sound Effects sounds. Play-tested by server call.
-    NOT saved yet.
+    Saved v745.
 
 Also here (added 2026-11-21):
 

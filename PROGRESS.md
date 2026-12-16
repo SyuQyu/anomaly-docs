@@ -2,6 +2,16 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-16 (Aizu + Claude): Daily Reward and Gacha panel use the reference font (Lobby, saved v512, not published)
+
+- Owner: the font should follow the reference too. All Daily text and the Gacha side panel now use Builder Sans
+  (Roblox's own font) instead of Fredoka One: ExtraBold for big numbers and headings, Bold for labels, Medium for
+  small grey captions and the info line.
+- Casing follows the reference: reward names in Title Case ("100 Coins", "Energy Drink x1", "Free Gacha Pull"),
+  Gacha buttons "Pull x1" / "Pull x10" / "Free Pull". Gacha button and header text has no outline, like the
+  reference; card % and Daily text keep the black outline.
+- Checked in Studio Play on PC (Daily, Gacha panel + result). Backup: `ServerStorage.ScriptBackups.2026-12-16_BeforeBuilderSans`.
+
 ## 2026-12-16 (Aizu + Claude): Daily Reward and Gacha remade from the owner's reference screenshots (Lobby, saved v510, not published)
 
 - Daily Reward (`StarterGui.DailyScreen`, `LobbyClient.DailyScreen`, `DailyRewardConfig.COPY/LOOK`):

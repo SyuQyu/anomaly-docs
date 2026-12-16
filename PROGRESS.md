@@ -2,7 +2,7 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
-## 2026-12-16 (Pandu + Claude): jumpscare lunge re-timed from the research (Gameplay, not saved yet, not published)
+## 2026-12-16 (Pandu + Claude): jumpscare lunge re-timed from the research (Gameplay, saved v753, not published)
 
 - `HorrorController` lunge now runs tell (static stutters, sound duck), slow approach, still hold, then one short hit,
   black and a slow return. The figure twitches twice instead of the whole time; 20% of scares keep the old fast rush.

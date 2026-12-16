@@ -46,7 +46,7 @@ All of this is in `StarterPlayerScripts.ShopClient.HorrorController`: `popMonste
   at random. The window peek's yank (`WINDOW.SOUND_OUT`) now uses `Impact` too.
 - All horror sounds are preloaded together with the figures.
 
-## Beat rework (2026-12-16, after JUMPSCARE_RESEARCH.md, not saved yet)
+## Beat rework (2026-12-16, after JUMPSCARE_RESEARCH.md, saved v753, not published)
 
 The lunge now follows the shape seen frame by frame in That's Not My Neighbor and Doors: a tell, silence, a slow
 approach, stillness, one short hit, black. The figure no longer twitches the whole time it is on screen.

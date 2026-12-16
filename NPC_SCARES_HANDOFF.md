@@ -22,7 +22,7 @@ car anomaly (neck stretching, odd behaviour)". Saved v740, not published.
 
 If the player never looks within `LookWait` (15–25 s), the scare is cancelled without a sound.
 
-## Beat rework for Neck and Turn (2026-12-16, not saved yet)
+## Beat rework for Neck and Turn (2026-12-16, saved v754, not published)
 
 Both scares now use the beats from [JUMPSCARE_RESEARCH.md](JUMPSCARE_RESEARCH.md): it moves only while you are not
 looking straight at it, freezes when you do, then hits once.

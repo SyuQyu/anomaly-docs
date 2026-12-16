@@ -2,7 +2,7 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
-## 2026-12-16 (Pandu + Claude): NPC Neck and Turn scares re-timed like the lunge (Gameplay, not saved yet, not published)
+## 2026-12-16 (Pandu + Claude): NPC Neck and Turn scares re-timed like the lunge (Gameplay, saved v754, not published)
 
 - Neck and Turn now creep only while you see them from the corner of your eye. When you look straight at one it
   freezes, then hits once (neck shoots up, or the head snaps to face you), then returns. The ambience ducks during the

@@ -36,7 +36,7 @@ Appdod already narrowed the map (done the night of 2026-12-11).
   **Stuck car fixed 2026-12-15 (saved v729):** a traffic cone (`Workspace.Traffic.Traffic`) at the bay 1 door blocked
   every physics car backing into bay 1, so after ~39 s it gave up and the fallback slid it in. The cone moved to the
   pillar between the bays.
-  **NPC stiffness done 2026-12-16 (NOT saved):** no stop at every waypoint, and customers walk around the open
+  **NPC stiffness done 2026-12-16 (saved v747):** no stop at every waypoint, and customers walk around the open
   office door leaf instead of being trapped behind it (NPC_PATH_HANDOFF.md).
 - Car collision: cars must not pass through NPCs or players. **Done 2026-12-15 (saved v731):** the kinematic mover
   (flat-tyre cars, fallback, delivery and tow trucks) now brakes and waits for a living, standing person in its path,

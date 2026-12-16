@@ -2,7 +2,7 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
-## 2026-12-16 (Pandu + Claude): NPCs walk smoothly and no longer get trapped by the office door (Gameplay, NOT saved, not published)
+## 2026-12-16 (Pandu + Claude): NPCs walk smoothly and no longer get trapped by the office door (Gameplay, saved v747, not published)
 
 - Phase 2 item: NPC pathfinding stiffness.
 - **Causes found in Play:**

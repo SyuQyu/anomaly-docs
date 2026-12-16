@@ -1,7 +1,7 @@
 # NPC walking: no more stop-and-go, and the office door no longer traps customers
 
 Gameplay place, built 2026-12-16 (Pandu + Claude). This is the overhaul backlog Phase 2 item "NPC pathfinding
-stiffness". NOT saved yet, and not published.
+stiffness". Saved v747, not published.
 
 ## What was wrong (measured in Play)
 

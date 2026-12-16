@@ -2,6 +2,19 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-16 (Pandu + Claude): cinematic shot at the start of each tutorial step (Gameplay, NOT saved, not published)
+
+- Phase 2 item: cinematic tutorial. Owner's pick: a short camera shot per step, not a long tour.
+- New client module `ShopClient.TutorialCinema` and preplaced `StarterGui.TutorialCinemaUI` (letterbox bars and a SKIP
+  button). When `State.TutorialStep` changes, a trainee's camera flies to that step's target, holds, and flies back.
+  The HUD is hidden and movement is off during the shot. Skip with Enter, A or tap.
+- Tunables in `ShopClientConfig.TUTORIAL.CINEMA`, text in `TutorialConfig.COPY.Cinema`. Server untouched.
+- Framing tries 8 angles and keeps the first one where the camera is not inside a wall and can see the target.
+- Tested solo: Open, Wait and Talk shots played and the camera came back to the exact start. Enter skipped the Talk
+  shot (1.3 s instead of 4.4 s). No errors. Not tested: later steps in a real run, touch/gamepad, co-op.
+- Details: [FIRST_NIGHT_TUTORIAL_HANDOFF.md](FIRST_NIGHT_TUTORIAL_HANDOFF.md), "Cinematic step shots".
+- Backup: `ServerStorage.ScriptBackups.2026-12-16_BeforeTutorialCinema`.
+
 ## 2026-12-16 (Pandu + Claude): NPCs walk smoothly and no longer get trapped by the office door (Gameplay, saved v747, not published)
 
 - Phase 2 item: NPC pathfinding stiffness.

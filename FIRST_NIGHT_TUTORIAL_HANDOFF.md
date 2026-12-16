@@ -86,6 +86,53 @@ Owner feedback: the tutorial was confusing and too wordy. Changes (Gameplay v508
     advanced correctly at every step. Steps after INSPECT were checked earlier by setting client state only.
   - Not tested: the vote with 2+ real players, touch screens, a full real run past INSPECT this session.
 
+## Cinematic step shots (2026-12-16, Pandu + Claude, NOT saved yet)
+
+Phase 2 item "Cinematic tutorial at the start". Owner picked: a short camera shot at the start of each step.
+
+- **What the player sees:** when a step starts, letterbox bars slide in and the HUD hides. The camera flies 1 s to
+  the step's target, holds 2.6 s with a slow push-in, then flies 0.8 s back to the player's view. The owner's radio
+  line (DialogueGui) still shows over the bottom bar. Movement is off during the shot.
+  Skip with Enter, gamepad A, or the SKIP button (touch: "TAP TO SKIP").
+- **Steps with a shot** (`ShopClientConfig.TUTORIAL.CINEMA.STEPS`): Open (shutter panel), Wait (the training car,
+  found by plate `TRAINING.PLATE`), Talk, Order, Inspect, Repair, Call, Decide (all use the objective target from
+  `ObjectiveState.Resolve`), Observe (the office laptop). No shot for Verify (same wheel as Repair), Quarantine
+  (evidence panel) and Finish. Each step plays once per session.
+- **Client only.** The server and `TutorialService` are untouched. The shot starts on `State.TutorialStep`, and
+  only for a trainee (`TutorialTrainee`, not `TutorialDone`) while `TutorialActive`.
+- **It waits, then gives up:** up to `TARGET_WAIT` (10 s) for the target to exist and for the screen to be free
+  (camera Custom, no `HudCover`, none of `TUTORIAL.BLOCKING` open, the orientation title `Card` hidden). If it
+  never is, the shot is skipped, not queued.
+- **Framing:** the camera sits on the player's side of the target, distance
+  `clamp(radius * FRAME + PAD, MIN_DISTANCE, MAX_DISTANCE)` (5 to 16 studs), `HEIGHT` above it. It tries 8 angles.
+  An angle is used when a ray from the target reaches at least 90% of the distance (parts with Transparency >= 0.95
+  are looked through) and at least 4 of 5 sight rays from the camera reach the target.
+- **Ends early** when the step changes (instant cut back), the tutorial ends or is skipped, the player finishes,
+  or the character is removed.
+- **Files:**
+  - New ModuleScript `StarterPlayerScripts.ShopClient.TutorialCinema` (started from `ShopClient` after
+    `TutorialController`).
+  - New preplaced `StarterGui.TutorialCinemaUI`: `Top` / `Bottom` bars and `Bottom.Skip`, DisplayOrder 24,
+    ResetOnSpawn off. Bar height is read from the template.
+  - Tunables: `ShopClientConfig.TUTORIAL.CINEMA`. Text: `TutorialConfig.COPY.Cinema` (Skip, SkipGamepad, SkipTouch).
+  - Hides the mouse cursor with `FirstPersonCameraController.HideCursor("TutorialCinema", true)` during the shot.
+- **Tested in solo Play** (new trainee, Studio store):
+  - Open shot started after the title card closed and ended back on Custom with the HUD shown.
+  - Wait and Talk shots also played.
+  - Enter ended the Talk shot after 1.3 s instead of 4.4 s.
+  - The camera came back to the exact start position.
+  - No errors.
+  - Framing was checked in screenshots for the customer, the wheel, the laptop and the shutter panel.
+- **Not tested:**
+  - Order to Observe shots in a real run (only their framing was checked).
+  - Touch and gamepad skip.
+  - Co-op with 2+ players.
+  - Skipping the tutorial in the middle of a shot.
+- **Seen, not changed:** the radio line for Open ends while the title card is still up, so it doesn't overlap
+  the Open shot. An NPC in a tie stood in a T-pose near the front bay during the test.
+- Backup: `ServerStorage.ScriptBackups.2026-12-16_BeforeTutorialCinema` (ShopClient, ShopClientConfig,
+  TutorialConfig).
+
 ## Phase 0 audit: how the Gameplay place starts today
 
 ### Startup order (as of 2026-12-04)

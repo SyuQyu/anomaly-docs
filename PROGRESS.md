@@ -2,6 +2,25 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-16 (Pandu + Claude): Easy / Medium / Hard story nights with quota and game over (Lobby + Gameplay, not saved yet, not published)
+
+- Lobby car modes are now Easy (3 nights), Medium (4), Hard (5) and Endless. `MatchConfig.MODES` was changed in both
+  places, and the hash matches (2028148158). The labels are in `LobbyCopy.Hud.Modes`.
+- New `ReplicatedStorage.Shop.StoryConfig` holds the per-night numbers: customers, quota, strikes allowed, anomaly
+  count and minutes open. It also holds fault weights per difficulty and all story wording.
+- `ShiftService`: a wrong call is a strike, and reaching the limit loses the night. Closing time stops new customers.
+  Serving under quota loses the night. The last night cleared counts as a win. NEXT NIGHT is refused after a loss or a win.
+- `ShiftController` changes:
+  - HUD: `EASY · NIGHT 1/3` and `SERVED x/q · STRIKES s/m · mm:ss LEFT`.
+  - Report title: NIGHT n CLEARED, NIGHT FAILED or SHIFT COMPLETE.
+  - The button reads BACK TO LOBBY after a loss or a win, and fires `Matchmaking.Remotes.ReturnToLobby`.
+- All jobs from night 1: radiators need no rack upgrade, there is start stock of 2, Rack I holds 8, and retail opens on night 1.
+- Tested in solo Studio:
+  - night 1 start numbers, HUD countdown, Passed report, NEXT NIGHT into night 2, the Failed report layout, and lobby
+    mode cycling.
+  - Not tested: the lobby-to-gameplay teleport (needs both places saved), a real strike or quota loss, the ending, and co-op.
+- Details: [STORY_MODES_HANDOFF.md](STORY_MODES_HANDOFF.md).
+
 ## 2026-12-16 (Pandu + Claude): cinematic shot at the start of each tutorial step (Gameplay, saved v749, not published)
 
 - Phase 2 item: cinematic tutorial. Owner's pick: a short camera shot per step, not a long tour.

@@ -2,6 +2,14 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-16 (Pandu + Claude): NPC Neck and Turn scares re-timed like the lunge (Gameplay, not saved yet, not published)
+
+- Neck and Turn now creep only while you see them from the corner of your eye. When you look straight at one it
+  freezes, then hits once (neck shoots up, or the head snaps to face you), then returns. The ambience ducks during the
+  freeze.
+- Tunables in `NpcScareShared.KINDS`. New `HorrorController.Duck`. Details: NPC_SCARES_HANDOFF.md "Beat rework".
+- Tested both on a temp character in Play (timings measured each frame). Not tested on a real customer.
+
 ## 2026-12-16 (Aizu + Claude): small text made bigger on every lobby screen (Lobby, saved v535, not published)
 
 - Measured real on-screen text size (TextSize x UIScales) on the Galaxy A06 sim for every lobby screen, then raised

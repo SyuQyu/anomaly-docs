@@ -22,6 +22,46 @@ car anomaly (neck stretching, odd behaviour)". Saved v740, not published.
 
 If the player never looks within `LookWait` (15–25 s), the scare is cancelled without a sound.
 
+## Beat rework for Neck and Turn (2026-12-16, not saved yet)
+
+Both scares now use the beats from [JUMPSCARE_RESEARCH.md](JUMPSCARE_RESEARCH.md): it moves only while you are not
+looking straight at it, freezes when you do, then hits once.
+
+| Beat | What happens | Config (`NpcScareShared.KINDS.Neck` / `.Turn`) |
+| --- | --- | --- |
+| Creep | It only moves while it is in the edge of your view: between `EdgeDot` (0.35) and `LookDot`. Neck stretches up to `CreepMax` (1.4) at `CreepSpeed` (0.35 studs/s), and the `Stretch` creak plays at `CreakAt`. Turn rotates its head toward you at 30°/s, and the `Turn` creak plays past `CreakAngle` (100°). | `EdgeDot`, `CreepSpeed`, `CreepMax`, `CreakAt`, `CreakAngle` |
+| Freeze | When you look straight at it, it stops dead and the ambience ducks to `Duck` (0.1). | `Hold` 0.5-0.8 s, `Duck`, `DuckSeconds` |
+| Hit | One fast move with `Snap` and a camera shake. Neck shoots up to `HitRise` (2.8) in 0.1 s. Turn snaps its head the rest of the way to face you in 0.08 s. | `HitRise`, `HitSeconds`, `HitHold` 0.35 s, `Shake` |
+| Return | It snaps back to normal and the sound comes back over `Unduck` (2 s). | `SnapSeconds`, `Unduck` |
+
+- If you never look straight at it before `LookWait` runs out, it eases back to normal over `ReturnSeconds`, with no
+  hit.
+- `Behind` is unchanged.
+
+**Code**
+- `NpcScareController.neck` and `NpcScareController.turn` were rewritten.
+- `HorrorController.Duck(level, seconds)` is new: it exposes the scare sound ducking.
+- The old `PreRise`, `Rise`, `RiseSeconds`, `TurnSpeed` and `TrackSeconds` were removed.
+- Backup: `ServerStorage.ScriptBackups.2026-12-16_BeforeNpcScareBeats`.
+
+**Tested** in Play on a temp copy of StarterCharacter (root anchored). It was placed 55° off to the side, then moved in
+front of the camera after 5-6 s, and the NpcScare remote was fired from the server.
+- **Neck:**
+  - The neck crept up about 0.75 studs over 2 s while at the side.
+  - When looked at, it froze for 0.65 s, shot up about 1.2 studs in 0.1 s, held for 0.37 s, then snapped back in
+    0.12 s.
+- **Turn:**
+  - The head turned at a steady 30°/s while at the side, up to the 175° limit.
+  - When looked at, it froze for about 0.55 s, snapped in 0.08 s, held for about 0.4 s, then returned.
+- No new console errors.
+
+**Not tested:**
+- A real customer NPC.
+- The no-look timeout path.
+- How the sounds feel.
+- In the Neck test the creep stopped logging at about 0.75 studs instead of reaching 1.4. A wall probably blocked the
+  edge raycast; this was not checked.
+
 ## When it happens
 
 `NpcScareService` (server) checks every `CHECK_SECONDS` (12 s). For each player it needs all of these:

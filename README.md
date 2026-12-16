@@ -91,6 +91,8 @@ Read in this order:
 29. [SCARE_REWORK_HANDOFF.md](SCARE_REWORK_HANDOFF.md): jumpscares lunge in from a distance, face you, twitch,
     and scream in a ghost or monster voice from licensed APM / Pro Sound Effects sounds. Play-tested by server call.
     Saved v745.
+30. [NPC_PATH_HANDOFF.md](NPC_PATH_HANDOFF.md): customers and staff walk without stopping at every waypoint,
+    line up with doors and walk around the open office door leaf instead of getting trapped. NOT saved yet.
 
 Also here (added 2026-11-21):
 

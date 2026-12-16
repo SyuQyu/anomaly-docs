@@ -2,6 +2,23 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-16 (Pandu + Claude): NPCs walk smoothly and no longer get trapped by the office door (Gameplay, NOT saved, not published)
+
+- Phase 2 item: NPC pathfinding stiffness.
+- **Causes found in Play:**
+  - Customers stopped at every waypoint, about every 4 studs, because the code waited for `MoveToFinished`.
+  - Pathfinding ignores the office door leaf. When the door swings into the office, the open leaf blocks the lane
+    to the counter, so walking from the car to the counter took 38 s.
+- **Fix:** a new `ShopSystem.NpcPath`, used by `CustomerService` and `StaffService`.
+  - It gives the next waypoint before the NPC arrives, so there are no stops.
+  - It treats an NPC as stuck after 1 s instead of 12 s.
+  - It lines NPCs up with a door and walks them around the open leaf. The door data comes from the new
+    `DoorService.Openings()`.
+- **Measured:** car to counter 38.4 s → 4.8 s, counter to car 4.3 s → 3.9 s, both with 0 stops over 3 runs each.
+  Arrival to the waiting area: 6.6 s against an ideal of 6.7 s.
+- **Not tested:** staff walking (no shift was started), a real shift, phones.
+- Details: [NPC_PATH_HANDOFF.md](NPC_PATH_HANDOFF.md).
+
 ## 2026-12-16 (Pandu + Claude): jumpscares reworked so they are less stiff, with new sounds (Gameplay, saved v745, not published)
 
 - Phase 2 item: Aizu's note "jumpscares feel stiff and not scary; sounds are generic".

@@ -2,6 +2,16 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-16 (Pandu + Claude): jumpscare research, frame by frame (docs only)
+
+- Studied the jumpscares of That's Not My Neighbor, Doors, I'm on Observation Duty and Shinkansen 0, stepping through
+  YouTube videos frame by frame in the browser (nothing downloaded). Also read dev talks and articles on jumpscare
+  design.
+- Findings, timings and recommendations for our scares: [JUMPSCARE_RESEARCH.md](JUMPSCARE_RESEARCH.md). Nothing in the
+  game changed.
+- Also on 2026-12-16: the lobby-to-gameplay teleport was tested with Medium in Studio. The match arrived with
+  `Mode = Medium`, and night 1 of 4 started with Medium's numbers.
+
 ## 2026-12-16 (Aizu + Claude): rest of the lobby UI moved to the new panel look (Lobby, saved v530, not published)
 
 - Restyled in place (layouts and logic kept): HUD car panel (START / GET OUT / mode / privacy / room size), Rejoin,

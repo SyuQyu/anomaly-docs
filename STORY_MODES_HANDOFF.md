@@ -65,10 +65,13 @@ Backup: `ServerStorage.ScriptBackups.2026-12-16_BeforeDifficultyModes` in both p
   text fits.
 - No new console errors.
 
+- Lobby to gameplay teleport (after saving): picked Medium and pressed START. Gameplay arrived with `Mode = Medium`,
+  and night 1 of 4 started with quota 3 and 3 strikes.
+
 ## Not tested yet
 
-- Teleporting from the lobby to gameplay with each mode. Studio teleports load the last SAVED version, so both places
-  have to be saved first.
+- The teleport with Easy, Hard and Endless (only Medium was run).
+
 - Reaching the strike limit for real, a real quota miss at closing time, the SHIFT COMPLETE ending, and BACK TO LOBBY
   firing the return.
 - Co-op.

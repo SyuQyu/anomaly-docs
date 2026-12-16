@@ -2,6 +2,16 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-16 (Aizu + Claude): Wave pattern on the Daily and Gacha panels (Lobby, saved v513, not published)
+
+- Owner's idea: a pattern on the black panels so they aren't plain. New tileable wave-scale texture drawn by us
+  (`art/ui-patterns/WaveScale.png`, 128 x 64, white lines on transparent; script `make_wavescale.py`), uploaded as
+  `rbxassetid://104751091160115`.
+- `Pattern` ImageLabel (Tile, ZIndex 0, rounded like the panel) behind `DailyScreen.Content.Panel` (tile 192 x 96)
+  and `GachaScreen.Content.Shop` (128 x 64). A UIGradient fades it: invisible at the top, about 12-15% white at the
+  bottom. One image per panel, no script change.
+- Checked in Studio Play on PC (Daily and Gacha). Not checked on the phone simulators (image only).
+
 ## 2026-12-16 (Aizu + Claude): Daily Reward and Gacha panel use the reference font (Lobby, saved v512, not published)
 
 - Owner: the font should follow the reference too. All Daily text and the Gacha side panel now use Builder Sans

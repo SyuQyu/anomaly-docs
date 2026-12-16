@@ -46,6 +46,42 @@ All of this is in `StarterPlayerScripts.ShopClient.HorrorController`: `popMonste
   at random. The window peek's yank (`WINDOW.SOUND_OUT`) now uses `Impact` too.
 - All horror sounds are preloaded together with the figures.
 
+## Beat rework (2026-12-16, after JUMPSCARE_RESEARCH.md, not saved yet)
+
+The lunge now follows the shape seen frame by frame in That's Not My Neighbor and Doors: a tell, silence, a slow
+approach, stillness, one short hit, black. The figure no longer twitches the whole time it is on screen.
+
+| Beat | What happens | Config (`HorrorShared.LUNGE`) |
+| --- | --- | --- |
+| Tell | Only for scares without their own build-up (Face, Grab, Under, Ceiling). The ambience ducks, and the `Static` layer flashes for one frame 2 or 3 times. The Box, Bin and Generator cues keep their `Build`. | `TELL` 0.8-1.4 s, `STUTTERS` 2-3, `STUTTER_STATIC` 0.55 |
+| Approach | The figure comes in from `From` and slows as it reaches `Distance + NEAR`. The room is silent; a whisper plays 40% of the time. | `APPROACH` 0.6-1 s, `NEAR` 1.6, `WHISPER_CHANCE` |
+| Hold | Completely still, plays its Idle clip. | `HOLD` 0.3-0.6 s |
+| Hit | Snaps in (`SECONDS` 0.16) with the sting, its voice, an FOV punch and a glitch. Two twitches only: one when it starts moving, one when it arrives. | `HIT_HOLD` 0.35 s (caps the kind's `Hold`), `TWITCHES` 2, `TWITCH_ANGLE` 13 |
+| Black | The voice is cut in 0.12 s and the room ducks to silence. | `BLACK_CUT`, the kind's `Blackout` |
+| Return | The breath (`After`) plays when the picture starts fading back. | `SCARE.BLACK_FADE` |
+
+- **Fast variant.** In `FAST_CHANCE` (20%) of scares there is no approach and no hold, just the old rush.
+- **Removed.** The 40% `StareChance` on Face is gone: every slow scare now has the stare built in.
+- **Unchanged.** `CctvStare` keeps its own `Reveal` timing.
+
+**Code**
+- `HorrorController.stutter`.
+- `popMonster(spec, monster, reveal, lunge, approach)`.
+- The tell branch and the timing in `HorrorController.Play`.
+- Backup: `ServerStorage.ScriptBackups.2026-12-16_BeforeLungeBeats`.
+
+**Tested** in Play with a `Face` scare fired from a temp Script, sampled every frame on the client:
+- **Tell:** the Static stutters fired 3 times, one frame each, over about 1.2 s.
+- **Approach:** the figure came in for about 0.7 s.
+- **Hold:** it stood still for about 0.6 s. A screenshot showed it standing still, about 4 studs out, with the HUD
+  hidden.
+- **Hit:** it snapped in over 0.14 s, with the FOV punch to 56 and the glitch for 0.35 s.
+- **Black:** 0.7 s, then a 1.5 s fade.
+- No new console errors.
+
+**Not tested:** the fast variant, the Box, Bin, Generator, Grab, Under and Ceiling kinds, and how the sound feels. The
+timings were measured; nobody has listened to them.
+
 ## Where things are
 
 | What | Where |

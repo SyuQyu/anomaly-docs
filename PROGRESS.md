@@ -2,6 +2,13 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-16 (Pandu + Claude): jumpscare lunge re-timed from the research (Gameplay, not saved yet, not published)
+
+- `HorrorController` lunge now runs tell (static stutters, sound duck), slow approach, still hold, then one short hit,
+  black and a slow return. The figure twitches twice instead of the whole time; 20% of scares keep the old fast rush.
+- Tunables in `HorrorShared.LUNGE`. Details and measured timings: SCARE_REWORK_HANDOFF.md "Beat rework".
+- Tested with a fired `Face` scare in Play (timings sampled per frame, screenshot of the hold). Other kinds untested.
+
 ## 2026-12-16 (Aizu + Claude): bigger small text on the Class screen (Lobby, saved v532, not published)
 
 - Owner asked for the small text to be easier to read on every device. On the 1600x900 canvas the screen sits at

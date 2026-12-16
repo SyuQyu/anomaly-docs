@@ -95,8 +95,8 @@ Every new screen, panel, label or button copies the look that is already in the 
   into SurfaceGuis `StarterGui.CounterSurface` / `SupplySurface`. Each is drawn on a clone of
   `ReplicatedStorage.PanelSurfacePart` held 0.25 stud in front of the camera and sized to cover the ScreenGui, so
   layout, tweens and fit code work unchanged. `LobbyClient.PanelTilt.Bind(gui, key, panel, moved)` turns the
-  plane in 3D toward the mouse (pushed back so the near edge never grows), plays a pop-out entrance and moves
-  `Pattern` for parallax. Tunables: `PlayerData.PanelTiltConfig`. Mouse only for tilt; phones get the entrance only.
+  plane in 3D toward the mouse (pushed back so the near edge never grows), plays a pop-out entrance. Keep each
+  `Pattern` at its panel's size (a bigger one shows past the rounded edge), so `PARALLAX` stays 0. Tunables: `PlayerData.PanelTiltConfig`. Mouse only for tilt; phones get the entrance only.
   Do not use 2D `Rotation` on panels with a ScrollingFrame: it breaks the scroll clipping and input (hidden cards
   ate tab clicks in v537). `AlwaysOnTop` SurfaceGuis did not render in Studio captures, so it is off. PC size
   is capped at 0.9 by the `MaxScale` attribute.

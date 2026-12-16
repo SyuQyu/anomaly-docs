@@ -54,6 +54,46 @@ Customers / quota / strikes allowed / anomaly cars (min-max) / minutes open
 
 Backup: `ServerStorage.ScriptBackups.2026-12-16_BeforeDifficultyModes` in both places.
 
+## Delayed payoff for a wrong release (2026-12-16, not saved yet)
+
+From JUMPSCARE_RESEARCH.md point 2. If an anomaly car was released this night, the night does not end quietly.
+- When the night ends (closing, quota, or failed on strikes), every player gets the `Payoff` scare before the report.
+- The figure from the released anomaly stands about 3 studs behind you. The room goes almost silent and a whisper
+  plays.
+- When you turn and look at it, it lunges. If you don't turn within 9 s, it lunges anyway.
+- Then the notice reads "<customer>'s car came back. Something was still in it." and the normal night verdict follows.
+- Wrong quarantines stay scare-free (they only cost a strike).
+
+**Code and config**
+- `ShiftService`:
+  - `settle` sets `shift.Escaped = order.Customer` on a released anomaly.
+  - `run` fires `HorrorService.Scare(player, Config.PAYOFF_KIND)` and waits `PAYOFF_SECONDS` (13) before the
+    verdict notice.
+  - Admin Skip turns the payoff off.
+- `ShiftConfig.PAYOFF_KIND`, `ShiftConfig.PAYOFF_SECONDS`.
+- `ShiftShared.COPY.Notices.StoryEscaped`.
+- `HorrorShared`:
+  - `KINDS.Payoff` (`Behind = true`, no tell, no slow approach).
+  - `PAYOFF`: `DISTANCE` 3.2, `MIN_DISTANCE`, `FOLLOW`, `LOOK_DOT` 0.6, `WAIT` 9, `SOUND`, `DUCK`.
+- `HorrorController.behindStage`:
+  - Places the figure behind the camera. It pulls in if a wall is there, and follows if you walk away while it is
+    behind you.
+  - Breaks when you look at it, then runs the normal lunge.
+- Backup: `ServerStorage.ScriptBackups.2026-12-16_BeforeDelayedPayoff`.
+
+**Tested** in Play after skipping the tutorial, by firing `HorrorService.Scare(player, "Payoff")` from a temp Script:
+- The figure (Killer_08) appeared 3.2 studs behind the camera.
+- After 2.5 s it was moved into view, and the lunge started that frame (0.5 s on screen, then black).
+- The first try, without skipping the tutorial, placed it in front, because the tutorial camera looked at the
+  player. Placement now uses the camera position.
+- No new console errors.
+
+**Not tested:**
+- The server path: a real wrong release followed by the end of the night. It is compile-checked only, because the
+  only debug command (Skip) turns the payoff off.
+- The 9 s timeout lunge.
+- Co-op: every player gets the scare, even ones who did not make the call.
+
 ## Tested (Studio, solo)
 
 - Gameplay: skipping the tutorial started Easy night 1 with 3 customers, quota 3, 3 strikes and 20 minutes. The HUD

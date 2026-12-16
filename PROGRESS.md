@@ -2,6 +2,14 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-16 (Pandu + Claude): delayed payoff for a wrong release (Gameplay, not saved yet, not published)
+
+- If you released an anomaly car during a story night, the figure is standing behind you at the end of the night.
+  Turn round (or wait 9 s) and it lunges. A notice then says the customer's car came back.
+- New: `HorrorShared.KINDS.Payoff` + `PAYOFF`, `HorrorController.behindStage`, `ShiftService` (`shift.Escaped`),
+  `ShiftConfig.PAYOFF_*`, notice `StoryEscaped`. Details: STORY_MODES_HANDOFF.md "Delayed payoff".
+- The client scare was tested in Play. The server trigger (a real wrong release) was not tested.
+
 ## 2026-12-16 (Pandu + Claude): NPC Neck and Turn scares re-timed like the lunge (Gameplay, saved v754, not published)
 
 - Neck and Turn now creep only while you see them from the corner of your eye. When you look straight at one it

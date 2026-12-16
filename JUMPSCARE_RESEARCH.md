@@ -101,7 +101,9 @@ you keep walking. The relief of light coming back is a beat in its own right.
   - **Doors gives a counter-move:** look at Screech and it flees.
   - **Doors also builds in false alarms:** lights flicker with no Rush.
 
-## Recommendations for ANOMALY (not built, for the owner to pick)
+## Recommendations for ANOMALY (for the owner to pick)
+
+Built so far: 1 (lunge recut, saved v753), 4 for Neck/Turn (saved v754), 2 (delayed payoff, not saved yet).
 
 1. **Recut the lunge** (`HorrorController.popMonster`) into this sequence:
    1. **Tell**, 3–8 s before the hit. A random sound from the source object, or 2–3 single-frame image stutters, the

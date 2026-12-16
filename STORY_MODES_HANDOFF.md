@@ -54,7 +54,7 @@ Customers / quota / strikes allowed / anomaly cars (min-max) / minutes open
 
 Backup: `ServerStorage.ScriptBackups.2026-12-16_BeforeDifficultyModes` in both places.
 
-## Delayed payoff for a wrong release (2026-12-16, not saved yet)
+## Delayed payoff for a wrong release (2026-12-16, saved v755, not published)
 
 From JUMPSCARE_RESEARCH.md point 2. If an anomaly car was released this night, the night does not end quietly.
 - When the night ends (closing, quota, or failed on strikes), every player gets the `Payoff` scare before the report.

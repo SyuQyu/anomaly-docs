@@ -10,7 +10,7 @@ Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLI
 - Tested in Play on PC (tilt, clipping, tab click while tilted, close resets) and on the A06 sim (no tilt, same size).
   Backup: `ScriptBackups.2026-12-16_BeforePanelTilt`.
 
-## 2026-12-16 (Pandu + Claude): delayed payoff for a wrong release (Gameplay, not saved yet, not published)
+## 2026-12-16 (Pandu + Claude): delayed payoff for a wrong release (Gameplay, saved v755, not published)
 
 - If you released an anomaly car during a story night, the figure is standing behind you at the end of the night.
   Turn round (or wait 9 s) and it lunges. A notice then says the customer's car came back.

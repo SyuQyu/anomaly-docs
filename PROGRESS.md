@@ -2,6 +2,15 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-16 (Claude): shop panels in real 3D (lobby v540, not published)
+
+- Counter shop and Supply panels now sit on a 3D plane in front of the camera: they turn toward the mouse
+  (12 degrees side to side, 9 up and down) with perspective, and swing out toward the player when they open.
+- Fixed: after scrolling the shop list, SHOP/PASSES tabs could not be clicked (v537 2D rotation bug).
+- The v537 CanvasGroups and `GridClip` are gone; grids are back at `panel.Grid`.
+- Tested in Play on PC: tilt, entrance, wheel scroll, tab switch both ways after scrolling. A06 sim: entrance only,
+  flat at rest, same size. Not tested: taps on a real phone, gamepad. Backup: `ScriptBackups.2026-12-16_BeforePanel3D`.
+
 ## 2026-12-16 (Claude): shop panels tilt toward the mouse (lobby v537, not published)
 
 - Counter shop and Supply panels tilt up to 2.5 degrees toward the mouse; the pattern moves the other way for depth.

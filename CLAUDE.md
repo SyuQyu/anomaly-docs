@@ -91,6 +91,11 @@ Every new screen, panel, label or button copies the look that is already in the 
   0.53, Counter 0.58, Class 0.65), so design sizes must be large: e.g. Settings details 27, Daily captions 32-34.
   Gacha shop on phones: `GachaCounterConfig.SHOP.PhoneGridZoom` (1.5) zooms the card grid to 2 columns through
   `Shop.Grid.Zoom` (UIScale) and the `HomeSize` attribute.
+- **Shop panel tilt (v537):** `LobbyClient.PanelTilt.Bind(gui, panel)` tilts the Counter shop and Supply panels
+  toward the mouse and moves their `Pattern` the other way (tunables: `PlayerData.PanelTiltConfig`). Mouse only
+  (`PreferredInput == KeyboardAndMouse`); phones and gamepads stay flat. A rotated GUI breaks ScrollingFrame
+  clipping, so both panels are CanvasGroups and each grid sits in a CanvasGroup `GridClip`: use
+  `panel.GridClip.Grid`, not `panel.Grid`. PC size is capped at 0.9 by the `MaxScale` attribute.
 - **Text size lock (lobby):** `ReplicatedStorage.TextLock` caps every PlayerGui text at its design size so Roblox's
   Text Size setting cannot overflow fixed layouts. New text is covered automatically; set attribute `TextFree = true`
   only where the box can grow. Tunables in `TextLock.TextLockConfig`.

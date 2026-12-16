@@ -2,6 +2,14 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-16 (Claude): shop panels tilt toward the mouse (lobby v537, not published)
+
+- Counter shop and Supply panels tilt up to 2.5 degrees toward the mouse; the pattern moves the other way for depth.
+  Phones and gamepads stay flat. PC panels are 10% smaller (`MaxScale` 0.9).
+- Panels are now CanvasGroups; grids moved to `Panel.GridClip.Grid` (rotation breaks ScrollingFrame clipping).
+- Tested in Play on PC (tilt, clipping, tab click while tilted, close resets) and on the A06 sim (no tilt, same size).
+  Backup: `ScriptBackups.2026-12-16_BeforePanelTilt`.
+
 ## 2026-12-16 (Pandu + Claude): delayed payoff for a wrong release (Gameplay, not saved yet, not published)
 
 - If you released an anomaly car during a story night, the figure is standing behind you at the end of the night.

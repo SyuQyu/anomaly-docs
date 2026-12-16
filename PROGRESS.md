@@ -2,6 +2,47 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-16 (Aizu + Claude): Daily Reward and Gacha remade from the owner's reference screenshots (Lobby, saved v510, not published)
+
+- Daily Reward (`StarterGui.DailyScreen`, `LobbyClient.DailyScreen`, `DailyRewardConfig.COPY/LOOK`):
+  - Dark rounded panel "DAILY REWARD" with a red X. Day 1-6 in a 3 x 2 grid, Day 7 (free gacha pull) as a big card
+    on the right. Cards are colour gradients by reward kind (coins blue, supplies purple, pull gold), white
+    FredokaOne text with black outline, existing white icons with a drop shadow.
+  - Today's card is the claim button: white outline, gentle pulse, green "TAP TO CLAIM" tag. Claimed days are
+    dimmed with a tilted "CLAIMED" stamp (stamp punches in on claim). Big countdown under the grid ("CLAIM BEFORE
+    IT RESETS" / "NEXT REWARD IN") and one info line about the streak.
+  - Not used from the reference: Daily/Session/Achievement sidebar, Loyalty Point bar, Restore Streak (no such
+    systems), the reference's item art. The paper "Jothem Auto Repair" skin and the separate PhonePanel are gone;
+    one 1200 x 820 layout scales to every screen. On phones it uses the space beside Roblox's top-bar buttons
+    (`GuiService.TopbarInset.Min.X`) instead of staying below the bar, which makes it about 25% bigger on the A06.
+  - Server, streak rules and the claim remote are unchanged.
+- Gacha (`StarterGui.GachaScreen.Content.Shop`, `LobbyClient.GachaScreen`, `GachaCounterConfig.SHOP` + new COPY):
+  - New left side panel: pity box ("LEGENDARY GUARANTEED IN 40 PULLS") with an ODDS button, a scrolling grid of
+    3D-style cards, PULL x1 (blue) and PULL x10 (grey) with coin price, and WARDROBE. The old ODDS / WARDROBE top
+    buttons and the bottom pull menu were removed; the dealer's dialogue line stays at the bottom, centred in the
+    space right of the panel.
+  - Cards: the 7 classes, each with its own live 3D model (`UIAssets.ClassPreviewModels` in a ViewportFrame, head
+    and shoulders), % chance and rarity tag; then one card each for Coins, Supplies, Banners and Name Styles with
+    their summed %. All cards add up to 100%. Tapping any card or ODDS opens the full per-item odds list.
+  - Motion: panel slides in from the left with a small bounce, cards pop in one after another, class models do one
+    turn, buttons rise in, Legendary cards get a slow shine; buttons press down into their edge. Reduce Motion
+    setting turns it into a plain appear. Panel slides out for the awakening cinematic and on LEAVE.
+  - Keys: `ReplicatedStorage.Inputs.GachaContext` (InputContext, priority 2000, sink) with PullOne (E / ButtonX) and
+    PullTen (R / ButtonY), enabled only while the gacha is open. Key chips on the buttons show only for
+    keyboard + mouse (`PreferredInput`).
+  - Not used from the reference: refresh timer / instant refresh (our pool doesn't rotate), auto roll, the
+    "use ticket" toggle (daily free pulls are still used automatically by PULL x1), Robux token shop, pet art.
+  - Pull, reveal, pity, awakening and server logic are unchanged.
+- Tested in Studio Play: PC 1222 x 684, iPhone 13 Pro Max and Galaxy A06 simulators. Daily open, claim (stamp),
+  close; Gacha open through the Studio AwakeningPreview, slide / pop / spin measured, odds list, result summary,
+  E key (pull attempted, "not enough coins"), LEAVE (panel hidden, input context off). No script errors.
+- Not tested: a real phone; a real paid pull with enough coins (only the preview pull); gamepad; Daily on day 7 and
+  a missed-day reset with the new look.
+- Note: a Camera inside a ViewportFrame in StarterGui does not reach the client copy, so the card camera is created
+  in code (same as the Class screen).
+- Backup: `ServerStorage.ScriptBackups.2026-12-16_BeforeDailyGachaRemake` (DailyScreen, GachaScreen,
+  DailyRewardConfig, GachaConfig, GachaCounterConfig modules and both ScreenGuis).
+
 ## 2026-12-16 (Aizu + Claude): Phone layouts for Class, Supply and Counter, phone fixes for Gacha and the HUD (Lobby, saved v503, not published)
 
 - Owner asked for all four screens. On a phone these were the 1600 x 900 desktop canvas shrunk to about 0.37, so

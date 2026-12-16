@@ -64,9 +64,12 @@ Every new screen, panel, label or button copies the look that is already in the 
 - **Start from an existing piece:** clone or copy from a matching panel (the procedure card
   `StarterGui.ProcedureUI.Panel` for small cards) and keep its sizes and spacing.
 - Details: [UI_DESIGN_SYSTEM.md](UI_DESIGN_SYSTEM.md), section "Hands-on repair overlays".
-- **Exception:** lobby Daily Rewards (v494) and Settings (v498) are flat 2D printed workshop documents: paper, ink,
-  one rust accent, Montserrat only. Keep them that way; see [UI_DESIGN_SYSTEM.md](UI_DESIGN_SYSTEM.md) "Exception:
-  Daily Rewards and Settings print family".
+- **Exception:** lobby Settings (v498) is a flat 2D printed workshop document: paper, ink, one rust accent,
+  Montserrat only. Keep it that way; see [UI_DESIGN_SYSTEM.md](UI_DESIGN_SYSTEM.md) "Exception: Daily Rewards and
+  Settings print family".
+- **Daily Reward and the Gacha side panel (v510)** follow the owner's references instead: dark rounded panel,
+  FredokaOne with black text outline, colour-gradient reward cards (Daily), 3D-style cards and buttons with a darker
+  edge below the face (Gacha). Colours and motion live in `DailyRewardConfig.LOOK` and `GachaCounterConfig.SHOP`.
 - **Text size lock (lobby):** `ReplicatedStorage.TextLock` caps every PlayerGui text at its design size so Roblox's
   Text Size setting cannot overflow fixed layouts. New text is covered automatically; set attribute `TextFree = true`
   only where the box can grow. Tunables in `TextLock.TextLockConfig`.

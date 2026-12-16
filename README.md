@@ -94,7 +94,7 @@ Read in this order:
 30. [NPC_PATH_HANDOFF.md](NPC_PATH_HANDOFF.md): customers and staff walk without stopping at every waypoint,
     line up with doors and walk around the open office door leaf instead of getting trapped. Saved v747.
 31. [FIRST_NIGHT_TUTORIAL_HANDOFF.md](FIRST_NIGHT_TUTORIAL_HANDOFF.md) "Cinematic step shots": each
-    First Night step opens with a short letterboxed camera shot of its target, skippable. NOT saved yet.
+    First Night step opens with a short letterboxed camera shot of its target, skippable. Saved v749.
 
 Also here (added 2026-11-21):
 

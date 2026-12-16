@@ -2,7 +2,7 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
-## 2026-12-16 (Pandu + Claude): cinematic shot at the start of each tutorial step (Gameplay, NOT saved, not published)
+## 2026-12-16 (Pandu + Claude): cinematic shot at the start of each tutorial step (Gameplay, saved v749, not published)
 
 - Phase 2 item: cinematic tutorial. Owner's pick: a short camera shot per step, not a long tour.
 - New client module `ShopClient.TutorialCinema` and preplaced `StarterGui.TutorialCinemaUI` (letterbox bars and a SKIP

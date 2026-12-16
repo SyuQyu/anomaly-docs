@@ -86,7 +86,7 @@ Owner feedback: the tutorial was confusing and too wordy. Changes (Gameplay v508
     advanced correctly at every step. Steps after INSPECT were checked earlier by setting client state only.
   - Not tested: the vote with 2+ real players, touch screens, a full real run past INSPECT this session.
 
-## Cinematic step shots (2026-12-16, Pandu + Claude, NOT saved yet)
+## Cinematic step shots (2026-12-16, Pandu + Claude, saved v749, not published)
 
 Phase 2 item "Cinematic tutorial at the start". Owner picked: a short camera shot at the start of each step.
 

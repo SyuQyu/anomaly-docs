@@ -2,6 +2,46 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-16 (Aizu + Claude): Settings, Supply Shop and the supply counter moved to the new panel look (Lobby, saved v516-v521, not published)
+
+Owner: remake Settings from a reference screenshot, then move every lobby UI to the same new look so it is
+consistent, Supplies similar to the Gacha shop. Done this round: Settings, Supply Shop, the supply counter (menu +
+panel), lobby fonts, bottom bar. Not done yet: see "Still old" below.
+
+- **Settings** (`StarterGui.SettingsScreen`, `LobbyClient.SettingsScreen`, `SettingsConfig`): dark panel 880 x 560,
+  header "SETTINGS / AUDIO" with our gear icon, red X, tabs in a left column (icon over label, gold outline when
+  open), rows as dark rounded cards (Title Case title + grey line). Sliders are blue, on/off settings are blue pill
+  toggles, Awakening Scenes is a "Play / Skip" pill dropdown. Info line per tab at the bottom. The paper/stamp/hazard
+  look and the separate PhonePanel are gone; one panel fits phones through `PanelFit`. Not used from the reference:
+  its extra tabs and graphics/pet/crowd settings (the game has no such options).
+- **Supply Shop** (`StarterGui.SupplyScreen`, `LobbyClient.SupplyScreen`): 900 x 600 panel, 3-column grid of item
+  cards like the Gacha cards (group colour gradient: Repair blue, Survival orange, Info purple, Booster gold), item
+  icon, owned "x2" pill, grey TAKE (gold TAKEN) and green coin BUY 3D buttons; tapping a card also takes/leaves it.
+  "TAKING 1/3" side panel with numbered slots, coins pill in the header, item detail in the info line on hover/tap.
+  No longer uses `PhoneLayout`.
+- **Supply counter** (`StarterGui.CounterScreen`, `LobbyClient.SupplyCounter`): the dealer's SHOP / LEAVE /
+  INVENTORY buttons are 3D buttons (CanvasGroups, fade with `GroupTransparency`). The shop panel moved out of
+  `Content` to `CounterScreen.Panel` (760 x 520, own `Fit` scale, slides in from the right): BACK button, coins,
+  SHOP / PASSES pill tabs, 4-column card grid (items: green coin price; passes: green "R$ n" or grey OWNED;
+  inventory: TAKE/TAKEN), status and hints in the info line. Dealer, camera, door and data logic unchanged.
+- **Item icons:** 7 new white line icons drawn by us (`art/supply-icons/`, script `make_supply_icons.py`):
+  TirePatch 99518508894594, DiagnosticChip 121451999524980, JumpPack 131084810664483, SaltPouch 99316412301554,
+  PocketWatch 78193619982627, CctvFilm 119969010090881, LuckyCharm 110380456125629 (Energy Drink and Flare reuse the
+  Daily icons). Passes use the ticket icon for now.
+- **Shared:** `LobbyClient.PanelFit` (Daily now uses it too), `LobbyClient.PanelKit`, `PlayerData.SupplyLookConfig`
+  (lobby only; `ItemConfig` untouched because it must stay identical to Gameplay), new `TypeSheet` tokens/rules.
+- **Fonts:** `TypeSheet` tokens switched to Builder Sans, so every tagged lobby label changes at once. Bottom bar
+  labels (Settings, Daily, Shop, Quick Play, Find a Car) are Builder Sans Bold, white with a black outline, like the
+  reference.
+- **Tested in Studio Play:** PC 1621 x 684 and Galaxy A06 simulator for Settings (tabs, slider drag, dropdown, toggle,
+  X), Supply Shop (cards, TAKE on an item you don't own shows "Buy one first."), counter (enter, SHOP, PASSES, BACK,
+  INVENTORY, BACK, LEAVE: HUD and camera restored). No script errors. Studio had API access off in this session, so
+  player data didn't load: saving a setting, buying and taking could not be checked against the server (the UI
+  showed the change and then rolled back as designed). Not checked: iPhone simulator, a real phone, gamepad.
+- **Backups:** `ServerStorage.ScriptBackups.2026-12-16_BeforeSettingsRemake`, `..._BeforeSupplyCards`.
+- **Still old (next):** HUD car panel / rejoin / server list / toast / VIP prompt, Class (RoleScreen), crew list,
+  announcement banner, the Gacha odds list, the dealer's line plate. Pass cards could get their own icons.
+
 ## 2026-12-16 (Aizu + Claude): Wave pattern on the Daily and Gacha panels (Lobby, saved v513, not published)
 
 - Owner's idea: a pattern on the black panels so they aren't plain. New tileable wave-scale texture drawn by us

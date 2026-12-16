@@ -64,18 +64,30 @@ Every new screen, panel, label or button copies the look that is already in the 
 - **Start from an existing piece:** clone or copy from a matching panel (the procedure card
   `StarterGui.ProcedureUI.Panel` for small cards) and keep its sizes and spacing.
 - Details: [UI_DESIGN_SYSTEM.md](UI_DESIGN_SYSTEM.md), section "Hands-on repair overlays".
-- **Exception:** lobby Settings (v498) is a flat 2D printed workshop document: paper, ink, one rust accent,
-  Montserrat only. Keep it that way; see [UI_DESIGN_SYSTEM.md](UI_DESIGN_SYSTEM.md) "Exception: Daily Rewards and
-  Settings print family".
-- **Daily Reward and the Gacha side panel (v510)** follow the owner's references instead: dark rounded panel,
-  Builder Sans (v512; black outline on Daily text and card %, none on Gacha buttons), colour-gradient reward cards
-  (Daily), 3D-style cards and buttons with a darker edge below the face (Gacha). Colours and motion live in `DailyRewardConfig.LOOK` and `GachaCounterConfig.SHOP`.
+- **Lobby "new panel" family (owner decision 2026-12-16, replaces the old print/paint looks in the lobby):** Daily
+  Reward, the Gacha side panel, Settings, the Supply Shop and the supply counter panel all share one look, copied from
+  the owner's reference screenshots. The owner wants every lobby UI moved to it over time.
+  - Dark rounded panel (151515, corner 20, 2C2C2C edge), our wave-scale `Pattern` fading in at the bottom, red X.
+  - Builder Sans only: ExtraBold headings and numbers, Bold labels, Medium grey captions. White text; black outline
+    on text that sits on colour cards.
+  - Colour-gradient cards and 3D buttons (a darker `Edge` frame 5-7 px under the `Face`), blue pill toggles, pill
+    dropdowns and tabs, an "i" info line at the bottom.
+  - Shared code: `LobbyClient.PanelFit` (fit + use the space beside the Roblox topbar) and `LobbyClient.PanelKit`
+    (press effect, pop-in, title case, Reduce Motion). Shared styles: `TypeSheet` rules `.PanelHeavy/.PanelStrong/
+    .PanelSoft/.PanelSurface/.PanelRaised/.PanelMuted/.PanelEdge`.
+  - Config: `DailyRewardConfig.LOOK`, `GachaCounterConfig.SHOP`, `SettingsConfig.LOOK`, `PlayerData.SupplyLookConfig`
+    (item icons, group colours, buy/take colours).
+- **TypeSheet fonts are Builder Sans since v521** (Title Bold, Button ExtraBold, Body Medium, Quote Medium Italic,
+  Display ExtraBold). Old values were Josefin Sans / Special Elite; screens not yet restyled still use the old
+  paint surfaces.
 - **Text size lock (lobby):** `ReplicatedStorage.TextLock` caps every PlayerGui text at its design size so Roblox's
   Text Size setting cannot overflow fixed layouts. New text is covered automatically; set attribute `TextFree = true`
   only where the box can grow. Tunables in `TextLock.TextLockConfig`.
-- **Phone layouts (lobby):** Class, Supply and Counter switch to a 920 x 380 phone layout through
+- **Phone layouts (lobby):** Class and the counter's dealer menu switch to a 920 x 380 phone layout through
   `LobbyClient.PhoneLayout`: put `Phone_<Property>` attributes on the UI (never `Desk_*`, those are runtime). When
   you add UI to these screens, give it phone values too and check it on the iPhone and Galaxy A06 simulators.
+  New-family panels (Daily, Settings, Supply Shop, `CounterScreen.Panel`) use one canvas scaled by `PanelFit` or
+  their own `Fit` UIScale instead; check them on the Galaxy A06 simulator (text should stay about 11 px or more).
 
 ## Third-party asset security gate (Toolbox / Creator Store)
 

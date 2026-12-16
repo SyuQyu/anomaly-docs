@@ -2,6 +2,41 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-16 (Aizu + Claude): Phone layouts for Class, Supply and Counter, phone fixes for Gacha and the HUD (Lobby, saved v503, not published)
+
+- Owner asked for all four screens. On a phone these were the 1600 x 900 desktop canvas shrunk to about 0.37, so
+  text rendered at 4.5-7 px.
+- New `LobbyClient.PhoneLayout` (+ `PhoneLayoutConfig`). A screen calls `layout:Fit()` instead of `ScreenFit`. When
+  the desktop canvas would fall below `PHONE_BELOW` (0.5), every descendant of the ScreenGui with attributes
+  `Phone_<Property>` gets those values (the desktop value is saved once as `Desk_<Property>` at runtime and restored
+  when the screen is big again). `Phone_Attr_<Name>` overrides an attribute the screen code reads through
+  `layout:Value(item, name)`; `layout:Home(item, "Position")` gives the mode's resting position for slide tweens.
+  The layouts are data on the instances, so they can be tuned in Studio without code.
+- Class (`RoleScreen`), Supply (`SupplyScreen`), Counter (`CounterScreen`): phone canvas 920 x 380.
+  - Class: avatar column, cards + BUY / Robux in the middle, class detail on the right (lore, bonus, or the scrolling
+    skill list for sin classes; skill tags drop under the skill name). "Current class" and "Next level" blocks are
+    hidden on phones. Backdrop darker on phones (`Phone_BackgroundTransparency` 0.08).
+  - Supply: scrolling item rows (name, 2-line detail, count, BUY, TAKE) and the loadout list + status on the right.
+  - Counter: bigger SHOP / LEAVE / INVENTORY menu and a 500 x 364 shop / inventory panel; the panel slide now uses
+    the mode's home position.
+- Gacha already had a compact mode (TouchScale). Bug fixed: the result summary used the top bar's live position,
+  which is off screen while the chrome slides, so on phones "YOUR PULL" landed under Roblox's top bar, covered
+  LEAVE and its OK could not be tapped. It now uses the top bar's home position.
+- While Class, Gacha, Supply, Counter, Daily or Settings is open: touch thumbstick/jump are hidden and
+  `PlayerListUI`, `AdminUI`, `PromptHud` are hidden (`PhoneLayoutConfig.MENU_HIDE_GUIS`), then restored.
+- Crew list (`PlayerListUI`) starts closed on touch devices (attribute `Panel.TouchStartsClosed`); the CREW button
+  opens it. It used to cover the car panel's GET OUT and room-size buttons on phones.
+- Tested in Studio Play, iPhone 13 Pro Max simulator (scale 0.87) and Galaxy A06 (0.65): Class (both tabs, sin skill
+  list), Supply list + loadout, Counter menu + shop panel, Gacha result, OK, pull menu, LEAVE; overlays and touch
+  controls hidden and restored; PC 1222 x 684 Class identical to before. Smallest phone text: 14 (card state, Gacha
+  tag lines) = 9.1 px on A06, 12.2 px on iPhone; most text 16+.
+- Not tested: a real phone; buying / equipping from the phone layouts (only layout and navigation); rotating the
+  phone while a screen is open; Counter and Supply on PC after this change (same mechanism as Class).
+- Studio note: in the device simulator, scripted clicks land about the safe-area inset (47 px on iPhone) to the left
+  of the target; click by coordinates + inset when a button is narrow.
+- Backups: `ServerStorage.ScriptBackups.2026-12-16_BeforePhoneLayouts` (four screen modules, four ScreenGuis,
+  PlayerListClient), LobbyClient in `2026-12-16_BeforeTextLock`.
+
 ## 2026-12-16 (Aizu + Claude): Lobby text no longer grows past its boxes on phones (Lobby, saved v500, not published)
 
 - Owner tested on an iPhone 14 Pro Max: HUD labels ran into each other ("SettingsDaily", "Quick PlayFind a Car"),

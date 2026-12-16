@@ -70,6 +70,9 @@ Every new screen, panel, label or button copies the look that is already in the 
 - **Text size lock (lobby):** `ReplicatedStorage.TextLock` caps every PlayerGui text at its design size so Roblox's
   Text Size setting cannot overflow fixed layouts. New text is covered automatically; set attribute `TextFree = true`
   only where the box can grow. Tunables in `TextLock.TextLockConfig`.
+- **Phone layouts (lobby):** Class, Supply and Counter switch to a 920 x 380 phone layout through
+  `LobbyClient.PhoneLayout`: put `Phone_<Property>` attributes on the UI (never `Desk_*`, those are runtime). When
+  you add UI to these screens, give it phone values too and check it on the iPhone and Galaxy A06 simulators.
 
 ## Third-party asset security gate (Toolbox / Creator Store)
 

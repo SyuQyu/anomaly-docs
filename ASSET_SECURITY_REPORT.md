@@ -866,3 +866,45 @@ descendants or scripts to inspect. Every one loads (`ContentProvider` Success, `
   only 0.1 s.
 - Community uploads that turned up in the same searches were not used. Some were ripped from other games, such as
   SCP: CB and Left 4 Dead 2, or had unclear rights.
+
+## Retail products and the wrench tool (2026-12-16, Pandu + Claude)
+
+Replaces the hand-built Part props the owner flagged ("use real 3D models, not ones you build yourself"). Candidates
+were inserted into `ServerStorage.AssetReview.PropAudit`, walked recursively (classes, every LuaSourceContainer with
+path and source length, mesh/texture/decal/SurfaceAppearance ids, PackageLinks), and Play was not run while they sat
+there. No third-party code was run. The folder was deleted afterwards; only the static meshes we used live on.
+
+### In use
+
+| Asset | ID | Creator | Descendants | Scripts | Dependencies | Used in | Decision |
+|---|---|---|---|---|---|---|---|
+| Wrench (Mesh) | [2563228951](https://create.roblox.com/store/asset/2563228951) | 980246 | 2 (Part + SpecialMesh) | 0 | mesh 473315979, texture 473316678 | `ToolModels.Wrench`, `NightDetails.Wrench`, `Products.WrenchSet` (rebuilt as MeshParts via `AssetService:CreateMeshPartAsync`) | **STATIC ASSET** |
+| Screwdriver (Mesh) | [2563229540](https://create.roblox.com/store/asset/2563229540) | 980246 | 1 (MeshPart) | 0 | mesh 473579309, texture 473316678 | `Products.ScrewdriverSet` (x4 on the old blue card) | **STATIC ASSET** |
+| Bosch Car Battery | [174885833](https://create.roblox.com/store/asset/174885833) | MIK0_San | 25 (Parts + Block/CylinderMesh + 1 Decal + Camera) | 0 | decal 123109793 | `Products.Battery` (ThumbnailCamera removed) | **STATIC ASSET** |
+| Tyre (Tire) Prop | [88930780236876](https://create.roblox.com/store/asset/88930780236876) | Regole_CKC | 4 (MeshPart + SurfaceAppearance + Camera) | 0 | mesh 108012964876445; SurfaceAppearance ColorMap 74688436015872 **failed to load** (rendered white), so the SurfaceAppearance was removed and the mesh is tinted rubber | `Products.Tire` | **STATIC ASSET** |
+| Pressure Gauge! | [1186213426](https://create.roblox.com/store/asset/1186213426) | Phosphorost | 38 (Parts + 1 CylinderMesh + 1 SpecialMesh) | 0 | none | `Products.PressureGauge` (dial inside the old card + blister) | **STATIC ASSET** |
+
+Note: the battery decal carries a real brand name (BOSCH). Swap the decal if the owner does not want real brands.
+
+### Rejected (deleted from the place)
+
+| Asset | ID | Creator | Finding | Decision |
+|---|---|---|---|---|
+| Realistic Tires | 131247677717086 | healiattel | 2 Scripts, 2 ModuleScripts, 1 LocalScript (`LightConfig`, `VFXParticles.FXBuilder.Material`, a LocalScript in a hidden ScreenGui) | **REJECTED — suspicious or executable third-party content found** |
+| Floor Jack (Tune Side reupload) | 123917818454263 | Silv3rVvTurboPvEpic1 | Script + 2 ModuleScripts `LightConfig` hidden under `Body.Union.Weld` | **REJECTED — suspicious or executable third-party content found** |
+| Miyazu Garage Socket Wrench Set (reupload) | 122374277468079 | Storbe0937 | Script `Runtime` and a 35 KB LocalScript `ScreenBuilder` hidden under a SpecialMesh / InputBinding, plus a RemoteFunction, a ScreenGui and InputActions | **REJECTED — suspicious or executable third-party content found** |
+| Stylized Pressure Gauge | 97433720793452 | cube3D | 3 ModuleScripts (`PrimitiveGen.DSL` 49 KB, `Runtime`, `Generator`) | **REJECTED — suspicious or executable third-party content found** |
+| Floor Jack - Tune Side | 5340384297 | BERcarros_545 | Insert tool flagged scripts (sandboxed) but the walk found none | **REJECTED — incomplete security inspection** |
+| Car battery | 945971321 | Mister_Thomas | Insert tool flagged scripts (sandboxed) but the walk found none | **REJECTED — incomplete security inspection** |
+
+Static but not used (deleted): Wrench 116843599 (RevySquared), Electric Car Spare Tire 4848099800 (DabMemeMLG), Tyre
+13214374641 (TheMars_1231), Garage Tool Box 9684113113 (nahchao).
+
+### Not replaced
+
+- `ServerStorage.RepairTemplates.CarJack` (37 parts + 4 unions, animated sub-models Arm/Handle/SaddleSet). Both
+  floor jack candidates were rejected; a static replacement must keep the Arm/Handle pivots, so it stays hand-built.
+- `ReplicatedStorage.Shop.RepairAssets.Wrench` (socket wrench for the lug nut / battery terminal minigames,
+  primary `Socket`). Swapped and then restored, because the minigames line the socket up on the nut.
+
+Backups of every template touched: `ServerStorage.TemplateBackups.2026-12-16_BeforePropAudit`.

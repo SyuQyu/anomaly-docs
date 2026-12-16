@@ -2,6 +2,27 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-16 (Pandu + Claude): re-check pass, store models instead of hand-built props (gameplay, not saved yet)
+
+- **Props swapped to Creator Store meshes** (security gate in [ASSET_SECURITY_REPORT.md](ASSET_SECURITY_REPORT.md),
+  "Retail products and the wrench tool"). Base parts, attributes and the `Visual` layout are kept, and the front is
+  still local -Z:
+  - `RetailAssets.Products.Tire`, `Battery`, `WrenchSet` (5 mesh wrenches in the red tray), `ScrewdriverSet`
+    (4 mesh screwdrivers on the blue card), `PressureGauge` (mesh dial in the card blister).
+  - `Shop.ToolModels.Wrench` (held in first person) and `Workspace.ShopSetup.NightDetails.Wrench`: a MeshPart
+    `WrenchMesh` (1.72 studs, welded to the invisible `Handle`, so `View`/`Grip` are unchanged).
+  - Backups: `ServerStorage.TemplateBackups.2026-12-16_BeforePropAudit`.
+- **Not replaced:** `RepairTemplates.CarJack` (animated, both jack candidates rejected) and `RepairAssets.Wrench`
+  (minigame socket wrench, restored).
+- **Moved, not deleted:** a T-posing `Workspace.Character_Male_36` standing in the office, a stray copy of
+  `ServerStorage.NpcCharacters.Character_Male_36`. Now in `ServerStorage.AuditMoved_2026-12-16` (attribute
+  `MovedFrom`). Delete it if nobody misses it.
+- **Checked, OK:** all 21 `AnomalyCctv.Monsters` are real meshes; every scare and NPC-scare sound name resolves.
+- **Tested in Play:** the wrench in hand (key 4), and Tire / Battery / WrenchSet / ScrewdriverSet / PressureGauge
+  cloned onto their shelf slots (D2, D3, D5) for screenshots. Restock through the real service was not run.
+- **Open:** the story HUD top-right text is hard to read over the signage behind it; the clock stayed 23:40 for the
+  whole tutorial (not investigated); the Bosch decal is a real brand.
+
 ## 2026-12-16 (Claude): shop panels in real 3D (lobby v540, not published)
 
 - Counter shop and Supply panels now sit on a 3D plane in front of the camera: they turn toward the mouse

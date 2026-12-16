@@ -2,6 +2,22 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-16 (Aizu + Claude): rest of the lobby UI moved to the new panel look (Lobby, saved v530, not published)
+
+- Restyled in place (layouts and logic kept): HUD car panel (START / GET OUT / mode / privacy / room size), Rejoin,
+  server list (red X close), toast, VIP prompt, top timer text, Class screen, crew list panel, Gacha Odds, Gacha
+  coins + LEAVE, and the dealer line plate on the gacha and supply counters.
+- Small script edits only:
+  - `LobbyClient.fitOne`: a top/left-anchored panel now fits the space below/right of its own position, so the car
+    panel no longer runs off the bottom on phones.
+  - `RoleScreen`: Action button face/edge colours per state; ring stroke follows the ring colour.
+  - `GachaScreen.setLeave`: also fades the new `Look` CanvasGroup.
+- New rounded 9-slice panel image: `art/panel-slice/` (uploaded as 135616909607116).
+- Tested in Studio, PC and Galaxy A06 sim: car panel (host view, wide phone layout), VIP prompt, toast, list + X,
+  Rejoin, Class (Buy then Wear colour), Odds, counter menu + LEAVE. No errors.
+- Not tested: server-side actions (Studio API access off), real phone, gamepad, iPhone sim.
+- Backups: `ScriptBackups.2026-12-16_BeforeHudPanels`, `_BeforeClassRestyle`, `_BeforeOddsAndLine`.
+
 ## 2026-12-16 (Pandu + Claude): Easy / Medium / Hard story nights with quota and game over (Lobby + Gameplay, saved Gameplay v752 + Lobby v528, not published)
 
 - Lobby car modes are now Easy (3 nights), Medium (4), Hard (5) and Endless. `MatchConfig.MODES` was changed in both

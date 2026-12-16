@@ -77,9 +77,15 @@ Every new screen, panel, label or button copies the look that is already in the 
     .PanelSoft/.PanelSurface/.PanelRaised/.PanelMuted/.PanelEdge`.
   - Config: `DailyRewardConfig.LOOK`, `GachaCounterConfig.SHOP`, `SettingsConfig.LOOK`, `PlayerData.SupplyLookConfig`
     (item icons, group colours, buy/take colours).
+  - Since v530 the HUD car panel, Rejoin, server list, toast, VIP prompt, Class screen, crew list, Gacha Odds and the
+    dealer line plate use it too. PaintUI `PaintButton` TextButtons keep their API: the paint `Frame` was replaced
+    by `Edge` + `Face` frames under the `PaintLabel`, so scripts still set `.Text` / `.BackgroundColor3`.
+  - Where a script fades an image (`LineShade`, `Odds.Paint`), the image is our rounded 9-slice
+    `rbxassetid://135616909607116` (SliceCenter 24,24,72,72; source `art/panel-slice/`), so the fade still works.
+  - Class `ActionButton`: face/edge colours per state come from its attributes `<State>Ink` / `<State>Edge`.
+    Class rings are round frames; `paintRing` copies the ring colour to its `Edge` stroke.
 - **TypeSheet fonts are Builder Sans since v521** (Title Bold, Button ExtraBold, Body Medium, Quote Medium Italic,
-  Display ExtraBold). Old values were Josefin Sans / Special Elite; screens not yet restyled still use the old
-  paint surfaces.
+  Display ExtraBold). Crew list player names keep their cosmetic name-style font on purpose.
 - **Text size lock (lobby):** `ReplicatedStorage.TextLock` caps every PlayerGui text at its design size so Roblox's
   Text Size setting cannot overflow fixed layouts. New text is covered automatically; set attribute `TextFree = true`
   only where the box can grow. Tunables in `TextLock.TextLockConfig`.

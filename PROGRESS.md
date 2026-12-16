@@ -2,6 +2,15 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-16 (Aizu + Claude): bigger small text on the Class screen (Lobby, saved v532, not published)
+
+- Owner asked for the small text to be easier to read on every device. On the 1600x900 canvas the screen sits at
+  about 0.65 scale on PC and phone, so small text is now 18-24 (was 12-19); phone `Phone_TextSize` raised to 17-20.
+- Boxes moved to fit: Levels panel (hint, rule, XP bar, list; height 272), Detail lore box 100 tall (phone 98), bonus,
+  skills list and `StateText` Y attributes, `SinHeight` 466 / `ShopHeight` 316. Card name max text size 11 -> 15.
+- Checked on PC and the Galaxy A06 sim (Shop and Exclusive tabs): no overlap, no errors.
+- Backup: `ScriptBackups.2026-12-16_BeforeClassTextSize`.
+
 ## 2026-12-16 (Pandu + Claude): jumpscare research, frame by frame (docs only)
 
 - Studied the jumpscares of That's Not My Neighbor, Doors, I'm on Observation Duty and Shinkansen 0, stepping through

@@ -100,6 +100,10 @@ Every new screen, panel, label or button copies the look that is already in the 
   Do not use 2D `Rotation` on panels with a ScrollingFrame: it breaks the scroll clipping and input (hidden cards
   ate tab clicks in v537). `AlwaysOnTop` SurfaceGuis did not render in Studio captures, so it is off. PC size
   is capped at 0.9 by the `MaxScale` attribute.
+- **UI sounds (lobby, v543):** every new button gets tag `UISound` (or `PaintButton`) for hover + click; give
+  templates the tag so clones inherit it. Attribute `Sound` picks another clip from `SoundService.UISounds`, `"None"`
+  when the script plays its own sound. Tag a panel `PaintPanel` for the open sound; it plays when the panel or its
+  ScreenGui/SurfaceGui turns on. No new audio IDs without the asset gate.
 - **Text size lock (lobby):** `ReplicatedStorage.TextLock` caps every PlayerGui text at its design size so Roblox's
   Text Size setting cannot overflow fixed layouts. New text is covered automatically; set attribute `TextFree = true`
   only where the box can grow. Tunables in `TextLock.TextLockConfig`.

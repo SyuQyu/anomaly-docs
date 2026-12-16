@@ -2,6 +2,16 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-17 (Claude): UI sounds on every lobby button (lobby v543, not published)
+
+- 34 lobby buttons had no sound: Counter menu/shop, Supply, Gacha shop, Daily, Settings, crew toggle, close
+  buttons, admin panel. They now play the existing Hover/Click clips through tag `UISound`.
+  Wardrobe swatches and the Odds button play their own click/deny in code, so they have `Sound = "None"`.
+- Daily and Settings panels and the Gacha wardrobe now play the Open sound (tag `PaintPanel`).
+- `UISound` now finds the panel's LayerCollector, so the 3D Supply panel (SurfaceGui) keeps its Open sound.
+- Tested in Play: hover + click on the Counter menu and tabs; Open on Settings, Daily and Supply. No new audio.
+  Backup: `ScriptBackups.2026-12-17_BeforeUISoundPass`. Gameplay place UIs were not touched.
+
 ## 2026-12-16 (Pandu + Claude): re-check pass, store models instead of hand-built props (gameplay, not saved yet)
 
 - **Props swapped to Creator Store meshes** (security gate in [ASSET_SECURITY_REPORT.md](ASSET_SECURITY_REPORT.md),

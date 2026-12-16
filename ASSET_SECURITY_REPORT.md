@@ -834,3 +834,35 @@ were there.
 - They live in `ReplicatedStorage.Shop.NpcScare.Sounds` as `Stretch`, `Snap` and `Turn`.
 - `Sting` there reuses the existing horror Sting id (1837950656). That is not a new asset.
 - Bone-crack sound only: no blood or gore visuals.
+
+## Jumpscare rework audio (2026-12-16, Pandu + Claude)
+
+None of these were inserted. Each ID is set on our own `Sound`, cloned from `HorrorSounds.Sting`, so there are no
+descendants or scripts to inspect. Every one loads (`ContentProvider` Success, `IsLoaded`). Decision for all:
+**STATIC ASSET**.
+
+| Name in `HorrorSounds` | ID | Creator | Library name | Length |
+|---|---|---|---|---|
+| Rise1 | 9043343896 | APMOfficial | REVERSE NOISE HARD END 17 | 2.1 s |
+| Rise2 | 9043344078 | APMOfficial | REVERSE NOISE HARD END 21 | 2.5 s |
+| Rise3 | 9043342825 | APMOfficial | REVERSE NOISE HARD END 01 | 2.5 s |
+| Impact1 | 9043338036 | APMOfficial | BIG IMPACT HIT 11 | 1.9 s |
+| Impact2 | 9043338951 | APMOfficial | FEAR HIT 10 | 7.6 s |
+| Impact3 | 9043338954 | APMOfficial | FEAR HIT 12 | 6.8 s |
+| Impact4 | 9043341682 | APMOfficial | DRY BOOM 01 | 1.3 s |
+| GhostScream1 | 9043346099 | APMOfficial | HORROR SCREAM 10 | 6.5 s |
+| GhostScream2 | 9043346336 | APMOfficial | HORROR SCREAM 14 | 7.5 s |
+| GhostScream3 | 9125474505 | ProSoundEffects | Creature Screech Pterodactyl Vocals Screams 6 | 0.8 s |
+| MonsterScream1 | 9125478014 | ProSoundEffects | Creature Vocal Spider Screech Low To Midrange 1 | 2.1 s |
+| MonsterScream2 | 9113987787 | ProSoundEffects | Creature Vocal Huge Groan Spider Screech 3 | 3.4 s |
+| MonsterScream3 | 9113987655 | ProSoundEffects | Creature Vocal Huge Groan Spider Screech 1 | 4.0 s |
+| After1 | 9043349874 | APMOfficial | HORROR BREATH OUT 03 | 7.1 s |
+| After2 | 9043350339 | APMOfficial | HORROR BREATH OUT 10 | 8.0 s |
+| Braam (spare, unused) | 9043342758 | APMOfficial | DARK BRAAM 11 | 3.8 s |
+| StareWhisper | 9043347318 | APMOfficial | DISTURBED WHISPERS 09 ("Someone is here") | 4.6 s |
+
+- All the APM entries come from the Epic Score album "Horror Tools: Impacts, Noises, Reverses and Vocal Elements".
+- One candidate, 9113980644 (Creature Mix Giant Crab Monster Roar Growl 4), was not used: it loaded with a length of
+  only 0.1 s.
+- Community uploads that turned up in the same searches were not used. Some were ripped from other games, such as
+  SCP: CB and Left 4 Dead 2, or had unclear rights.

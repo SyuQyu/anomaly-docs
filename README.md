@@ -88,6 +88,9 @@ Read in this order:
 28. [NPC_SCARES_HANDOFF.md](NPC_SCARES_HANDOFF.md): customers scare one player without being anomalies (neck
     stretches when you look, head turns to follow you, a copy stands behind you). Not clues. Play-tested with Force.
     Saved v740.
+29. [SCARE_REWORK_HANDOFF.md](SCARE_REWORK_HANDOFF.md): jumpscares lunge in from a distance, face you, twitch,
+    and scream in a ghost or monster voice from licensed APM / Pro Sound Effects sounds. Play-tested by server call.
+    NOT saved yet.
 
 Also here (added 2026-11-21):
 

@@ -2,6 +2,27 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-16 (Pandu + Claude): jumpscares reworked so they are less stiff, with new sounds (Gameplay, NOT saved, not published)
+
+- Phase 2 item: Aizu's note "jumpscares feel stiff and not scary; sounds are generic".
+- **What was wrong.** In Play, the figure popped in 2.4 studs away and stayed glued to the camera. Its face often did
+  not show. Every kind played the same `Sting` + `Boom`. The horror sounds were never preloaded.
+- **Movement now** (`HorrorController.popMonster`):
+  - The figure lunges in from about 5.5 studs, off to one side, overshoots and settles back.
+  - It pitches toward the camera, twitches its head, and follows the camera with a little lag.
+  - In 40% of `Face` scares it first stands still and silent for 0.5 s while a whisper plays, then lunges.
+- **Sound now:**
+  - A random `Impact` hit plus a voice that suits the figure: `GhostVoice` for ghosts, `MonsterVoice` for monsters.
+  - The voice fades out when the figure goes. Then an `After` breath plays.
+  - Box, Bin and Generator get a reverse `Rise` that ends exactly on the hit.
+  - All horror sounds are now preloaded.
+- 17 new sounds, all from the licensed libraries (APM "Horror Tools" and Pro Sound Effects). See
+  ASSET_SECURITY_REPORT.md.
+- **Tested:** Play with a temp Script, Grab / Face / Box / Under, frame-by-frame lunge log, video, no leftovers, no
+  new errors.
+- **Not tested:** listening on headphones and the volume balance, scares reached through real gameplay, phones.
+- Details: [SCARE_REWORK_HANDOFF.md](SCARE_REWORK_HANDOFF.md).
+
 ## 2026-12-16 (Aizu + Claude): Settings, Supply Shop and the supply counter moved to the new panel look (Lobby, saved v516-v521, not published)
 
 Owner: remake Settings from a reference screenshot, then move every lobby UI to the same new look so it is

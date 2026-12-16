@@ -86,6 +86,11 @@ Every new screen, panel, label or button copies the look that is already in the 
     Class rings are round frames; `paintRing` copies the ring colour to its `Edge` stroke.
 - **TypeSheet fonts are Builder Sans since v521** (Title Bold, Button ExtraBold, Body Medium, Quote Medium Italic,
   Display ExtraBold). Crew list player names keep their cosmetic name-style font on purpose.
+- **Lobby text size rule (v535):** check text on the Galaxy A06 sim at its real size (TextSize x every UIScale
+  above it). Aim for 12 px or more there. Panels are scaled down a lot on phones (Daily 0.37, Supply 0.51, Settings
+  0.53, Counter 0.58, Class 0.65), so design sizes must be large: e.g. Settings details 27, Daily captions 32-34.
+  Gacha shop on phones: `GachaCounterConfig.SHOP.PhoneGridZoom` (1.5) zooms the card grid to 2 columns through
+  `Shop.Grid.Zoom` (UIScale) and the `HomeSize` attribute.
 - **Text size lock (lobby):** `ReplicatedStorage.TextLock` caps every PlayerGui text at its design size so Roblox's
   Text Size setting cannot overflow fixed layouts. New text is covered automatically; set attribute `TextFree = true`
   only where the box can grow. Tunables in `TextLock.TextLockConfig`.

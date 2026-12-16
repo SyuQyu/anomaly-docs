@@ -2,6 +2,18 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-16 (Aizu + Claude): small text made bigger on every lobby screen (Lobby, saved v535, not published)
+
+- Measured real on-screen text size (TextSize x UIScales) on the Galaxy A06 sim for every lobby screen, then raised
+  the small ones: car panel captions and VIP tags, crew list, Settings (details 27, tabs 27, rows 124 tall), Daily
+  (reward names 34, claim tag 32, caption 34, info 34), Supply Shop (titles 26, owned 24, loadout hint/slots 24-25),
+  counter shop (tabs 26, owned 24), Gacha (Odds rows 21-22, pull/wardrobe labels 26-28, menu line 26).
+- Gacha shop on phones was about 7-9 px: the card grid now zooms to 2 columns there (`SHOP.PhoneGridZoom` 1.5,
+  small `GachaScreen.fit` edit), so card text is now about 11-16 px. PC keeps 3 columns.
+- A06 after the change: everything 12 px or more except the Supply TAKE label, Gacha tags and pull labels (10-11 px,
+  limited by card and button size). Checked visually on A06 (Gacha, Daily, Supply) and PC (Gacha). No errors.
+- Backup: `ScriptBackups.2026-12-16_BeforeTextSizePass` (all changed GUIs, GachaScreen, GachaCounterConfig).
+
 ## 2026-12-16 (Pandu + Claude): jumpscare lunge re-timed from the research (Gameplay, saved v753, not published)
 
 - `HorrorController` lunge now runs tell (static stutters, sound duck), slow approach, still hold, then one short hit,

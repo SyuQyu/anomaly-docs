@@ -57,6 +57,33 @@ Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLI
   - **Tested:** in Play, a copy of the service claimed the laptop for the real player and a fake second player.
     Both attributes were set and the prompt stayed enabled. Releasing the fake player kept the real one.
   - **Not tested:** two real clients, and the open/close path through E (the MCP cannot press prompts).
+- **Scares: aftermath and the Watcher** (`HorrorShared.AFTER` / `WATCHER`, `HorrorController.aftermath` /
+  `watcher`, `HorrorService.Watch`):
+  - **Why:** Pandu said the scares were still not tense enough. Research (Valve's L4D pacing talk, Frictional's
+    "9 lessons", Game Developer articles on scares, startle research) said the same thing twice: the dread before
+    and after a scare matters more than the hit, and fake-outs should outnumber real scares.
+  - **Aftermath:** every lunge scare now ends with a looping heartbeat (7 s, then a 4 s fade) and the ambience
+    returns over 7 s instead of 2.
+    - Half the time (`LINGER_CHANCE` 0.5), the same figure is still standing 9-14 studs ahead as the screen
+      fades back in.
+    - After 2.4 s the nearby lights flicker and it is gone.
+    - Payoff (`Behind`) scares skip this.
+  - **Watcher (new fake-out, client only):** a figure stands still and silent out of the player's view, 110-170°
+    from where they look and 10-18 studs away. If a teammate is 6-45 studs away, it stands right behind that
+    teammate instead, and only this player sees it.
+    - It vanishes with a whisper and a light flicker once looked at for 0.3 s, when the player gets within
+      5 studs, or after 14 s. It never attacks.
+    - **Timing:** the server rolls every 20 s per player (15 %). It needs `HorrorService.Ready` and at least
+      150 s since that player's last Watcher, and never fires in the tutorial or after the shift ends.
+  - **Variety:** the server no longer picks the same monster twice in a row.
+  - **Tested:** in Play.
+    - A Watcher (Pocong, Jiangshi, Tuyul) appeared behind the player, stayed visible at the edge of view and
+      vanished when looked at directly.
+    - Of 3 Face scares, 2 left a lingering figure (Killer_08 at 10.8 studs for about 2.4 s; Manananggal captured
+      on screen), and the heartbeat played.
+    - No new console errors.
+  - **Not tested:** the co-op version behind a teammate (needs two clients), and the random server timing.
+    Video capture failed because drive C: is full.
 - **Backups:** under `ScriptBackups` and `TemplateBackups`:
   - `2026-12-17_BeforePrankScare`
   - `BeforeBoardOutside`
@@ -65,6 +92,7 @@ Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLI
   - `BeforeShutGrace`
   - `BeforeCctvSelfVisible`
   - `BeforeLaptopShared`
+  - `BeforeScareAftermath`
 
 ## 2026-12-17 (Pandu + Claude): jumpscare sound mix rebuilt (Gameplay, saved v778, not published)
 

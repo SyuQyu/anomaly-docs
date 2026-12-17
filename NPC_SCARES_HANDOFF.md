@@ -100,6 +100,12 @@ How the client poses the customer:
 - The neck and head pose is a client-only change to the Neck joint. With R15 `AnimationConstraint` that is
   `Attachment0.CFrame`, with `Motor6D` it is `C0`.
 - The pose is restored exactly at the end.
+- **Our own characters (`ServerStorage.NpcCharacters`, the real customers) have no Neck joint.** They are one skinned
+  `Body` MeshPart with Mixamo bones, plus invisible welded helper parts. Before 2026-12-17 `jointOf` found no joint
+  on them, so Neck and Turn silently did nothing on real customers (only the `StandIn` test rig moved). Now
+  `boneJoint` runs first: it turns the `mixamorig:Neck` bone (`Bone.CFrame`) around world up for the head turn, and
+  moves the `mixamorig:Head` bone up for the stretch. The skinned mesh stretches by itself, so no neck piece is added.
+  Bone names: `NpcScareShared.BONES`. The `Motor6D` / `AnimationConstraint` path stays for R15 rigs.
 - `Behind` clones the customer locally. Prompts, sounds, scripts and BillboardGuis are removed, and the parts are
   anchored and non-colliding.
 
@@ -121,11 +127,25 @@ The test used the `StandIn` customer template, anchored in `Workspace.Customers`
 - All four sounds load (`IsLoaded`).
 - No new console errors, and no test objects left behind.
 
+## Tested on our own characters (Play, 2026-12-17)
+
+A real retail shopper (`RetailCustomerService.Spawn`, look `Character_Male_43`, state `WaitingInQueue`) was anchored
+11 studs from the camera and each scare was fired through the real `NpcScare` remote.
+
+| Scare | Result |
+| --- | --- |
+| Neck | In the edge of view the head bone rose 1.38 (`CreepMax` 1.4) and stayed. Looking straight at it: held 0.7 s, shot up to 2.76 above rest, held, snapped back, then reset to rest exactly (0.28). The jacket collar and neck stretch with the mesh. |
+| Turn | Body facing away. The neck bone turned 36, 66, 96, 126, 151 degrees over 5 s and the face looked at the camera over the back. When caught it snapped and reset. |
+
+- The white lines around the shopper's collar in the screenshots are the tutorial `ObjectiveHighlight` on the shutter
+  panel behind it, not part of the NPC.
+- No new console errors. Backup: `ServerStorage.ScriptBackups.2026-12-17_BeforeNpcScareBones`.
+
 ## Not tested / open
 
 - The automatic picker in a real shift. It needs customer 2 or later, so it was not reached in the tutorial. Only
   `Force` was used.
-- Real customers with their animations and looks (only the `StandIn` template was used). A seated customer on the
-  bench is the main case for Neck and Turn.
+- A seated customer on the bench, and a customer while an idle/act animation plays (the bone pose is added under
+  the animation, so a big head animation may fight it).
 - How it feels with real walking and turning, and the volume next to the real ambience.
 - Multiplayer: by design only the scared player sees it.

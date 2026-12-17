@@ -2,6 +2,16 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-17 (Pandu + Claude): Neck and Turn scares now work on our own customers (Gameplay, NOT saved yet)
+
+- Pandu saw the default Roblox block NPC in the scare screenshots. That was the `StandIn` test rig used for the
+  2026-12-15 test; real customers already use our `NpcCharacters`. But on our characters (one skinned mesh with
+  Mixamo bones, no Neck joint) Neck and Turn did nothing at all.
+- `NpcScareController` now moves the `mixamorig:Neck` / `mixamorig:Head` bones (`boneJoint`), and the mesh stretches
+  by itself. New `NpcScareShared.BONES`. Details: NPC_SCARES_HANDOFF.md.
+- Tested in Play on a real shopper (`Character_Male_43`): Neck creep, freeze, hit and reset; Turn creep to 151° and
+  snap. Not tested: seated customer, a customer mid-animation, the automatic picker in a real shift.
+
 ## 2026-12-17 (Claude): UI sounds on every lobby button (lobby v543, not published)
 
 - 34 lobby buttons had no sound: Counter menu/shop, Supply, Gacha shop, Daily, Settings, crew toggle, close

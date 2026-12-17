@@ -2,7 +2,7 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
-## 2026-12-17 (Pandu + Claude): prank scare, board, shelves, doors, shut bays, CCTV, shared laptop, scare aftermath, jack slip (Gameplay, saved v792, not published), double (Gameplay, NOT saved)
+## 2026-12-17 (Pandu + Claude): prank scare, board, shelves, doors, shut bays, CCTV, shared laptop, scare aftermath, jack slip (Gameplay, saved v792, not published), double (Gameplay, saved v793)
 
 - **Prank / Scare Everyone perk** (`HorrorShared.KINDS.Prank`, `HorrorController.Play`):
   - **Old problem:** 1.5-3.5 s of light flicker telegraphed it. Then the figure stood 5 studs away in a lit
@@ -106,7 +106,7 @@ Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLI
     - The minigame UI came back and the session continued.
     - No new console errors (the one `AssistantCommand` error was my own probe).
   - **Not tested:** the fake-out branch on screen, and real customer cars.
-- **Double scare (fake teammate), after v792, NOT saved** (`HorrorShared.DOUBLE`, `HorrorService.Double`,
+- **Double scare (fake teammate), saved v793** (`HorrorShared.DOUBLE`, `HorrorService.Double`,
   `HorrorController.double`):
   - **Trigger:** the Watcher loop. When its roll passes, 40 % of the time it sends a Double instead of a Watcher,
     with the same gap (150 s) and `Ready` check.

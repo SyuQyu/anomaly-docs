@@ -2,6 +2,41 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-17 (Pandu + Claude): failed nights leave scars instead of ending the run (Gameplay, NOT saved, not published)
+
+Pandu's rule: a failed night no longer ends the story. Each failed night counts one fail and leaves a mark that stays
+for the rest of the run. 1st fail: the shop gets wrecked. 2nd fail: a dark red sky (not too red). 3rd fail: a giant
+figure stands in the forest behind the shop, and that is the game over.
+
+- **Verdicts** (`ReplicatedStorage.Shop.StoryConfig.VERDICT`): new `Lost` = night failed (quota missed or strikes) but
+  the run goes on. `Failed` (final, BACK TO LOBBY) now only happens on the 3rd failed night (`SCARS.Max = 3`).
+  Clearing the last night with fewer than 3 fails is `Won`, even if that last night was itself lost (the report then
+  shows the quota line and the fail count). `NewShiftRemote` now also starts the next night after `Lost`.
+- **Owner:** `ShiftService` keeps `storyFails` (module level, like `shiftNumber`, so it lasts for the server's run) and
+  publishes `shift.Fails` / `shift.MaxFails`. After the night's verdict it calls `StoryScarService.Apply(storyFails)`
+  and fires notice `StoryScar1..3`; on the 3rd it waits `SCARS.RevealSeconds` (6) before the report.
+- **New `ServerScriptService.ShopSystem.StoryScarService`:** `Apply(level)` only ever goes up. Level 1 clones
+  `ServerStorage.StoryScars.Damage`; level 2 swaps the Lighting Sky for `StoryScars.RedSky`, enables
+  `Lighting.StoryRedGrade` and tweens the Atmosphere to the `Red*` attributes stored on it (all tunable in Studio);
+  level 3 clones `StoryScars.Figure` and loops its Idle at half speed.
+- **Templates** (`ServerStorage.StoryScars`): `Damage` = 2 trash/paper piles, a pile of fallen planks in bay 1,
+  boards nailed over the back wall, 3 clones of our `CleaningAssets.Debris` (no Mess tags, so they don't block
+  customers). `Figure` = our `Character_Monster_08` scaled x4 (about 45 studs), at (-122, 0, 168) facing the back
+  door, with 2 dim red PointLights (`FrontGlow`, `BackGlow`) because unlit it is invisible at night. `RedSky` =
+  Creator Store skybox "Third Trumpet" (static, see ASSET_SECURITY_REPORT).
+- **Copy:** `StoryConfig.COPY.Report.Lost / FailsNote / ScarNotes`, `ShiftShared` notices `StoryLost`, `StoryScar1..3`.
+  `ShopClient.ShiftController` shows "NIGHT n LOST", NEXT NIGHT, and the reason + scar + "FAILED NIGHTS x/3" notes.
+- **Studio debug:** `ServerStorage.ShiftDebug:Invoke("Fail")` (story only: zero served and close now) and
+  `Invoke("Scar")` (next scar level).
+- **Tested in Play (Easy, 3 nights):** night 1 fail → Lost, 1/3, Damage placed, NEXT NIGHT started night 2 with the
+  damage still there; night 2 fail → Lost, 2/3, grade + atmosphere on; night 3 fail → NIGHT FAILED, 3/3, figure
+  placed with 1 animation track, BACK TO LOBBY. The red sky and lit figure were checked in Studio captures in a
+  second run via `Scar`. Not tested: a strike-based loss, Medium/Hard, winning with 1-2 fails, BACK TO LOBBY teleport.
+- **Open:** on the 3rd fail the report covers the screen about 6 s after the figure appears, and a player inside the
+  shop may not be looking at the forest. A short camera shot of the figure before the report would fix that.
+- Backups: `ServerStorage.ScriptBackups.2026-12-17_BeforeStoryScars` (ShiftService, ShiftController, StoryConfig,
+  ShiftShared). StoryConfig exists only in Gameplay (not a contract module).
+
 ## 2026-12-17 (Pandu + Claude): shop layout, doors, lowering without the jack, retail counts as served (Gameplay, NOT saved, not published)
 
 Pandu's screenshots came partly from the LIVE game, which still runs the pre-story build (HUD "NIGHT SHIFT 01 / JOB

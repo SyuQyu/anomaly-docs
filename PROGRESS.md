@@ -12,7 +12,7 @@ Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLI
 - Tested in Play: hover + click on the Counter menu and tabs; Open on Settings, Daily and Supply. No new audio.
   Backup: `ScriptBackups.2026-12-17_BeforeUISoundPass`. Gameplay place UIs were not touched.
 
-## 2026-12-16 (Pandu + Claude): re-check pass, store models instead of hand-built props (gameplay, not saved yet)
+## 2026-12-16 (Pandu + Claude): re-check pass, store models instead of hand-built props (Gameplay v758)
 
 - **Props swapped to Creator Store meshes** (security gate in [ASSET_SECURITY_REPORT.md](ASSET_SECURITY_REPORT.md),
   "Retail products and the wrench tool"). Base parts, attributes and the `Visual` layout are kept, and the front is

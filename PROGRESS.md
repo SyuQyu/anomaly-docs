@@ -2,7 +2,7 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
-## 2026-12-17 (Pandu + Claude): Neck and Turn scares now work on our own customers (Gameplay, NOT saved yet)
+## 2026-12-17 (Pandu + Claude): Neck and Turn scares now work on our own customers (Gameplay, saved v759, not published)
 
 - Pandu saw the default Roblox block NPC in the scare screenshots. That was the `StandIn` test rig used for the
   2026-12-15 test; real customers already use our `NpcCharacters`. But on our characters (one skinned mesh with

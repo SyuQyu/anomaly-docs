@@ -2,7 +2,7 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
-## 2026-12-17 (Pandu + Claude): prank scare, board, shelves, doors, shut bays, CCTV, shared laptop, scare aftermath, jack slip (Gameplay, saved v792, not published), double (Gameplay, saved v793)
+## 2026-12-17 (Pandu + Claude): prank scare, board, shelves, doors, shut bays, CCTV, shared laptop, scare aftermath, jack slip (Gameplay, saved v792, not published), double (Gameplay, saved v793), then footsteps, impact driver, driver side, shopper cars, escaped fail (unsaved)
 
 - **Prank / Scare Everyone perk** (`HorrorShared.KINDS.Prank`, `HorrorController.Play`):
   - **Old problem:** 1.5-3.5 s of light flicker telegraphed it. Then the figure stood 5 studs away in a lit
@@ -122,6 +122,41 @@ Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLI
     and a look away it was at 8.9 / 6.5 studs facing the camera, and it vanished on the next look. No console
     errors. The camera was driven with `Scriptable` for the test.
   - **Not tested:** with two real clients (copying a far teammate), and through the natural loop roll.
+- **Unsaved batch after v793** (Gameplay, not saved yet, not published):
+  - **Footsteps quieter, with falloff** (`ReplicatedStorage.Shop.FootstepSounds`): Volume Concrete 0.55 to 0.35,
+    Grass 0.5 to 0.32, Metal 0.3 to 0.2. RollOffMin 6 to 2.5, RollOffMax 45 to 26. Checked on a character in Play.
+  - **CCTV camera model no longer splits when it swivels** (`Markers.CCTV` `Pivot` attribute): Cam01
+    (-86.605, 15.634, 104.000) to (-86.976, 17.083, 100.363), Cam03 (-82.645, 18.634, 62.000) to
+    (-82.591, 18.372, 54.859). The pivot is now on the mount, so housing and neck turn together.
+  - **Shelf copy:** "level 2 but can't buy" was not a bug. The item needs Parts Rack II (terminal upgrade, $400),
+    which is separate from the shelf level. A locked row now says `BUY PARTS RACK II TO UNLOCK`
+    (`DecorationConfig.UPGRADE_COPY.Locked`, `RestockController`).
+  - **Wheel nuts: impact driver instead of circling the mouse** (`RepairWheelController`, `RepairShared`,
+    `ShopClientConfig.NUT_DRIVE_SPEED` 11 / `NUT_DRIVE_SPIN` 3): hold click, Space, A/R2 or the screen to tighten
+    the marked nut, about 1.2 s per nut. Client only, the server slip limit (17) is untouched. Tested in Play with
+    Space and the mouse, the stage moved on to "Lower", no errors.
+  - **Anomaly board moved into the office corner by the pillar** (`Workspace.Garage.Papan`), back to the north
+    wall, facing +Z. Old pivot (-109.878, 3.398, 39.80). Board text checked in Play.
+  - **Driver on the left in seven cars:** Kiri, Riverside, Fairheaven, Negotiator, Murphy, Milano, Urban (and
+    their `Physics` twins) had the wheel on the left but the seat on the right. `DriverSeat` mirrored to -X,
+    `DriverDoor` = `Door_FrontLeft`. Estate and Roadster were already left, Saloon is right-hand drive (wheel on
+    the right) and stays right. In Play, `CustomerService.DoorOf` now gives the left door for those cars.
+  - **Battery no longer pokes through the hood** (`Root.BatteryMount`): Roadster lowered 0.69, Kiri 0.71,
+    Milano 0.30 (with their `Physics` twins). The bay clears the hood by at least 0.08 now. Not checked in a
+    real battery job.
+  - **Shoppers come by car** (`RetailCustomerService`, `RetailCustomerConfig.CAR`):
+    - Preplaced: `Markers.Retail.Parking` (Spot1 at z -10, Spot2 at z -36, west road shoulder, x -61),
+      `Markers.Retail.CarIn` / `CarOut` routes, and the `Workspace.ShopSetup.RetailCars` folder.
+    - Flow: a random static car spawns up the road, the shopper sits as driver, drives in, parks, steps out of
+      the driver door, then shops as before. On leaving they walk back to the car, get in, pull out south, fade.
+    - Falls back to the old walk-in when both spots are taken or the car can't be seated.
+    - New: `PhysicsCarService.TemplateFor` returns nil for `spec.Static`, `VehicleService.Spawn` takes
+      `spec.Folder`, `CustomerService.SeatDriver / StepOut / DoorOf`.
+    - Tested in Play: arrival, parking, walk-in, a shopper leaving after not being served (130 s), and a
+      no-budget shopper leaving at once. Not seen on screen (the parking spots are dark at night).
+  - **A released anomaly now counts as a failed night** (`ShiftService.run`, `StoryConfig.REASON.Escaped`, report
+    line `AN ANOMALY GOT OUT`). Before, a release only added a strike, so night 1 with quota met got no scar.
+    Compile-checked only, not played to the end of a night.
 - **Backups:** under `ScriptBackups` and `TemplateBackups`:
   - `2026-12-17_BeforePrankScare`
   - `BeforeBoardOutside`
@@ -133,6 +168,13 @@ Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLI
   - `BeforeScareAftermath`
   - `BeforeJackSlip`
   - `BeforeDouble`
+  - `BeforeCctvPivot`
+  - `BeforeShelfLockCopy`
+  - `BeforeImpactDriver`
+  - `BeforeDriverSide`
+  - `BeforeBatteryMountDrop`
+  - `BeforeEscapedFails`
+  - `BeforeRetailCars`
 
 ## 2026-12-17 (Pandu + Claude): jumpscare sound mix rebuilt (Gameplay, saved v778, not published)
 

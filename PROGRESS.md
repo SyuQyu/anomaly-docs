@@ -2,7 +2,7 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
-## 2026-12-17 (Pandu + Claude): jumpscare sound mix rebuilt (Gameplay, NOT saved, not published)
+## 2026-12-17 (Pandu + Claude): jumpscare sound mix rebuilt (Gameplay, saved v778, not published)
 
 - **Why:** each scare clip's loudness was measured in Play (`AudioPlayer` into `AudioAnalyzer`, frame by frame).
   - **Voice clips:** the monster voices were nearly silent for the first 0.6 s (RMS 0.00-0.06) and peaked at

@@ -29,6 +29,7 @@ Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLI
   - `playClone` applies `Jitter` and uses `Start` as its default offset.
   - `opening()` plays the main sound and every layer through `playClone` (cloned, so template effects apply),
     instead of `PlayLocalSound`.
+- **Approved by ear** (Pandu) from ffmpeg previews of the mix.
 - **Tested in Play** by firing the Horror remote directly and logging every Sound added to SoundService with its
   `PlaybackLoudness`:
   - **Face / Kuntilanak:** Impact4, Shriek3 and Sub3 started together and peaked at 0.16-0.20 s.

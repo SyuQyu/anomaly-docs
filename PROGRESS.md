@@ -2,6 +2,60 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-17 (Pandu + Claude): prank scare, board, shelves, doors, shut bays, CCTV (Gameplay, NOT saved, not published)
+
+- **Prank / Scare Everyone perk** (`HorrorShared.KINDS.Prank`, `HorrorController.Play`):
+  - **Old problem:** 1.5-3.5 s of light flicker telegraphed it. Then the figure stood 5 studs away in a lit
+    room for about 1 s, so it read as an NPC.
+  - **New sequence:**
+    - Instant black (`Dark = 0.45`, HUD hidden, audio ducked).
+    - The lights come back with the figure already at `From = 3.4`.
+    - A 0.09 s lunge to `Distance = 1.9`, with `HitHold = 0.6`, `Fast = true` (no slow approach), Static 0.35,
+      Shake 2.2 and Punch 20.
+  - **Distance fix:** a first try at Distance 1.2 put the face 0.75 studs from the camera (`LUNGE.OVERSHOOT`
+    0.45). That is inside the head, so the screen went black.
+  - **New spec fields:** `Dark`, `Fast` and `HitHold`.
+  - **Tested:** video capture in Play; Pocong's face is clear for about 0.5 s, then a blackout.
+- **Anomaly board** (`Workspace.Garage.Papan...AnomalyBoard.Slate`):
+  - New `Outside` label: "Seen it from outside? Shut the bay and turn the car away."
+    (`BlackboardShared.COPY.Outside`, set by `BlackboardService.setText`).
+  - Signs area, row size (44) and list padding (6) were tightened so 4 signs fit.
+  - **Tested:** in Play with 4 rows, no overlap.
+- **Shelves to the walls:**
+  - `ShopSetup.Markers.Retail.StartLayout` markers 4 (TireDisplay) and 5 (BatteryStand) moved from mid-floor to
+    the north wall (-126.4, 49.5) and (-118.4, 49.5), facing in.
+  - Old spots are kept as `Was3` / `Was4`, so `DecorationService.relocate` moves existing saves too.
+  - **Tested:** in Play; the aisle between the two shelf rows is clear.
+- **Door E prompt follows the door:**
+  - `LockPoint` (with `LockPrompt`) was moved off `LockAnchor` onto the swinging `Door` leaf, 0.7 stud from its
+    free edge, for OfficeDoor and BackDoor.
+  - BackDoor prompt `MaxActivationDistance` raised from 6 to 9, because the double door is wide.
+  - **Tested:** OfficeDoor opened through a temporary Script calling `DoorService.SetOpen`. The prompt rode the
+    leaf to the handle ("E Close Door").
+  - **Not tested:** pressing E. The MCP's synthetic E key and `InputHoldBegin` do not trigger ProximityPrompts.
+  - **Open item:** Pandu reported the back door not opening in a live server. No script locks it in Studio; the
+    screenshot was taken about 12 studs away, beyond the old 6-stud range. Re-check after the owner publishes.
+- **Customer leaves when the bays stay shut** (`CustomerService.shutGrace`, `CustomerConfig.SHUT_*`):
+  - **Old behaviour:** the customer declined the instant the shop closed in front of them.
+  - **Grace:** they now wait `SHUT_GRACE` (7 s) and say a `SHUT_WAIT_LINES` line, then leave with the existing
+    angry `SHUT_OUT_LINES`.
+  - **Anomalous customers:** they first knock 3 times (`LockdownSounds.Knock` on their root), then whisper.
+  - **Reopening** during the grace cancels it (`ShutToken`).
+  - **Tested:** in Play with a normal customer. Bays closed at 35.5 s and JobDeclined at 42.5 s, then the
+    customer left.
+  - **Not tested:** the anomalous knock path and the reopen-cancel path.
+- **CCTV shows your own character** (`CCTVController`):
+  - While viewing (outside replay), the step sets the local character's `LocalTransparencyModifier` to 0.
+    First person had left it hidden.
+  - **Tested:** in Play on CAM 04, the character is visible. After closing, first person hides it again (LTM 1).
+- **Backups:** under `ScriptBackups` and `TemplateBackups`:
+  - `2026-12-17_BeforePrankScare`
+  - `BeforeBoardOutside`
+  - `BeforeShelvesToWall`
+  - `BeforeDoorPromptOnLeaf`
+  - `BeforeShutGrace`
+  - `BeforeCctvSelfVisible`
+
 ## 2026-12-17 (Pandu + Claude): jumpscare sound mix rebuilt (Gameplay, saved v778, not published)
 
 - **Why:** each scare clip's loudness was measured in Play (`AudioPlayer` into `AudioAnalyzer`, frame by frame).

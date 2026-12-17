@@ -2,7 +2,7 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
-## 2026-12-17 (Pandu + Claude): prank scare, board, shelves, doors, shut bays, CCTV (Gameplay, NOT saved, not published)
+## 2026-12-17 (Pandu + Claude): prank scare, board, shelves, doors, shut bays, CCTV, shared laptop, scare aftermath, jack slip (Gameplay, saved v792, not published)
 
 - **Prank / Scare Everyone perk** (`HorrorShared.KINDS.Prank`, `HorrorController.Play`):
   - **Old problem:** 1.5-3.5 s of light flicker telegraphed it. Then the figure stood 5 studs away in a lit

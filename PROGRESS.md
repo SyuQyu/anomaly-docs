@@ -2,6 +2,31 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-17 (Pandu + Claude): figure reveal shot, board rule line, door jumpscare (Gameplay, NOT saved, not published)
+
+- **3rd-fail figure shot:** `StoryScarService.Apply` now writes `ReplicatedStorage.Shop.State` attribute `ScarLevel`.
+  New `ShopClient.StoryScarController` (started from `ShopClient`) plays a 6 s low push-in on `Workspace.Figure`
+  when the level rises to 3. It sets `CameraType = Scriptable` through `BindToRenderStep` (priority Last), hides the HUD
+  with `HudCover`, and restores the saved camera type afterwards. Tunables are in `StoryConfig.SCARS.Shot`, and
+  `RevealSeconds` is now 7. Tested in Play through 3 real failed nights: the shot played, the camera returned to
+  Custom, and the report came after. The night only closes once the last shopper leaves, which took about 50 s in that test.
+- **Anomaly board rule:** a new `Rule` TextLabel on `Garage.Papan.ChalkSurface.AnomalyBoard.Slate`, cloned from
+  Footer (same font) and placed above it; the `Signs` list is 46 px shorter. `BlackboardShared.COPY.Rule` = "Ghosts
+  and anything not on this board are NOT anomalies." and is shown only while signs are up. Checked in an Edit capture
+  with 4 signs and in Play. Story shows 4 signs and fits. Endless shows 6, which already overflowed before this change.
+- **Door jumpscare:** `HorrorService` subscribes to `DoorService.OnToggled`. This fires only on a player's E press.
+  When a player opens a door outside the tutorial, it waits `HorrorShared.DOOR.DELAY` (0.3 s) and then calls
+  `HorrorService.Opportunity(player, "Door", door, <random ghost>)`. That means a 25 % chance (`OPPORTUNITY.Door`),
+  at most one scare per 70 s per player (`MIN_GAP`), and only from the 2nd customer on (`MIN_CUSTOMER`).
+  `Opportunity` gained an optional `monsterName`. New `KINDS.Door`: the ghost stands in the doorway about 4 studs
+  away for 0.45 s, then lunges to 1.3 studs with the usual impact, voice, shake, glitch and blackout. The client
+  needed no change (`HorrorController.Play`). Tested in Play by pressing E on OfficeDoor with chance and
+  MIN_CUSTOMER temporarily at 1 and 0, now restored to 0.25 and 2: PocongGrey popped in the doorway and lunged.
+- Backups in `ServerStorage.ScriptBackups`: `2026-12-17_BeforeScarShot`, `2026-12-17_BeforeBoardRule`,
+  `2026-12-17_BeforeDoorScare`. The board backup is in `TemplateBackups.2026-12-17_BeforeBoardRule`.
+- Debug note: `ShiftDebug:Invoke("Fail")` has to be called after the night's shop is open. Earlier the open
+  overwrites `CloseAt`.
+
 ## 2026-12-17 (Pandu + Claude): failed nights leave scars instead of ending the run (Gameplay, NOT saved, not published)
 
 Pandu's rule: a failed night no longer ends the story. Each failed night counts one fail and leaves a mark that stays

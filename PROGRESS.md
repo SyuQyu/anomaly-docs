@@ -2,6 +2,50 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-17 (Pandu + Claude): shop layout, doors, lowering without the jack, retail counts as served (Gameplay, NOT saved, not published)
+
+Pandu's screenshots came partly from the LIVE game, which still runs the pre-story build (HUD "NIGHT SHIFT 01 / JOB
+1/3"). The old waiting chairs in the store room and the floating screwdriver there only go away when the owner
+publishes. Everything below is in Studio only and unsaved.
+
+- **Store room:** `Warehouse.BoxRackB` deleted (decorative Creator Store shelf, nothing referenced it). `BoxRackA`
+  moved to the north-west corner (x -136.7..-130.1, z 48.45..50.65), inside the existing FrontLane build block.
+  Backups: `ServerStorage.TemplateBackups.2026-12-17_BeforeRackCorner`.
+- **Night detail spots:** `ShopSetup.NightDetails.Spots` re-seated by raycast on real surfaces. Wrench1 and
+  CoffeeCup2 were floating where no counter exists; they now sit on the front counter. CoffeeCup1/3 and Wrench2/3 were
+  sunk; they now sit on the desk/floor.
+- **Wall clock:** `Office.WaitingProps.WallClock` moved above the red bench in the waiting room so the ShopReacts
+  sign ("clock runs backwards") can be seen again.
+- **Head anomalies on our skinned NPCs:** new `ShopSystem.CustomerNeck` (find `mixamorig:Neck`, turn it on an axis).
+  `AnomalyDefinitions` WrongBody stare and `NightSignService` HeadTilt use it when the customer has a `Body` with
+  bones; the old `NeckRigAttachment` path stays for R15 rigs. Tested in Play on two `Character_Male_43` clones: the
+  head follows the player, and the tilt shows. Backup `ScriptBackups.2026-12-17_BeforeNeckBoneAnomalies`.
+- **Doors:** no more lock/unlock. Press E to open, E to close (`DoorService` rewritten, `DoorConfig` cleaned). A door
+  opened with E stays open; NPCs still open and auto-close doors as before; players no longer auto-open doors by
+  walking into them. API: `IsLocked/SetLocked` are gone, now `IsOpen/SetOpen`. `LockdownService` asks the crew to
+  CLOSE the office door, forces it shut when time runs out, and counts opening it during the siege.
+  `AnomalyCatalog` door peek skips open doors. Prompt hold 0. Copy updated in `ShiftShared` (DoorOpen/DoorClose, lock
+  wording). Tested in Play: E opens and it stays open, E closes, standing in the doorway does not reopen it.
+  Lockdown itself was not run. Backup `ScriptBackups.2026-12-17_BeforeDoorPress`.
+- **Lowering the car:** step 4/4 of the tire change and the last step of the radiator job no longer need the jack in
+  hand (`ToolShared.STAGE_TOOLS.Lower` removed, `RepairService.onLower` has no tool check, `ProcedureShared` radiator
+  step has no Tool so it shows HANDS). Not tested by playing the minigame.
+- **Retail counts as served:** in story mode, a paid retail sale adds 1 to `Served` (`RetailCustomerService.
+  finishPaid`), so selling goods counts toward the night quota. Endless is unchanged (its Served is the leaderboard
+  score). Not tested with a real sale. Backup for both: `ScriptBackups.2026-12-17_BeforeLowerNoJack`.
+- **Studio-only debug:** `ShiftDebug:Invoke("Close")` sets closing time to now.
+- **Story-flow "bug" from 12-16 was a test artifact:** the temp Script that called `TutorialService.AdminSkip()` was
+  destroyed after 4 s, and Roblox kills every thread a destroyed script started, including the night loop. **When
+  testing, never Destroy the script that called AdminSkip until Play stops.** With that fixed, the first customer
+  arrives 8 s after opening.
+- **Not tested yet:** NPCs walking into cars, NPCs sitting on the bench, a full night end (quota miss, strike loss,
+  last-night win, BACK TO LOBBY).
+- **Anomaly research:** a list of 18 new anomaly ideas with sources is in the chat report. Top picks: VINMismatch,
+  ColdEngine, InsideHandprints, CreepingCar, TrunkKnock, BuckledSeats. The research also says normal cars should
+  sometimes have harmless oddities, so a strange detail does not always mean quarantine. Nothing built yet.
+- **Requested, not started:** a new fail system where each failed night counts 1 failure. 1st: the shop gets messy.
+  2nd: a dim red sky. 3rd: a huge figure appears in the forest behind the shop.
+
 ## 2026-12-17 (Pandu + Claude): Neck and Turn scares now work on our own customers (Gameplay, saved v759, not published)
 
 - Pandu saw the default Roblox block NPC in the scare screenshots. That was the `StandIn` test rig used for the

@@ -2,7 +2,7 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
-## 2026-12-17 (Pandu + Claude): prank scare, board, shelves, doors, shut bays, CCTV, shared laptop, scare aftermath, jack slip (Gameplay, saved v792, not published)
+## 2026-12-17 (Pandu + Claude): prank scare, board, shelves, doors, shut bays, CCTV, shared laptop, scare aftermath, jack slip (Gameplay, saved v792, not published), double (Gameplay, NOT saved)
 
 - **Prank / Scare Everyone perk** (`HorrorShared.KINDS.Prank`, `HorrorController.Play`):
   - **Old problem:** 1.5-3.5 s of light flicker telegraphed it. Then the figure stood 5 studs away in a lit
@@ -106,6 +106,22 @@ Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLI
     - The minigame UI came back and the session continued.
     - No new console errors (the one `AssistantCommand` error was my own probe).
   - **Not tested:** the fake-out branch on screen, and real customer cars.
+- **Double scare (fake teammate), after v792, NOT saved** (`HorrorShared.DOUBLE`, `HorrorService.Double`,
+  `HorrorController.double`):
+  - **Trigger:** the Watcher loop. When its roll passes, 40 % of the time it sends a Double instead of a Watcher,
+    with the same gap (150 s) and `Ready` check.
+  - **Who it copies:** the teammate farthest away, if anyone is more than 30 studs off. So the real friend is
+    across the shop while "they" stand near you. Solo, or nobody far, it copies your own avatar.
+  - **What happens:** a client-only copy (scripts, tools, sounds and the name tag removed, anchored, not
+    queryable) stands still 14-22 studs away, 20-45 degrees off where you look, with its back to you.
+    - Look straight at it for 0.35 s, then look away: it moves about halfway to you (at least 5.5 studs away) and
+      now faces you.
+    - Look at it again for 0.35 s, or walk within 3.5 studs: lights flicker, `Sting` plays, it is gone.
+    - Never noticed: it disappears quietly after 18 s (10 s after it turned).
+  - **Tested in Play (solo, own avatar):** it spawned 15.9 and 19.3 studs away with its back turned. After a look
+    and a look away it was at 8.9 / 6.5 studs facing the camera, and it vanished on the next look. No console
+    errors. The camera was driven with `Scriptable` for the test.
+  - **Not tested:** with two real clients (copying a far teammate), and through the natural loop roll.
 - **Backups:** under `ScriptBackups` and `TemplateBackups`:
   - `2026-12-17_BeforePrankScare`
   - `BeforeBoardOutside`
@@ -116,6 +132,7 @@ Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLI
   - `BeforeLaptopShared`
   - `BeforeScareAftermath`
   - `BeforeJackSlip`
+  - `BeforeDouble`
 
 ## 2026-12-17 (Pandu + Claude): jumpscare sound mix rebuilt (Gameplay, saved v778, not published)
 

@@ -908,3 +908,34 @@ Static but not used (deleted): Wrench 116843599 (RevySquared), Electric Car Spar
   primary `Socket`). Swapped and then restored, because the minigames line the socket up on the nut.
 
 Backups of every template touched: `ServerStorage.TemplateBackups.2026-12-16_BeforePropAudit`.
+
+## Story fail scars (2026-12-17, Pandu + Claude)
+
+Reviewed in `ServerStorage.AssetReview.StoryScars` / `StorySky`, with no Play run while they sat there. Every descendant
+was walked and the script sources were read statically.
+
+### In use (`ServerStorage.StoryScars`)
+
+| Asset | ID | Creator | URL | Descendants | Scripts | Dependencies | Decision |
+|---|---|---|---|---|---|---|---|
+| Garbage mess | 11722246523 | NOtotheAhtothenono | https://create.roblox.com/store/asset/11722246523 | 3 (2 MeshPart, 1 Weld) | none | meshes 3441819076, 475494048; textures 3441995074, 468931099 | **STATIC ASSET** |
+| Planks pile | 1166372762 | IHateMyOwnExistence | https://create.roblox.com/store/asset/1166372762 | 41 Parts | none | none (recoloured to dark wood) | **STATIC ASSET** |
+| Boards | 12359695873 | chipo123456x | https://create.roblox.com/store/asset/12359695873 | 11 Parts, 1 CornerWedge, 9 Models | none | none (recoloured) | **STATIC ASSET** |
+| Third Trumpet (skybox) | 110724951702798 | shraknoid145 | https://create.roblox.com/store/asset/110724951702798 | 0 (a bare `Sky`) | none | 6 skybox images (bk 84069215563549, ft 80619306376769, up 118109273866274, dn 88947767293930) | **STATIC ASSET** |
+
+### Rejected (deleted from the place)
+
+| Asset | ID | Creator | Finding | Decision |
+|---|---|---|---|---|
+| Wood junk pile | 80376736440910 | SilverAqua59667 | Script `PoseTexture` + ModuleScript `TextureConfiguration`, plus AlignPosition/PlaneConstraint | **REJECTED — suspicious or executable third-party content found** |
+| Solid Modeled Broken Window Glass Shards | 121365341079628 | Cod3Orb1t5976 | Script `PoseTexture` + ModuleScript `TextureConfiguration` | **REJECTED — suspicious or executable third-party content found** |
+| Smashed Window Broken Glass Messy Shard | 82933069442827 | ChaosZoomGalaxy2007 | Script `CoreValidation` + 5 LocalScripts | **REJECTED — suspicious or executable third-party content found** |
+| Scary Red Skybox Horror Atmosphere | 106975492956331 | DriftKnWraithQ1637 | Scripts `SpinningScript`, `LightConfig`; ModuleScripts `Type`, `EasyConfiguration` | **REJECTED — suspicious or executable third-party content found** |
+
+Static but not used (deleted): Rubble 66544001 (armydude199, 5 sphere Parts, looked bad), skyboxes Last Days
+122671671955705 (Spetument) and Red Galaxy 127430940898506 (VerticalAscent), both too dark to read as red at night.
+The crack decals 12969168833 / 10057558767 are Decal ids whose images did not load (`AssetFetchStatus.Failure` on the
+-1 image ids too), so no image was checked and they were deleted.
+
+Limits: image content of the skybox was judged from Studio captures only (dark red horizon, stars, no text, no gore).
+The figure is our own `Character_Monster_08`, not a store asset.

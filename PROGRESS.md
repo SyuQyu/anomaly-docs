@@ -2,7 +2,7 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
-## 2026-12-17 (Pandu + Claude): figure reveal shot, board rule line, door jumpscare (Gameplay, NOT saved, not published)
+## 2026-12-17 (Pandu + Claude): figure reveal shot, board rule line, door jumpscare (Gameplay, saved v776, not published)
 
 - **3rd-fail figure shot:** `StoryScarService.Apply` now writes `ReplicatedStorage.Shop.State` attribute `ScarLevel`.
   New `ShopClient.StoryScarController` (started from `ShopClient`) plays a 6 s low push-in on `Workspace.Figure`
@@ -27,7 +27,7 @@ Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLI
 - Debug note: `ShiftDebug:Invoke("Fail")` has to be called after the night's shop is open. Earlier the open
   overwrites `CloseAt`.
 
-## 2026-12-17 (Pandu + Claude): failed nights leave scars instead of ending the run (Gameplay, NOT saved, not published)
+## 2026-12-17 (Pandu + Claude): failed nights leave scars instead of ending the run (Gameplay, saved v776, not published)
 
 Pandu's rule: a failed night no longer ends the story. Each failed night counts one fail and leaves a mark that stays
 for the rest of the run. 1st fail: the shop gets wrecked. 2nd fail: a dark red sky (not too red). 3rd fail: a giant
@@ -62,7 +62,7 @@ figure stands in the forest behind the shop, and that is the game over.
 - Backups: `ServerStorage.ScriptBackups.2026-12-17_BeforeStoryScars` (ShiftService, ShiftController, StoryConfig,
   ShiftShared). StoryConfig exists only in Gameplay (not a contract module).
 
-## 2026-12-17 (Pandu + Claude): shop layout, doors, lowering without the jack, retail counts as served (Gameplay, NOT saved, not published)
+## 2026-12-17 (Pandu + Claude): shop layout, doors, lowering without the jack, retail counts as served (Gameplay, saved v776, not published)
 
 Pandu's screenshots came partly from the LIVE game, which still runs the pre-story build (HUD "NIGHT SHIFT 01 / JOB
 1/3"). The old waiting chairs in the store room and the floating screwdriver there only go away when the owner

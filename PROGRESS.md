@@ -84,6 +84,28 @@ Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLI
     - No new console errors.
   - **Not tested:** the co-op version behind a teammate (needs two clients), and the random server timing.
     Video capture failed because drive C: is full.
+- **Jack slip scare** (`RepairService.jackSlip`, `HorrorShared.JACK`, kind `HorrorShared.KINDS.Jack`,
+  `HorrorService.Creep`, `HorrorController.creep`):
+  - **Trigger:** the jack reaches full height in the tire job and the stage turns to Align. With a 50 % chance
+    (only when `HorrorService.Ready` allows it, never on `Training` cars or hoists), 3-7 s later the jack slips.
+    It slips while the player is busy lining up the spare or tightening nuts.
+  - **The slip:** 3-5 ratchet clicks (`PumpSound`), each closer together (0.75 to 0.3 s).
+    - Each click drops the lift 0.12 of its range. The car corner visibly sinks, and other players see it too.
+    - The player's ambience is ducked to near silence (`Creep`) for the whole slip plus 0.9-1.6 s of quiet.
+  - **The ending:**
+    - 45 %: the `Jack` scare. The figure stares from below eye level (`Rise` 1.4) at 3.2 studs for 0.5 s with a
+      whisper, then lunges to 1.4 studs.
+    - 55 %: a fake-out with nothing there.
+    - Either way the jack "catches" with `ClunkSound` and the car goes back up.
+    - If the player lowers the car or leaves the job meanwhile, the slip stops. The car is restored only if
+      nothing else moved the lift.
+  - **Counts as a scare:** it calls `HorrorService.Claim`, so the 70 s gap between scares applies.
+  - **Tested:** in Play with test values (chance 1, scare 1, `MIN_CUSTOMER` 0), now restored. A spawned Sedan,
+    6 pumps through the action remote: the car sank, Manananggal / Killer_10 appeared 3.3-3.6 s after the jack
+    was full, and the car went back up.
+    - The minigame UI came back and the session continued.
+    - No new console errors (the one `AssistantCommand` error was my own probe).
+  - **Not tested:** the fake-out branch on screen, and real customer cars.
 - **Backups:** under `ScriptBackups` and `TemplateBackups`:
   - `2026-12-17_BeforePrankScare`
   - `BeforeBoardOutside`
@@ -93,6 +115,7 @@ Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLI
   - `BeforeCctvSelfVisible`
   - `BeforeLaptopShared`
   - `BeforeScareAftermath`
+  - `BeforeJackSlip`
 
 ## 2026-12-17 (Pandu + Claude): jumpscare sound mix rebuilt (Gameplay, saved v778, not published)
 

@@ -48,6 +48,15 @@ Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLI
   - While viewing (outside replay), the step sets the local character's `LocalTransparencyModifier` to 0.
     First person had left it hidden.
   - **Tested:** in Play on CAM 04, the character is visible. After closing, first person hides it again (LTM 1).
+- **Laptop + CCTV for several players at once** (`LaptopService`, `LaptopController`, `ShiftShared.LaptopUserAttribute`):
+  - **Old behaviour:** the office laptop had one user (`LaptopUser` = UserId). Its prompt was disabled while
+    someone used it, so only one player could watch the cameras from it.
+  - **Now:** each user gets their own attribute `LaptopUser<UserId>` (a `-` becomes `_` for Studio test ids).
+    The prompt stays on for everyone, and the client hides it locally while that player has the laptop open.
+    The screen glow is on while anyone is using it.
+  - **Tested:** in Play, a copy of the service claimed the laptop for the real player and a fake second player.
+    Both attributes were set and the prompt stayed enabled. Releasing the fake player kept the real one.
+  - **Not tested:** two real clients, and the open/close path through E (the MCP cannot press prompts).
 - **Backups:** under `ScriptBackups` and `TemplateBackups`:
   - `2026-12-17_BeforePrankScare`
   - `BeforeBoardOutside`
@@ -55,6 +64,7 @@ Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLI
   - `BeforeDoorPromptOnLeaf`
   - `BeforeShutGrace`
   - `BeforeCctvSelfVisible`
+  - `BeforeLaptopShared`
 
 ## 2026-12-17 (Pandu + Claude): jumpscare sound mix rebuilt (Gameplay, saved v778, not published)
 

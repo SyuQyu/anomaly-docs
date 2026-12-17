@@ -939,3 +939,30 @@ The crack decals 12969168833 / 10057558767 are Decal ids whose images did not lo
 
 Limits: image content of the skybox was judged from Studio captures only (dark red horizon, stars, no text, no gore).
 The figure is our own `Character_Monster_08`, not a store asset.
+
+## Jumpscare audio mix (2026-12-17, Pandu + Claude)
+
+These are audio-only ids, set as `SoundId` on Sound templates in `ReplicatedStorage.Shop.HorrorSounds`. No model was
+inserted, so there are no descendants or scripts to inspect. For each id, `GetProductInfoAsync` gave the creator, and
+the clip loaded in Studio (`IsLoaded = true`, `TimeLength` read). Its loudness envelope was then measured in Play with
+an unwired `AudioPlayer` and `AudioAnalyzer`. Only Roblox-licensed library creators were used (ProSoundEffects,
+APMOfficial). User uploads named after other games (FNAF, Doors, Granny, L4D2) were skipped as likely rips.
+
+| Template | Asset id | Name | Creator | Length | Decision |
+|---|---|---|---|---|---|
+| Stab1 | 1846902250 | Showdown At The Docks 18 | APMOfficial | 2.93 s | STATIC ASSET |
+| Stab3 | 1846885889 | Help 1 | APMOfficial | 3.39 s | STATIC ASSET |
+| Stab4 | 1846885475 | Help 2 | APMOfficial | 3.70 s | STATIC ASSET |
+| Sub2 | 9125484709 | Deep Hits Big Reverberant Booms Rumbling Tail 2 | ProSoundEffects | 4.54 s | STATIC ASSET |
+| Sub3 | 9125484700 | Deep Hits Big Reverberant Booms Rumbling Tail 1 | ProSoundEffects | 4.40 s | STATIC ASSET |
+| Shriek1, Growl1 | 9125474229 | Creature Screech Pterodactyl Vocals Screams 1 | ProSoundEffects | 0.92 s | STATIC ASSET |
+| Shriek2, Growl2 | 9125475148 | Creature Screech Pterodactyl Vocals Screams 17 | ProSoundEffects | 1.19 s | STATIC ASSET |
+| Shriek3 | 9125474866 | Creature Screech Pterodactyl Vocals Screams 14 | ProSoundEffects | 1.07 s | STATIC ASSET |
+| Growl3 | 9125652443 | Male Scream Short Yelling Bursts Death Cries 4 | ProSoundEffects | 0.69 s | STATIC ASSET |
+
+Also checked and not used: 9125484526 (Deep Hits 1, slower peak), 9125474511 and 9125474235 (quiet screeches),
+9120431936 (violin scrape, too quiet) and 9120335850 (metal squeal, peaks at 0.46 s) were all checked but not used,
+as was 1846887425 (Evil Mind 9, peaks at 0.40 s). The review folder was emptied.
+
+Limits: nobody has listened to these by ear yet. They were chosen from their library descriptions and measured peak
+timing only.

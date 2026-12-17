@@ -2,6 +2,45 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-17 (Pandu + Claude): jumpscare sound mix rebuilt (Gameplay, NOT saved, not published)
+
+- **Why:** each scare clip's loudness was measured in Play (`AudioPlayer` into `AudioAnalyzer`, frame by frame).
+  - **Voice clips:** the monster voices were nearly silent for the first 0.6 s (RMS 0.00-0.06) and peaked at
+    1.5 s, after the lunge, the blackout and the voice fade-out, so players never heard them. The ghost voices
+    GhostScream1 and 2 peaked at 0.7 s and 1.5 s.
+  - **Impacts:** Impact2 peaked at 1.16 s, and Impact2 and 3 had 7 s orchestral tails.
+- **New layering** follows the usual stinger recipe: a sharp hit, a sub boom and a distorted scream, all landing
+  within about 0.2 s of the lunge.
+  - `HorrorShared.POOLS.Impact` = Impact1, Impact4, Stab1, Stab3, Stab4.
+  - New `POOLS.Sub` = Sub2, Sub3, Boom.
+  - `GhostVoice` = Shriek1-3 + GhostScream3.
+  - `MonsterVoice` = Growl1-3: the same creature screeches pitched down to about 0.7, with heavier distortion.
+  - Every lunge kind's `Layers` is now `{ "Voice", "Sub" }`, and Prank's is `{ "Impact", "Sub" }`.
+- **Templates:** new Sound templates in `ReplicatedStorage.Shop.HorrorSounds`. The effects are preplaced children:
+  - Shriek: `DistortionSoundEffect` + `EqualizerSoundEffect`.
+  - Growl: the same pair with heavier distortion and more low end.
+  - Sub: an EQ that keeps only the low end.
+- **Attributes on templates:** `Jitter` (random ± playback speed, so repeats don't sound identical) and `Start`
+  (start offset). PrankScream now starts at 1.1 s, Growl1 at 0.15 s and Growl2 at 0.25 s, so their peak lands on
+  the hit.
+- **Mix bus:** `SoundService.Horror` got a `HitCompressor` (`CompressorSoundEffect`, -14 dB, 4:1, 3 ms attack) so the
+  stacked layers stay punchy without clipping.
+- **HorrorController:**
+  - `playClone` applies `Jitter` and uses `Start` as its default offset.
+  - `opening()` plays the main sound and every layer through `playClone` (cloned, so template effects apply),
+    instead of `PlayLocalSound`.
+- **Tested in Play** by firing the Horror remote directly and logging every Sound added to SoundService with its
+  `PlaybackLoudness`:
+  - **Face / Kuntilanak:** Impact4, Shriek3 and Sub3 started together and peaked at 0.16-0.20 s.
+  - **Grab / Monster_06:** Impact1, Growl2 and Sub2; the growl peaked at 0.57 s before Growl2 got its `Start`
+    offset.
+  - **Prank:** PrankScream, Stab4 and Sub2.
+  - No console errors.
+  - **Not tested:** the effect settings after the final `Start` tweak, and anyone listening by ear.
+- Backups: `ScriptBackups.2026-12-17_BeforeJumpscareMix` (HorrorController, HorrorShared),
+  `TemplateBackups.2026-12-17_BeforeJumpscareMix` (HorrorSounds folder + Horror SoundGroup). Old clips are still
+  in the folder, only removed from the pools. Assets are in ASSET_SECURITY_REPORT.md, "Jumpscare audio mix".
+
 ## 2026-12-17 (Pandu + Claude): figure reveal shot, board rule line, door jumpscare (Gameplay, saved v776, not published)
 
 - **3rd-fail figure shot:** `StoryScarService.Apply` now writes `ReplicatedStorage.Shop.State` attribute `ScarLevel`.

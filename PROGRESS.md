@@ -2,6 +2,24 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-19 (Jothem Studio + Antigravity): Gacha Summary and Wardrobe restyled to Lobby new panel family (Lobby, unsaved, not published)
+
+- **Why:** `GachaScreen.Content.Summary` ("YOUR PULL" / "YOUR PULLS") and `GachaScreen.Content.Wardrobe` ("COSMETICS") were still using the old brushed dark frame (`97262305096663`), white brush buttons (`99070951188211`), brush rule (`84231794556403`), and grain swatch tile (`99310308346139`).
+- **Backup:** `ServerStorage.ScriptBackups.2026-12-19_BeforeSummaryWardrobeRestyle` (copies of `Summary` and `Wardrobe` before edit).
+- **Summary (`StarterGui.GachaScreen.Content.Summary`):**
+  - Replaced `Paint` with `#141414` (`0.04` transparency) rounded panel (`UICorner` 20, `UIStroke` `#2E2E2E` 3 px) and a cloned `Shop.Pattern` wave-scale background (`104751091160115`, `ZIndex` 0).
+  - Replaced `BackButton` (`OK`) brush image with a cloned `TopRight.LeaveButton.Look` 3D button in `PullOne` blue (`Edge` `#1D4DA6`, `Face` `#3D86F2`), centered white outlined label (`Outline` `#000000` 2 px). Keeps `PaintButton` tag and `Motion`.
+  - Replaced `Rule` brush image with a flat 2 px `#2C2C2C` bar matching `Odds.Rule`.
+  - Restyled `RowTemplate` from `Paint` to `#232323` rounded cards (`UICorner` 12, `UIStroke` `#050505` 2 px, height 48), updated `BaseHeight` = 108 and `RowStep` = 54, added 2 px `UIPadding` inside `List` so strokes are not clipped, matched `Shop.Grid` scrollbar (5 px, `#8A8A8A`, 0.3 transparency), white `ItemName`, `#A9A9A9` `Sub`, outlined gold `#F2B33D` `Tag`.
+- **Wardrobe (`StarterGui.GachaScreen.Content.Wardrobe`):**
+  - Added decorative `Panel` frame (`764 x 756`, `#141414`, `UICorner` 20, `UIStroke` `#2E2E2E` 3 px, `Pattern` wave-scale, flat 2 px `#2C2C2C` `Rule`) behind the existing direct children so `LobbyClient.GachaScreen` needs zero script changes.
+  - Replaced `CloseButton` brush image with a cloned `TopRight.LeaveButton.Look` 3D button (`Edge` `#262626`, `Face` `#4A4A4A`), centered white outlined label.
+  - Cleared `GrainTile` from `SwatchTemplate` (`Image = ""`), `#232323` background, `UICorner` 10, outlined white `ItemName` and `#E0E0E0` `State`.
+- **No script changes:** all names, tags, and attributes expected by `LobbyClient.GachaScreen` were preserved.
+- **Tested:** in Studio Play (solo), visually verified `Summary` (3 sample rows alongside `Shop` and `TopRight`) and `Wardrobe` with screen captures before and after. No new console errors.
+- **Not tested:** live pull flow through `GachaPull` / `GachaResult`, phone simulator sizes (Galaxy A06 / iPhone), and live multiplayer server.
+- **Other old-style assets spotted (unchanged):** `TopbarHud.Coins.Ink`, `PromptHud.BottomLeft.Prompt.Body.Frame`, `GachaScreen.Content.Awakening.{CaptionShade,Title.Plate}`, hidden `Mark` images in `Odds` and `RoleScreen`, dev-only `AdminUI` and `AwakeningPreview`, and intentional `LobbyHud.BottomBar` / `PlayerListUI.Panel.RowTemplate.Banner`.
+
 ## 2026-12-17 (Pandu + Claude): prank scare, board, shelves, doors, shut bays, CCTV, shared laptop, scare aftermath, jack slip (Gameplay, saved v792, not published), double (Gameplay, saved v793), then footsteps, impact driver, driver side, shopper cars, escaped fail (unsaved)
 
 - **Prank / Scare Everyone perk** (`HorrorShared.KINDS.Prank`, `HorrorController.Play`):

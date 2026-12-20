@@ -2,7 +2,7 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
-## 2026-12-20 (Pandu + Claude): clock runs in the tutorial, BOSCH logo removed, quota counts only right calls, secret ending OFF AIR, Lobby ending board, ending records (NOT saved yet, not published)
+## 2026-12-20 (Pandu + Claude): clock runs in the tutorial, BOSCH logo removed, quota counts only right calls, secret ending OFF AIR, Lobby ending board, ending records (saved Gameplay v816 + Lobby v556, not published)
 
 - **Clock (SYU report, stuck at 23:40):** `ShiftShared.ClockMinutes(state, fallback)` reads the same anchor as the wall clock. `ShopClient.ShiftController` writes the HUD clock through `renderClock()` (also every `STORY_TICK`), `LaptopController.clockText` uses it too. Tested in Play: the tutorial HUD went 23:40 -> 23:41 after 62 s.
 - **BOSCH logo (SYU report):** the real-brand decal `123109793` on the battery retail model is gone. Model renamed `...Battery.Visual.Meshes.Battery`, label is a SurfaceGui `Brand` with fictional "IRONCELL 12V . 60Ah" (Special Elite, dark ink). Backup `TemplateBackups.2026-12-20_BeforeBoschRemoval`. Lobby had no BOSCH.

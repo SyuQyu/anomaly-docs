@@ -2,6 +2,18 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-20 (Pandu + Claude): Lobby ENDINGS board moved to the new panel look (not saved yet, not published)
+
+- `Workspace.EndingBoard.Board.BoardGui` rebuilt in the lobby "new panel" family: `Panel` (151515, corner 20, 2C2C2C
+  edge, `Pattern` cloned from Daily), Builder Sans, white title with black outline, `Count` "2/5", grey subtitle,
+  gold progress `Track.Fill`, raised rows (242424) with a number disc and a green FOUND / grey LOCKED pill, "i" info
+  line cloned from Daily. PixelsPerStud 60 -> 120. A `TypeLink` and the Panel* tags are on it.
+- Row colours live on `RowTemplate` attributes (`FoundColor`, `FoundDisc`, `LockedTransparency`); wording in
+  `ReplicatedStorage.EndingBoardConfig.COPY` (titles now title case). `EndingBoardClient` updated for the new pieces.
+- Backups: `TemplateBackups.2026-12-20_BeforeEndingBoardPanel`, `ScriptBackups.2026-12-20_BeforeEndingBoardPanel`.
+- Tested in Play with `Endings = CleanBooks,OffAir`: 2/5, bar 40%, both rows found, others locked; no new console
+  errors. The EndlessBoard next to it still uses the old paint look.
+
 ## 2026-12-20 (Pandu + Claude): five ending badges created and wired (saved Gameplay v817, not published)
 
 - Created through Open Cloud `POST /legacy-badges/v1/universes/10777476810/badges` with `expectedCost=0` (free daily quota, no Robux spent). Awarder is the root place 111351856377896, so any place in the universe can award them.

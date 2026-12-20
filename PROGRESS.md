@@ -2,6 +2,21 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-20 (Pandu + Claude): diagonal line across the screen fixed (Gameplay and Lobby, unsaved, not published)
+
+- **Report:** mos in #staff-chat (17 Dec): a diagonal line splits the screen, one side darker. It shows most in
+  dark areas, and it moves when the window size changes.
+- **Cause:** `StarterGui.PSXScreenEffect.DitherOverlay`, the full-screen dither image tiled at 6 x 6 px
+  (`rbxassetid://137157217198264`, `Pixelated`). The image's own size does not divide 6, so many screen pixels land
+  exactly between two texels. The overlay is drawn as two triangles, and each rounds those ties its own way, so the
+  pattern shifts half a step along the triangles' shared diagonal. Turning every ScreenGui off removed the line,
+  turning only `PSXScreenEffect` back on brought it back.
+- **Fix:** `TileSize` 6 to 8 px in both places (4 also worked, 8 keeps the grain closest to the old look). No script
+  sets it at runtime.
+- **Tested:** Gameplay in Play at 1422 and 1526 px wide, outside in the dark and inside the shop: no line. The Lobby
+  copy got the same change but was not played.
+- **Backups:** `ServerStorage.TemplateBackups.2026-12-20_BeforeDitherTile` in both places.
+
 ## 2026-12-19 (Jothem Studio + Antigravity): Gacha Summary and Wardrobe restyled to Lobby new panel family (Lobby, unsaved, not published)
 
 - **Why:** `GachaScreen.Content.Summary` ("YOUR PULL" / "YOUR PULLS") and `GachaScreen.Content.Wardrobe` ("COSMETICS") were still using the old brushed dark frame (`97262305096663`), white brush buttons (`99070951188211`), brush rule (`84231794556403`), and grain swatch tile (`99310308346139`).

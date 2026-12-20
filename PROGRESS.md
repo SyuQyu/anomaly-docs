@@ -2,6 +2,35 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-20 (Pandu + Claude): bad-ending sequences for TAKEN and IT GOT OUT (Gameplay, unsaved, not published)
+
+- **Why:** stage 1 only named the ending. A bad ending that cuts straight to the report feels cheap; the research
+  (Scary Shawarma Kiosk, FNAF, Iron Lung, Fears to Fathom) points to showing the *result*, an escalating visible threat
+  seen in partial glimpses, and a clear cause. No gore.
+- **TAKEN (21 s):** owner on the radio ("That's three nights...") -> the bay lamps die one by one, west to east, each with
+  a thump -> CCTV cuts (CAM 04 NORTH ROAD, CAM 03 YARD, CAM 02 BAY DOORS) with the figure closer on every cut -> the
+  bay shutter rises and fog rolls in under it around its legs -> black -> the lamps come back on over an empty bay
+  while the figure walks away up the north road.
+- **IT GOT OUT (20 s):** owner ("Wait. Which one did you just let out?") -> CCTV CAM 01 FRONT ROAD: the released
+  customer's own car (same model, plate and colour, from the night log) flashes its headlights at the camera -> cut:
+  it is now standing in the bay mouth, headlights through fog -> garage lamps strobe, bay cars flash, horns -> the
+  bay doors close on it -> lights die, engine -> black -> its tail lights disappear into fog down the south road.
+- **Ownership:** `ServerScriptService.ShopSystem.EndingSequenceService` owns the whole timeline (bays, lamps, figure,
+  escaped car, fog, freezing players) and is called from `ShiftService` only on the third lost night, in place of the
+  old `SCARS.RevealSeconds` wait. It publishes `State.EndingSequence = {Kind, Start}`;
+  `ShopClient.EndingSequenceController` follows it with a scripted camera, CCTV/letterbox/black overlays and sounds,
+  hides MainHUD and the crosshair, and restores everything at the end.
+- **Data:** timings, shots and markers in `ReplicatedStorage.Shop.EndingConfig`; wording in
+  `StoryConfig.COPY.Endings[...].Lines/Cams`. Preplaced in Studio: `StarterGui.EndingGui` (CCTV frame, bars, black,
+  sounds reusing ids already in the place), `Workspace.ShopSetup.Markers.Ending` (camera and actor markers),
+  `Workspace.ShopSetup.EndingFx` (BayFog, RoadFog, SouthFog emitters, off by default, engine smoke texture), garage
+  lamps tagged `GarageLamp`, empty `Workspace.EndingCars`.
+- The old scar-3 figure camera shot is off (`SCARS.Shot.Enabled = false`); the TAKEN sequence replaces it.
+- **Tested in Play:** TAKEN through the real path (Fail x3 -> report says TAKEN), and both sequences called directly
+  with the camera, overlays, fog, car lights, doors and figure checked frame by frame. No new console errors.
+  Not tested: two players at once, and a real released anomaly on the third night (simulated with a fake log entry).
+- Backups: `ScriptBackups.2026-12-20_BeforeEndingSequences`.
+
 ## 2026-12-20 (Pandu + Claude): story endings, stage 1 (Gameplay, unsaved, not published)
 
 - **Why:** the run only ended as SHIFT COMPLETE or NIGHT FAILED, so a perfect run and a run that barely survived looked

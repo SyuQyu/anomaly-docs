@@ -2,7 +2,7 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
-## 2026-12-20 (Pandu + Claude): Lobby ENDINGS board moved to the new panel look (not saved yet, not published)
+## 2026-12-20 (Pandu + Claude): Lobby ENDINGS + Endless Night boards moved to the new panel look (not saved yet, not published)
 
 - `Workspace.EndingBoard.Board.BoardGui` rebuilt in the lobby "new panel" family: `Panel` (151515, corner 20, 2C2C2C
   edge, `Pattern` cloned from Daily), Builder Sans, white title with black outline, `Count` "2/5", grey subtitle,
@@ -12,7 +12,12 @@ Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLI
   `ReplicatedStorage.EndingBoardConfig.COPY` (titles now title case). `EndingBoardClient` updated for the new pieces.
 - Backups: `TemplateBackups.2026-12-20_BeforeEndingBoardPanel`, `ScriptBackups.2026-12-20_BeforeEndingBoardPanel`.
 - Tested in Play with `Endings = CleanBooks,OffAir`: 2/5, bar 40%, both rows found, others locked; no new console
-  errors. The EndlessBoard next to it still uses the old paint look.
+  errors.
+- Same pass for `Workspace.EndlessBoard`: its `BoardGui` now holds the same `Panel` (cloned from the ENDINGS board,
+  without Count/Track). Rows: rank disc (top 3 orange via `TopColor`), player name, "%d NIGHTS" pill; `Empty` and the
+  info line come from `ServerScriptService.EndlessBoard.EndlessBoardConfig.COPY`. `EndlessBoardService` now renders
+  into `BoardGui.Panel` (`Disc.Rank`, `PlayerName`, `Tag.Score`) and no longer uses PaintUI. Tested with 5 fake rows
+  and with the empty list; Studio can't read the real OrderedDataStore, so live data is untested.
 
 ## 2026-12-20 (Pandu + Claude): five ending badges created and wired (saved Gameplay v817, not published)
 

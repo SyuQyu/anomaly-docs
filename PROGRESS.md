@@ -2,7 +2,7 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
-## 2026-12-20 (Pandu + Claude): diagonal line across the screen fixed (Gameplay and Lobby, unsaved, not published)
+## 2026-12-20 (Pandu + Claude): diagonal line across the screen fixed (Gameplay and Lobby), first lost night = flickering light (Gameplay), unsaved, not published
 
 - **Report:** mos in #staff-chat (17 Dec): a diagonal line splits the screen, one side darker. It shows most in
   dark areas, and it moves when the window size changes.
@@ -16,6 +16,19 @@ Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLI
 - **Tested:** Gameplay in Play at 1422 and 1526 px wide, outside in the dark and inside the shop: no line. The Lobby
   copy got the same change but was not played.
 - **Backups:** `ServerStorage.TemplateBackups.2026-12-20_BeforeDitherTile` in both places.
+- **First lost night is now one slowly flickering light** (Appdod's revised list in #staff-chat, 17 Dec: 1st fail
+  = one light blinking, not fast; 2nd = red sky, not too red; 3rd = big figure in the woods):
+  - `StoryConfig.SCARS.Flicker`: level 1, tag `ScarFlickerLamp`, on 2.5-6 s, off 0.35-0.9 s, 1-2 blinks, 0.18 s fade,
+    dimmed to 6 %, Neon parts go `SmoothPlastic` while off.
+  - The lamp is tagged in Studio (`Workspace.Garage.Lamp` child over the west bay at x -123, z 68). Move the tag to
+    flicker a different lamp.
+  - `StoryScarController` (client) runs the flicker with a token, so it stops cleanly if the level drops.
+  - The wreck model is no longer placed: `SCARS.DamageLevel = 0`. Set it to 1 to bring `StoryScars.Damage` back.
+  - Copy: report line `ONE OF THE LIGHTS WON'T STAY ON`, notice `One of the lights won't stay on.`
+  - Tested in Play: `StoryScarService.Apply(1)` gave on/off cycles of about 4-5 s with 0.5-0.7 s dark, the bay
+    under it visibly darker. `Apply(2)` and `Apply(3)` still turned on the red grade and the figure, the lamp kept
+    flickering, and no wreck was placed. No new console errors.
+  - Backup: `ScriptBackups.2026-12-20_BeforeScarFlicker`.
 
 ## 2026-12-19 (Jothem Studio + Antigravity): Gacha Summary and Wardrobe restyled to Lobby new panel family (Lobby, unsaved, not published)
 

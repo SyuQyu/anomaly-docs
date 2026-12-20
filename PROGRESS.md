@@ -2,6 +2,36 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-20 (Pandu + Claude): story endings, stage 1 (Gameplay, unsaved, not published)
+
+- **Why:** the run only ended as SHIFT COMPLETE or NIGHT FAILED, so a perfect run and a run that barely survived looked
+  the same. Other anomaly games (Scary Shawarma Kiosk, No I'm Not a Human, That's Not My Neighbor) give a perfect, a
+  "survived but wrong", a bad and secret endings, one per run, and players replay to collect them.
+- **Four endings**, decided once on the server when the final verdict is Won or Failed
+  (`StoryConfig.EndingFor(verdict, fails, strikes, reason)`, order in `StoryConfig.ENDING_ORDER`):
+
+  | Ending | When |
+  |---|---|
+  | CLEAN BOOKS | every night survived, 0 failed nights and 0 strikes over the whole run |
+  | STILL STANDING | every night survived, but at least one failed night or one strike |
+  | IT GOT OUT | third failed night, and that night was lost to a released anomaly |
+  | TAKEN | third failed night for any other reason |
+
+- `ShiftService` keeps `storyStrikes` (all strikes this run, beside `storyFails`) and writes `shift.RunStrikes` and
+  `shift.Ending`. After the scar step it plays the ending's line on the owner's radio (`DialogueRemote`).
+- Wording lives in `StoryConfig.COPY.Endings` (Title, Note, Radio) and `Report.EndingNote` ("ENDING %d OF %d").
+  `ShiftController` puts the title on the existing report paper and the note plus "ENDING n OF 4" at the top of the
+  shift notes. No new UI.
+- **Tested:** `EndingFor` on 7 cases (both Won cases, both Failed reasons, Lost and Passed give nil). In Play,
+  through the `ShiftDebug` bindable: Fail, Skip, Skip gave STILL STANDING (ending 2 of 4, radio line shown), and Fail,
+  Fail, Fail gave TAKEN after the figure (ending 4 of 4). CLEAN BOOKS and IT GOT OUT were checked by the pure function
+  only. No new console errors.
+- **Test note:** a shift started from a temporary Script dies when that Script is destroyed. Keep `ZZSkip` alive until
+  the run is over.
+- **Not done (stage 2):** a scarier sequence per bad ending, ending badges (need creating on the account), an ending
+  board in the lobby.
+- **Backup:** `ScriptBackups.2026-12-20_BeforeEndings` (StoryConfig, ShiftService, ShiftController).
+
 ## 2026-12-20 (Pandu + Claude): tighter strike limits and a last-strike warning (Gameplay, unsaved, not published)
 
 - **Why:** Easy night 1 had 3 cars and 3 strikes, so a night was only lost by getting every car wrong. Releasing an

@@ -2,7 +2,7 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
-## 2026-12-20 (Pandu + Claude): bad endings revised after frame-by-frame research; admin force-anomaly customer; appdod admin (Gameplay + Lobby, unsaved, not published)
+## 2026-12-20 (Pandu + Claude): bad endings revised after frame-by-frame research; admin force-anomaly customer; appdod admin (saved Gameplay v813 + Lobby v555, not published)
 
 - **Research:** contact sheets (a frame every 0.6-10 s) of the endings of Scary Shawarma Kiosk: the ANOMALY, That's
   Not My Neighbor (campaign) and Iron Lung. Shared pattern: the camera stays the player's eyes; the threat is held
@@ -37,7 +37,7 @@ Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLI
 - Backups: `ScriptBackups.2026-12-20_BeforeEndingRevision`, `TemplateBackups.2026-12-20_BeforeEndingRevision_EndingGui`,
   `ScriptBackups.2026-12-20_BeforeAdminForceAnomaly` (Gameplay), `ScriptBackups.2026-12-20_BeforeAdminAppdod` (Lobby).
 
-## 2026-12-20 (Pandu + Claude): bad-ending sequences for TAKEN and IT GOT OUT (Gameplay, unsaved, not published)
+## 2026-12-20 (Pandu + Claude): bad-ending sequences for TAKEN and IT GOT OUT (saved in Gameplay v813, not published)
 
 - **Why:** stage 1 only named the ending. A bad ending that cuts straight to the report feels cheap; the research
   (Scary Shawarma Kiosk, FNAF, Iron Lung, Fears to Fathom) points to showing the *result*, an escalating visible threat
@@ -66,7 +66,7 @@ Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLI
   Not tested: two players at once, and a real released anomaly on the third night (simulated with a fake log entry).
 - Backups: `ScriptBackups.2026-12-20_BeforeEndingSequences`.
 
-## 2026-12-20 (Pandu + Claude): story endings, stage 1 (Gameplay, unsaved, not published)
+## 2026-12-20 (Pandu + Claude): story endings, stage 1 (saved in Gameplay v813, not published)
 
 - **Why:** the run only ended as SHIFT COMPLETE or NIGHT FAILED, so a perfect run and a run that barely survived looked
   the same. Other anomaly games (Scary Shawarma Kiosk, No I'm Not a Human, That's Not My Neighbor) give a perfect, a
@@ -96,7 +96,7 @@ Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLI
   board in the lobby.
 - **Backup:** `ScriptBackups.2026-12-20_BeforeEndings` (StoryConfig, ShiftService, ShiftController).
 
-## 2026-12-20 (Pandu + Claude): tighter strike limits and a last-strike warning (Gameplay, unsaved, not published)
+## 2026-12-20 (Pandu + Claude): tighter strike limits and a last-strike warning (saved in Gameplay v813, not published)
 
 - **Why:** Easy night 1 had 3 cars and 3 strikes, so a night was only lost by getting every car wrong. Releasing an
   anomaly already loses the night on its own, so strikes only mattered for quarantining normal cars. Compared with

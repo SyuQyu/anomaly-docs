@@ -2,6 +2,41 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-20 (Pandu + Claude): bad endings revised after frame-by-frame research; admin force-anomaly customer; appdod admin (Gameplay + Lobby, unsaved, not published)
+
+- **Research:** contact sheets (a frame every 0.6-10 s) of the endings of Scary Shawarma Kiosk: the ANOMALY, That's
+  Not My Neighbor (campaign) and Iron Lung. Shared pattern: the camera stays the player's eyes; the threat is held
+  still for 3-5 s instead of cut every 2 s; 1-3 s of silent black before the hit; only part of the threat is shown
+  (eyes, hands, one eye on a screen); a short red frame, a hard cut to black, then one cold line of text about the
+  consequence; a grey, quiet aftermath. Our first version cut between too many cinematic angles.
+- **TAKEN (20 s):** owner radio line -> one held CCTV shot (CAM 04 NORTH ROAD), the figure standing still in the fog
+  -> static burst, same shot, the road is empty -> 2 s of black, one bang -> the shutter rises on its legs in fog ->
+  red frame and a POV from the floor looking up at it for 3 s -> black -> card: "Night 3. / The shop was found open
+  at 6 AM. / The night shift was never seen again."
+- **IT GOT OUT (20 s):** the escaped customer speaks on the dialogue line under their own name ("Thanks for letting
+  me go. I'll be back for the others.") -> CCTV: their car flashes its lights -> held shot of the car in the bay mouth
+  through fog, lamps strobe, horn, doors shut -> black -> grey CCTV (CAM 01 FRONT ROAD 06:12) of the car leaving in
+  the rain -> card: "{Plate} was seen on the south road the next night. / Nobody was in the driver's seat."
+- **What changed:** `EndingConfig` (new timelines; shot flags `Red`, `Grade`, `Card`; radio `Speaker = "Escaped"`;
+  `GRADE`), `StoryConfig.COPY.Endings.*.Card`, new ItGotOut line and `Cams.Road`. `EndingSequenceService` sends the
+  released car's `Plate` in `State.EndingSequence` and uses the escaped customer's name as speaker.
+  `EndingSequenceController` shows the red frame (`EndingGui.Red`, duration attribute `Seconds`), the card
+  (`EndingGui.Black.Card`) and the grade (`Lighting.EndingGrade`, ColorCorrection, off by default), and resets them.
+  New markers `FigOver`, `TakenFloor`; `CarAway` and `ItWide` moved closer. `TakenWide`, `ItBayLook` no longer used.
+- **Admin panel (Gameplay):** new section FORCE ANOMALY CUSTOMER -> "Next customer is an anomaly"
+  (`ShiftService.ForceNextAnomaly()`, consumed right before the next `serve`, normal and endless). Refuses with
+  "No night is running." outside a shift. The old section is renamed FORCE ANOMALY EVENT (NOW) (Director events,
+  unchanged).
+- **Admins:** `AdminConfig.USER_IDS` (by UserId, names can change) + check in `AdminServer.isAdmin`, in BOTH places.
+  appdod = 417560272 added.
+- **Tested in Play:** both endings called directly, frames checked at every beat (CCTV hold, empty road, shutter
+  legs, floor POV, cards with plate filled, customer voice, grey CCTV car leaving). Force anomaly: plan was index 2
+  only, button made customer 1 anomalous (hook on `AnomalyService.Pick`). Catalog shows the new section.
+  Not tested: appdod actually joining (only Studio admin bypass was exercised), Lobby panel in Play, two players.
+- Known: the `ADM` toggle stays visible during the ending cinematic for admins.
+- Backups: `ScriptBackups.2026-12-20_BeforeEndingRevision`, `TemplateBackups.2026-12-20_BeforeEndingRevision_EndingGui`,
+  `ScriptBackups.2026-12-20_BeforeAdminForceAnomaly` (Gameplay), `ScriptBackups.2026-12-20_BeforeAdminAppdod` (Lobby).
+
 ## 2026-12-20 (Pandu + Claude): bad-ending sequences for TAKEN and IT GOT OUT (Gameplay, unsaved, not published)
 
 - **Why:** stage 1 only named the ending. A bad ending that cuts straight to the report feels cheap; the research

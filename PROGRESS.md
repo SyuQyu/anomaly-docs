@@ -2,7 +2,7 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
-## 2026-12-20 (Pandu + Claude): Lobby ENDINGS + Endless Night boards moved to the new panel look (not saved yet, not published)
+## 2026-12-20 (Pandu + Claude): Lobby ENDINGS + Endless Night boards moved to the new panel look (saved Lobby v558, not published)
 
 - `Workspace.EndingBoard.Board.BoardGui` rebuilt in the lobby "new panel" family: `Panel` (151515, corner 20, 2C2C2C
   edge, `Pattern` cloned from Daily), Builder Sans, white title with black outline, `Count` "2/5", grey subtitle,

@@ -2,6 +2,28 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-20 (Pandu + Claude): tighter strike limits and a last-strike warning (Gameplay, unsaved, not published)
+
+- **Why:** Easy night 1 had 3 cars and 3 strikes, so a night was only lost by getting every car wrong. Releasing an
+  anomaly already loses the night on its own, so strikes only mattered for quarantining normal cars. Compared with
+  other anomaly games (Scary Shawarma Kiosk about 5 mistakes over many customers, Papers, Please 2 free citations a day)
+  the limit was effectively off.
+- **New limits** (`StoryConfig.DIFFICULTIES`, the third `night()` argument):
+  - Easy 2 / 2 / 1.
+  - Medium 2 / 2 / 1 / 1.
+  - Hard 1 on every night.
+  - Customers, quota, anomaly counts and open minutes are unchanged.
+- **Warning:** when a strike leaves exactly one to go, the notice is now `StoryStrikeLast` ("Wrong call. One more and
+  the night is lost.") in `ShiftShared.COPY.Notices`. Other strikes keep `StoryStrike`. With a limit of 1 there is no
+  warning: the first wrong call ends the night.
+- **Report reason:** `ShiftService.run` now checks `Escaped` before `Failed`, so a night that ends on a released anomaly
+  says AN ANOMALY GOT OUT instead of the strikes reason, even when that release also hit the strike limit.
+- **Quota not changed:** it still counts every decision plus retail sales, so it is easy to fill. Left for later.
+- **Tested in Play:** HUD showed `STRIKES 0/2` on Easy night 1, and firing `StoryStrikeLast` on `RepairNotice` showed the
+  new line on screen. No new console errors. A real wrong call was not played through (it needs a full repair and
+  decision), so the strike-to-fail path itself is unchanged code, checked by reading only.
+- **Backup:** `ScriptBackups.2026-12-20_BeforeStrikeLimits` (StoryConfig, ShiftShared, ShiftService).
+
 ## 2026-12-20 (Pandu + Claude): diagonal line across the screen fixed (Gameplay and Lobby), first lost night = flickering light (Gameplay), unsaved, not published
 
 - **Report:** mos in #staff-chat (17 Dec): a diagonal line splits the screen, one side darker. It shows most in

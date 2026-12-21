@@ -2,6 +2,16 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-21 (Claude): Sin awakening animations uploaded (saved Lobby v561, not published)
+
+- All 85 KeyframeSequences in `ReplicatedStorage.ClassAwakeningAssets.<Sin>.Clips` (Lust, Wrath, Pride, Greed,
+  Gluttony, Envy, Sloth; NPC clips plus the player R15/R6 clips) were uploaded as Animation assets owned by the game's
+  group (225192202), named `CRS_<Sin>_<Clip>`. Before this they only played in Studio.
+- The IDs were written into `ClassAwakeningConfig.CLASSES[*].Animations` (no zeros left) and stored as an `AssetId`
+  attribute on each sequence. Backup: `ScriptBackups.2026-12-21_BeforeAwakeningAnimIds`.
+- Tested in Play: all 85 IDs load on the client with Length > 0, no new console errors. A full awakening scene was
+  not replayed, and nothing was checked in a live server yet.
+
 ## 2026-12-20 (Pandu + Claude): Lobby ENDINGS + Endless Night boards moved to the new panel look (saved Lobby v558, not published)
 
 - `Workspace.EndingBoard.Board.BoardGui` rebuilt in the lobby "new panel" family: `Panel` (151515, corner 20, 2C2C2C

@@ -100,6 +100,11 @@ Every new screen, panel, label or button copies the look that is already in the 
   Do not use 2D `Rotation` on panels with a ScrollingFrame: it breaks the scroll clipping and input (hidden cards
   ate tab clicks in v537). `AlwaysOnTop` SurfaceGuis did not render in Studio captures, so it is off. PC size
   is capped at 0.9 by the `MaxScale` attribute.
+- **Awakening animation IDs (lobby, v561):** all 85 Sin awakening clips are uploaded under group 225192202 and
+  their IDs sit in `ClassAwakeningConfig.CLASSES[*].Animations` (each KeyframeSequence also has an `AssetId`
+  attribute). If you edit a clip, re-upload it from the command bar with `AssetService:CreatePlatformContentAsync(seq,
+  Enum.AssetType.Animation, { UpdateTarget = "rbxassetid://" .. seq:GetAttribute("AssetId") })` so the ID stays the
+  same; a 0 in the config falls back to the Studio-only KeyframeSequence.
 - **UI sounds (lobby, v543):** every new button gets tag `UISound` (or `PaintButton`) for hover + click; give
   templates the tag so clones inherit it. Attribute `Sound` picks another clip from `SoundService.UISounds`, `"None"`
   when the script plays its own sound. Tag a panel `PaintPanel` for the open sound; it plays when the panel or its

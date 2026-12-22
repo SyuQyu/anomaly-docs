@@ -4,8 +4,11 @@ Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLI
 
 ## 2026-12-22 (Aizu + Claude): leaderboard plan written (docs only, nothing built)
 
-- [LEADERBOARD_PLAN.md](LEADERBOARD_PLAN.md): Endless and Anomalies caught, weekly and all time, build order, open decisions.
-- Found: the lobby Endless board says "NIGHTS" but the saved score is cars served in one run. Not fixed yet.
+- [LEADERBOARD_PLAN.md](LEADERBOARD_PLAN.md): Nights survived and Anomalies caught from the story nights, weekly and all
+  time, build order, open decisions.
+- Owner: Endless mode is not made yet, so the plan does not use it. The `EndlessBoard` on the wall would become the story
+  leaderboard; `EndingBoard` stays.
+- For when Endless is made: its board says "NIGHTS" but the code saves cars served in one run.
 
 ## 2026-12-22 (Aizu + Claude): Sin labels and reveal card on a dark background (saved Lobby v575, not published)
 

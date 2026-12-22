@@ -2,6 +2,11 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-22 (Aizu + Claude): leaderboard plan written (docs only, nothing built)
+
+- [LEADERBOARD_PLAN.md](LEADERBOARD_PLAN.md): Endless and Anomalies caught, weekly and all time, build order, open decisions.
+- Found: the lobby Endless board says "NIGHTS" but the saved score is cars served in one run. Not fixed yet.
+
 ## 2026-12-22 (Aizu + Claude): Sin labels and reveal card on a dark background (saved Lobby v575, not published)
 
 - Owner wants the background of Sin UI dark, not coloured. Name tags: `Face` is 151515, the Sin colour is only on the name

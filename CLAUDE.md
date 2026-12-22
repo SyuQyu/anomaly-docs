@@ -110,6 +110,10 @@ Every new screen, panel, label or button copies the look that is already in the 
   - Re-upload with `AssetService:CreatePlatformContentAsync(seq, Enum.AssetType.Animation, {...})`. A new asset
     (Name, CreatorId, CreatorType) needs the new ID in the config but leaves the live game alone; `UpdateTarget =
     "rbxassetid://" .. AssetId` keeps the ID but may change the live game before a publish.
+- **Counter NPC animations and Sin labels (lobby, v574):** the gacha and supplies keepers each have their own clips, generated
+  from `KeeperClipSpec` + `BuildKeepers` in `ServerStorage.ClassAwakeningAuthoring` (same rules as the Sin clips above). Sin
+  name tags and the class reveal card take their colour from `ClassAwakeningConfig.CLASSES[*].Color`; the card is tinted at
+  runtime through `ClassAwakeningConfig.TINT`, so don't colour its parts by hand.
 - **UI sounds (lobby, v543):** every new button gets tag `UISound` (or `PaintButton`) for hover + click; give
   templates the tag so clones inherit it. Attribute `Sound` picks another clip from `SoundService.UISounds`, `"None"`
   when the script plays its own sound. Tag a panel `PaintPanel` for the open sound; it plays when the panel or its

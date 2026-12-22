@@ -42,17 +42,19 @@ the judge.
 - Backup of the earlier booth, `LobbyClient`, `SupplyScreen` and `Map.RollingDoor`:
   `ServerStorage.ScriptBackups.2026-12-05_BeforeSupplyCounter`.
 
-## Animations (published 2026-12-05)
+## Animations (remastered 2026-12-22, Lobby v574)
 
 | Clip | Animation ID | Loops | Priority |
 | --- | --- | --- | --- |
-| Idle | 119331731900564 | yes | Idle |
-| Greet | 84753255834569 | no | Action |
-| Talk | 95446685202220 | yes | Movement |
-| Point | 123855595710857 | no | Action |
-| Bye | 87374234188843 | no | Action |
+| Idle (8.0 s) | 83498996566913 | yes | Idle |
+| Greet (1.9 s) | 126111638054211 | no | Action |
+| Talk (6.4 s) | 90248712062480 | yes | Movement |
+| Point (2.0 s) | 101849643776961 | no | Action |
+| Bye (1.7 s) | 125179637079815 | no | Action |
 
-- The IDs are in `SupplyCounterConfig.ANIMATIONS`. The owner published them from the Animation Editor.
+- The IDs are in `SupplyCounterConfig.ANIMATIONS`. Old IDs: `PreviousAssetId` on each KeyframeSequence.
+- These clips are generated: poses in `ServerStorage.ClassAwakeningAuthoring.KeeperClipSpec`, built by `BuildKeepers`.
+  `R` / `L` rest poses solve the arm angle so the hands touch the counter. The `RBX_ANIMSAVES` copies are the OLD clips.
 - Sources:
   - the R6 `KeyframeSequence`s in `ReplicatedStorage.SupplyCounter.Keyframes`;
   - copies the editor can load in `ServerStorage.RBX_ANIMSAVES.SupplyKeeper` (`SupplyKeeper_<Clip>`).

@@ -966,3 +966,25 @@ as was 1846887425 (Evil Mind 9, peaks at 0.40 s). The review folder was emptied.
 
 Limits: nobody has listened to these by ear yet. They were chosen from their library descriptions and measured peak
 timing only.
+
+## Supplies keeper outfit (2026-12-22, Aizu + Claude)
+
+Loaded into `ServerStorage.AssetReview.SupplyKeeperOutfit` as one avatar with
+`Players:CreateHumanoidModelFromDescriptionAsync`, inspected, then only the clothing and accessories were moved to
+`Workspace.SupplyBoard.SupplyKeeper`. The avatar itself was deleted. No Play test ran while it was in review.
+
+| Name | ID | Creator | URL | Descendants | Scripts | Dependencies | Decision |
+|---|---|---|---|---|---|---|---|
+| Blacksmith Apron Shirt | 120752279339078 | Koolest Ugcs | https://www.roblox.com/catalog/120752279339078 | 0 | none | template 73924604394204 | STATIC ASSET |
+| Apron Pants | 7911943861 | BakerBoys | https://www.roblox.com/catalog/7911943861 | 0 | none | template 7911943851 | STATIC ASSET |
+| Flat Cap | 122399223678023 | Crooner | https://www.roblox.com/catalog/122399223678023 | 7 | none | mesh 75524315038135, texture 134396739829147 | STATIC ASSET |
+| Full Beard [GREY] | 17813922288 | Midnight Customs | https://www.roblox.com/catalog/17813922288 | 7 | none | mesh 13932574104, texture 17812829995 | STATIC ASSET |
+| Round Glasses | 123919372344525 | Simpletons Swagger | https://www.roblox.com/catalog/123919372344525 | 7 | none | mesh 126916621288753, texture 119270807827842 | STATIC ASSET |
+| Skeptic (face) | 31117267 | not recorded | https://www.roblox.com/catalog/31117267 | 0 | none | texture 31117192 | STATIC ASSET |
+
+Script paths: none in the items. The review avatar had one LocalScript, `Candidate.Animate`, which Roblox's own avatar
+builder adds; it was deleted with the avatar and never reached the keeper. No PackageLink, LinkedSource or attributes that
+load code were seen; the value objects are Roblox's scaling values (`OriginalSize`, `OriginalPosition`,
+`AvatarPartScaleType`).
+
+Limits: mesh and texture content was judged from Studio captures only.

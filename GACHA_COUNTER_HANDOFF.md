@@ -146,15 +146,20 @@ change there is a `CanOpen` option: no lobby car, and the Role screen, Supply sc
 
 ## Keeper animations
 
+Remastered 2026-12-22 (Lobby v574): Idle 6.76 s, Greet 2.0, Talk 4.8, Bye 1.85, CoinFlip 2.3, TenPull 4.2, Reveal 1.95.
+They are generated from `ServerStorage.ClassAwakeningAuthoring.KeeperClipSpec` + `BuildKeepers`. The token release at
+0.45 s is unchanged. `GachaCounter.Play` fades out other clips of the same priority. The lengths and publish notes below
+the table are about the first version (2026-12-10).
+
 | Clip | Source | ID | When |
 | --- | --- | --- | --- |
-| Idle | the keeper's own `IdleAnimation` | 80205676268015 | always (started by `LobbyClient.playKeeperIdle`, untouched) |
-| Greet | supply keeper clip | 84753255834569 | on E |
-| Talk | supply keeper clip | 95446685202220 | while a line types |
-| Bye | supply keeper clip | 87374234188843 | on LEAVE |
-| CoinFlip | new, `Keyframes.CoinFlip` | 127705901597033 | PULL ×1; the flick at 0.45 s matches the token's release |
-| TenPull | new, `Keyframes.TenPull` | 99537734715022 | PULL ×10 |
-| Reveal | new, `Keyframes.Reveal` | 121719072167811 | after the last token settles |
+| Idle | the keeper's own `IdleAnimation` | 85366583594033 | always (started by `LobbyClient.playKeeperIdle`, untouched) |
+| Greet | own clip (since 2026-12-22) | 75664275183908 | on E |
+| Talk | own clip (since 2026-12-22) | 113708153265353 | while a line types |
+| Bye | own clip (since 2026-12-22) | 135318116742844 | on LEAVE |
+| CoinFlip | new, `Keyframes.CoinFlip` | 112642268689430 | PULL ×1; the flick at 0.45 s matches the token's release |
+| TenPull | new, `Keyframes.TenPull` | 71985944647941 | PULL ×10 |
+| Reveal | new, `Keyframes.Reveal` | 80186515421934 | after the last token settles |
 
 - The new clips start and end on the keeper's measured idle pose, and the fade is 0.4 s, so the idle takes over
   without a snap. The largest change between frames was 0.15 rad.

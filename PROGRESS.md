@@ -2,6 +2,28 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-22 (Aizu + Claude): Sin UI restyled, supplies NPC dressed, both counter NPCs re-animated (saved Lobby v574, not published)
+
+- **Sin name tags** (`Workspace.RoleBoard.Showcase.<Model>.Head.NameTag`): colour card per Sin (`Edge` + `Face` gradient),
+  Builder Sans, white text with black outline. Size is now mostly in studs, so tags do not pile up from far away.
+- **Class reveal card** (`StarterGui.GachaScreen.Content.Awakening`): dark rounded panel with the wave `Pattern`, a tint
+  in the Sin's colour, a pill tag, white name. The caption uses the rounded dark plate. `ClassAwakening` changes: one
+  `revealTitle` (fade + short slide, off with Reduce Motion), `tint`, name tags and the coin/LEAVE chrome hidden during
+  the scene, and on phones the card sits at the left edge. Tunables in `ClassAwakeningConfig`: `TINT`, `TITLE_SLIDE`,
+  `TITLE_SLIDE_IN`, `HIDE`, `HIDE_TAGS`, `COMPACT_EDGE`.
+- **Supplies NPC** (`Workspace.SupplyBoard.SupplyKeeper`): old parts clerk with work shirt and leather apron, jeans, flat
+  cap, grey beard, round glasses, raised-brow face. See ASSET_SECURITY_REPORT.md.
+- **Animations:** 12 new clips. Each NPC now has its own Greet / Talk / Bye (they shared one set before). Uploaded as new
+  group assets; IDs in `SupplyCounterConfig.ANIMATIONS`, `GachaCounterConfig.ANIMATIONS`, `GachaKeeper.IdleAnimation`,
+  and in `AssetId` / `PreviousAssetId` on each KeyframeSequence. Source: `ServerStorage.ClassAwakeningAuthoring`
+  `KeeperClipSpec` (poses) and `BuildKeepers` (`Clips("Supply")` / `Clips("Gacha")`; needs a fresh `:Clone()`).
+- `SupplyCounter` / `GachaCounter`: starting a clip now fades out any other clip of the same priority, because the longer
+  clips would otherwise blend (TenPull with Reveal).
+- Backup: `ScriptBackups.2026-12-22_BeforeSinUIAndKeepers`.
+- Tested in Studio Play: all 12 IDs load with the right length, loop and priority; supplies visit (greet, talk, point,
+  bye); full pulls for all 7 Sins on desktop; Gluttony x1 and x10 on the Galaxy A06 simulator (text 12 px or more).
+- Not tested: a real phone, a live server, Reduce Motion on, an R6 avatar.
+
 ## 2026-12-22 (Claude): All Sin animations remastered and re-uploaded (saved Lobby v567, not published)
 
 - All 85 awakening clips plus the 7 RoleBoard showcase idles were rebuilt to move less stiffly. Key poses, clip

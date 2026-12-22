@@ -2,6 +2,13 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-22 (Aizu + Claude): Sin labels and reveal card on a dark background (saved Lobby v575, not published)
+
+- Owner wants the background of Sin UI dark, not coloured. Name tags: `Face` is 151515, the Sin colour is only on the name
+  and the thin `Edge` under the plate. Reveal card: the coloured `Glow` is gone (also from `ClassAwakeningConfig.TINT`);
+  the colour stays on the pill, the short rule and the edge.
+- Tested: tags in the Edit view, Envy pull in Studio Play on desktop. The phone layout did not change and was not re-run.
+
 ## 2026-12-22 (Aizu + Claude): Sin UI restyled, supplies NPC dressed, both counter NPCs re-animated (saved Lobby v574, not published)
 
 - **Sin name tags** (`Workspace.RoleBoard.Showcase.<Model>.Head.NameTag`): colour card per Sin (`Edge` + `Face` gradient),

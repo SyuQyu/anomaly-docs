@@ -42,7 +42,18 @@ shared memory, kept in sync with https://github.com/SyuQyu/anomaly-docs. Read [R
 
 Every new screen, panel, label or button copies the look that is already in the game. Don't invent a new style.
 
-- **Fonts:** only two. Special Elite is for things you *look at*; Josefin Sans is for things you *read*.
+- **Since 2026-12-23 both places use the "new panel" family below (owner decision).** The fonts, colours and brushed
+  surfaces in the next few bullets are the old look. They only still apply to world signs and to old pieces that nobody
+  moved yet. Don't build new UI with them.
+- **Gameplay UI, new look (v829):** colours and fonts come from `ReplicatedStorage.Shop.UITheme` (Builder Sans) and
+  `ShopClientConfig`; use those instead of typing colours.
+  - `PaintUI` buttons have a `Face` and a darker `Edge`; the edge follows `BackgroundColor3`
+    (`PaintUIConfig.EDGE_SHADE`), so scripts still only set `.Text` and `.BackgroundColor3`.
+  - Tinted surfaces use the plain white image `rbxassetid://133669555025739` with a `UICorner`
+    (`art/panel-slice/White.png`). A dark image turns wrong when tinted.
+  - HUD text that floats over the world needs white or yellow text with `TextStrokeTransparency` 0.15.
+  - Phone fit: `ShopClientConfig.PANEL_FLOOR` and `REPORT_FIT` let panels shrink enough for the Galaxy A06.
+- **Old look, fonts:** only two. Special Elite is for things you *look at*; Josefin Sans is for things you *read*.
   - **Special Elite:** titles, big numbers, tags, signs and plates.
   - **Josefin Sans:** SemiBold for headings and names, Regular for lines, hints and descriptions, Bold for every
     button label.

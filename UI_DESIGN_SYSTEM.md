@@ -39,6 +39,11 @@ end of shift is a ledger with four summary boxes and a table, pause is a plain l
 
 ## Phase 2: design system (Roblox)
 
+> **Gameplay changed on 2026-12-23 (owner decision, v829).** Its UI now uses the lobby "new panel" family: 151515 panels,
+> 242424 cards, 2C2C2C edges, corner 20, wave pattern, Builder Sans, green / blue / red / grey 3D buttons. The live
+> values are in `ReplicatedStorage.Shop.UITheme` and `ShopClientConfig`. The colour, type and paper tables below describe
+> the old look and are kept as history. Rules in short: CLAUDE.md, "New UI must match the game's UI".
+
 ### Lobby type rule (2026-12-10, Aizu + Claude)
 
 Two fonts only: **Special Elite for things you look at, Josefin Sans for things you read.**

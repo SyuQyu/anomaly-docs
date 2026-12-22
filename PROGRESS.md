@@ -2,6 +2,42 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-23 (Aizu + Claude): five leaderboards, and the Gameplay UI in the lobby look (saved Lobby v579 + Gameplay v829, not published)
+
+**Publish both places together.** Lobby reads what Gameplay writes.
+
+**Leaderboards** (details: [LEADERBOARD_PLAN.md](LEADERBOARD_PLAN.md)): Nights Survived, Anomalies Caught, Perfect Runs,
+Cars Fixed, Playtime, each this week and all time.
+- Gameplay: new `ShopSystem.LeaderboardService`; small changes in `ShiftService`, `Admin.AdminServer`, `PlayerDataService`.
+- Lobby: `StarterGui.LeaderboardScreen`, a Ranks button in the bottom bar, and the wall board (`EndlessBoard` is now
+  `Workspace.Leaderboard`, press E).
+- The wall boards were too dark to read, so `LightInfluence` went from 0.55 to 0.25 on this board **and on `EndingBoard`**.
+
+**Gameplay UI:** every screen now uses the lobby panel look (dark rounded panels, wave pattern, Builder Sans, 3D
+buttons): HUD, tutorial, order card, decision, briefing, shift report, case files, pause, crew, restock, build mode,
+repair and procedure cards, scanner, gauge, CCTV, tool wheel, dialogue, admin, laptop shop, wait tags, shelf tags.
+- Colours and fonts: `Shop.UITheme`, `ShopClientConfig`, `PaintUI`, `PaintUIConfig`. Controllers touched: `CaseFile`,
+  `Pause`, `CCTV`, `Restock`, `Decision`, `Prompt`, `WorkOrder`, `Shift`, plus `TutorialGuide`.
+- Fixed on the way: on a Galaxy A06 the NEXT NIGHT button and the order card's X were partly off the screen; the
+  "SERVED / STRIKES" line was hard to read on bright walls.
+- Backups: `ScriptBackups.2026-12-23_BeforeLeaderboards` (both places) and `2026-12-23_BeforeLobbyLook` (Gameplay, with
+  all old StarterGui screens).
+
+**Tested in Studio**
+- Score rules with a test script; leaderboard panel with fake rows on desktop and the Galaxy A06 simulator.
+- Gameplay Play on desktop: tutorial HUD and skip, HUD, radio line, tool wheel, crew, pause, night notice, laptop and
+  shop, CCTV and map, restock, shopper dialogue, shift report, case files. On the A06 simulator: HUD, order, decision,
+  report. Order, decision, report and case files used fake data on the client.
+- Only looked at in Edit, not used in Play: repair, procedure, scanner, gauge, build mode, crew vote, admin.
+
+**Not tested:** real DataStore reads and writes, co-op, a real phone, the iPhone simulator, a full night from start to
+end, endings, the leaderboard's row list on a phone.
+
+**Open items**
+- HUD text on the Galaxy A06 is small (about 8 px). It was the same size before this change.
+- On small phones the radio line can cover the order card (old layout).
+- If a Studio window shows an empty grey world, that window is broken, not the place: open the place in a new window.
+
 ## 2026-12-22 (Aizu + Claude): leaderboard plan written (docs only, nothing built)
 
 - [LEADERBOARD_PLAN.md](LEADERBOARD_PLAN.md): Nights survived and Anomalies caught from the story nights, weekly and all

@@ -1,95 +1,53 @@
-# Leaderboard plan (2026-12-22, Aizu + Claude)
+# Leaderboards (built 2026-12-23, Aizu + Claude)
 
-Status: **proposed, nothing built yet.** Waiting for the owner's go-ahead.
+Status: **built in both places, saved, not published.** Lobby v579, Gameplay v829. Publish both together.
+Real DataStore reads and writes are not tested: Studio has no API access here.
 
-**Owner's correction (2026-12-22):** Endless mode is not made yet, and the lobby has no leaderboards besides the two
-boards on the wall. So this plan uses the story nights only (Easy, Medium, Hard). Endless joins when the mode is ready.
+Owner decisions: use all five leaderboards, and the story nights only. Endless mode is not made yet, so nothing here
+depends on it. `Workspace.EndingBoard` is personal (which endings you found) and is not a ranking.
 
-Checked for this plan: the Lobby place (code and boards) and this repo. The Gameplay place was not open, so everything
-said about its code comes from PROGRESS.md and must be read again before editing.
+## The five leaderboards
 
-## The two boards we have
-
-| Board | Today | In this plan |
+| Id | Name | +1 when |
 | --- | --- | --- |
-| `Workspace.EndlessBoard` | Ranks an Endless score, top 5. Nothing to show while the mode is not made | Becomes the **leaderboard** for the story nights |
-| `Workspace.EndingBoard` | Personal: which of the 5 endings you found | Stays as it is. It is not a ranking |
+| `Nights` (on the wall) | Nights Survived | a story night is cleared and you were there from its start to its end |
+| `Anomalies` | Anomalies Caught | a real anomaly is quarantined while you are in the server |
+| `Perfect` | Perfect Runs | the whole run is won with no strike and no failed night, and you were there for every night |
+| `Cars` | Cars Fixed | a normal car is released while you are in the server |
+| `Playtime` | Playtime | each minute of a running night while you keep moving (stops after about 3 minutes standing still) |
 
-No new wall board is needed.
+Each has THIS WEEK and ALL TIME. The week resets Monday 00:00 UTC.
 
-## What we rank
+## Fairness rules
 
-| Ranking | Score | Why |
-| --- | --- | --- |
-| **NIGHTS SURVIVED** (shown on the wall) | Story nights you cleared, added up over every run | Easy to understand, and every mode counts |
-| **ANOMALIES CAUGHT** | Real anomalies the shop quarantined while you were there | It is what the game is about. Hard has more anomalies, so harder modes climb faster |
+- Only the Gameplay server counts and writes. The player's profile is the source of truth; the stores are a copy of it.
+- Tutorial cars (attribute `Training`) never count.
+- Once an admin action from `LeaderboardConfig.TAINT_ADMIN` is used, that server stops counting.
+- Leaving early keeps the cars already counted, but not the unfinished night.
+- Everyone starts at 0: older nights were never saved.
+- Not ranked on purpose: level, cash and coins (the 2x passes would sell a rank).
 
-Each has **THIS WEEK** and **ALL TIME**. The week resets Monday 00:00 UTC, so new players have a chance.
+## Where it lives
 
-Not ranked, on purpose:
-- **Level, cash, coins:** the 2x XP and 2x Coins passes would let players buy a rank.
-- **Best single run:** a run is only 3 to 5 nights, so almost everyone would tie.
-- **Speed:** it would push players to skip inspecting cars.
-
-## Rules for a fair score
-
-- Only the Gameplay server writes scores: once per player at the end of each night.
-- A night counts only if **that night** was cleared (quota met, no failure). A run can end as `Won` even when its last
-  night was lost, so we use the night's own result, not the run's.
-- In co-op a night counts for players who were there from its start to its end. An anomaly counts for everyone in the
-  server when the car is quarantined.
-- Quarantining a normal car gives nothing. It already costs a strike.
-- Not counted: tutorial cars (attribute `Training`), and any run where an admin command was used.
-- Leaving early keeps the anomalies already caught, but not the unfinished night.
-- Both scores start at 0 for everyone. Older nights were never saved.
-- Studio uses its own `DEV_` store names, so tests never reach the real board.
-
-## What players see (Lobby)
-
-1. **Wall board** (same dark panel): NIGHTS SURVIVED, this week, top 5, score "12 NIGHTS". The current wording fits.
-2. **Press E or tap the board** to open a full panel in the lobby panel style (151515, Builder Sans, wave pattern, red X):
-   - tabs NIGHTS / ANOMALIES and a THIS WEEK / ALL TIME switch;
-   - top 50 in a scrolling list: rank, avatar picture, name, score;
-   - **your own row pinned at the bottom** ("YOU  #23  14 NIGHTS", or "100+" outside the top 100);
-   - "Resets in 3d 4h" on the weekly view, and an empty state that says how to get on the board.
-3. **On the shift report** (Gameplay, later): a small line with what this night added.
-
-Roblox has built-in Friends / Global leaderboard tabs, but they live in Roblox's player list, which the lobby hides in
-favour of our crew list. So we keep our own panel. The all-time stores use the format Roblox needs (one number per
-UserId), so the owner can still register one in Creator Hub later.
-
-## Technical outline
-
-| Part | Where |
+| Part | Path |
 | --- | --- |
-| Store names, week maths, list sizes, wording | new `ReplicatedStorage.Matchmaking.LeaderboardConfig`, identical in both places. `MatchConfig` stays unchanged |
-| All-time stores | `ANOM_NightsTotal_v1`, `ANOM_AnomalyTotal_v1`, key = `tostring(UserId)` |
-| Weekly stores | `ANOM_NightsWeek_v1_<week>`, `ANOM_AnomalyWeek_v1_<week>`, same key |
-| Saved totals | new profile field `Stats = { Nights, Anomalies }` in `PlayerDataConfig.TEMPLATE` + `sanitize`, both places |
-| Writing | new Gameplay `ShopSystem.LeaderboardService`, called from `ShiftService` when a car is settled and when a night ends |
-| Reading | the lobby `EndlessBoardService` is replaced by a `LeaderboardService`: top 100 per list, cached, one reader per server |
-| Panel | `StarterGui.LeaderboardUI` + `LobbyClient.LeaderboardScreen`, one row template, `PanelFit` / `PanelKit`, tag `UISound` |
+| Shared config, **identical in both places** | `ReplicatedStorage.PlayerData.LeaderboardConfig` |
+| Counting and writing (Gameplay) | `ServerScriptService.ShopSystem.LeaderboardService`, called by `ShiftService` and `Admin.AdminServer` |
+| Saved totals | `PlayerDataService.AddScore` in the profile |
+| Reading (Lobby) | `ServerScriptService.Leaderboard.LeaderboardService`: top 100, cached 90 s, retry 20 s; last good list stays up |
+| Panel (Lobby) | `StarterGui.LeaderboardScreen` + `LobbyClient.LeaderboardScreen`; colours, icons and wording in `ReplicatedStorage.PlayerData.LeaderboardLook` |
+| Ways in | `Workspace.Leaderboard` (was `EndlessBoard`; E "View ranks", top 5 on the wall) and `LobbyHud.BottomBar.RanksButton` |
 
-- Every DataStore call is in `pcall`; on failure the last good list stays up.
-- Phones: rows are created once and reused, avatar pictures load only while the panel is open, no per-frame work.
-- `ANOM_EndlessBest_v1` and its Gameplay writer are left alone for when Endless is made.
+- Stores: `ANOM_LB_v1_<Id>_All` and `ANOM_LB_v1_<Id>_W<week>`, key = UserId. In Studio every name starts with `DEV_`.
+- The panel shows the top 50 and your own row at the bottom.
+- Icon source: `art/leaderboard-icons/`.
 
-## Build order
+## Needs a live test after publishing
 
-1. **Gameplay: count and save.** Shared config, `Stats`, the four stores, the fairness rules. This goes first because no
-   nights or anomalies are saved today, so a board would be empty without it.
-2. **Lobby: wall board and panel.** Switch the wall board to NIGHTS SURVIVED and build the panel, tested with fake rows.
-3. **Publish both places together** (owner), then check with real players.
-4. **Later:** an Endless tab when the mode is made, the report line, a friends filter, a cosmetic title for the weekly
-   top 3 (no coins: they invite cheating).
+1. Clear a night, go back to the lobby: is the score on the list?
+2. Two players: one joins in the middle of a night, one leaves early.
+3. The weekly reset on a Monday.
 
-## Tests
+## Later
 
-- Studio has no DataStore access here, so: a fake in-memory store for adding up, ties, week change, empty list and read
-  failure; long names; 100 rows; the iPhone and Galaxy A06 simulators (text 12 px or more).
-- Needs a live server: real writes and reads, two players where one joins mid-night and one leaves early.
-
-## Owner decisions (default in bold)
-
-1. Rankings: **Nights survived + Anomalies caught**, or only one of them.
-2. Weekly reset: **yes**, or all time only.
+- An Endless leaderboard when the mode is made, a "what this night added" line on the shift report, a friends filter.

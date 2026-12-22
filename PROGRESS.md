@@ -2,6 +2,23 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-22 (Claude): All Sin animations remastered and re-uploaded (saved Lobby v567, not published)
+
+- All 85 awakening clips plus the 7 RoleBoard showcase idles were rebuilt to move less stiffly. Key poses, clip
+  lengths, markers and hand contacts are the same, so camera, sound and effect timing did not change. What is new:
+  curved motion instead of stop-start keys, overlap (head, arms and torso no longer hit a pose on the same frame),
+  breathing and weight shift in holds, new walk cycles with planted feet and leg lift, soft knees on R15 players.
+- Uploaded as 92 NEW group assets (`CRS_<Sin>_<Clip>_v2`), so the published game keeps the old ones until the next
+  publish. IDs are in `ClassAwakeningConfig.CLASSES[*].Animations`, in `AssetId` on each sequence (old ID in
+  `PreviousAssetId`) and in each `RoleBoard.Showcase.<Model>.ShowcaseAnimation`.
+- Source: `ServerStorage.ClassAwakeningAuthoring` modules `Lifelike` (engine), `LifelikeWalk`, `LifelikeSpec` (tuning
+  per Sin), `BuildLifelike`, and folder `SinShowcaseBlocking` (original showcase poses).
+- Backup: `ScriptBackups.2026-12-22_BeforeSinRemaster` (config, all old clips, showcase poses, authoring).
+- Tested in Play: all 85 clip IDs load with the right length, loop and priority; the 7 showcases play their new IDs;
+  one full gacha pull per Sin finished with no script errors (own R15 avatar).
+- Not tested: a full scene with an R6 avatar (R6 clips load, and a sample was checked as rendered poses), a real phone,
+  a live server.
+
 ## 2026-12-21 (Claude): Sin awakening animations uploaded (saved Lobby v561, not published)
 
 - All 85 KeyframeSequences in `ReplicatedStorage.ClassAwakeningAssets.<Sin>.Clips` (Lust, Wrath, Pride, Greed,

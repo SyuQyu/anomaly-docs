@@ -1031,3 +1031,17 @@ ProSoundEffects (7462895450). All are public and load.
 Bursts 23) and 9114236059 (Electric Arcing 2), both STATIC ASSET.
 
 Limits: chosen from library descriptions and measured loudness.
+
+## Camera break audio (2026-12-23, Aizu + Claude)
+
+Only the audio ID was used, set on our own `Sound` instances in `Shop.ScareSounds` (no Toolbox insert, so nothing went through
+`ServerStorage.AssetReview`). Creator of both: ProSoundEffects. Both are public and load.
+
+| Name | ID | Library name | URL | Length | Descendants | Scripts | Decision |
+|---|---|---|---|---|---|---|---|
+| LensBurnout | 9114237705 | Electric Arcing 6 (SFX) | https://create.roblox.com/store/asset/9114237705 | 1.58 s | 0 | none | STATIC ASSET |
+| LensSmash | 9120369181 | Vehicle Crash 2 (SFX) | https://create.roblox.com/store/asset/9120369181 | 2.43 s | 0 | none | STATIC ASSET |
+
+Measured but not used (too thin): 9114236191, 9117069171, 9117073104, 9114236564.
+
+Limits: chosen from library descriptions and measured loudness.

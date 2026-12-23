@@ -2,6 +2,25 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-23 (Aizu + Claude): camera stare: no more zaps, much faster run, face right at the screen (saved Gameplay v903, not published)
+
+- **Why:** the owner said the zap repeated too often and sounded bad, the run was not fast enough and the face not close enough.
+- **Sound:** the picture jumps are static and a low hit only. The electric sound plays once, when the camera dies: a metal and glass
+  smash with a slow, deep crackle (new `ScareSounds.LensSmash` and `LensBurnout`). `HorrorSounds.FeedCut` is now 0.3 s of static.
+  The generator power cut keeps its zap, the owner approved that one.
+- **Run:** 42 studs per second (was 24), about 1.7 s from the first step to the hit (was about 3.3 s).
+- **Face:** every figure in `AnomalyCctv.Monsters` now stores where its face is (attributes `Face`, `FaceBone`, `FaceTall`, `FaceClear`,
+  `FaceLight`). The jumpscare centers that point, turns it straight to the player and keeps pushing in until it fills the screen. The
+  old way used the Head bone and one fixed distance, so tall figures clipped and Pocong or Tuyul showed only their forehead. The face
+  on the camera picture uses the same.
+- **Glitch effect:** its grey filter made dark faces black. It is now a short burst at the impact, then the face stays clear.
+- **Where:** `ScareStage` (`FaceAt`, `FaceGap`), `RunnerController`, `LensController`, `ScareConfig.RUNNER`, `LENS` and `STAGE`.
+- **Tested in Play (solo):** pictures of the run's face with all 21 figures, the full scene twice (Killer_08), the stare without a run
+  (KuntilanakMerah), clean-up. Loudness: steps 32% to about 65%, the hit peaks at 89 to 93%. No script errors.
+- **Not tested:** phones, co-op, a full night, the random 55% roll. Tikbalang was moved a bit further back after its last picture. Sounds
+  were chosen by description and measurement, the owner has not heard them yet.
+- Backup: `ScriptBackups.2026-12-23_BeforeChaseFast`.
+
 ## 2026-12-23 (Pandu + Claude): full run tested on Easy, ending car fixed (NOT saved yet)
 
 **Tested in Studio Play, solo, Easy, with a bot that pressed the real prompts, dialogue and buttons.** The repair itself was

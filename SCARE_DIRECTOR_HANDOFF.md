@@ -1,6 +1,6 @@
 # Scare director: one visitor per night, a scare budget, and the new scares
 
-Gameplay place, built 2026-12-23 (Aizu + Claude). Saved v897, **not published**. This is package A + B + C of
+Gameplay place, built 2026-12-23 (Aizu + Claude). Saved v903, **not published**. This is package A + B + C of
 [JUMPSCARE_PLAN.md](JUMPSCARE_PLAN.md), plus two scares the owner asked for: the **door ram** on the cameras and the
 **rat** at the trash.
 
@@ -82,6 +82,8 @@ The example for every later scare: **cause, warning, way out, real place, result
   site map panel (bottom right).
 - Sounds use the `Slam` channel. `ScareStage.OpenChannel` turns its effects on, `CloseChannel` turns them off after `STAGE.TAIL`.
 - Each jump closer plays one entry of `BURST_MIX` (four, growing) over the static bed `BED`. The camera dies with `BREAK`.
+- **Electric sound only in `BREAK`, once** (owner decision 2026-12-23). The jumps are static and a low hit, no zap.
+- `Kit.Glitch` turns on a grey, high-contrast filter that makes dark faces black. Keep it short at the hit (`GLITCH`).
 - Don't use `HorrorSounds.Cut` for a camera: it is a cartoon "losing a life" sound, and the owner heard a toy gun.
 - The old `HorrorShared.KINDS.CctvStare` pop-up is not used any more.
 
@@ -93,9 +95,9 @@ On `CHASE.CHANCE` (55%) of the loud endings the scene goes on after the camera b
 | --- | --- | --- |
 | Close | about 1 s | The laptop closes by itself. |
 | Silence | `HUSH` 1.7 s | All ambience is off. Prompts are off for this player. |
-| Run | about 3 s | Heavy steps from the far end of the garage, louder each step. The player can still walk. |
+| Run | about 1.7 s | Heavy steps from the far end of the garage, louder each step. The player can still walk. |
 | Door | `LOCK_LEAD` before the door | The office door slams open and the view snaps to the figure. |
-| Hit | 5 studs away | Face to face, scream, hit. `HOLD` 0.7 s. |
+| Hit | `CATCH` 5.6 studs away | The face fills the screen and keeps coming closer. Scream, hit. `HOLD` 0.85 s. |
 | Gone | | Black for `BLACK`, then a heartbeat. The door stays open. |
 
 - **Server:** `planChase` finds a path from one of `CHASE.STARTS` to the player when the figure turns its head. No path, or a lockdown:
@@ -103,8 +105,25 @@ On `CHASE.CHANCE` (55%) of the loud endings the scene goes on after the camera b
 - **Client:** only the watching player sees and hears the runner. After the last path point it goes straight to where the player is.
 - If the office door or the garage layout moves, update `CHASE.GATE` and `CHASE.STARTS`.
 - **Loudness:** the channel's limiter squeezes everything to about the same level, so steps start low (`STEP_FAR`) and the hit gets
-  `LIFT` (1.35) on the channel. It peaks at 87%. Don't go above 1.5.
+  `LIFT` (1.35) on the channel. It peaks at about 90%. Don't go above 1.5.
 - A second scare with a runner should call `RunnerController.Run(monster, route)`, not copy it.
+
+### Faces right at the screen
+
+`ScareStage.FaceAt(actor)` gives the face as a CFrame and `FaceGap(actor, fill)` the distance where `fill` of the face height fits on the
+screen, never so close that the camera cuts into it. Each figure in `AnomalyCctv.Monsters` has these attributes:
+
+| Attribute | Meaning |
+| --- | --- |
+| `Face` | CFrame of the middle of the face, relative to the bone. Its front looks out of the face. |
+| `FaceBone` | The bone that really moves the face. Mostly `Head`, but Pocong uses `Spine2` and Tuyul `Spine1`. |
+| `FaceTall` | Height from brow to chin in studs. Bigger = the face stays further away. |
+| `FaceClear` | How far the nose or snout sticks out in front of `Face`. |
+| `FaceLight` | Brightness factor. Dark figures need more (Manananggal 5), white ones less. |
+
+- **A new figure needs these too.** Without them the code guesses from the Head bone.
+- The face light (`RUNNER.NEAR_LIGHT`) is switched on when the view locks on the door, not at the hit: the engine needs a moment to
+  update a light that moves, and the face stayed black. Keep its range short.
 
 ## Where the code is
 
@@ -118,7 +137,7 @@ On `CHASE.CHANCE` (55%) of the loud endings the scene goes on after the camera b
 | `ShopClient.DoorRamController` | The whole ram sequence. |
 | `ShopClient.LensController` | The camera stare. |
 | `ShopClient.RunnerController` | The figure that runs at the player (ending two of the camera stare). |
-| `ShopClient.ScareStage` | Shared helpers: loud channel, sound layers, actor, lamp, head aim, floor. |
+| `ShopClient.ScareStage` | Shared helpers: loud channel, sound layers, actor, lamp, head aim, face position, floor. |
 | `HorrorController.Kit` | Shared pieces: `Prepare`, `Stand`, `Duck`, `Flicker`, `Shake`, `Fade`, ... |
 | `CCTVController` | New: `Track` / `Release` (camera follows a point), `Lock`, `Cut`, `Alert`, `SwitchTo`, `View`. |
 
@@ -192,6 +211,7 @@ the game as soon as another window is in front. The Studio log shows it as `mute
 - All endings, the ceiling drip and the look under the car, checked by picture or log. Nothing left behind, no script errors.
 - Camera stare: both endings, all five cameras, a figure without hands, switching away in time, camera recovery, clean-up.
 - The run ending: killer, ghost, floating head, door open and closed, player walking into the garage, dying during the run.
+- The face at the screen: pictures with all 21 figures.
 
 ## Not tested
 
@@ -202,4 +222,4 @@ the game as soon as another window is in front. The Studio log shows it as `mute
 - The Roblox maturity questionnaire: the owner should answer it again before publishing, since the scares are stronger now.
 
 Backups: `ServerStorage.ScriptBackups.2026-12-23_BeforeScarePackage1` , `2026-12-23_BeforeLouderRam`,
-`2026-12-23_BeforePowerCut`, `2026-12-23_BeforeLensStare` and `2026-12-23_BeforeLensChase`.
+`2026-12-23_BeforePowerCut`, `2026-12-23_BeforeLensStare`, `2026-12-23_BeforeLensChase` and `2026-12-23_BeforeChaseFast`.

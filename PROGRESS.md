@@ -2,6 +2,26 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-23 (Aizu + Claude): the camera stare rebuilt as an anomaly scene (saved Gameplay v893, not published)
+
+- **Why:** the owner found the old camera face cheap: it only popped up. The new recipe is cause, warning, way out, real place,
+  result, and only an anomaly can start one.
+- **Now:** a figure stands far away on a camera with its back to you. Keep watching (3.2 s) and it turns its head to the
+  camera. The picture breaks up and it walks closer. Then the view is empty, a hand covers the lens, slides off, and its face
+  is right there. It screams and hits the camera, and that camera shows NO SIGNAL for 45 s.
+- **Way out:** switch camera or close the monitor before the hand. It is gone when you come back.
+- If the night's loud scare is already used, the ending is quiet: hand and face, no scream.
+- **Where:** new `ShopClient.LensController`, numbers in `ScareConfig.LENS`, server part in `AnomalyDirector`. Details:
+  [SCARE_DIRECTOR_HANDOFF.md](SCARE_DIRECTOR_HANDOFF.md), "Camera stare".
+- **Changed on the way:** the figure spots of every camera (old ones were out of view after the cameras moved), and
+  `CameraFace` lost its "Lens" variant; only "Doorway" is left.
+- **Admin panel:** Jumpscare, "Cctv Stare" now plays this scene on the camera you are watching.
+- **Tested in Play (solo):** loud and quiet ending, all five cameras, a figure without hands, switching away in time, camera
+  recovery, clean-up, loudness (scream peaks at 56 to 85% of the maximum). No script errors.
+- **Not tested:** phones, co-op, a full night. The owner has not played it yet.
+- **Next, if the owner likes it:** the same recipe for the box, door, generator and under the car.
+- Backup: `ScriptBackups.2026-12-23_BeforeLensStare`.
+
 ## 2026-12-23 (Aizu + Claude): new power cut sound (saved Gameplay v885, not published)
 
 - **Why:** the owner heard a failing car engine. The old file really was "Car startup fail", a placeholder, and every blackout

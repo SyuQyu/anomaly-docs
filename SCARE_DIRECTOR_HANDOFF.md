@@ -1,6 +1,6 @@
 # Scare director: one visitor per night, a scare budget, and the new scares
 
-Gameplay place, built 2026-12-23 (Aizu + Claude). Saved v885, **not published**. This is package A + B + C of
+Gameplay place, built 2026-12-23 (Aizu + Claude). Saved v893, **not published**. This is package A + B + C of
 [JUMPSCARE_PLAN.md](JUMPSCARE_PLAN.md), plus two scares the owner asked for: the **door ram** on the cameras and the
 **rat** at the trash.
 
@@ -60,6 +60,29 @@ It always says no during the tutorial and when no shift is running.
 
 In co-op, only the player at the monitor sees the door ram figure. Everybody hears it and loses the power.
 
+## Camera stare (`ScareConfig.LENS`)
+
+The example for every later scare: **cause, warning, way out, real place, result**. Only an anomaly starts it
+(`UnknownFigure`, variant "Standing", `Lens = true` in `AnomalyCatalog`).
+
+| Step | Time after you start watching | What the player sees |
+| --- | --- | --- |
+| Back | 0 s | A figure far away with its back to the camera. |
+| Turn | 3.2 s | It slowly turns its head. The camera follows it, the shop goes quiet, a heartbeat starts. |
+| Closer | about 7 s | The picture breaks up and it walks toward you. |
+| Empty | about 10.7 s | Nobody there. Last moment to leave. |
+| Hand | about 11.7 s | A hand covers the lens, then slides off. A figure without hands gets a blackout instead. |
+| Face | about 13.8 s | Its lit face is right there. Loud ending: it screams and hits the camera. Quiet ending: it only stares. |
+| After | | That camera is dead for `BROKEN` (45 s). |
+
+- The server decides (`armStare`, `reachLens`, `breakCamera` in `AnomalyDirector`). The client only plays `LensTurn` and
+  `LensHand` from the `Scare` remote. Loud needs `ScareDirector.Take(player, "Loud", "Lunge")`, otherwise the ending is quiet.
+- Leaving after the turn counts as escaped: that figure won't start again for that player.
+- Figure spots per camera are in `LENS.SPOTS`. If a camera moves, check that its spots are still in view and not behind the
+  site map panel (bottom right).
+- Sounds use the `Slam` channel. `LensController` turns its effects on for the scene and off after `TAIL`.
+- The old `HorrorShared.KINDS.CctvStare` pop-up is not used any more.
+
 ## Where the code is
 
 | Script | Job |
@@ -70,6 +93,7 @@ In co-op, only the player at the monitor sees the door ram figure. Everybody hea
 | `ShopSystem.DoorRamService` | When the ram may start, door and generator timing. |
 | `ShopClient.ScareController` | Endings, footsteps, blinks, closer, rat (client side). |
 | `ShopClient.DoorRamController` | The whole ram sequence. |
+| `ShopClient.LensController` | The camera stare. |
 | `HorrorController.Kit` | Shared pieces: `Prepare`, `Stand`, `Duck`, `Flicker`, `Shake`, `Fade`, ... |
 | `CCTVController` | New: `Track` / `Release` (camera follows a point), `Lock`, `Cut`, `Alert`, `SwitchTo`, `View`. |
 
@@ -117,9 +141,16 @@ d:Invoke("Rat", nil, "Bin", position, object)
 d:Invoke("Ending", nil, "Face", "Stand")
 d:Invoke("Can", nil, "Medium")
 d:Invoke("Book")
+d:Invoke("Plan", nil, "Lunge")
+game.ServerStorage.AnomalyDebug:Invoke("CctvStare", "Killer_08")
 ```
 
 `Ram`, `Steps`, `Blinks` and `Rat` skip the budget. For the ram, first open the cameras on the laptop and close the back door.
+`CctvStare` puts the figure on the camera you are watching (cashier camera if none) and always plays the loud ending. The admin
+panel button "Scare: Cctv Stare" does the same.
+
+**Studio goes silent while you test? That is not a game bug.** Studio has "Only Play Audio from Window in Focus" on, so it mutes
+the game as soon as another window is in front. The Studio log shows it as `muteAllChannels(true)`.
 
 ## Tested (solo, Play in Studio)
 
@@ -132,6 +163,7 @@ d:Invoke("Book")
 - Closer: four looks at customer 1 do nothing; at customer 2 it moves to the office camera. (The final camera angle and
   the laptop shape were checked by sending the scare directly.)
 - All endings, the ceiling drip and the look under the car, checked by picture or log. Nothing left behind, no script errors.
+- Camera stare: both endings, all five cameras, a figure without hands, switching away in time, camera recovery, clean-up.
 
 ## Not tested
 
@@ -141,5 +173,5 @@ d:Invoke("Book")
 - The second loud scare on the last night of Hard, and Endless mode.
 - The Roblox maturity questionnaire: the owner should answer it again before publishing, since the scares are stronger now.
 
-Backups: `ServerStorage.ScriptBackups.2026-12-23_BeforeScarePackage1` , `2026-12-23_BeforeLouderRam` and
-`2026-12-23_BeforePowerCut`.
+Backups: `ServerStorage.ScriptBackups.2026-12-23_BeforeScarePackage1` , `2026-12-23_BeforeLouderRam`,
+`2026-12-23_BeforePowerCut` and `2026-12-23_BeforeLensStare`.

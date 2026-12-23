@@ -1,6 +1,6 @@
 # Scare director: one visitor per night, a scare budget, and the new scares
 
-Gameplay place, built 2026-12-23 (Aizu + Claude). Saved v906, **not published**. This is package A + B + C of
+Gameplay place, built 2026-12-23 (Aizu + Claude). Saved v907, **not published**. This is package A + B + C of
 [JUMPSCARE_PLAN.md](JUMPSCARE_PLAN.md), plus two scares the owner asked for: the **door ram** on the cameras and the
 **rat** at the trash.
 
@@ -35,6 +35,8 @@ It always says no during the tutorial and when no shift is running.
 | Medium | 3 to 4 | 180 s | 1 | box, bin, door, generator, ceiling drip, under the car, window peek, NPC scares, three blinks, closer on camera |
 | Loud | 1 (2 on the last night of Hard) | 240 s | 1 | the lunge, the camera stare, the door ram |
 
+- **Night 1 is soft** (`FIRST_NIGHT`, since v907): loud only on 15% of first nights, medium 0 to 1, quiet 2 to 4, random events 40% as
+  often. Customer clues are not reduced.
 - At least 25 s between any two scares. After a loud one: 90 s of nothing.
 - The loud scare is picked at random each night from `PLAN = { "Ram", "Lunge" }` (since v906). If the planned one has not happened by 75% of the
   customers, either may play.

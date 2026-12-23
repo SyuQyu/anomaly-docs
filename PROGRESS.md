@@ -2,6 +2,21 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-23 (Aizu + Claude): night 1 has only a small chance to be scary (saved Gameplay v907, not published)
+
+- **Why:** owner decision, after scares could start with the first customer (v906).
+- **Numbers:** `ScareConfig.FIRST_NIGHT`, story night 1 on every difficulty:
+  - `LOUD_CHANCE` 0.15: chance that the night has a loud scare at all (later nights always allow one).
+  - `COUNT`: medium 0 to 1 (later 3 to 4), quiet 2 to 4 (later 8 to 12).
+  - `EVENT_CHANCE` 0.4: random events and camera figures start 40% as often.
+- **Not changed:** clues of the anomaly customer (wrong plate, strange dialogue and so on), the rat, the scare after a wrong release, the
+  lockdown. Endless mode has no soft night.
+- **Where:** `ScareDirector` (`newBook`, `FirstNight`), `AnomalyDirector.Trigger`.
+- **Tested in Play:** 200 simulated nights each: loud possible on 31 of 200 first nights, 200 of 200 on nights 2 and 3. Random events 105
+  against 263 of 400. Clues 31 against 33 of 60. No script errors.
+- **Not tested:** a full night 1, co-op, phones.
+- Backup: `ScriptBackups.2026-12-23_BeforeSoftFirstNight`.
+
 ## 2026-12-23 (Aizu + Claude): scares and anomalies can start with the first customer (saved Gameplay v906, not published)
 
 - **Why:** owner decision: make it random. The calm first customer meant no loud camera scare on nights where customer 1 is the anomaly.

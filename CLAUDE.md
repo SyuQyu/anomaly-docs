@@ -50,20 +50,24 @@ shared memory, kept in sync with https://github.com/SyuQyu/anomaly-docs. Read [R
   - NPC Walk and Idle are generated in `ServerStorage.NpcMotionAuthoring`. Don't hand-edit keys. In every clip for a skinned
     character the `mixamorig:Hips` pose must sit under a pose named `Body`, or the body stays frozen. A new walk needs its
     `WalkReference` too. Details: [NPC_PATH_HANDOFF.md](NPC_PATH_HANDOFF.md).
+  - Monster clips are generated too, from `MonsterSpec` in the same folder. A new run needs its `RunReference` and `RunStep`. Details:
+    [MONSTER_MOTION_HANDOFF.md](MONSTER_MOTION_HANDOFF.md).
 
 ## New UI must match the game's UI
 
 Every new screen, panel, label or button copies the look that is already in the game. Don't invent a new style.
 
-- **Since 2026-12-23 both places use the "new panel" family below (owner decision).** The fonts, colours and brushed
-  surfaces in the next few bullets are the old look. They only still apply to world signs and to old pieces that nobody
-  moved yet. Don't build new UI with them.
-- **Gameplay UI, new look (v829):** colours and fonts come from `ReplicatedStorage.Shop.UITheme` (Builder Sans) and
-  `ShopClientConfig`; use those instead of typing colours.
-  - `PaintUI` buttons have a `Face` and a darker `Edge`; the edge follows `BackgroundColor3`
-    (`PaintUIConfig.EDGE_SHADE`), so scripts still only set `.Text` and `.BackgroundColor3`.
-  - Tinted surfaces use the plain white image `rbxassetid://133669555025739` with a `UICorner`
-    (`art/panel-slice/White.png`). A dark image turns wrong when tinted.
+- **Two looks (owner decisions):** the **Gameplay place uses the terminal look** (since 2026-12-24), the **lobby uses the "new panel" family**
+  below. The other fonts, colours and brushed surfaces in this section are the old look. They only still apply to world signs. Don't build new UI
+  with them.
+- **Gameplay UI, terminal look (v928):** an old security monitor. Details, phone rules and tools: [TERMINAL_UI_HANDOFF.md](TERMINAL_UI_HANDOFF.md).
+  - Near-black panels, 2 px grey lines, square corners, Roboto Mono only. No rounded corners, no 3D button edges, no wave pattern.
+  - Colours and fonts come from `ReplicatedStorage.Shop.UITheme` and `ShopClientConfig`; use those instead of typing colours. Keys are written
+    with `UITheme.Key("E")`, which gives `[E]`.
+  - Clone a matching panel for new UI. Exceptions for `ServerStorage.UIAuthoring.TerminalSkin` go in its `TerminalOverrides`, or the next run
+    puts the old value back.
+  - `PaintUI` and `PaintUIConfig` differ between the two places now. Don't copy them over each other. Scripts still only set `.Text` and
+    `.BackgroundColor3` on a button.
   - HUD text that floats over the world needs white or yellow text with `TextStrokeTransparency` 0.15.
   - Phone fit: `ShopClientConfig.PANEL_FLOOR` and `REPORT_FIT` let panels shrink enough for the Galaxy A06.
     The HUD never goes below `HUD_MIN_SCALE` 0.76, so HUD text needs a design size of 16 or more (about 12 px there).

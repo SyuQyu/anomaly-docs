@@ -2,6 +2,20 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-24 (Aizu + Claude): louder rat, new motion for every monster, terminal look for the whole Gameplay UI (saved Gameplay v928, not published)
+
+- **Rat:** the bin rat is 50% on every bag you throw in (the first one was always sure before). The bang is much louder and has more
+  layers, with a stronger shake. `ScareConfig.RAT`, `ScareService.Bin`, `ScareController`. Tested with a forced rat. Not tested: the 50% in a
+  real shift, phones, co-op.
+- **Monsters:** all 21 scare figures have new idle, stalk, walk, run, hit and jumpscare clips. `Lurker` and `BackLotMonster` too, although
+  both are switched off. Details and tests: [MONSTER_MOTION_HANDOFF.md](MONSTER_MOTION_HANDOFF.md).
+- **UI:** all 25 Gameplay screens now look like an old security monitor (owner decision, from screenshots). The lobby is unchanged. Details, phone rules
+  and tests: [TERMINAL_UI_HANDOFF.md](TERMINAL_UI_HANDOFF.md).
+- **Fixed on the way:** service order lines for jobs without a tire ("Replace  tire"), cut-off tire names, piled-up repair screen on small phones, tiny
+  laptop text on phones, talk box under the camera map, film bars that stopped beside the notch.
+- **Found, not changed:** the generator chase does nothing, because `Lurker` is off since v704.
+- Backups: `ScriptBackups.2026-12-23_BeforeLoudRat`, `2026-12-24_BeforeMonsterMotion`, `2026-12-24_BeforeLurkerMotion`, `2026-12-24_BeforeTerminalUI`.
+
 ## 2026-12-23 (Aizu + Claude): night 1 has only a small chance to be scary (saved Gameplay v907, not published)
 
 - **Why:** owner decision, after scares could start with the first customer (v906).

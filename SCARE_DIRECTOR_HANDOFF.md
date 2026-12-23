@@ -63,7 +63,7 @@ It always says no during the tutorial and when no shift is running.
 | Scare | When | What happens |
 | --- | --- | --- |
 | **Door ram** (loud) | Watching the cameras for 3 s or more, back door closed, back lot empty, power on. 65%, and always on the second try. | The monitor switches to the back lot. The visitor walks out of the dark, stops, stares, then sprints and hits the back door three times. On the last hit the door flies open and **the power goes out**. The feed dies, the laptop closes, it screams from the open door, footsteps run through the dark shop, and something pounds on the office door. |
-| **Rat, bin** | Throwing a bag in a bin. The first one is certain, later ones 35%. | The bin rattles, goes silent, and a rat leaps at your face, drops and runs away. |
+| **Rat, bin** | Throwing a bag in a bin. 50% every time (owner decision 2026-12-24), with a much louder bang. | The bin rattles, goes silent, and a rat leaps at your face, drops and runs away. |
 | **Rat, bag** | Picking up a bag after you met the rat. 25%. | Two rats shoot out from under it. |
 | **One step too many** (quiet) | You stop walking while alone. | One step behind you. Later two, then three, and closer. |
 | **Three blinks** (medium) | Alone, looking down a long space. | Dark 0.4 s: it stands far away. Dark: halfway. Dark: gone. Then one of the endings. |
@@ -177,6 +177,8 @@ Instances: remote `Shop.Remotes.Scare`, sounds `Shop.ScareSounds`, models `Shop.
 - `GeneratorService` now also turns the lamp tubes dark in a blackout (`GeneratorConfig.TUBE_OFF`). They used to keep glowing.
 
 ## Monster bodies
+
+**Since v915 all their clips are new.** See [MONSTER_MOTION_HANDOFF.md](MONSTER_MOTION_HANDOFF.md). The notes below are history.
 
 - All 21 figures plus `Lurker` and `BackLotMonster` had the frozen-hips fault, not only the six `Monster_*` / `Killer_*`. All
   are repaired with new uploads. Old IDs are in the backup (`Ids_*`).

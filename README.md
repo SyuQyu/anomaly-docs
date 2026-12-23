@@ -105,6 +105,9 @@ Read in this order:
     eight new scares and a build order. Steps A to C are built (item 35), D to H are not.
 35. [SCARE_DIRECTOR_HANDOFF.md](SCARE_DIRECTOR_HANDOFF.md): the scare director (one visitor per night, scare budget, endings),
     the door ram and the stare on the cameras, the rat, and three small scares. **Read it before you add a scare.** Saved v907, not published.
+36. [MONSTER_MOTION_HANDOFF.md](MONSTER_MOTION_HANDOFF.md): how all monsters move (generated clips, how to change one). Saved v928, not published.
+37. [TERMINAL_UI_HANDOFF.md](TERMINAL_UI_HANDOFF.md): the security-monitor look of the whole Gameplay UI, with phone rules.
+    **Read it before you add Gameplay UI.** Saved v928, not published.
 
 Also here (added 2026-11-21):
 

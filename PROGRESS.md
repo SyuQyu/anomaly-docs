@@ -16,7 +16,7 @@ Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLI
   have the old limit.
 - **Where:** `AnomalyDirector` (`AnomalyPresent`, `IsAnomaly`, `SetCustomerIndex`, `countActive`), both catalogs, `DoorRamService`,
   `NpcScareService`, `NpcScareShared`, `AnomalyConfig`.
-- **Tested in Play:** the rule with simulated customers (0 figures in 510 camera checks without an anomaly, 223 in 390 with one), neck
+- **Tested in Play:** the rule with simulated customers (0 figures in 570 camera checks without an anomaly, 223 in 390 with one), neck
   scares and ram the same way, and one real shift: none with an empty shop or normal shoppers, one 21 s after the anomaly car came.
 - **Not tested:** a normal car customer in a real shift (only simulated), a full night, co-op, phones.
 - **Still random:** scares in the room that show a figure (door, box, bin, window, watcher, three blinks, endings).

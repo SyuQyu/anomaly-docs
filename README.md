@@ -102,7 +102,9 @@ Read in this order:
 33. [JUMPSCARE_RESEARCH.md](JUMPSCARE_RESEARCH.md): frame-by-frame study of jumpscares in anomaly games, with
     timings and recommendations for our scares. Research only.
 34. [JUMPSCARE_PLAN.md](JUMPSCARE_PLAN.md): plan for scarier nights: one visitor per night, a scare budget, four endings,
-    eight new scares and a build order. Not built yet.
+    eight new scares and a build order. Steps A to C are built (item 35), D to H are not.
+35. [SCARE_DIRECTOR_HANDOFF.md](SCARE_DIRECTOR_HANDOFF.md): the scare director (one visitor per night, scare budget, endings),
+    the door ram on the cameras, the rat, and three small scares. **Read it before you add a scare.** Saved v881, not published.
 
 Also here (added 2026-11-21):
 

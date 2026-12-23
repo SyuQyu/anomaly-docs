@@ -1,6 +1,7 @@
 # Jumpscare plan: from "something popped up" to "I don't want to turn around"
 
-Written 2026-12-23 (Aizu + Claude). **This is a plan. Nothing in it is built yet.** It builds on
+Written 2026-12-23 (Aizu + Claude). **Steps A, B and C are built** (v881, see
+[SCARE_DIRECTOR_HANDOFF.md](SCARE_DIRECTOR_HANDOFF.md)); D to H are still a plan. It builds on
 [JUMPSCARE_RESEARCH.md](JUMPSCARE_RESEARCH.md) and on the scares that already work
 ([SCARE_REWORK_HANDOFF.md](SCARE_REWORK_HANDOFF.md), [NPC_SCARES_HANDOFF.md](NPC_SCARES_HANDOFF.md),
 [SCARE_CUES_HANDOFF.md](SCARE_CUES_HANDOFF.md)).
@@ -60,7 +61,8 @@ The build-up stays the same, but the player never knows which ending comes. Neve
 | It just stands there | No sound at all. It looks at you for 0.4 s. Then the light blinks and it is gone. | 15% |
 
 ### 4. Repair the monsters' bodies
-- The six `Monster_*` / `Killer_*` figures have the same fault the customers had until today: their hips never move, so the
+- **Built.** It turned out that all 21 figures plus `Lurker` and `BackLotMonster` had the fault, not six.
+- The figures have the same fault the customers had until today: their hips never move, so the
   legs slide under a frozen body. The fix is known (see "Walk and idle clips" in
   [NPC_PATH_HANDOFF.md](NPC_PATH_HANDOFF.md)).
 - Make them a new **stalk walk** with the same generator: slow, arms still, head perfectly level and always turned to the
@@ -171,16 +173,18 @@ Best first. "Size" is the amount of work: S = config and one script, M = a new s
 
 | Step | What | Size | Needs |
 | --- | --- | --- | --- |
-| A | One visitor per night, scare budget, four endings | M | nothing |
-| B | Monsters' bodies and the stalk walk | S | new uploads |
-| C | One step too many, Three blinks, Closer every time | S | A |
+| A (**built**) | One visitor per night, scare budget, four endings | M | nothing |
+| B (**built**) | Monsters' bodies and the stalk walk | S | new uploads |
+| C (**built**) | One step too many, Three blinks, Closer every time | S | A |
+| + (**built**) | Owner request: door ram on the cameras with a power cut, rat at the trash | M | A and B |
 | D | Fingers on the fender, Somebody is still in the car | M | A |
 | E | Feet under the shutter | M | A and B |
 | F | It forgot to breathe (as a real clue) | S | nothing |
 | G | Comfort setting | S | A |
 | H | The Quiet Minute | L | A, B and a playtest of C to E |
 
-**Recommended first package: A + B + C.** It changes how every scare in the game feels and adds three new ones, without
+**First package: A + B + C (built 2026-12-23).** Small differences from the plan: the "swinging lamp" is a lamp that sputters, and
+Three blinks counts as medium and can end in the loud lunge. It changes how every scare in the game feels and adds three new ones, without
 new models.
 
 ## How we know it works
@@ -193,6 +197,6 @@ new models.
 
 ## Decisions for the owner
 
-1. Is **one loud scare per night** all right? (Recommended. It makes the loud one count.)
+1. ~~Is one loud scare per night all right?~~ Built that way with package one.
 2. Should the Quiet Minute **cost something** when you are caught? (Recommended: lose repair progress, never a strike.)
-3. Do you want the **comfort setting** in the first package or later?
+3. Do you want the **comfort setting** next? It is not in the first package.

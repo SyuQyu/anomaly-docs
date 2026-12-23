@@ -1,0 +1,130 @@
+# Scare director: one visitor per night, a scare budget, and the new scares
+
+Gameplay place, built 2026-12-23 (Aizu + Claude). Saved v881, **not published**. This is package A + B + C of
+[JUMPSCARE_PLAN.md](JUMPSCARE_PLAN.md), plus two scares the owner asked for: the **door ram** on the cameras and the
+**rat** at the trash.
+
+## The rule for every scare
+
+**Ask `ServerScriptService.ShopSystem.ScareDirector` first.** Don't roll your own timer and don't pick your own figure.
+
+```lua
+if ScareDirector.Take(player, "Medium") then
+	Remote:FireClient(player, "MyScare", ScareDirector.Visitor())
+end
+```
+
+| Call | What it does |
+| --- | --- |
+| `Visitor()` | Tonight's figure. Also on `ReplicatedStorage.Shop.State`, attribute `Visitor`. |
+| `Can(player, level, kind)` | May this scare happen now? |
+| `Take(player, level, kind)` | `Can` plus `Spend`. |
+| `Spend(player, level, kind)` | Counts a scare that already happened. |
+| `Scene(player)` | Takes a medium scare and returns its ending, or nil. |
+| `Ending(player)` | Picks an ending. Never the same one twice in a row. |
+| `Calm(player)` / `Alone(player, radius)` / `Active()` | In the quiet time after a loud scare / nobody near / a real shift is running. |
+
+It always says no during the tutorial and when no shift is running.
+
+## The budget (`ReplicatedStorage.Shop.ScareConfig`)
+
+| Level | Per night | Gap | From customer | Used by |
+| --- | --- | --- | --- | --- |
+| Quiet | 8 to 12 | 40 s | 1 | Watcher, footsteps behind you |
+| Critter | 2 | 120 s | 1 | the rat |
+| Medium | 3 to 4 | 180 s | 2 | box, bin, door, generator, ceiling drip, under the car, window peek, NPC scares, three blinks, closer on camera |
+| Loud | 1 (2 on the last night of Hard) | 240 s | 2 | the lunge, the camera stare, the door ram |
+
+- At least 25 s between any two scares. After a loud one: 90 s of nothing.
+- The loud scare alternates each night: `PLAN = { "Ram", "Lunge" }`. If the planned one has not happened by 75% of the
+  customers, either may play.
+- `Payoff` (wrong release), `Prank` (paid) and `Cctv` are free: they don't count. `Prank` and the admin panel keep a random
+  figure.
+- Endless mode counts four customers as one night.
+
+**Endings:** Lunge 30, Nothing 35, Late 20, Stand 15 (weights). Lunge only while the loud one is left.
+- `Nothing`: silence for 2 s, then the shop comes back.
+- `Late`: a dusty handprint on a wall you are looking at, or a lamp that sputters.
+- `Stand`: the lights blink and the visitor stands 10 to 16 studs ahead. It goes when you look at it.
+
+## The new scares
+
+| Scare | When | What happens |
+| --- | --- | --- |
+| **Door ram** (loud) | Watching the cameras for 3 s or more, back door closed, back lot empty, power on. 65%, and always on the second try. | The monitor switches to the back lot. The visitor walks out of the dark, stops, stares, then sprints and hits the back door three times. On the last hit the door flies open and **the power goes out**. The feed dies, the laptop closes, footsteps run through the dark shop, and something knocks on the office door. |
+| **Rat, bin** | Throwing a bag in a bin. The first one is certain, later ones 35%. | The bin rattles, goes silent, and a rat leaps at your face, drops and runs away. |
+| **Rat, bag** | Picking up a bag after you met the rat. 25%. | Two rats shoot out from under it. |
+| **One step too many** (quiet) | You stop walking while alone. | One step behind you. Later two, then three, and closer. |
+| **Three blinks** (medium) | Alone, looking down a long space. | Dark 0.4 s: it stands far away. Dark: halfway. Dark: gone. Then one of the endings. |
+| **Closer every time** (medium) | The fourth look at the `UnknownFigure / CloserEachTime` camera. | The monitor switches to the office and turns to you: it stands behind your chair. Close the laptop and it leans over it for a second. |
+
+In co-op, only the player at the monitor sees the door ram figure. Everybody hears it and loses the power.
+
+## Where the code is
+
+| Script | Job |
+| --- | --- |
+| `ReplicatedStorage.Shop.ScareConfig` | All numbers. |
+| `ShopSystem.ScareDirector` | Visitor, budget, endings. |
+| `ShopSystem.ScareService` | Rat, footsteps, blinks (server side), test hook. |
+| `ShopSystem.DoorRamService` | When the ram may start, door and generator timing. |
+| `ShopClient.ScareController` | Endings, footsteps, blinks, closer, rat (client side). |
+| `ShopClient.DoorRamController` | The whole ram sequence. |
+| `HorrorController.Kit` | Shared pieces: `Prepare`, `Stand`, `Duck`, `Flicker`, `Shake`, `Fade`, ... |
+| `CCTVController` | New: `Track` / `Release` (camera follows a point), `Lock`, `Cut`, `Alert`, `SwitchTo`, `View`. |
+
+Instances: remote `Shop.Remotes.Scare`, sounds `Shop.ScareSounds`, models `Shop.ScareRat` (runs), `Shop.ScareRatFace` (leaps) and
+`Shop.ScareHandprint`.
+
+**Good to know**
+- Hovering figures (Krasue, Manananggal) use the attribute `FloatStuds` on their template.
+- `HorrorController.Kit.LightFace` puts the light **inside** the head, so on a dark camera the face stays black. The door
+  ram moves the light in front of the face (`RAM.LIGHT.FRONT`).
+- Garage walls have a see-through decal sheet in front of them. A decal on a wall must check for the solid wall behind it
+  (`backed` in `ScareController`).
+- `GeneratorService` now also turns the lamp tubes dark in a blackout (`GeneratorConfig.TUBE_OFF`). They used to keep glowing.
+
+## Monster bodies
+
+- All 21 figures plus `Lurker` and `BackLotMonster` had the frozen-hips fault, not only the six `Monster_*` / `Killer_*`. All
+  are repaired with new uploads. Old IDs are in the backup (`Ids_*`).
+- 13 figures with legs have a new `Stalk` walk (attribute `StalkReference` holds its speed). Pocong, Jiangshi, Krasue,
+  Manananggal, `Kuntilanak` and `KuntilanakMerah` don't; they use their normal walk.
+
+## Testing in Studio
+
+`ServerStorage.ScareDebug` is a BindableFunction that only works in Studio Play, on the server (`player` may be nil):
+
+```lua
+local d = game.ServerStorage.ScareDebug
+d:Invoke("Ram")
+d:Invoke("Steps")
+d:Invoke("Blinks")
+d:Invoke("Rat", nil, "Bin", position, object)
+d:Invoke("Ending", nil, "Face", "Stand")
+d:Invoke("Can", nil, "Medium")
+d:Invoke("Book")
+```
+
+`Ram`, `Steps`, `Blinks` and `Rat` skip the budget. For the ram, first open the cameras on the laptop and close the back door.
+
+## Tested (solo, Play in Studio)
+
+- Ram: started by itself from watching the cameras; pictures of the walk, stare, hits and blackout; leaving the laptop
+  halfway; a player who is not at the laptop; refused in the tutorial. Power and door change exactly on the last hit.
+- Blackout: all lamps and tubes dark, and back to normal when the power returns.
+- Rat: a real bag from a car, carried and thrown in the bin. Pays once, second rat blocked by the gap. Bag rats clean up.
+- Budget: nothing before customer 1, medium and loud from customer 2, all blocked for 90 s after a loud one, 400 endings
+  without a repeat.
+- Closer: four looks at customer 1 do nothing; at customer 2 it moves to the office camera. (The final camera angle and
+  the laptop shape were checked by sending the scare directly.)
+- All endings, the ceiling drip and the look under the car, checked by picture or log. Nothing left behind, no script errors.
+
+## Not tested
+
+- **Nobody has listened to it.** Sounds were only checked for loading and timing. Please play one night with headphones.
+- Two or more players, real phones, and a full night from start to finish.
+- The second loud scare on the last night of Hard, and Endless mode.
+- The Roblox maturity questionnaire: the owner should answer it again before publishing, since the scares are stronger now.
+
+Backups: `ServerStorage.ScriptBackups.2026-12-23_BeforeScarePackage1`.

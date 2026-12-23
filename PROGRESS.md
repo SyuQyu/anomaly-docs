@@ -2,6 +2,30 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-23 (Aizu + Claude): jumpscare package one, door ram on the cameras, rat at the trash (saved Gameplay v881, not published)
+
+Details, rules and test commands: [SCARE_DIRECTOR_HANDOFF.md](SCARE_DIRECTOR_HANDOFF.md).
+
+**New scares**
+- **Door ram:** while you watch the cameras, tonight's visitor walks into the back lot, stares, sprints and hits the back door
+  three times. The last bang throws the door open and the power goes out. Then something runs through the dark to the office.
+- **Rat:** throwing out trash can wake a rat that leaps at your face. Later, rats can also run out from under a bag.
+- **One step too many**, **Three blinks** and **Closer every time you check**, from the plan.
+
+**How scares work now**
+- One visitor per night: every scare that night uses the same figure.
+- A limit per night: many quiet scares, a few medium ones, one loud one, then 90 s of calm.
+- Four endings (lunge, nothing, too late, just stands there), never the same twice in a row.
+
+**Repairs on the way**
+- All 21 figures plus `Lurker` and `BackLotMonster` had frozen hips. New clips uploaded, 13 of them also got a stalk walk.
+- Lamp tubes kept glowing during a power cut; they go dark now.
+- Krasue and Manananggal hover in standing scares instead of lying on the floor.
+
+- **Tested in Play (solo):** every scare and ending above, by picture or log; the tutorial blocks them; cleanup; no script errors.
+- **Not tested:** how it **sounds** (nobody has listened yet), co-op, phones, a full night, Endless, the last night of Hard.
+- Backup: `ScriptBackups.2026-12-23_BeforeScarePackage1`.
+
 ## 2026-12-23 (Aizu + Claude): new NPC walk and idle, rolling flat tyre, jumpscare plan (saved Gameplay v865, not published)
 
 **Walk and idle** (details: [NPC_PATH_HANDOFF.md](NPC_PATH_HANDOFF.md))

@@ -988,3 +988,30 @@ load code were seen; the value objects are Roblox's scaling values (`OriginalSiz
 `AvatarPartScaleType`).
 
 Limits: mesh and texture content was judged from Studio captures only.
+
+## Door ram and rat audio, rat models (2026-12-23, Aizu + Claude)
+
+**Audio.** Each ID was set on our own `Sound` in `ServerStorage.AssetReview`, checked, then moved to
+`ReplicatedStorage.Shop.ScareSounds`. No Play test ran while they were in review. Creator of all seven: ProSoundEffects
+(7462895450). All are public and load (`IsLoaded`).
+
+| Name in `ScareSounds` | ID | Library name | URL | Length | Descendants | Scripts | Decision |
+|---|---|---|---|---|---|---|---|
+| RatScreech | 9118053909 | Rat Squeaks 40 (SFX) | https://create.roblox.com/store/asset/9118053909 | 2.21 s | 0 | none | STATIC ASSET |
+| RatSqueakA | 9118058012 | Rat Squeaks 15 (SFX) | https://create.roblox.com/store/asset/9118058012 | 1.46 s | 0 | none | STATIC ASSET |
+| RatSqueakB | 9118058248 | Rat Squeaks 18 (SFX) | https://create.roblox.com/store/asset/9118058248 | 0.76 s | 0 | none | STATIC ASSET |
+| RatSqueakC | 9118055004 | Rat Squeaks 10 (SFX) | https://create.roblox.com/store/asset/9118055004 | 1.34 s | 0 | none | STATIC ASSET |
+| DoorRam | 9114129501 | Door Bang Rattle 7 (SFX) | https://create.roblox.com/store/asset/9114129501 | 1.70 s | 0 | none | STATIC ASSET |
+| DoorRamDeep | 9116700296 | Metal Impacts 15 (SFX) | https://create.roblox.com/store/asset/9116700296 | 3.45 s | 0 | none | STATIC ASSET |
+| DoorRamLow | 9116700611 | Metal Impacts 18 (SFX) | https://create.roblox.com/store/asset/9116700611 | 3.41 s | 0 | none | STATIC ASSET |
+
+Limits: nobody has listened to these by ear yet.
+
+**Models.** Not from the Toolbox. Both rats were made with Roblox Studio's own mesh generator and uploaded to group 225192202.
+The handprint image is drawn by us. No scripts, no package links.
+
+| In game | Mesh | Texture |
+|---|---|---|
+| `Shop.ScareRat` | 118858457743029 | 74417256119607 |
+| `Shop.ScareRatFace` | 87246572737809 | 87673577538445 |
+| `Shop.ScareHandprint` | none (a part with a decal) | 92764432773943 |

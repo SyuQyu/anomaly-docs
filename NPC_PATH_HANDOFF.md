@@ -25,8 +25,8 @@ Walk and Idle are no longer Mixamo clips. We generate them, one pair per charact
 - **Speeds** (`CustomerConfig`): `WALK_PACE` 1.1, customers 5 to 7, staff 4.4 to 6.5 studs/s.
 - `NpcLifeController` adds its breathing only while someone is seated (the idle breathes by itself), and loads Walk and Idle
   when a character appears (`NpcLifeConfig.PRELOAD`).
-- **Open:** the six `Monster_*` / `Killer_*` figures still have the frozen hips. Repairing them is step B of
-  [JUMPSCARE_PLAN.md](JUMPSCARE_PLAN.md).
+- **Monsters (done, v881):** all 21 scare figures plus `Lurker` and `BackLotMonster` had the frozen hips too. They have new
+  uploads, and 13 of them a `Stalk` walk. See [SCARE_DIRECTOR_HANDOFF.md](SCARE_DIRECTOR_HANDOFF.md).
 
 ## Update 2026-12-23 (Aizu + Claude, Gameplay v855, not published): smoother walking and lifelike motion
 

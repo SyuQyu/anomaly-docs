@@ -2,6 +2,19 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-23 (Aizu + Claude): calmer panel pattern in both places (saved Lobby v583 + Gameplay v834, not published)
+
+- Owner: the wave pattern had too much contrast and made them dizzy. The old tile drew five thin rings per wave, so every
+  panel was full of close, even lines.
+- New tile `rbxassetid://93525445412324` (`art/ui-patterns/WaveSoft.png`, script `make_wavesoft.py`): the same waves as big
+  soft shadows, no lines. At most 4% white at the bottom of a panel (was 12-15%).
+- Changed all 16 Lobby panels (both world leaderboards included) and 14 Gameplay panels: `Image`, `TileSize` 256 x 128
+  (Gacha 192 x 96) and the fade of the `UIGradient`. No script change.
+- Backup: the old pattern of every panel is in `ScriptBackups.2026-12-23_BeforeWaveSoft` in each place.
+- Tested in Studio Play: order card, radio line (desktop and Galaxy A06), Daily, Leaderboard, Settings, Gacha panel. The last
+  small step (5.5% to 4%) was seen on Leaderboard and Settings only. Not looked at: the other panels, a real phone.
+- The fine dots over the whole screen are a different thing (`PSXScreenEffect.DitherOverlay`). Not changed.
+
 ## 2026-12-23 (Aizu + Claude): radio line no longer covers the order card on phones (saved Gameplay v833, not published)
 
 - While the order card is open on a phone, the dialogue box sits in the free space left of the card. It goes back to the

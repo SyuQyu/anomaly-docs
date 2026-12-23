@@ -79,7 +79,9 @@ Every new screen, panel, label or button copies the look that is already in the 
 - **Lobby "new panel" family (owner decision 2026-12-16, replaces the old print/paint looks in the lobby):** Daily
   Reward, the Gacha side panel, Settings, the Supply Shop and the supply counter panel all share one look, copied from
   the owner's reference screenshots. The owner wants every lobby UI moved to it over time.
-  - Dark rounded panel (151515, corner 20, 2C2C2C edge), our wave-scale `Pattern` fading in at the bottom, red X.
+  - Dark rounded panel (151515, corner 20, 2C2C2C edge), our soft wave `Pattern` fading in at the bottom, red X.
+    Pattern = `rbxassetid://93525445412324`, tile 256 x 128, 4% white at most. Keep it that faint, and no thin repeated
+    lines: the old line pattern (`104751091160115`) made the owner dizzy (2026-12-23).
   - Builder Sans only: ExtraBold headings and numbers, Bold labels, Medium grey captions. White text; black outline
     on text that sits on colour cards.
   - Colour-gradient cards and 3D buttons (a darker `Edge` frame 5-7 px under the `Face`), blue pill toggles, pill

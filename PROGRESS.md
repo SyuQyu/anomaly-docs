@@ -2,6 +2,30 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-23 (Aizu + Claude): camera stare gets new sounds and a run-at-you ending (saved Gameplay v897, not published)
+
+- **Why:** the owner said the sound when the figure jumps closer was like a toy gun, and asked for an ending where it runs in from
+  far away with loud footsteps after the camera breaks.
+- **Cause of the bad sound:** `HorrorSounds.Cut` is a cartoon "Power Down, losing a life" effect. The jumps now use radio static, an
+  electric zap and a low hit, stronger each time, over a static bed that grows. The camera dies with static, a zap and a breaker
+  clunk. All files were already in the game.
+- **New ending ("chase"):** the camera dies, the laptop closes by itself, silence. Then heavy steps start at the far end of the
+  garage and get louder. The office door slams open, the view snaps to it, it sprints in and screams in the player's face. Black,
+  and it is gone.
+- It happens on 55% of the loud endings (`LENS.CHASE.CHANCE`), so still at most once a night. Never during the lockdown.
+- **Where:** new `ShopClient.RunnerController` (the run) and `ShopClient.ScareStage` (helpers shared with `LensController`), numbers in
+  `ScareConfig.RUNNER`, `LENS.CHASE` and `STAGE`, route and door in `AnomalyDirector`. New sounds `ScareSounds.FeedStatic` and
+  `HorrorSounds.FeedCut` (the CCTV pop-up kind uses it too).
+- **Admin panel:** Jumpscare, "Cctv Chase". "Cctv Stare" plays the scene without the run.
+- **Tested in Play (solo):** a killer, a ghost and a floating head, door closed and open, a player who walks out into the garage, dying
+  during the run, switching away in time, the stare without a run, clean-up. Loudness: steps grow from 37% to about 60%, the hit peaks
+  at 87%. No script errors.
+- **Not tested:** the random 55% roll, phones, co-op, a full night. The owner has not heard it yet.
+- **The repeating wind the owner heard** is the shop's own ambience loop (`SoundService`, "Interior Wind", 36 s). It starts again on
+  every Play, and every scare fades it out and back in. Not changed.
+- **Left as it is:** the three blinks and the "closer" blackout still use `Cut`.
+- Backup: `ScriptBackups.2026-12-23_BeforeLensChase`.
+
 ## 2026-12-23 (Aizu + Claude): the camera stare rebuilt as an anomaly scene (saved Gameplay v893, not published)
 
 - **Why:** the owner found the old camera face cheap: it only popped up. The new recipe is cause, warning, way out, real place,

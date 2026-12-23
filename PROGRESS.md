@@ -2,6 +2,19 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-23 (Aizu + Claude): bigger HUD text on phones (saved Gameplay v832, not published)
+
+- HUD text on the Galaxy A06 went from about 8 px to about 12 px. `ShopClientConfig.HUD_MIN_SCALE` 0.55 -> 0.76, and the
+  14/15 labels in `StarterGui.MainHUD` are now 16 (also on desktop). BUILD and item buttons are a bit wider.
+- To make it fit: 4 tutorial rows on touch instead of 6 (`TOUCH_STEP_ROWS`), the skip button lines up with the top of
+  the clock box, and the radio line moves up only when BUILD takes its place (`DIALOGUE_PHONE`, `DialogueController`).
+  The tire gauge has its own floor (`GAUGE_MIN_SCALE`), and the prompt's touch-safe area stays the old size
+  (`TOUCH_SAFE_MIN_SCALE`, `PromptController`).
+- Backup: `ScriptBackups.2026-12-23_BeforePhoneHud`.
+- Tested in Studio Play: Galaxy A06 simulator (tutorial, shift HUD, prompt, items + BUILD, radio, four dialogue choices,
+  gauge at its earlier 0.76 size, order card), iPhone 17 Pro simulator (tutorial only), desktop. Items, BUILD, order and
+  dialogue used test data. Not tested: a real phone.
+
 ## 2026-12-23 (Aizu + Claude): five leaderboards, and the Gameplay UI in the lobby look (saved Lobby v579 + Gameplay v829, not published)
 
 **Publish both places together.** Lobby reads what Gameplay writes.
@@ -34,7 +47,7 @@ repair and procedure cards, scanner, gauge, CCTV, tool wheel, dialogue, admin, l
 end, endings, the leaderboard's row list on a phone.
 
 **Open items**
-- HUD text on the Galaxy A06 is small (about 8 px). It was the same size before this change.
+- Done in v832 (entry above): HUD text on the Galaxy A06 was small (about 8 px).
 - On small phones the radio line can cover the order card (old layout).
 - If a Studio window shows an empty grey world, that window is broken, not the place: open the place in a new window.
 

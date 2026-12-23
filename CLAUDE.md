@@ -53,6 +53,7 @@ Every new screen, panel, label or button copies the look that is already in the 
     (`art/panel-slice/White.png`). A dark image turns wrong when tinted.
   - HUD text that floats over the world needs white or yellow text with `TextStrokeTransparency` 0.15.
   - Phone fit: `ShopClientConfig.PANEL_FLOOR` and `REPORT_FIT` let panels shrink enough for the Galaxy A06.
+    The HUD never goes below `HUD_MIN_SCALE` 0.76, so HUD text needs a design size of 16 or more (about 12 px there).
 - **Old look, fonts:** only two. Special Elite is for things you *look at*; Josefin Sans is for things you *read*.
   - **Special Elite:** titles, big numbers, tags, signs and plates.
   - **Josefin Sans:** SemiBold for headings and names, Regular for lines, hints and descriptions, Bold for every

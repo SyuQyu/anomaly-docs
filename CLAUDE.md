@@ -39,6 +39,8 @@ shared memory, kept in sync with https://github.com/SyuQyu/anomaly-docs. Read [R
   - Details: [FIRST_PERSON_CAMERA_HANDOFF.md](FIRST_PERSON_CAMERA_HANDOFF.md).
 - **Scares (since 2026-12-23):** every scare asks `ShopSystem.ScareDirector` first (`Take`, `Scene`) and uses its `Visitor()`. No own
   timers, no random figures. Numbers live in `Shop.ScareConfig`. Details: [SCARE_DIRECTOR_HANDOFF.md](SCARE_DIRECTOR_HANDOFF.md).
+- **Figures (since v905):** camera figures, the door ram and neck scares only happen with an anomaly customer. A new camera figure needs
+  `AnomalyPresent = true` in its `Requires`.
 - **NPCs and cars (since 2026-12-23):**
   - Move cars only through `VehicleService.DriveAlong` with a route from `BayRoute`, `ExitRoute` or `ParkRoute`. Turn NPCs with
     `NpcPath.Turn`, never by setting the root's CFrame while they walk.

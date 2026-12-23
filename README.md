@@ -88,7 +88,7 @@ Read in this order:
     panel, Montserrat, red accent); see the brief's "As built" section. Gameplay copy of the contract modules still
     to sync.
 28. [NPC_SCARES_HANDOFF.md](NPC_SCARES_HANDOFF.md): customers scare one player without being anomalies (neck
-    stretches when you look, head turns to follow you, a copy stands behind you). Not clues. Play-tested with Force.
+    stretches when you look, head turns to follow you, a copy stands behind you). Since v905 only anomaly customers do them. Play-tested with Force.
     Saved v740.
 29. [SCARE_REWORK_HANDOFF.md](SCARE_REWORK_HANDOFF.md): jumpscares lunge in from a distance, face you, twitch,
     and scream in a ghost or monster voice from licensed APM / Pro Sound Effects sounds. Play-tested by server call.
@@ -104,7 +104,7 @@ Read in this order:
 34. [JUMPSCARE_PLAN.md](JUMPSCARE_PLAN.md): plan for scarier nights: one visitor per night, a scare budget, four endings,
     eight new scares and a build order. Steps A to C are built (item 35), D to H are not.
 35. [SCARE_DIRECTOR_HANDOFF.md](SCARE_DIRECTOR_HANDOFF.md): the scare director (one visitor per night, scare budget, endings),
-    the door ram and the stare on the cameras, the rat, and three small scares. **Read it before you add a scare.** Saved v903, not published.
+    the door ram and the stare on the cameras, the rat, and three small scares. **Read it before you add a scare.** Saved v905, not published.
 
 Also here (added 2026-11-21):
 

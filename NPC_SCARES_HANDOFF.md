@@ -7,7 +7,8 @@ car anomaly (neck stretching, odd behaviour)". Saved v740, not published.
 
 **These are scares, not clues.**
 
-- Any customer can do them, normal or anomalous.
+- ~~Any customer can do them, normal or anomalous.~~ **Changed 2026-12-23 (owner decision, v905): only anomaly customers and
+  anomaly shoppers do them** (`NpcScareShared.ANOMALY_ONLY`).
 - They are not recorded as anomaly evidence and do not change the verdict.
 - Only the scared player sees them. Everything happens on that player's client, and the real NPC on the server is not
   changed.

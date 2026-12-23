@@ -1,6 +1,6 @@
 # Scare director: one visitor per night, a scare budget, and the new scares
 
-Gameplay place, built 2026-12-23 (Aizu + Claude). Saved v903, **not published**. This is package A + B + C of
+Gameplay place, built 2026-12-23 (Aizu + Claude). Saved v905, **not published**. This is package A + B + C of
 [JUMPSCARE_PLAN.md](JUMPSCARE_PLAN.md), plus two scares the owner asked for: the **door ram** on the cameras and the
 **rat** at the trash.
 
@@ -46,6 +46,15 @@ It always says no during the tutorial and when no shift is running.
 - `Nothing`: silence for 2 s, then the shop comes back.
 - `Late`: a dusty handprint on a wall you are looking at, or a lamp that sputters.
 - `Stand`: the lights blink and the visitor stands 10 to 16 studs ahead. It goes when you look at it.
+
+## Figures only with an anomaly customer (owner decision 2026-12-23)
+
+- Camera figures, the door ram and the neck scares only happen while an anomaly customer is there and not decided yet.
+- **A new camera figure:** put `AnomalyPresent = true` in its `Requires`. Other code asks `AnomalyDirector.AnomalyPresent()`, or
+  `AnomalyDirector.IsAnomaly(model)` for one customer.
+- `AnomalyDebug` and the admin panel skip this rule, so you can still test at any time.
+- Scares in the room (door, box, window, watcher, blinks) are not tied to it.
+- Loud scares start from customer 2, so with the anomaly as customer 1 there is no loud camera scare that night.
 
 ## The new scares
 

@@ -2,6 +2,27 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-23 (Aizu + Claude): camera figures and neck scares only with an anomaly customer (saved Gameplay v905, not published)
+
+- **Why:** they could happen while a normal customer was there, so a player could hold the wrong car. Owner decision.
+- **Camera figures:** `UnknownFigure` (the stare, the run, closer every time), `BehindYou`, `CameraFace`, `DeadFeed`, `UnregisteredCustomer`,
+  `InvisibleShopper` and `FuturePurchase` have `Requires.AnomalyPresent`. The door ram checks the same.
+- **What counts:** the car customer is an anomaly and nobody has decided about the car yet. With no car there, an anomaly shopper in the
+  shop counts. A figure that is still on a camera when a normal customer arrives is removed.
+- **Neck scares:** only the anomaly itself does them (`NpcScareShared.ANOMALY_ONLY`). This replaces the rule of 2026-12-15.
+- **Report:** what the figures leave behind is now listed under that customer, not under "not tied to any customer".
+- **Found on the way:** a moved tool and a moved piece of equipment stay active for 10 minutes and filled both event slots
+  (`MAX_SUBTLE`), so nothing else could start. Figures now ignore events of `LASTING_SECONDS` (300) or more. Other events still
+  have the old limit.
+- **Where:** `AnomalyDirector` (`AnomalyPresent`, `IsAnomaly`, `SetCustomerIndex`, `countActive`), both catalogs, `DoorRamService`,
+  `NpcScareService`, `NpcScareShared`, `AnomalyConfig`.
+- **Tested in Play:** the rule with simulated customers (0 figures in 510 camera checks without an anomaly, 223 in 390 with one), neck
+  scares and ram the same way, and one real shift: none with an empty shop or normal shoppers, one 21 s after the anomaly car came.
+- **Not tested:** a normal car customer in a real shift (only simulated), a full night, co-op, phones.
+- **Still random:** scares in the room that show a figure (door, box, bin, window, watcher, three blinks, endings).
+- **Side effect:** loud scares start from customer 2. If the anomaly is customer 1, that night has no door ram and the stare ends quietly.
+- Backup: `ScriptBackups.2026-12-23_BeforeAnomalyFigures`.
+
 ## 2026-12-23 (Aizu + Claude): camera stare: no more zaps, much faster run, face right at the screen (saved Gameplay v903, not published)
 
 - **Why:** the owner said the zap repeated too often and sounded bad, the run was not fast enough and the face not close enough.

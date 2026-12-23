@@ -2,6 +2,20 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-23 (Aizu + Claude): new power cut sound (saved Gameplay v885, not published)
+
+- **Why:** the owner heard a failing car engine. The old file really was "Car startup fail", a placeholder, and every blackout
+  used it.
+- **Now:** a short electric zap, a heavy breaker clunk, then an electric hum that sinks to silence. Used in the door ram and in
+  every normal blackout.
+- **Where:** new `ShopClient.PowerCutController`, numbers in `ScareConfig.POWER_CUT`, sounds `PowerZap`, `PowerClunk`, `PowerHum`
+  in `Shop.ScareSounds`. `GeneratorService` no longer plays `FailSound`; that Sound is still on the generator, unused.
+- In the ram, the scream and footsteps come about 1 s later so the power cut can be heard.
+- **Tested in Play (solo):** a normal blackout and a full ram, measured on the PC's output; no errors.
+- **Not tested:** phones, co-op.
+- **Open:** the warning before a generator jumpscare (`HorrorCues.GenSputter`) still uses the old car sound.
+- Backup: `ScriptBackups.2026-12-23_BeforePowerCut`.
+
 ## 2026-12-23 (Aizu + Claude): door ram much louder (saved Gameplay v883, not published)
 
 Owner after hearing it: "good but make it more loud, really loud, and scary".

@@ -1015,3 +1015,19 @@ The handprint image is drawn by us. No scripts, no package links.
 | `Shop.ScareRat` | 118858457743029 | 74417256119607 |
 | `Shop.ScareRatFace` | 87246572737809 | 87673577538445 |
 | `Shop.ScareHandprint` | none (a part with a decal) | 92764432773943 |
+
+## Power cut audio (2026-12-23, Aizu + Claude)
+
+Set on our own `Sound` in `ServerStorage.AssetReview.PowerCut`, checked in Edit mode, then moved to `Shop.ScareSounds`. Creator of all:
+ProSoundEffects (7462895450). All are public and load.
+
+| Name | ID | Library name | URL | Length | Descendants | Scripts | Decision |
+|---|---|---|---|---|---|---|---|
+| PowerClunk | 9119727134 | Switch Impact On Flip Up Large Metal 2 (SFX) | https://create.roblox.com/store/asset/9119727134 | 0.44 s | 0 | none | STATIC ASSET |
+| PowerZap | 9116277954 | Lightning Flashes Quick Electrical Bursts 32 (SFX) | https://create.roblox.com/store/asset/9116277954 | 1.97 s | 0 | none | STATIC ASSET |
+| PowerHum | 9119997638 | Thermal Blaster Gun Electrical Hum Buzz 1 (SFX) | https://create.roblox.com/store/asset/9119997638 | 18.02 s | 0 | none | STATIC ASSET |
+
+`PowerHum` was already in the game (`RepairAssets.SignalHum`). Checked but not used, and deleted: 9116277062 (Quick Electrical
+Bursts 23) and 9114236059 (Electric Arcing 2), both STATIC ASSET.
+
+Limits: chosen from library descriptions and measured loudness.

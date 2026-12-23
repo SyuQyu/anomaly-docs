@@ -1,6 +1,6 @@
 # Scare director: one visitor per night, a scare budget, and the new scares
 
-Gameplay place, built 2026-12-23 (Aizu + Claude). Saved v883, **not published**. This is package A + B + C of
+Gameplay place, built 2026-12-23 (Aizu + Claude). Saved v885, **not published**. This is package A + B + C of
 [JUMPSCARE_PLAN.md](JUMPSCARE_PLAN.md), plus two scares the owner asked for: the **door ram** on the cameras and the
 **rat** at the trash.
 
@@ -85,6 +85,10 @@ Instances: remote `Shop.Remotes.Scare`, sounds `Shop.ScareSounds`, models `Shop.
   `Limiter.GainMakeup` above 6.5: it was over 100% at 8, and that crackles.
 - Never put a ram sound on `Ambience` or `Mechanical`. Those are muted during the ram.
 
+**Power cut sound** (`ScareConfig.POWER_CUT`, `ShopClient.PowerCutController`)
+- Plays on every client when the generator's `Running` attribute turns false: zap, breaker clunk, dying hum.
+- The ram calls `Hold(true)` and plays it itself on the `Slam` channel, after the last bang.
+
 **Good to know**
 - Hovering figures (Krasue, Manananggal) use the attribute `FloatStuds` on their template.
 - `HorrorController.Kit.LightFace` puts the light **inside** the head, so on a dark camera the face stays black. The door
@@ -137,4 +141,5 @@ d:Invoke("Book")
 - The second loud scare on the last night of Hard, and Endless mode.
 - The Roblox maturity questionnaire: the owner should answer it again before publishing, since the scares are stronger now.
 
-Backups: `ServerStorage.ScriptBackups.2026-12-23_BeforeScarePackage1` and `2026-12-23_BeforeLouderRam`.
+Backups: `ServerStorage.ScriptBackups.2026-12-23_BeforeScarePackage1` , `2026-12-23_BeforeLouderRam` and
+`2026-12-23_BeforePowerCut`.

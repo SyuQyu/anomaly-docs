@@ -2,6 +2,38 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-23 (Aizu + Claude): doors, driver pose, natural NPC motion and natural driving (saved Gameplay v855, not published)
+
+Owner's three bugs, checked in the place before the change (none was fixed yet), plus smoother NPCs and cars.
+
+**The three bugs**
+- **Double door opened two ways:** each leaf picked its own side. `DoorService` now picks one `door.Side` per door
+  (`DoorConfig.SIDE_LOCK`), so both leaves swing the same way.
+- **Feet under the car / driver on the wrong side / hands in the air:** every car template now has three attachments under
+  `Root`: `DriverWheel`, `DriverCushion`, `DriverFloor`. The driver sits at the real wheel, and the client bends arms and
+  legs with IK (`Shop.DriverPose`, `ShopClient.DriverPoseController`): both hands hold the wheel and turn with it, feet stay
+  on the floor inside the car.
+
+**NPC motion** (details: [NPC_PATH_HANDOFF.md](NPC_PATH_HANDOFF.md))
+- New `ShopClient.NpcLifeController`: lean, head leading into turns, glances at the player, breathing, and blended getting
+  in / out / sitting / standing. NPCs turn before they walk and follow a rounded path.
+- NPCs no longer walk through a parked flat-tyre or shopper car (new `WalkBlock` part in the 10 non-physics templates).
+
+**Cars** (details: [PHYSICS_VEHICLE_HANDOFF.md](PHYSICS_VEHICLE_HANDOFF.md))
+- All cars and trucks drive one planned curve (`PhysicsVehicle.CarPath`) that is checked against walls first. Bay: pull
+  forward, then reverse in. Lane change for leaving and for shopper parking.
+- Speeds: road 15, bay 6.5, reverse 5, leaving 14, tow and supplier trucks 13 (studs/s). They speed up, brake and slow down
+  for bends.
+- A car stops for a person only when that person is in the space it will really drive through.
+
+- Backup: `ScriptBackups.2026-12-23_BeforeNaturalDriving` (`RetailCustomerConfig` in it is the edited one; old values: Speed
+  26, ParkSpeed 9, LeaveSpeed 18, DriveTimeout 45. Old `DeliveryConfig.TRUCK.Speed`: 20).
+- Tested in Studio Play, solo: 20 bay runs (2 bays, all parked within 0.2 studs, no fallback); full visits with Drive, flat
+  tyre and StaysIn arrivals; Towed arrival; declined customer; shopper by car, in and out; supplier truck; player standing in
+  front of a leaving car. In the last full visits, no NPC body jumped more than 0.4 studs between two frames.
+- Not tested: a real phone, multiplayer, `TowService.Tow` (the truck that takes a quarantined car away), two shopper cars at
+  once, staff walking with the new motion layer. Estate's wheel position is an estimate.
+
 ## 2026-12-23 (Aizu + Claude): panel pattern is the original waves at a third of the contrast (saved Lobby v584 + Gameplay v835, not published)
 
 - The owner compared the options and chose the original line waves (`104751091160115`) at 4% white, not the soft waves of

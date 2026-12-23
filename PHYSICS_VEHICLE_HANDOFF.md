@@ -11,6 +11,34 @@ Status on 2026-11-27 (Aizu + Claude), Gameplay place, not published:
   `assets/vehicles/physics_convert.lua` (SaloonPhysics as reference). Only flat-tyre customers still use the old
   cars and the old mover.
 
+## Natural driving (2026-12-23, Aizu + Claude, Gameplay v855, not published)
+
+Replaces the older route and speed notes below where they differ.
+
+- **One path for every vehicle.** `PhysicsVehicle.CarPath` plans the line of the rear axle, so a car turns like a car and
+  never slides sideways. `VehicleService` tests the car's box along the path (`clearance`) and takes the first shape with no
+  hit.
+
+  | Route | Function | Shape |
+  | --- | --- | --- |
+  | Arrival | `CarPath.Through` | smooth line through the markers |
+  | Into a bay | `VehicleService.BayRoute` | forward past the bay, then reverse in (radius 22-27) |
+  | Leaving | `VehicleService.ExitRoute` | one turn, or a lane change when the car already faces the road's way |
+  | Shopper parking | `VehicleService.ParkRoute` | late lane change that ends in the spot |
+
+- **Always use `ExitRoute` / `ParkRoute` for a sideways move.** `Through` makes a tight kink (radius 5-13) at the start or
+  end of one.
+- **Two followers for the same path:** `PhysicsDriver` (physics cars) and `rail` in `VehicleService` (flat-tyre cars, shopper
+  cars, trucks, and any physics car that gets stuck). Both use the same speed plan: slower in bends, soft start, soft stop.
+- **People:** `watcher` in `VehicleService` serves both followers. It only looks at the space between the car and its stop
+  point (`PEOPLE_PAST_END`), so a player at the counter no longer stops an arriving car 2 studs short.
+- **Tunables:** `PhysicsVehicleConfig.PATH` (radii, `MERGE_*`, `LATERAL_ACCEL`, `ACCEL`, `DECEL`) and `.DRIVER`; speeds in
+  `ShiftConfig`, `TowConfig`, `RetailCustomerConfig.CAR`, `DeliveryConfig.TRUCK`.
+- **New car template checklist:** attachments `DriverWheel` (attribute `Radius`), `DriverCushion` (`Roof`, `HalfWidth`) and
+  `DriverFloor` under `Root`, in both the plain and the `Physics` template. The plain one also needs `WalkBlock`: invisible
+  part, CanCollide off, **CanQuery on** (pathfinding ignores it otherwise), `PathfindingModifier` label `Vehicle`, and a
+  `CarWeld` WeldConstraint to `Root`. Without the weld the car floats 2.4 studs up.
+
 ## Cars stop for people (2026-12-15, Pandu + Claude)
 
 - **Problem (Aizu):** cars drove through NPCs and players.

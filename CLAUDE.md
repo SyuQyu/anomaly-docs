@@ -37,6 +37,12 @@ shared memory, kept in sync with https://github.com/SyuQyu/anomaly-docs. Read [R
   - For a third-person mode, call `FirstPersonCameraController.Hold(key, on)`.
   - Never set `CameraMode` or `Humanoid.CameraOffset` yourself.
   - Details: [FIRST_PERSON_CAMERA_HANDOFF.md](FIRST_PERSON_CAMERA_HANDOFF.md).
+- **NPCs and cars (since 2026-12-23):**
+  - Move cars only through `VehicleService.DriveAlong` with a route from `BayRoute`, `ExitRoute` or `ParkRoute`. Turn NPCs with
+    `NpcPath.Turn`, never by setting the root's CFrame while they walk.
+  - A new car template needs the driver attachments and the `WalkBlock`: checklist in
+    [PHYSICS_VEHICLE_HANDOFF.md](PHYSICS_VEHICLE_HANDOFF.md).
+  - An anomaly that should look stiff sets the Model attribute `Rigid`.
 
 ## New UI must match the game's UI
 

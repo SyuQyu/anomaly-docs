@@ -3,6 +3,26 @@
 Gameplay place, built 2026-12-16 (Pandu + Claude). This is the overhaul backlog Phase 2 item "NPC pathfinding
 stiffness". Saved v747, not published.
 
+## Update 2026-12-23 (Aizu + Claude, Gameplay v855, not published): smoother walking and lifelike motion
+
+- **Walking (`NpcPath`)**
+  - `Follow` steers along the path with a limited turn rate (`WALK_TURN_RATE`) and sets the pace through
+    `Humanoid.WalkSpeed`: slow start, slower in bends, slow stop.
+  - If the path starts more than `WALK_TURN_FIRST` (50) degrees off, the NPC turns on the spot first. This removed a
+    2-stud body jump.
+  - `Turn(npc, direction)` replaces the old snap at the end of a walk. It waits until the NPC stands still, then turns.
+    Never set the root's CFrame while an NPC is walking.
+- **Around cars:** `PATH_AGENT.Costs.Vehicle` is infinite. Plain car templates carry a `WalkBlock` for it (see
+  [PHYSICS_VEHICLE_HANDOFF.md](PHYSICS_VEHICLE_HANDOFF.md)).
+- **Chairs:** `seatOn` walks to the front of the chair, turns, then sits. `standUp` puts the NPC `SIT_FORWARD` (2.45) studs in
+  front of the seat. Closer than that, the Humanoid stands on the cushion and floats 0.4 studs.
+- **Motion layer (client):** `ShopClient.NpcLifeController`, tunables in `Shop.NpcLifeConfig`. It adds to the Mixamo clips and
+  replaces none of them. It handles `Workspace.Customers` and `Workspace.Staff`. Cost about 0.08 ms per frame for one NPC on
+  the dev PC.
+- **Drivers (client):** tag `CarDriver` turns on the IK pose (`DriverPoseController`). Attribute `BoardedFrom` starts the
+  get-in blend; removing the tag starts the get-out blend.
+- **Stiff on purpose:** set the Model attribute `Rigid` to turn breathing, lean and glances off. The WrongBody anomaly uses it.
+
 ## What was wrong (measured in Play)
 
 | Problem | Cause | Effect |

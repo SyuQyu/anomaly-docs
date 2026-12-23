@@ -2,6 +2,32 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-23 (Pandu + Claude): full run tested on Easy, ending car fixed (NOT saved yet)
+
+**Tested in Studio Play, solo, Easy, with a bot that pressed the real prompts, dialogue and buttons.** The repair itself was
+skipped: the order was set to Verified by script.
+
+- **Win run:** nights 1 to 3 cleared, 10 cars, all calls right, NEXT NIGHT button, 4 lockdowns, radio switched off after Dispatch
+  said the player's name: ending OFF AIR. This run was on the build before v855.
+- **Strike-out:** two normal cars held on night 1: NIGHT 1 LOST, "too many wrong calls", failed nights 1/3. The tutorial skip
+  with K also works. Same older build.
+- **Quota miss (v897):** closing time forced with `ShiftDebug` "Close" and 0 served: "QUOTA MISSED 0/3" on nights 1 and 2, light and
+  sky damage named in the report.
+- **Bad ending (v897):** anomaly released on night 3: IT GOT OUT, ending 3 of 5, failed nights 3/3.
+- An anomaly that locks the till (Silent Payment) can't be released, only held. That is how it was built.
+
+**Bug fixed:** in the IT GOT OUT scene the released car never appeared. The scene looked for a template called "Navy Saloon" (the
+display name). The log entry now also keeps `Template`, and `EndingSequenceService` uses it. Played again with a Navy Saloon: the
+car is created and there is no warning. The car was confirmed by script, not seen in a picture.
+- Changed: `ShiftService` (`settle`), `EndingSequenceService` (`spawnCar`).
+- Backup: `ScriptBackups.2026-12-23_BeforeEndingCarTemplate`.
+
+**For Aizu:** in one Play session the textures of `Shop.ScareRat` and `Shop.ScareRatFace` (`87673577538445`, `74417256119607`)
+failed to load with "No asset content representation found". They did not fail in the next session. Please check them.
+
+- **Not tested:** the real repair minigames in a full run, a win on v897, Medium, Hard, co-op, phones, the TAKEN, STILL STANDING
+  and CLEAN BOOKS endings, saving of leaderboards and badges (Studio has no DataStore access).
+
 ## 2026-12-23 (Aizu + Claude): camera stare gets new sounds and a run-at-you ending (saved Gameplay v897, not published)
 
 - **Why:** the owner said the sound when the figure jumps closer was like a toy gun, and asked for an ending where it runs in from

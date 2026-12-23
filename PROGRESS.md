@@ -2,6 +2,15 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-23 (Aizu + Claude): panel pattern is the original waves at a third of the contrast (saved Lobby v584 + Gameplay v835, not published)
+
+- The owner compared the options and chose the original line waves (`104751091160115`) at 4% white, not the soft waves of
+  v583 / v834 (entry below). All 16 Lobby and 14 Gameplay panels: tile 192 x 96, `UIGradient` transparency 1 at the top,
+  0.986 at 35%, 0.96 at the bottom.
+- `WaveSoft` (`93525445412324`) is no longer used; its art stays in `art/ui-patterns` as a spare.
+- Tested in Studio Play: Leaderboard (desktop), order card (desktop and Galaxy A06). Not looked at: the other panels, a real
+  phone.
+
 ## 2026-12-23 (Aizu + Claude): calmer panel pattern in both places (saved Lobby v583 + Gameplay v834, not published)
 
 - Owner: the wave pattern had too much contrast and made them dizzy. The old tile drew five thin rings per wave, so every

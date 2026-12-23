@@ -43,6 +43,9 @@ shared memory, kept in sync with https://github.com/SyuQyu/anomaly-docs. Read [R
   - A new car template needs the driver attachments and the `WalkBlock`: checklist in
     [PHYSICS_VEHICLE_HANDOFF.md](PHYSICS_VEHICLE_HANDOFF.md).
   - An anomaly that should look stiff sets the Model attribute `Rigid`.
+  - NPC Walk and Idle are generated in `ServerStorage.NpcMotionAuthoring`. Don't hand-edit keys. In every clip for a skinned
+    character the `mixamorig:Hips` pose must sit under a pose named `Body`, or the body stays frozen. A new walk needs its
+    `WalkReference` too. Details: [NPC_PATH_HANDOFF.md](NPC_PATH_HANDOFF.md).
 
 ## New UI must match the game's UI
 

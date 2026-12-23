@@ -2,6 +2,33 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-23 (Aizu + Claude): new NPC walk and idle, rolling flat tyre, jumpscare plan (saved Gameplay v865, not published)
+
+**Walk and idle** (details: [NPC_PATH_HANDOFF.md](NPC_PATH_HANDOFF.md))
+- All 28 characters, the mechanic, security and the van owner have a new walk and idle, made by our own generator with a
+  style per person (relaxed, brisk, upright, tired, soft, heavy). Uploaded to the group and connected.
+- Found on the way: the hips of the old clips never moved in the game, because the hips pose was saved in the wrong place.
+  That caused much of the stiffness. The run clip is repaired too.
+- Phone, texting, talking and similar acts now move only the upper body, so the feet stay on the floor.
+- Walking is a little slower: customers 5 to 7 studs/s (was 6.5 to 8), staff 4.4 to 6.5 (was 5.5 to 6.5).
+- The skeleton of `Character_Male_38` had four wrong leg bones; repaired.
+- Walk and idle now load as soon as a character appears.
+
+**Flat tyre** (details: [PHYSICS_VEHICLE_HANDOFF.md](PHYSICS_VEHICLE_HANDOFF.md))
+- The flat wheel rolls with the other wheels. The rubber stays squashed at the ground while the rim and tread turn through it.
+- New tyre model with a real sag, bulging sides and thin tread grooves. A removed flat keeps its shape.
+
+**Jumpscares:** ideas and a build order are in [JUMPSCARE_PLAN.md](JUMPSCARE_PLAN.md). Nothing from it is built.
+
+- **Tested in Play (solo):** 9 characters and staff walking on the road and standing (planted foot stays on the floor), a
+  shopper coming in to the counter, the tutorial customer driving in on the flat, getting out, walking and waiting, the
+  phone act, sitting, taking the flat off and fitting a new wheel by script, and the Neck and Turn scares on the new idle. No
+  new console errors. Tyre bending costs about 0.06 ms per frame on the dev PC.
+- **Not tested:** the nut minigame on the new flat, a towed car with a flat, the flat on every car model, staff hired in a
+  real shift, a full night, phones, co-op.
+- Backups: `ScriptBackups.2026-12-23_BeforeNewWalkIdle` (old animation IDs in the `Ids_*` values) and
+  `ScriptBackups.2026-12-23_BeforeFlatTire`.
+
 ## 2026-12-23 (Aizu + Claude): doors, driver pose, natural NPC motion and natural driving (saved Gameplay v855, not published)
 
 Owner's three bugs, checked in the place before the change (none was fixed yet), plus smoother NPCs and cars.

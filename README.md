@@ -101,6 +101,8 @@ Read in this order:
     night has a customer quota, a strike limit and a closing time, and a lost night sends the crew back to the lobby. Saved v752 / lobby v528.
 33. [JUMPSCARE_RESEARCH.md](JUMPSCARE_RESEARCH.md): frame-by-frame study of jumpscares in anomaly games, with
     timings and recommendations for our scares. Research only.
+34. [JUMPSCARE_PLAN.md](JUMPSCARE_PLAN.md): plan for scarier nights: one visitor per night, a scare budget, four endings,
+    eight new scares and a build order. Not built yet.
 
 Also here (added 2026-11-21):
 

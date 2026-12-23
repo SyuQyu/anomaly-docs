@@ -39,6 +39,20 @@ Replaces the older route and speed notes below where they differ.
   part, CanCollide off, **CanQuery on** (pathfinding ignores it otherwise), `PathfindingModifier` label `Vehicle`, and a
   `CarWeld` WeldConstraint to `Root`. Without the weld the car floats 2.4 studs up.
 
+## Flat tyre (2026-12-23, Aizu + Claude, Gameplay v865, not published)
+
+- `VehicleService.SetFlat` swaps the wheel's `Tire` for a clone of `Shop.RepairAssets.FlatTire`: one skinned mesh with 73 bones
+  (a rim bone, and 24 each for the tread and both sides).
+- **Shape:** `ReplicatedStorage.Shop.FlatTireShape` (server and client). `DROP` 0.32 is how far the rim sinks, `BULGE` 0.19 how
+  far the sides push out, `REMOVED_SQUASH` 0.4 how much sag stays when the wheel lies on the floor.
+  `VehicleConfig.FLAT_DROP` reads the same `DROP`, so the car leans exactly as far as the tyre sinks.
+- **Rolling:** `ShopClient.WheelController` turns the flat like any other wheel and moves the squashed part back to the ground
+  every frame. Tunables: `ShopClientConfig.FLAT_RANGE`, `FLAT_DRAG*`. About 0.06 ms per frame, only while the car moves and
+  within 130 studs.
+- **Mesh:** made by `ServerStorage.FlatTireAuthoring.BuildFlatTire` (2304 vertices, 4464 triangles). Rebuild and upload it
+  there if the shape must change. The bones in `FlatTireShape` and in the mesh must match.
+- **Not tested:** the nut minigame on it, a towed car with a flat, and every car model.
+
 ## Cars stop for people (2026-12-15, Pandu + Claude)
 
 - **Problem (Aizu):** cars drove through NPCs and players.

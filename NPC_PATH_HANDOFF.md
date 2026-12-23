@@ -3,6 +3,31 @@
 Gameplay place, built 2026-12-16 (Pandu + Claude). This is the overhaul backlog Phase 2 item "NPC pathfinding
 stiffness". Saved v747, not published.
 
+## Walk and idle clips (2026-12-23, Aizu + Claude, Gameplay v865, not published)
+
+Walk and Idle are no longer Mixamo clips. We generate them, one pair per character, and upload them to group 225192202.
+
+- **Where:** `ServerStorage.NpcMotionAuthoring`
+  - `NpcMotionSpec`: the feel. `WALK` / `IDLE` defaults, `STYLES`, and `CAST` (which style each character has).
+  - `WalkMotion`, `IdleMotion`: the motion itself. `MotionRig`: skeleton, leg IK, export.
+  - `BuildNpcMotion`: `Walk(character)`, `Idle(character)`, `Upload(clip)`, plus two repair helpers: `WithHips` (moves the hips
+    pose to the right place) and `Upper` (keeps only the upper body of an act).
+- **To change the look:** edit `NpcMotionSpec`, build from a fresh `:Clone()` of the folder (modules are cached), upload,
+  then set the new ID on `Animations.Walk` / `.Idle` and `Acts.WalkAlt`. `Walk` also returns the matching `WalkReference`. Set
+  that attribute too, or the feet slide.
+- **Always upload a new asset.** `UpdateTarget` would change the live game before a publish.
+- **Hips rule:** in a clip for these skinned characters the `mixamorig:Hips` pose must sit under a pose named `Body`. Directly
+  under the keyframe, the Animator ignores it, and the body stays frozen while the legs move. All old clips had this fault.
+- **Position keys** are multiplied by the character's scale: (HipHeight + half the root's height) / 100, about 0.0416.
+- **Acts** (Phone, Texting, Talk, Nod, Shrug, Bored, LookAround) are upper body only and play on top of the idle.
+- **Staff and VanOwner** use the clips of the character they were made from: Mechanic = `Character_Male_42`, Security =
+  `Character_Sheriff_N`, VanOwner = `Character_Male_38`.
+- **Speeds** (`CustomerConfig`): `WALK_PACE` 1.1, customers 5 to 7, staff 4.4 to 6.5 studs/s.
+- `NpcLifeController` adds its breathing only while someone is seated (the idle breathes by itself), and loads Walk and Idle
+  when a character appears (`NpcLifeConfig.PRELOAD`).
+- **Open:** the six `Monster_*` / `Killer_*` figures still have the frozen hips. Repairing them is step B of
+  [JUMPSCARE_PLAN.md](JUMPSCARE_PLAN.md).
+
 ## Update 2026-12-23 (Aizu + Claude, Gameplay v855, not published): smoother walking and lifelike motion
 
 - **Walking (`NpcPath`)**
@@ -16,7 +41,7 @@ stiffness". Saved v747, not published.
   [PHYSICS_VEHICLE_HANDOFF.md](PHYSICS_VEHICLE_HANDOFF.md)).
 - **Chairs:** `seatOn` walks to the front of the chair, turns, then sits. `standUp` puts the NPC `SIT_FORWARD` (2.45) studs in
   front of the seat. Closer than that, the Humanoid stands on the cushion and floats 0.4 studs.
-- **Motion layer (client):** `ShopClient.NpcLifeController`, tunables in `Shop.NpcLifeConfig`. It adds to the Mixamo clips and
+- **Motion layer (client):** `ShopClient.NpcLifeController`, tunables in `Shop.NpcLifeConfig`. It adds to the clips and
   replaces none of them. It handles `Workspace.Customers` and `Workspace.Staff`. Cost about 0.08 ms per frame for one NPC on
   the dev PC.
 - **Drivers (client):** tag `CarDriver` turns on the IK pose (`DriverPoseController`). Attribute `BoardedFrom` starts the

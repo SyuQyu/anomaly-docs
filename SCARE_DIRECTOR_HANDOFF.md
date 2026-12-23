@@ -1,6 +1,6 @@
 # Scare director: one visitor per night, a scare budget, and the new scares
 
-Gameplay place, built 2026-12-23 (Aizu + Claude). Saved v905, **not published**. This is package A + B + C of
+Gameplay place, built 2026-12-23 (Aizu + Claude). Saved v906, **not published**. This is package A + B + C of
 [JUMPSCARE_PLAN.md](JUMPSCARE_PLAN.md), plus two scares the owner asked for: the **door ram** on the cameras and the
 **rat** at the trash.
 
@@ -32,11 +32,11 @@ It always says no during the tutorial and when no shift is running.
 | --- | --- | --- | --- | --- |
 | Quiet | 8 to 12 | 40 s | 1 | Watcher, footsteps behind you |
 | Critter | 2 | 120 s | 1 | the rat |
-| Medium | 3 to 4 | 180 s | 2 | box, bin, door, generator, ceiling drip, under the car, window peek, NPC scares, three blinks, closer on camera |
-| Loud | 1 (2 on the last night of Hard) | 240 s | 2 | the lunge, the camera stare, the door ram |
+| Medium | 3 to 4 | 180 s | 1 | box, bin, door, generator, ceiling drip, under the car, window peek, NPC scares, three blinks, closer on camera |
+| Loud | 1 (2 on the last night of Hard) | 240 s | 1 | the lunge, the camera stare, the door ram |
 
 - At least 25 s between any two scares. After a loud one: 90 s of nothing.
-- The loud scare alternates each night: `PLAN = { "Ram", "Lunge" }`. If the planned one has not happened by 75% of the
+- The loud scare is picked at random each night from `PLAN = { "Ram", "Lunge" }` (since v906). If the planned one has not happened by 75% of the
   customers, either may play.
 - `Payoff` (wrong release), `Prank` (paid) and `Cctv` are free: they don't count. `Prank` and the admin panel keep a random
   figure.
@@ -54,7 +54,7 @@ It always says no during the tutorial and when no shift is running.
   `AnomalyDirector.IsAnomaly(model)` for one customer.
 - `AnomalyDebug` and the admin panel skip this rule, so you can still test at any time.
 - Scares in the room (door, box, window, watcher, blinks) are not tied to it.
-- Loud scares start from customer 2, so with the anomaly as customer 1 there is no loud camera scare that night.
+- Since v906 medium and loud scares can start with customer 1 (owner decision). They used to start with customer 2.
 
 ## The new scares
 
@@ -213,7 +213,7 @@ the game as soon as another window is in front. The Studio log shows it as `mute
   halfway; a player who is not at the laptop; refused in the tutorial. Power and door change exactly on the last hit.
 - Blackout: all lamps and tubes dark, and back to normal when the power returns.
 - Rat: a real bag from a car, carried and thrown in the bin. Pays once, second rat blocked by the gap. Bag rats clean up.
-- Budget: nothing before customer 1, medium and loud from customer 2, all blocked for 90 s after a loud one, 400 endings
+- Budget: nothing before customer 1, medium and loud from customer 2 (customer 1 since v906), all blocked for 90 s after a loud one, 400 endings
   without a repeat.
 - Closer: four looks at customer 1 do nothing; at customer 2 it moves to the office camera. (The final camera angle and
   the laptop shape were checked by sending the scare directly.)

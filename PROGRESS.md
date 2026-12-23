@@ -2,6 +2,19 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-23 (Aizu + Claude): scares and anomalies can start with the first customer (saved Gameplay v906, not published)
+
+- **Why:** owner decision: make it random. The calm first customer meant no loud camera scare on nights where customer 1 is the anomaly.
+- **Scares:** `ScareConfig.MIN_CUSTOMER` is 1 for Medium and Loud (was 2). Before customer 1 and in the tutorial it stays calm.
+- **Anomalies:** `AnomalyConfig.DIRECTOR.CALM_FIRST_CUSTOMER = false` switches off every `MinCustomer` (ceiling drip, power failure, false
+  alarm, dead feed, laptop voice). Set it to true to get the old night 1 back.
+- **Which loud scare:** `ScareDirector` picks the door ram or the lunge / camera stare at random each night. They used to take turns.
+- Figures and neck scares still need an anomaly customer (v905).
+- **Tested in Play:** 60 simulated nights (ram 28, lunge 32), loud and medium allowed at customer 1, blocked in the tutorial and before
+  customer 1, all night 1 anomalies possible at customer 1, no figures with a normal customer 1. No script errors.
+- **Not tested:** a full night, co-op, phones, how scary the first minutes feel for a new player.
+- Backup: `ScriptBackups.2026-12-23_BeforeRandomFirstCustomer`.
+
 ## 2026-12-23 (Aizu + Claude): camera figures and neck scares only with an anomaly customer (saved Gameplay v905, not published)
 
 - **Why:** they could happen while a normal customer was there, so a player could hold the wrong car. Owner decision.

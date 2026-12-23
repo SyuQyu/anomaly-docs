@@ -68,7 +68,7 @@ front of the camera after 5-6 s, and the NpcScare remote was fired from the serv
 `NpcScareService` (server) checks every `CHECK_SECONDS` (12 s). For each player it needs all of these:
 
 - `PLAYER_GAP` (150 s) has passed since that player's last NPC scare.
-- `HorrorService.Ready(player)` is true: no scare of any kind in the last 70 s, and the shift is past customer 2.
+- `HorrorService.Ready(player)` is true: no scare of any kind in the last 70 s, and the shift has its first customer (since v906, was customer 2).
   This keeps them out of the tutorial.
 - A `CHANCE` (0.2) roll passes.
 - A customer in `Workspace.Customers` is within `RANGE` (34 studs), is alive, is not `TrainingCustomer`, and has not

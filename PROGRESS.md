@@ -21,7 +21,7 @@ Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLI
   were chosen by description and measurement, the owner has not heard them yet.
 - Backup: `ScriptBackups.2026-12-23_BeforeChaseFast`.
 
-## 2026-12-23 (Pandu + Claude): full run tested on Easy, ending car fixed (NOT saved yet)
+## 2026-12-23 (Pandu + Claude): full run tested on Easy, ending car fixed (saved Gameplay v904, not published)
 
 **Tested in Studio Play, solo, Easy, with a bot that pressed the real prompts, dialogue and buttons.** The repair itself was
 skipped: the order was set to Verified by script.

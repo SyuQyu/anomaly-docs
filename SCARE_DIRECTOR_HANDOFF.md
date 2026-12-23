@@ -1,6 +1,6 @@
 # Scare director: one visitor per night, a scare budget, and the new scares
 
-Gameplay place, built 2026-12-23 (Aizu + Claude). Saved v881, **not published**. This is package A + B + C of
+Gameplay place, built 2026-12-23 (Aizu + Claude). Saved v883, **not published**. This is package A + B + C of
 [JUMPSCARE_PLAN.md](JUMPSCARE_PLAN.md), plus two scares the owner asked for: the **door ram** on the cameras and the
 **rat** at the trash.
 
@@ -51,7 +51,7 @@ It always says no during the tutorial and when no shift is running.
 
 | Scare | When | What happens |
 | --- | --- | --- |
-| **Door ram** (loud) | Watching the cameras for 3 s or more, back door closed, back lot empty, power on. 65%, and always on the second try. | The monitor switches to the back lot. The visitor walks out of the dark, stops, stares, then sprints and hits the back door three times. On the last hit the door flies open and **the power goes out**. The feed dies, the laptop closes, footsteps run through the dark shop, and something knocks on the office door. |
+| **Door ram** (loud) | Watching the cameras for 3 s or more, back door closed, back lot empty, power on. 65%, and always on the second try. | The monitor switches to the back lot. The visitor walks out of the dark, stops, stares, then sprints and hits the back door three times. On the last hit the door flies open and **the power goes out**. The feed dies, the laptop closes, it screams from the open door, footsteps run through the dark shop, and something pounds on the office door. |
 | **Rat, bin** | Throwing a bag in a bin. The first one is certain, later ones 35%. | The bin rattles, goes silent, and a rat leaps at your face, drops and runs away. |
 | **Rat, bag** | Picking up a bag after you met the rat. 25%. | Two rats shoot out from under it. |
 | **One step too many** (quiet) | You stop walking while alone. | One step behind you. Later two, then three, and closer. |
@@ -75,6 +75,15 @@ In co-op, only the player at the monitor sees the door ram figure. Everybody hea
 
 Instances: remote `Shop.Remotes.Scare`, sounds `Shop.ScareSounds`, models `Shop.ScareRat` (runs), `Shop.ScareRatFace` (leaps) and
 `Shop.ScareHandprint`.
+
+**Sound of the door ram** (`ScareConfig.RAM.MIX`)
+- Everything plays on its own SoundGroup, `SoundService.Slam` (equalizer, hall reverb, limiter). `DoorRamController` turns those
+  effects on when a ram starts and off when it ends, so they cost nothing the rest of the night.
+- Each line is `layer(folder, sound, volume, speed, start)`. `start` skips the silence at the beginning of a file, so the loud
+  part lands on the hit.
+- Too loud or too quiet overall: change `Slam.Volume`. The last bang peaks at 97% of the maximum, so don't raise
+  `Limiter.GainMakeup` above 6.5: it was over 100% at 8, and that crackles.
+- Never put a ram sound on `Ambience` or `Mechanical`. Those are muted during the ram.
 
 **Good to know**
 - Hovering figures (Krasue, Manananggal) use the attribute `FloatStuds` on their template.
@@ -122,9 +131,10 @@ d:Invoke("Book")
 
 ## Not tested
 
-- **Nobody has listened to it.** Sounds were only checked for loading and timing. Please play one night with headphones.
+- **Only the door ram was heard by the owner** (the first version: "good", but too quiet). The other scares were only checked for
+  loading and timing. They still use the quieter `Horror` channel.
 - Two or more players, real phones, and a full night from start to finish.
 - The second loud scare on the last night of Hard, and Endless mode.
 - The Roblox maturity questionnaire: the owner should answer it again before publishing, since the scares are stronger now.
 
-Backups: `ServerStorage.ScriptBackups.2026-12-23_BeforeScarePackage1`.
+Backups: `ServerStorage.ScriptBackups.2026-12-23_BeforeScarePackage1` and `2026-12-23_BeforeLouderRam`.

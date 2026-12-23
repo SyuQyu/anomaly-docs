@@ -2,6 +2,22 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-23 (Aizu + Claude): door ram much louder (saved Gameplay v883, not published)
+
+Owner after hearing it: "good but make it more loud, really loud, and scary".
+
+- **Why it was quiet:** the shared `Horror` channel has a compressor that pushes loud peaks down, the bang faded with distance,
+  and the two metal hits start with 0.45 s of silence, so the heavy part came after the hit.
+- **Now:** the ram has its own channel, `SoundService.Slam`. Each bang is built from 3 to 6 sounds that land together. All
+  sounds were already in the game.
+- **Loudness of the three bangs, share of the maximum:** 6 / 9 / 11% before, 59 / 68 / 97% now (measured on the PC's output).
+- **New:** a scream during the sprint, a rising sound that ends exactly on the last hit, a scream from the open door in the
+  dark, heavier footsteps, a harder knock on the office door.
+- **Fixed:** the power cut had no sound, because the `Mechanical` channel is muted during the ram.
+- **Tested in Play (solo):** three full runs with a monster and a ghost voice, measured; channels back to normal; no errors.
+- **Not tested:** phone speakers, co-op, how it sounds inside the shop when you are not at the laptop.
+- Backup: `ScriptBackups.2026-12-23_BeforeLouderRam`.
+
 ## 2026-12-23 (Aizu + Claude): jumpscare package one, door ram on the cameras, rat at the trash (saved Gameplay v881, not published)
 
 Details, rules and test commands: [SCARE_DIRECTOR_HANDOFF.md](SCARE_DIRECTOR_HANDOFF.md).

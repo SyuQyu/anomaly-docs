@@ -2,6 +2,16 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-23 (Aizu + Claude): radio line no longer covers the order card on phones (saved Gameplay v833, not published)
+
+- While the order card is open on a phone, the dialogue box sits in the free space left of the card. It goes back to the
+  bottom centre when the card closes. `DialogueController`, tunables in `ShopClientConfig.DIALOGUE_SIDE`.
+- When the line has answer buttons, it stays in the centre, over the card, so the buttons keep their size.
+- Backup: `ScriptBackups.2026-12-23_BeforeDialogueSide`.
+- Tested in Studio Play with test data: Galaxy A06 (open, answers), iPhone 17 Pro (open, closed again), desktop (as
+  before). The gauge at its new 0.66 size no longer touches TOOLS, but a line can cover its lower half. Not tested: a real
+  phone, the "Read the order" tutorial step (there the box can cover the step list for a moment).
+
 ## 2026-12-23 (Aizu + Claude): bigger HUD text on phones (saved Gameplay v832, not published)
 
 - HUD text on the Galaxy A06 went from about 8 px to about 12 px. `ShopClientConfig.HUD_MIN_SCALE` 0.55 -> 0.76, and the
@@ -48,7 +58,7 @@ end, endings, the leaderboard's row list on a phone.
 
 **Open items**
 - Done in v832 (entry above): HUD text on the Galaxy A06 was small (about 8 px).
-- On small phones the radio line can cover the order card (old layout).
+- Done in v833 (entry above): on small phones the radio line could cover the order card.
 - If a Studio window shows an empty grey world, that window is broken, not the place: open the place in a new window.
 
 ## 2026-12-22 (Aizu + Claude): leaderboard plan written (docs only, nothing built)

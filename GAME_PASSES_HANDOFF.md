@@ -13,7 +13,7 @@ Added 2026-12-09 (Syu + Claude). Lobby + Gameplay, saved Gameplay v600 + Lobby v
 | FastHands | Fast Hands | 2114779293 | 249 R$ | Hold-to-repair prompts (those with `BaseHold`) take 0.75x, in `ShopClient.ClassController.apply`, on top of the class scale. Interactive minigames (wheel, battery) are not sped up |
 | SecondWind | Second Wind | 2115085385 | 349 R$ | Endless only: if anyone in the server owns it, the first wrong call of the run is not a strike (`shift.Forgiven`, notice `SecondWind`). Nothing in the game kills players, so a revive would do nothing; this replaced it |
 | WorkshopTycoon | Workshop Tycoon | 2113223421 | 299 R$ | `EconomyService.PayMultiplier()` (1.5 when the workshop host owns it) scales customer pay in `ShiftService.serve` and retail sales in `RetailCustomerService.finishPaid` |
-| NightOwl | Night Owl | 2114507340 | 99 R$ | Gold `[NIGHT OWL]` chat tag (`StarterPlayerScripts.PassChatTag`, sole owner of `TextChatService.OnIncomingMessage`, both places) and the lobby car you host painted with `workspace.LobbyCars` attribute `NightOwlPaint` (parts named `*_Paint`, restored when you stop hosting) |
+| NightOwl | Night Owl | 2114507340 | 99 R$ | Gold `[NIGHT OWL]` chat tag (`StarterPlayerScripts.PassChatTag`, sole owner of `TextChatService.OnIncomingMessage`, both places) and a night sports car instead of the van when you host. See "Night Owl car" below |
 | VipCar | VIP Car | `MatchConfig.BIG_CAR_PASS_ID` (2114779270) | existing | Unchanged, still handled by `CarService`; only listed in the shop |
 
 All eight new passes use Roblox's default icon. Matching icons are drawn (yellow paint stroke, `2x` / `+1`, Special Elite label)
@@ -36,6 +36,28 @@ Creator Dashboard.
     reward, level XP and class XP. Admin and debug grants are not multiplied.
   - Every `LoadoutSize` call passes `data.Passes`.
 
+## Night Owl car (2026-12-24, Pandu + Claude; saved Gameplay v951 and Lobby v601, not published)
+
+The host's van becomes a blue sports car. Before this it was only painted (`NightOwlPaint` on `workspace.LobbyCars` and `workspace.ArrivalVan`; both
+attributes are removed).
+
+| What | Where |
+| --- | --- |
+| The car | `ServerStorage.NightOwlCar` (both places): `Body`, `Wheels`, 68 meshes, no scripts. Asset `85429185513685` |
+| Swap and swap back | `ServerScriptService.PlayerData.HostCarBody` `Set(van, on)`. **Keep it identical in both places** |
+| Settings | `PassConfig.CAR_TEMPLATE`, `CAR_DRIVER_ATTRIBUTE`, `CAR_PIECES` (which van parts are hidden) |
+| Lobby | `Matchmaking.CarService` `render`: on while the host of that car has the pass |
+| Gameplay | `ShopSystem.ArrivalService` `dressVan`: on while the workshop host has the pass, fixed once the crew has boarded |
+
+- The van model stays, only its body parts are taken out and put back. Seats, prompts, routes and wheels code keep working.
+- The driver sits at the attribute `DriverFrame` on the template (relative to the van's pivot), because the seat is lower than in the van.
+- To use another car: build a Model with `Body` and `Wheels` (FrontLeft and so on), pivot in the same place, set `DriverFrame`, and put it in both places.
+- The brand badges are removed or covered by our gold hub caps and the NIGHT OWL plates. The shape is still that of a real car.
+- Tested in Play: lobby host gets it, leaving gives the van back exactly as it was, pass on or off while hosting swaps at once, a host without the pass
+  keeps the van. Gameplay: parked, driver in the seat, drives away and is cleaned up; without the pass the van and driver are as before.
+- Not tested: two players, a live server, a real phone.
+- The pass description on the Roblox site is not changed.
+
 ## Shop UI (Lobby)
 
 - `StarterGui.CounterScreen.Content.Panel.Tabs` (preplaced) holds `ItemsTab` and `PassesTab`, clones of `BackButton`
@@ -55,7 +77,7 @@ Creator Dashboard.
 
 ## Second batch tested (Studio, owner account)
 
-- Lobby: all `Pass_*` true; `MaxStack` 20 / 40; hosting CAR 02 paints it night blue, leaving restores the beige;
+- Lobby: all `Pass_*` true; `MaxStack` 20 / 40; hosting CAR 02 paints it night blue, leaving restores the beige (replaced by the sports car on 2026-12-24);
   a chat message arrives with the gold `[NIGHT OWL]` prefix.
 - Gameplay: `EconomyService.PayMultiplier()` = 1.5 for the host; a test prompt with `BaseHold = 2` became 1.5 s.
 
@@ -81,4 +103,4 @@ Creator Dashboard.
 - Second Wind was not run (needs an Endless run with a wrong call).
 - Workshop Tycoon on a real customer payment (only the multiplier was read).
 - Five items on a phone HUD.
-- The inventory hint still says "up to 3 items" (from `SupplyCounterConfig.COPY.InventoryHint`).
+- Fixed 2026-12-24: the inventory hint now shows the player's real number of slots (`SupplyCounterConfig.COPY.InventoryHint`).

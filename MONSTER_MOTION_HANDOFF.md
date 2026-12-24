@@ -43,6 +43,7 @@ Gameplay place, built 2026-12-24 (Aizu + Claude). Saved v915 and v928, not publi
 - Phones, co-op, a full night, the camera stare with every figure.
 - `Lurker` and `BackLotWatcher` are off (`AnomalyConfig.DIRECTOR.DISABLED`, team decision v704), so their real events were not run.
 - **Found on the way:** the generator chase (`GeneratorService`, `CHASE_CHANCE`) calls `Force("Lurker")`. Because `Lurker` is off, nothing
-  happens, and it also uses up that generator's one scare. Not changed: turning it back on is the owner's choice.
+  happens, and it also uses up that generator's one scare. **Fixed 2026-12-24:** while `Lurker` is off,
+  the normal generator scare plays instead. Turning `Lurker` back on is still the owner's choice.
 
 Backups: `ScriptBackups.2026-12-24_BeforeMonsterMotion`, `2026-12-24_BeforeLurkerMotion`.

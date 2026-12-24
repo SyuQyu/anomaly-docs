@@ -108,7 +108,10 @@ Read in this order:
 36. [MONSTER_MOTION_HANDOFF.md](MONSTER_MOTION_HANDOFF.md): how all monsters move (generated clips, how to change one). Saved v928, not published.
 37. [TERMINAL_UI_HANDOFF.md](TERMINAL_UI_HANDOFF.md): the security-monitor look of the whole Gameplay UI, with phone rules.
     **Read it before you add Gameplay UI.** Saved v928, not published.
-38. [GUEST_CUSTOMERS_HANDOFF.md](GUEST_CUSTOMERS_HANDOFF.md): special guests who dance and are not anomalies. Not saved yet, silent until the dances are uploaded.
+38. [GUEST_CUSTOMERS_HANDOFF.md](GUEST_CUSTOMERS_HANDOFF.md): special guests (Bang Windah, MrBeast, IShowSpeed, Banana Cat) who dance and are not anomalies. Saved v951, not published.
+39. [ACHIEVEMENTS_HANDOFF.md](ACHIEVEMENTS_HANDOFF.md): the Achievements screen in the lobby (Awards button), how to add one. Saved Lobby v601, not published.
+40. [PROFILE_HANDOFF.md](PROFILE_HANDOFF.md): the player profile in the lobby (click a name in the crew list), and the saved right/wrong calls.
+    Saved Lobby v601, not published.
 
 Also here (added 2026-11-21):
 

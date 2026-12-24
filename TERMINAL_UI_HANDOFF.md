@@ -56,10 +56,23 @@ Built 2026-12-24 (Aizu + Claude), owner decision from two screenshots. Saved v92
 - Real phones, co-op, gamepad texts, a case file with a real case, build mode, admin and announcement screens in use, the battery and
   radiator mini-games after the change.
 
+## Keys on touch
+
+Since 2026-12-24 the HUD, the tool wheel, the item slots, the SERVICE ORDER tab and the hints show no keyboard keys when
+`UserInputService.PreferredInput` is `Touch`. It follows the device live, both ways.
+
+- **A key label on a button:** give the label the tag `Keycap`. `KeycapController` hides it on touch.
+- **The text or icon next to it:** set the attributes `TouchPosition` and `TouchSize` (UDim2) on it in Studio. They are used on touch, and the normal
+  position comes back on PC. Don't set `RestPosition` or `RestSize` by hand, the script writes those while playing.
+- **A key inside a sentence:** pass the text through `InputHint.Plain(text)`. On touch it removes `[X]`.
+- **A sentence that says "Press ...":** write a second line for touch, like `InspectWheelTouch` in `TutorialConfig`.
+
+`InputHint` and `KeycapController` are in `ShopClient`. The tag name is `ShopClientConfig.KEYCAP_TAG`.
+
 ## Small known leftovers
 
 - The admin-only `ADM` button covers other text on phones. Players don't see it.
-- `[Q]`, `[F]` and `[J]` still show on touch.
 - A short message can cover part of the procedure card on phones.
+- On touch, dialogue choices still show their number (`[1]`, `[2]`) and the pause menu still lists the keyboard keys.
 
 Backup of all screens and scripts: `ScriptBackups.2026-12-24_BeforeTerminalUI`.

@@ -118,5 +118,6 @@ From JUMPSCARE_RESEARCH.md point 2. If an anomaly car was released this night, t
 
 ## Known risk
 
-Car customers wait for retail shoppers to leave (`RetailCustomerService.WaitUntilEmpty`, up to 200 s). In one test a
-shopper took over 2 minutes in LeavingStore. That time comes out of the night's closing clock.
+Car customers wait until no shopper is waiting or buying (`RetailCustomerService.WaitUntilEmpty`, up to 200 s). That time
+comes out of the night's closing clock. Since 2026-12-24 a shopper who is already leaving no longer counts, so a shopper
+stuck on the way out cannot hold up the night.

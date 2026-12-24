@@ -65,6 +65,8 @@ Built 2026-12-09 (Syu + Claude). Both places have the same shape. Saved as Gamep
 - **Jumpscare:** one button per `HorrorShared.KINDS`, shown to the target (`HorrorService.Scare`).
 - **Force anomaly:** one button per `AnomalyCatalog` id, `AnomalyDirector.Force(id)`. It can still refuse with
   "requirements not met", for example when an event needs a customer car.
+- **Force anomaly customer:** "Next customer is an anomaly" picks one of tonight's clues. "Next customer: same name on the phone" (v975) forces
+  the clue `WrongCaller`. A new clue button is one line in `AdminConfig`: `Id = "NextAnomaly"`, `Arg = <clue id>`.
 - **Tycoon:**
   - "Install every upgrade" grants the rack, tools, renovation, mechanic, security and countermeasure levels and a
     lift for every bay.

@@ -114,6 +114,8 @@ Read in this order:
     Saved Lobby v601, not published.
 41. [NIGHT_EVENTS_PLAN.md](NIGHT_EVENTS_PLAN.md): proposal for one special event per night (fog, stranger car, lights out, inspection). Plan only,
     nothing is built.
+42. [PHONE_CALL_HANDOFF.md](PHONE_CALL_HANDOFF.md): the phone on the service counter and the clue "a caller has the same name as the customer here".
+    Saved v975, not published.
 
 Also here (added 2026-11-21):
 

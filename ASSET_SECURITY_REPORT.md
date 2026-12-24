@@ -1098,3 +1098,22 @@ re-rigged to our own bones, and uploaded under the group. The uploaded models we
 
 Limits: the files came without a licence or an author, and three of them show real people (one, IShowSpeed, is a skin taken from Fortnite). This check covers scripts and
 dependencies only, not rights. The owner decided to use them anyway (see [GUEST_CUSTOMERS_HANDOFF.md](GUEST_CUSTOMERS_HANDOFF.md)).
+
+## Counter phone (2026-12-24, Aizu + Claude)
+
+**Model:** not from the Creator Store. Made with Roblox's mesh generator in Studio, inspected, then placed as `Workspace.ShopSetup.Office.Phone`: 2 MeshParts, no scripts,
+no PackageLinks, no remotes. Meshes 107056167379060 and 79709617398451, textures 96668610829184 and 129702721108645 (owner: the user account of Aizu, not the group).
+
+**Sounds:** made by ID in `ServerStorage.AssetReview.Phone` (no Toolbox model, no Play while they were there), checked, then set on the phone's own Sounds. The review folder was
+deleted again. Creator of all four: ProSoundEffects.
+
+| Use | ID | Library name | URL | Length | Descendants | Scripts | Loads | Decision |
+|---|---|---|---|---|---|---|---|---|
+| `Ring` | 9114566172 | German Phone Rings Constant Ringing 5 (SFX) | https://create.roblox.com/store/asset/9114566172 | 3.57 s | 0 | none | yes | STATIC ASSET |
+| `PickUp` | 9126096294 | Telephone Pick Up Receiver Tap Buttons Brisk (SFX) | https://create.roblox.com/store/asset/9126096294 | 1.30 s | 0 | none | yes | STATIC ASSET |
+| `HangUp` | 9119962391 | Telephone Hit Handset On Body 4 (SFX) | https://create.roblox.com/store/asset/9119962391 | 2.58 s | 0 | none | yes | STATIC ASSET |
+| `Voice` | 9113733793 | Cb Radio Broadcast 8 (SFX) | https://create.roblox.com/store/asset/9113733793 | 12.01 s | 0 | none | yes | STATIC ASSET |
+
+Also checked and not used: 9114567026 (another ring), 9119452916 and 9119452434 (speaker phone tones).
+
+Limits: loading was checked in Studio only, not on a live server.

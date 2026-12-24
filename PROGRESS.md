@@ -2,6 +2,22 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-24 (Aizu + Claude): new customer clue "the wrong caller", the shop has a phone (saved Gameplay v975, not published)
+
+- **First of four new clues** the owner approved. The other three (somebody in the driver's seat, the camera shows you, feet then a face) are not built yet.
+- **How it plays:** an old phone on the service counter rings while a customer waits. The caller says a name and that they are running late. If it is the
+  name on the work order, the one in your shop is not that person: quarantine. From that moment the fake sits or stands dead still and only its head follows you.
+- **A ringing phone proves nothing by itself.** Normal customers get calls too, always from somebody with a different first and last name.
+- **Nobody loses by being busy:** a missed call is saved, a red light on the phone blinks and the message can be played (and replayed) until you decide.
+- New clue `WrongCaller` (A14) in `AnomalyDefinitions`, with its line on the blackboard. Details: [PHONE_CALL_HANDOFF.md](PHONE_CALL_HANDOFF.md).
+- **Admin panel:** new button "Next customer: same name on the phone". `ShiftService.ForceNextAnomaly(id)` now takes an optional clue id.
+- **Tested in Play (solo, PC):** five customers in three play sessions. Matching call answered, matching call missed and played later, call that rings because the
+  customer is called to the window first, "Not yet" and back to the seat (stays frozen), a call with another name (nothing happens), message gone after the
+  decision, quarantine counted as correct, blackboard text fits. No errors from the game.
+- **Not tested:** co-op, phones, a live server, the tutorial (blocked in code by `Training`), endless mode. Nobody has judged the sounds by ear yet.
+- **Also in this save:** whatever Pandu had open in the shared place. All 269 scripts compile.
+- Backup: `ScriptBackups.2026-12-24_BeforePhoneCall`.
+
 ## 2026-12-24 (Aizu + Claude): every animation checked, all are uploaded (nothing changed in the places)
 
 - **Question:** are all new and remade animations on Roblox, with their IDs in the game? **Yes, nothing had to be uploaded.**

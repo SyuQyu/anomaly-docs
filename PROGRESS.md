@@ -2,6 +2,30 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-24 (Aizu + Claude): the generator chase works again (saved Gameplay v966, not published)
+
+- **Why:** owner decision. The chase did nothing because `Lurker` is switched off since v704.
+- **Only the generator calls it.** New list `AnomalyConfig.DIRECTOR.ON_CALL`: an event that is in `DISABLED` and also in `ON_CALL` never starts by itself
+  and not in the angry-customer steps. It only starts through `AnomalyDirector.Force`. The admin panel can force it too. `Apparition`,
+  `BackLotWatcher` and `DoorPeek` stay fully off.
+- **When:** 30% the first time somebody holds "Repair generator" after it broke (`GeneratorConfig.CHASE_CHANCE`). It counts as a medium scare
+  (`CHASE_BUDGET`), so it asks `ScareDirector` first. Never in the tutorial, before customer 1, during a night event or in the quiet time after a loud
+  scare. If the chase can't start, the normal generator scare from v951 is still tried.
+- **What happens:** about 6 s later it appears far away, roars for 2 s and runs at 13 studs/s (a player walks about 16). It grabs at 3.4 studs, can be shoved
+  away, and gives up 50 s after the start.
+- **Better on the way:**
+  - It ran in jerks (13 down to 4 studs/s). Now it is a steady 13: the path is planned in the background and it aims further ahead.
+  - The roar had no sound, and its only sound was a looping plastic footstep. Now it has `Roar` and `Step` in `Lurker.HumanoidRootPart`, copies of
+    `HorrorSounds.MonsterScream2` and `Impact4`. No new audio IDs. The steps follow the attributes `RushStep` / `CreepStep`.
+  - The face that grabs you is the monster that chased you (`LURKER_FIGURE`), not tonight's visitor.
+- **Exception to the visitor rule:** this chase is always `Lurker`, because only that body has the run, the roar and the stumble for it.
+- **Tested in Play (solo, PC):** three chases started by holding the prompt with the generator broken. Night and customer number were set by hand. One
+  was followed from start to grab with the final version. 12 repairs before customer 1 and 14 during a night event (set by hand): no chase. Every footstep is
+  heard. Repelled by setting the attribute: it stumbles 2.5 s and is gone.
+- **Not tested:** a full night, a real shove with the tool, the exact 30%, co-op, phones, and nobody has judged the loudness by ear yet.
+- **Also in this save:** Pandu's work on night events that was open in the shared place. All 266 scripts compile.
+- Backup: `ScriptBackups.2026-12-24_BeforeGeneratorChase`.
+
 ## 2026-12-24 (Pandu + Claude): tape look back on the screen, without the dots (saved Gameplay v958, not published)
 
 - **Why:** after the dots were hidden (v955, entry below) the picture looked like it had no effect at all. This adds a light tape look.

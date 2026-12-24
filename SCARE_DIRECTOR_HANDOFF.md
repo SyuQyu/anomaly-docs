@@ -68,6 +68,7 @@ It always says no during the tutorial and when no shift is running.
 | **One step too many** (quiet) | You stop walking while alone. | One step behind you. Later two, then three, and closer. |
 | **Three blinks** (medium) | Alone, looking down a long space. | Dark 0.4 s: it stands far away. Dark: halfway. Dark: gone. Then one of the endings. |
 | **Closer every time** (medium) | The fourth look at the `UnknownFigure / CloserEachTime` camera. | The monitor switches to the office and turns to you: it stands behind your chair. Close the laptop and it leans over it for a second. |
+| **Generator chase** (medium, v966) | Holding "Repair generator" the first time after it broke. 30%. | It roars far away, then runs at you with heavy steps. It grabs you or you shove it away. Always `Lurker`, not the visitor. Only the generator calls it (`AnomalyConfig.DIRECTOR.ON_CALL`). |
 
 In co-op, only the player at the monitor sees the door ram figure. Everybody hears it and loses the power.
 

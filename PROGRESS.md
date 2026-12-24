@@ -2,6 +2,17 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-24 (Aizu + Claude): every animation checked, all are uploaded (nothing changed in the places)
+
+- **Question:** are all new and remade animations on Roblox, with their IDs in the game? **Yes, nothing had to be uploaded.**
+- **Gameplay (v966):** 723 different IDs in `Animation` objects, none empty. 720 belong to the group. The other 3 are standard Roblox clips on
+  `CustomerTemplates.StandIn`. Loaded in Play on the server: 7 of ours failed once with HTTP 502 from Roblox, and all 7 downloaded fine on a retry.
+- **Lobby:** 104 local clips with an `AssetId` (7 sins, showcase poses, gacha and supply keepers). Each uploaded clip matches the local one (keyframes,
+  length, poses, loop, priority), and every ID is used by the game. The 2 matchmaking animations also belong to the group.
+- Clips without an `AssetId` (`RBX_ANIMSAVES`, `AnimSaves`, `RBX_ASSISTANT_ANIMGEN`, `SinShowcaseBlocking`) are work files. The game does not play them.
+- README: the seven sins no longer say "clips not published yet".
+- **Not checked:** a live server. Players see the new animations only after the owner publishes both places.
+
 ## 2026-12-24 (Aizu + Claude): the generator chase works again (saved Gameplay v966, not published)
 
 - **Why:** owner decision. The chase did nothing because `Lurker` is switched off since v704.

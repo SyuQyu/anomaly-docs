@@ -51,20 +51,20 @@ Read in this order:
     from the gacha (stage markers at the RoleBoard, player proxy, trigger rule). Final report (Indonesian):
     [LUST_AWAKENING_FINAL_REPORT_ID.md](LUST_AWAKENING_FINAL_REPORT_ID.md).
 19. [WRATH_AWAKENING_HANDOFF.md](WRATH_AWAKENING_HANDOFF.md): the second class awakening, WRATH "The Warden's
-    Oath" (brief and audit: [WRATH_AWAKENING_BRIEF.md](WRATH_AWAKENING_BRIEF.md)). Done, clips not published yet.
+    Oath" (brief and audit: [WRATH_AWAKENING_BRIEF.md](WRATH_AWAKENING_BRIEF.md)). Done, clips uploaded.
     Final report (Indonesian): [WRATH_AWAKENING_FINAL_REPORT_ID.md](WRATH_AWAKENING_FINAL_REPORT_ID.md).
 20. [PRIDE_AWAKENING_HANDOFF.md](PRIDE_AWAKENING_HANDOFF.md): the third class awakening, PRIDE "The Appraisal"
-    (brief and audit: [PRIDE_AWAKENING_BRIEF.md](PRIDE_AWAKENING_BRIEF.md)). Done, clips not published yet.
+    (brief and audit: [PRIDE_AWAKENING_BRIEF.md](PRIDE_AWAKENING_BRIEF.md)). Done, clips uploaded.
     Final report (Indonesian): [PRIDE_AWAKENING_FINAL_REPORT_ID.md](PRIDE_AWAKENING_FINAL_REPORT_ID.md). Planned
     order after it: Greed, Gluttony, Envy, Sloth.
 21. [GREED_AWAKENING_HANDOFF.md](GREED_AWAKENING_HANDOFF.md): the fourth class awakening, GREED "The Deal" (a coin
-    flip and a handshake; brief and audit: [GREED_AWAKENING_BRIEF.md](GREED_AWAKENING_BRIEF.md)). Done, clips not published yet.
+    flip and a handshake; brief and audit: [GREED_AWAKENING_BRIEF.md](GREED_AWAKENING_BRIEF.md)). Done, clips uploaded.
     Final report (Indonesian): [GREED_AWAKENING_FINAL_REPORT_ID.md](GREED_AWAKENING_FINAL_REPORT_ID.md). Next:
     Gluttony, Envy, Sloth.
 22. [GLUTTONY_AWAKENING_HANDOFF.md](GLUTTONY_AWAKENING_HANDOFF.md): the fifth class awakening, GLUTTONY "One More
     Pocket" (he presses a burger into your hand, then dissolves and possesses you like the other Sins; you take a bite
     and keep it as his gift; the pouch was replaced in v467; brief, audit and phase notes:
-    [GLUTTONY_AWAKENING_BRIEF.md](GLUTTONY_AWAKENING_BRIEF.md)). Done (Lobby v467, not published), clips not published yet. Final report (Indonesian):
+    [GLUTTONY_AWAKENING_BRIEF.md](GLUTTONY_AWAKENING_BRIEF.md)). Done (Lobby v467, not published), clips uploaded. Final report (Indonesian):
     [GLUTTONY_AWAKENING_FINAL_REPORT_ID.md](GLUTTONY_AWAKENING_FINAL_REPORT_ID.md). Next: Envy (item 25), then Sloth.
 23. [SCRATCHED_CARS_HANDOFF.md](SCRATCHED_CARS_HANDOFF.md): the scratched-paint job (inspect the paint, rub each
     scratch off in a close-up, Polish compound stock). Play-tested, fixes re-played. Saved v711, not published.
@@ -74,14 +74,14 @@ Read in this order:
     (3D knock / rattle / sputter, the object shakes, only nearby lights flicker). Play-tested by server call. Saved v727.
 25. [ENVY_AWAKENING_HANDOFF.md](ENVY_AWAKENING_HANDOFF.md): the sixth class awakening, ENVY "The Echo" (he copies
     your gestures, a beat late, then in sync, then possesses you; his cracked mask goes last; brief, audit and phase
-    notes: [ENVY_AWAKENING_BRIEF.md](ENVY_AWAKENING_BRIEF.md)). Done (Lobby v448, not published), clips not published
-    yet. v448 also fixes the camera sticking to the dead character after a respawn at the gacha or supply counter.
+    notes: [ENVY_AWAKENING_BRIEF.md](ENVY_AWAKENING_BRIEF.md)). Done (Lobby v448, not published), clips
+    uploaded. v448 also fixes the camera sticking to the dead character after a respawn at the gacha or supply counter.
     Final report (Indonesian): [ENVY_AWAKENING_FINAL_REPORT_ID.md](ENVY_AWAKENING_FINAL_REPORT_ID.md). Next: Sloth
     (item 26).
 26. [SLOTH_AWAKENING_HANDOFF.md](SLOTH_AWAKENING_HANDOFF.md): the seventh and last class awakening, SLOTH "The Long
     Watch" (he never gets up: he looks, nearly rises, points at you, then dissolves where he sits and drifts into your
     chest in a slow arc; brief, audit and phase notes: [SLOTH_AWAKENING_BRIEF.md](SLOTH_AWAKENING_BRIEF.md)). Done
-    (Lobby v460, not published), clips not published yet. Final report (Indonesian):
+    (Lobby v460, not published), clips uploaded. Final report (Indonesian):
     [SLOTH_AWAKENING_FINAL_REPORT_ID.md](SLOTH_AWAKENING_FINAL_REPORT_ID.md). All seven Sins now have an awakening.
 27. [DAILY_REWARDS_AND_SETTINGS_BRIEF.md](DAILY_REWARDS_AND_SETTINGS_BRIEF.md): two lobby screens, a 7-day Daily
     Rewards calendar and a tabbed Settings list. **Built in Lobby v476**; since v494 / v498 both are flat 2D printed workshop documents (earlier: dark scratched v489, light smoky

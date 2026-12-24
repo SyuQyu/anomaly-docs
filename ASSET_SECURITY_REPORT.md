@@ -111,6 +111,15 @@ Audio cannot contain scripts.
   Sound, `PreloadAsync` status Success. It was then moved to `ReplicatedStorage.Shop.HorrorSounds.Boom`
   (SoundGroup `Horror`, Volume 0.9).
 
+## Night Owl sports car (2026-12-24, Pandu + Claude)
+
+| Asset | ID / URL | Creator | Descendants | Scripts by class | Script paths | Dependencies | Limits | Decision |
+|---|---|---|---|---|---|---|---|---|
+| SLK55 | [85429185513685](https://create.roblox.com/store/asset/85429185513685) | Jothem Studio (our own group, 225192202) | 68 MeshParts in Models | 0 / 0 / 0 | none | meshes only; no textures, PackageLinks, remotes, value objects or attributes | mesh content checked by eye only | **STATIC ASSET** |
+
+- Inspected in `ServerStorage.AssetReview` in both places before any Play test, then deleted there.
+- Our copy is `ServerStorage.NightOwlCar`: engine meshes removed, our own colours, plates, lights and hub caps added. Walked again: 0 scripts.
+
 ## Lobby UI smoke and scuff images (2026-12-15, Aizu + Claude)
 
 | Asset | ID / URL | Creator | Descendants | Scripts by class | Script paths | Dependencies | Limits | Decision |
@@ -1045,3 +1054,47 @@ Only the audio ID was used, set on our own `Sound` instances in `Shop.ScareSound
 Measured but not used (too thin): 9114236191, 9117069171, 9117073104, 9114236564.
 
 Limits: chosen from library descriptions and measured loudness.
+
+## Guest party music (2026-12-24, Pandu + Claude)
+
+Only the audio ID was used, set on our own `PartyMusic` Sound in `NpcCharacters.Guest_Streamer` and `Guest_BigSpender` (no Toolbox insert, so
+nothing went through `ServerStorage.AssetReview`). Creator: APMOfficial. Free, and it loads in Studio.
+
+| Name | ID | Library name | URL | Length | Descendants | Scripts | Decision |
+|---|---|---|---|---|---|---|---|
+| PartyMusic | 9044694300 | Rhythm Of Your Soul | https://create.roblox.com/store/asset/9044694300 | 17.06 s | 0 | none | STATIC ASSET |
+
+Limits: loading was checked in Studio only, not on a live server.
+
+**Replaced the same day** by one song per guest, see the next section.
+
+## Guest songs (2026-12-24, Pandu + Claude)
+
+One store song per guest, set on our own `PartyMusic` Sounds. The four Sounds were first made by ID in `ServerStorage.AssetReview.GuestMusic` (no Toolbox
+model, no Play while they were there), checked, and deleted again.
+
+| Guest | ID | Name / artist | Creator | URL | Length | Descendants | Scripts | Loads | Decision |
+|---|---|---|---|---|---|---|---|---|---|
+| `BigSpender` | 140254667076250 | MrBeast Theme Song (CG5 Remix) / CG5 | TooLostOfficial | https://create.roblox.com/store/asset/140254667076250 | 158.07 s | 0 | none | yes | STATIC ASSET |
+| `Streamer` | 111530724718992 | Pargoy Cenat Cenut / DJ FUNKOT | DistrokidOfficial | https://create.roblox.com/store/asset/111530724718992 | 211.60 s | 0 | none | yes | STATIC ASSET |
+| `Speed` | 133718220733134 | ¡SIUUU! / Arena Legends | DistrokidOfficial | https://create.roblox.com/store/asset/133718220733134 | 168.32 s | 0 | none | yes | STATIC ASSET |
+| `BananaCat` | 113978834841336 | Hapi Cat / KiChi | DistrokidOfficial | https://create.roblox.com/store/asset/113978834841336 | 126.32 s | 0 | none | yes | STATIC ASSET |
+
+Limits: all four are marked free for public use and load in Studio. Live playback permission cannot be checked through the MCP. Nobody has listened to the
+lyrics yet.
+
+## Guest characters (2026-12-24, Pandu + Claude)
+
+Four character files supplied by the owner as zips, not from the Creator Store. They were opened in Blender, cut down to one mesh and one texture each,
+re-rigged to our own bones, and uploaded under the group. The uploaded models were inspected in Studio before they went into
+`ServerStorage.NpcCharacters`.
+
+| Name | ID | Creator | URL | Descendants | Scripts | Dependencies | Decision |
+|---|---|---|---|---|---|---|---|
+| Guest_Streamer body (`windah.glb`) | 73212687866781 | group 225192202 (upload), original author unknown | https://create.roblox.com/store/asset/73212687866781 | 1 MeshPart, 52 Bones, 201 CFrameValues, 1 AnimationController, 1 Folder, 1 Model | none | mesh 114967207052912, texture 125013889457979 | APPROVED FOR TESTING |
+| Guest_BigSpender body (`MrBeastfbx.fbx`) | 76088387548882 | group 225192202 (upload), original author unknown | https://create.roblox.com/store/asset/76088387548882 | same as above | none | mesh 103522425143757, texture 106497713601716 | APPROVED FOR TESTING |
+| Guest_Speed body (`ishowspeed-fortnite-skin.zip`) | 122489323973555 | group 225192202 (upload), original author unknown | https://create.roblox.com/store/asset/122489323973555 | 1 MeshPart, 52 Bones, 201 CFrameValues, 1 AnimationController, 1 Folder, 1 Model | none | mesh 106220974028731, texture 106040547170552; no PackageLink | APPROVED FOR TESTING |
+| Guest_BananaCat body (`banana-cat.zip`) | 73341529532834 | group 225192202 (upload), original author unknown | https://create.roblox.com/store/asset/73341529532834 | 1 MeshPart, 20 Bones, 201 CFrameValues, 1 AnimationController, 1 Folder, 1 Model | none | mesh 138415111466021, texture 77037489604370; no PackageLink | APPROVED FOR TESTING |
+
+Limits: the files came without a licence or an author, and three of them show real people (one, IShowSpeed, is a skin taken from Fortnite). This check covers scripts and
+dependencies only, not rights. The owner decided to use them anyway (see [GUEST_CUSTOMERS_HANDOFF.md](GUEST_CUSTOMERS_HANDOFF.md)).

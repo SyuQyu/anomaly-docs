@@ -2,6 +2,130 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-24 (Pandu + Claude): both places saved: Gameplay v951, Lobby v601 (not published)
+
+- **Everything from 2026-12-24 is now saved**, also the entries below that still say "not saved": the winning run and mouse fix, the guests with their
+  dances, songs and badges, the Achievements screen, the player profile, the Night Owl car and the four small fixes.
+- **Checked before saving:** all scripts compile (Gameplay 229, Lobby 82), no test scripts left, `ServerStorage.AssetReview` is empty.
+- `PlayerDataConfig` still differs between the places. That is known: [PROFILE_HANDOFF.md](PROFILE_HANDOFF.md).
+
+## 2026-12-24 (Pandu + Claude): four small fixes (saved Gameplay v951, Lobby v601, not published)
+
+- **The car customer comes sooner.** The next car waited until the last shopper had driven away. Now it only waits until the shopper has finished at the
+  counter (`RetailCustomerService.WaitUntilEmpty` skips shoppers with `Leaving`). Same test before and after: 19 s of waiting is now 1 s. The rule "a
+  service car or a shopper at the counter, never both" still holds.
+- **The generator scare works again.** `Lurker` is switched off, so its chase did nothing and used up that generator's one scare. Now the normal generator
+  scare plays instead (`GeneratorService.onHoldBegan`). The chance per broken generator goes from 35% to 65%, still limited by `ScareDirector`. `Lurker`
+  stays off. If the team turns it back on, the chase returns by itself.
+- **Slot text (lobby):** "Pick up to N items" now shows the player's real number (3, 4 or 5). `ItemConfig` is identical in both places.
+- **No keyboard keys on phones:** `[Q]`, `[F]`, `[J]`, `[K]`, `[V]` and the item numbers are hidden on touch, the ALT hint does not show, and the tutorial says
+  "Tap TOOLS, pick the gauge". On PC nothing changes. How it works: [TERMINAL_UI_HANDOFF.md](TERMINAL_UI_HANDOFF.md), "Keys on touch".
+- **Tested in Play:** shopper and service car in one night (closest 83 studs, no overlap), 19 generator repairs with the E key, with the night's scare
+  limit lifted for the test (the old chase roll now asks for a scare 8 out of 8 times), the hints on the Galaxy A06 simulator, switching phone/PC four times, the lobby inventory with 4 slots.
+- **Not tested:** a real phone, a live server, co-op, the lobby panel opened with 3 or 5 slots (only the text was checked).
+- Backups: `ScriptBackups.2026-12-24_BeforeSmallFixes` (both places) and `TemplateBackups.2026-12-24_MainHUD_BeforeSmallFixes`.
+
+## 2026-12-24 (Pandu + Claude): every guest has their own song (Gameplay, not saved, not published)
+
+- **Songs from the Roblox audio store:** MrBeast has the official "MrBeast Theme Song (CG5 Remix)". Bang Windah has "Pargoy Cenat Cenut", IShowSpeed
+  "¡SIUUU!" and Banana Cat "Hapi Cat". The last three replace the songs Pandu picked, which are not in the store.
+- **Where:** `ServerStorage.NpcCharacters.Guest_*.HumanoidRootPart.PartyMusic` (song, volume, loop range). No script changed.
+- **Tested in Play (stand-ins):** all four play while dancing, stop when talked to, play in the finale, and repeat in time.
+- **Not tested:** nobody has listened to them or checked the lyrics yet. Also a real customer with the new songs, a phone, a live server.
+- Ids, loop ranges and how to change a song: [GUEST_CUSTOMERS_HANDOFF.md](GUEST_CUSTOMERS_HANDOFF.md), "Songs". Checks:
+  [ASSET_SECURITY_REPORT.md](ASSET_SECURITY_REPORT.md), "Guest songs".
+- Backup: `ScriptBackups.2026-12-24_BeforeGuestMusic`.
+
+## 2026-12-24 (Pandu + Claude): badges for IShowSpeed and Banana Cat (both places not saved, not published)
+
+- **New badges (free, approved by Pandu, live on Roblox):** Met IShowSpeed `1496229862745500` and Met Banana Cat `153171553881511`. The icons are our own
+  screenshots (`art/gamepass/badge_met_*.png`).
+- **Gameplay:** the ids are in `ShopSystem.GuestConfig`. Meeting the guest gives the badge and the notice "Achievement unlocked: you met ...!".
+- **Lobby:** two new lines in `ReplicatedStorage.AchievementConfig`, so the Awards screen and the profile show 9 achievements.
+- **Profile medals are smaller:** 48 instead of 58, 5 per row, because 9 did not fit. Room for 10: [PROFILE_HANDOFF.md](PROFILE_HANDOFF.md), "Medals".
+- **Tested in Play:** both badges awarded by the game code (finale on stand-ins); Awards and profile on PC and Galaxy A06 size.
+- **Not tested:** a badge from a live server, a real phone.
+- The badges only reach players after both places are published.
+- Backup: `ScriptBackups.2026-12-24_BeforeGuestBadges` (both places).
+
+## 2026-12-24 (Pandu + Claude): two more dancing guests, IShowSpeed and Banana Cat (Gameplay, not saved, not published)
+
+- **New guests:** `Speed` (IShowSpeed) and `BananaCat` (Banana Cat), from models the owner supplied. Each has its own dance, idle, walk, lines and radio text.
+  Like the other guests they are not anomalies. Ids, tests and the rights note: [GUEST_CUSTOMERS_HANDOFF.md](GUEST_CUSTOMERS_HANDOFF.md).
+- **Banana Cat is small** (4.5 studs), so it has its own waddle and sits on the bench with its legs out.
+- **Where:** `NpcCharacters.Guest_Speed` and `Guest_BananaCat`, `ShopSystem.GuestConfig`, and in `NpcMotionAuthoring`: `DanceSpec`, `NpcMotionSpec`,
+  `BuildNpcMotion.Sit` and the new module `SitMotion`.
+- **No badges yet** at this point (`Badge = 0`). They came later the same day, see the entry above.
+- **Tested in Play:** both arrive, dance, talk, sit and do the finale (on stand-ins). Banana Cat also drove into the bay and walked to the waiting room.
+- **Not tested:** the finale after a real release, IShowSpeed driving into the bay, co-op, Endless, phones, a live server.
+- Assets inspected: [ASSET_SECURITY_REPORT.md](ASSET_SECURITY_REPORT.md), "Guest characters".
+- Backups: `ScriptBackups.2026-12-24_BeforeGuestSpeed` and `2026-12-24_BeforeGuestBananaCat`.
+
+## 2026-12-24 (Pandu + Claude): new design for the player profile (lobby, not saved, not published)
+
+- **Why:** Pandu did not like the first design. The new one is based on references from Dribbble and YouTube, named in the handoff.
+- **New look:** the player's character in 3D in the middle (drag to turn), a glow in their class colour, level and achievement medals on the left, a ring
+  with the share of right calls and seven stats on the right. Details: [PROFILE_HANDOFF.md](PROFILE_HANDOFF.md).
+- **Where:** `StarterGui.ProfileScreen`, `LobbyClient.ProfileScreen`, new `LobbyClient.AvatarStage`, `NamePlate.Accent`, `ReplicatedStorage.ProfileConfig`.
+  Saved data did not change.
+- **New image:** glow `128011698655271`, drawn by us.
+- **Tested in Play:** PC and Galaxy A06 size: open, close, drag, medals, long names, big numbers, two class colours, a player without a character.
+- **Not tested:** another player's profile (needs two players), a real phone, a gamepad, a live server.
+- Backup: `ScriptBackups.2026-12-24_BeforeProfileV2` (lobby).
+
+## 2026-12-24 (Pandu + Claude): player profile in the lobby, Night Owl is a sports car now (both places not saved, not published)
+
+- **Profile:** click a name in the CREW list to see that player's stats, level and achievements. How it works and how to add a stat:
+  [PROFILE_HANDOFF.md](PROFILE_HANDOFF.md).
+- **New saved data (both places):** `Calls` with right and wrong calls. Everybody starts at 0.
+- **Night Owl pass:** the host's van becomes a blue sports car with gold rims and a NIGHT OWL plate, in the lobby and in the Gameplay arrival. It was only
+  a paint job before. The attribute `NightOwlPaint` is gone. Details: [GAME_PASSES_HANDOFF.md](GAME_PASSES_HANDOFF.md), "Night Owl car".
+- **Asset:** the car is our group's own upload `85429185513685`, inspected: [ASSET_SECURITY_REPORT.md](ASSET_SECURITY_REPORT.md).
+- **Tested in Play:** profile on PC and Galaxy A06 size; car in the lobby (host, leave, pass on and off) and in the arrival with and without the pass;
+  the call counter in all four cases.
+- **Not tested:** two players (another player's profile, a host with the pass and a crew without it), a real phone, a gamepad, a live server.
+- **Open:** the text of the Night Owl pass on the Roblox site may still describe the paint job. Changing it needs the owner's yes.
+- Backup: `ScriptBackups.2026-12-24_BeforeProfile` (both places).
+
+## 2026-12-24 (Pandu + Claude): guests are Bang Windah and MrBeast now, with their own bodies (both places not saved, not published)
+
+- **Owner decision (Pandu):** use the two supplied character models and the real names. The likeness, copyright and moderation risk is known and accepted
+  by the owner. Reason, ids and how to go back: [GUEST_CUSTOMERS_HANDOFF.md](GUEST_CUSTOMERS_HANDOFF.md).
+- **Gameplay:** new bodies in `NpcCharacters.Guest_Streamer` and `Guest_BigSpender`, re-rigged to our bones. Dance, idle and walk clips rebuilt for them and
+  uploaded. New names in `GuestConfig`.
+- **Badges (already live on Roblox):** renamed to "Met Bang Windah" and "Met MrBeast", with new icons. Same ids.
+- **Lobby:** `AchievementConfig` has the new names and icons.
+- **Tested in Play:** both guests as customers, dance, talk, names; `Streamer` also parking, sitting and dancing inside. Both badges were really awarded.
+  The lobby screen on PC.
+- **Good to know:** a Play test in Studio gives the real badge to the account that is logged in.
+- **Not tested:** the finale after a real release, `BigSpender` waiting inside, a quarantined guest, Endless, co-op, phones, a live server.
+- Backup: `ScriptBackups.2026-12-24_BeforeGuestModels` (Gameplay).
+
+## 2026-12-24 (Pandu + Claude): Achievements screen in the lobby, two guest badges (both places not saved, not published)
+
+- **Two new free badges** (owner's yes): "Met Bang Nitro" `2041460329136668` and "Met Mister Jackpot" `319555524931412`. Both are enabled, and
+  their ids are in `GuestConfig` (Gameplay).
+- **New in the lobby:** an **Awards** button in the bottom bar opens the **Achievements** screen: 7 cards (2 guests, 5 endings), a count and a
+  progress bar. A locked card shows "? ? ?" and a hint. Details and how to add one: [ACHIEVEMENTS_HANDOFF.md](ACHIEVEMENTS_HANDOFF.md).
+- **No change to saved data:** the screen reads the `Endings` attribute and the player's Roblox badges.
+- **Changed in the lobby:** the bar and its smoke strips are 108 px wider. Quick Play, Find a Car and Rejoin moved one place to the right.
+- **Tested in Play:** PC and Galaxy A06 size, open and close, respawn, badges that fail to load, endings that unlock while the screen is open.
+- **Not tested:** a guest badge awarded by a live server, a real phone, a gamepad.
+- Backup in the lobby: `ScriptBackups.2026-12-24_BeforeAchievements`.
+
+## 2026-12-24 (Pandu + Claude): guest party: new dances, music, confetti, achievement notice (not saved, not published)
+
+- **Guests are no longer silent.** Both dances are uploaded and set, so **guests show up for players as soon as this place is published**
+  (60% of story nights, 12% per Endless customer).
+- **New dances** (12 s, 120 BPM, our own key poses): `LiveShow` for Bang Nitro, `Jackpot` for Mister Jackpot. They replace `Chop` and `Straddle`.
+- **Party:** music while a guest dances outside and in the finale. The finale is now 8 s (was 5) and has confetti.
+- **Achievement:** every player within 45 studs of a dancing guest gets a notice, not only the one who talks. The badges were
+  made later the same day, see the entry above.
+- **Not installed at this point:** two character models the owner supplied (installed later the same day, see above). Details, tests and open points:
+  [GUEST_CUSTOMERS_HANDOFF.md](GUEST_CUSTOMERS_HANDOFF.md).
+- **Not tested:** the badge award, the finale after a real release, a quarantined guest, Endless, co-op, phones.
+- Backup: `ScriptBackups.2026-12-24_BeforeGuestParty`.
+
 ## 2026-12-24 (Pandu + Claude): full winning run, mouse fix on the shift report, dancing guests (not saved, not published)
 
 - **Winning run on Gameplay v928, story Easy:** nights 1 to 3 cleared (3/3, 3/3, 4/4 customers), 0 strikes, ending OFF AIR. A test bot did the

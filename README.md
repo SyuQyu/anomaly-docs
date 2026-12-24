@@ -118,6 +118,8 @@ Read in this order:
     Saved v975, not published.
 43. [CAR_SITTER_HANDOFF.md](CAR_SITTER_HANDOFF.md): the clue "somebody sits at the wheel of a parked car" and the coat that looks like it.
     Saved v980, not published.
+44. [WRONG_CAMERA_HANDOFF.md](WRONG_CAMERA_HANDOFF.md): the clue "on CAM 02 you turn around and look into the camera" and the harmless picture cut.
+    Saved v984, not published.
 
 Also here (added 2026-11-21):
 

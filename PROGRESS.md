@@ -2,6 +2,25 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-24 (Aizu + Claude): new customer clue "the camera is wrong" (saved Gameplay v984, not published)
+
+- **Third of four new clues** the owner approved. Still to build: feet, then a face.
+- **How it plays:** open the cameras on the laptop and watch CAM 02 for 2 to 4 seconds. The camera drifts to you by itself, from behind. The you on the screen slowly turns
+  around and stares into the lens. No scream: the picture just cuts out for 1.9 s, then everything is normal. Quarantine that customer.
+- **It comes back** 22 to 36 s later while you keep watching CAM 02, so nobody loses by missing it the first time.
+- **Harmless look-alike:** with some normal customers the camera also drifts to you and the picture also cuts out, but you never turn around.
+- **It waits** while the power is out (too dark to see the turn), while another camera scare or anomaly is playing, and when CAM 02 can't see you.
+- **Phones:** the site map hides during the scene when it would cover you, and comes back after it.
+- New clue `WrongCamera` (A16) in `AnomalyDefinitions`, with its line on the blackboard. Details: [WRONG_CAMERA_HANDOFF.md](WRONG_CAMERA_HANDOFF.md).
+- **Admin panel:** new button "Next customer: you turn around on CAM 02".
+- **Tested in Play (solo, PC):** one real customer ordered with the admin button, from accepting the job to Quarantine (the clue switches off right then). Smooth turn and a stare
+  straight into the lens (measured), repeat, switching camera or leaving the laptop mid-turn (body, zoom and map go back to normal), look-alike, night vision, power out,
+  standing at the side of the desk, the owner's own avatar, blackboard text fits. One phone size checked in Studio's simulator. No errors from the game.
+- **Not tested:** co-op, a real phone, a live server, the look-alike on a real normal customer (its odds and the picture were tested apart), Release, endless mode, R6 avatars.
+  Nobody has judged the sound of the picture cut by ear yet.
+- **Also in this save:** whatever Pandu had open in the shared place.
+- Backup: `ScriptBackups.2026-12-24_BeforeWrongCamera`.
+
 ## 2026-12-24 (Aizu + Claude): new customer clue "somebody in the parked car" (saved Gameplay v980, not published)
 
 - **Second of four new clues** the owner approved. Still to build: the camera shows you, feet then a face.

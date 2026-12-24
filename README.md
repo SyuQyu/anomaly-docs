@@ -116,6 +116,8 @@ Read in this order:
     nothing is built.
 42. [PHONE_CALL_HANDOFF.md](PHONE_CALL_HANDOFF.md): the phone on the service counter and the clue "a caller has the same name as the customer here".
     Saved v975, not published.
+43. [CAR_SITTER_HANDOFF.md](CAR_SITTER_HANDOFF.md): the clue "somebody sits at the wheel of a parked car" and the coat that looks like it.
+    Saved v980, not published.
 
 Also here (added 2026-11-21):
 

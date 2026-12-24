@@ -2,6 +2,24 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-24 (Aizu + Claude): new customer clue "somebody in the parked car" (saved Gameplay v980, not published)
+
+- **Second of four new clues** the owner approved. Still to build: the camera shows you, feet then a face.
+- **How it plays:** the customer sits on the bench, but a black shape with the same body sits at the wheel of their parked car. Come close and its head turns
+  slowly until it stares at you. Look through the window: the glass fogs up, the seat is empty, and 1.7 s later the horn beeps once, short. Quarantine.
+- **It comes back** 28 to 50 s later when nobody is looking (9 to 15 s once the customer is at the window), so nobody loses by missing it the first time.
+- **Harmless look-alike:** some normal customers leave a dark hooded coat on the driver's seat. It never moves and never disappears. The cabin light is on for both.
+- **Doors:** opening a door while it sits there also makes it vanish. A door that was already open does not stop it from coming.
+- New clue `StillInCar` (A15) in `AnomalyDefinitions`, with its line on the blackboard. Details: [CAR_SITTER_HANDOFF.md](CAR_SITTER_HANDOFF.md).
+- **`AnomalyCatalog`:** `PassengerShadow` no longer starts on a car that has this clue, so two figures never share one car.
+- **Admin panel:** new button "Next customer: somebody in the parked car".
+- **Tested in Play (solo, PC):** three real customers, one of them ordered with the admin button. It appears unseen, turns its head, fog, empty seat, beep, comes back, door
+  opened with a real click, gone after Quarantine, blackboard text fits. Shape and coat looked at in all 10 customer cars. No errors from the game.
+- **Not tested:** co-op, phones, a live server, the coat on a real normal customer (only on test cars), the tutorial and guests (blocked in code), Release and
+  driving away, endless mode. Nobody has judged the horn by ear yet.
+- **Also in this save:** whatever Pandu had open in the shared place.
+- Backup: `ScriptBackups.2026-12-24_BeforeStillInCar`.
+
 ## 2026-12-24 (Aizu + Claude): new customer clue "the wrong caller", the shop has a phone (saved Gameplay v975, not published)
 
 - **First of four new clues** the owner approved. The other three (somebody in the driver's seat, the camera shows you, feet then a face) are not built yet.

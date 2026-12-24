@@ -1117,3 +1117,12 @@ deleted again. Creator of all four: ProSoundEffects.
 Also checked and not used: 9114567026 (another ring), 9119452916 and 9119452434 (speaker phone tones).
 
 Limits: loading was checked in Studio only, not on a live server.
+
+## Coat and horn for the parked car clue (2026-12-24, Aizu + Claude)
+
+**Coat:** not from the Creator Store. Made with Roblox's mesh generator in Studio, inspected, then placed as `ServerStorage.AnomalyTemplates.DriverCoat`: 1 MeshPart and 1
+WeldConstraint, no scripts, no PackageLinks, no remotes. Mesh 79209860566554, its texture was removed (owner: the user account of Aizu, not the group).
+
+**Horn:** no new audio. `SitterHorn` is a copy of `CustomerTemplates.DriverHorn`, sound 9114402205, already in the game.
+
+Limits: checked in Studio only, not on a live server.

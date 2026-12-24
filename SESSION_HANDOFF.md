@@ -195,7 +195,7 @@ Notice, Case Files, Leave Shift) · Case file Q/E tabs, Up/Down cases · Repair:
    - Also untested: phone/touch drags and listening by ear.
    - Two community audio uploads may be silent live.
    - Not done: a sweeping arm animation, per-surface player footsteps, tyre/brake sounds (no licensed clips found),
-     audio sliders in the pause menu, and a cleanliness/appeal effect.
+     audio sliders in the pause menu (the lobby ones work in a shift since 2026-12-24), and a cleanliness/appeal effect.
 7. **First-person camera (2026-12-03, see [FIRST_PERSON_CAMERA_HANDOFF.md](FIRST_PERSON_CAMERA_HANDOFF.md)):**
    - The full battery job (steps 01–05) and dialogue are checked in first person.
    - Play one wheel repair by hand.

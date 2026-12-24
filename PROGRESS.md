@@ -2,6 +2,67 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-24 (Pandu + Claude): tape look back on the screen, without the dots (saved Gameplay v958, not published)
+
+- **Why:** after the dots were hidden (v955, entry below) the picture looked like it had no effect at all. This adds a light tape look.
+- **New in `StarterGui.PSXScreenEffect`** (both cloned from images the game already had, nothing uploaded):
+  - `Grain`: the `HorrorGui.Static` image at transparency 0.7. It jumps to a random offset 12 times a second.
+  - `Bezel`: the rounded tube edge of the CCTV screen, transparency 0.1.
+- **`Lighting`:** `Bloom` 1.2 / 32 / 1.8 (was 1 / 24 / 2), `ColorCorrection` saturation -0.3 (was -0.15), brightness 0.05 (was 0.06).
+- **Code:** `Shop.ScreenEffectConfig` and `ShopClient.ScreenEffectController` move the grain.
+- **Reduce Motion:** the lobby setting now stops the grain in Gameplay. `PlayerDataConfig` in Gameplay got `ReduceMotion` (same default and range as
+  the lobby). Nothing else in Gameplay reads it yet.
+- **Jumpscares:** `HorrorController.hideHud` turned off every ScreenGui, so the picture went clean during a scare. It now skips `PSXScreenEffect`.
+- **Tried and left out:** `BlurEffect` size 2 and 3. On low graphics quality bright paper bleeds into its own text (Employee Rules sheet).
+- **Tested in Play:** grain moves (34 steps in 3 s), stops and starts again with the setting, effect stays on through the Face scare, chalkboard and
+  Employee Rules readable, final look on PC and Galaxy A06 simulator. iPhone 17 Pro was checked with an earlier, slightly different mix. The camera
+  screen was only checked for its look (UI and grade switched on by hand). No new errors.
+- **Not tested:** a real phone (look and frame rate), the endings, Reduce Motion carried over by a real teleport from the lobby.
+- **Lobby:** still has the old dots. Not changed.
+- **Backup:** `TemplateBackups` and `ScriptBackups`, folder `2026-12-24_BeforeVhsLook`.
+
+## 2026-12-24 (Pandu + Claude): softer screen effect, no more dots over the picture (saved Gameplay v955, not published)
+
+- **Report:** the VHS effect during a shift is too much. We compared it with four Chilla's Art games on YouTube (The Closing Shift, The Convenience
+  Store, Stigmatized Property, Night Security). None of them has a dot or line pattern in normal play. Their look comes from a slightly soft
+  picture, dark screen edges, glowing lamps, faded colours and a little colour bleed.
+- **Ours was one image:** `StarterGui.PSXScreenEffect.DitherOverlay`, hard dots over the whole screen at transparency 0.15.
+- **Changed:**
+  - `DitherOverlay` is hidden (`Visible = false`), not deleted.
+  - New `VignetteX` and `VignetteY` in `PSXScreenEffect`: two frames with a gradient that darken the edges, under the HUD.
+  - `PSXScreenEffect.ScreenInsets` is `None`, so the dark edges reach the real screen edge on phones with a notch.
+  - `Lighting.ColorCorrection.Brightness` 0 to 0.06. The dots also made black areas greyer, this keeps the workshop as bright as before.
+- **Measured** on the same workshop view: difference between neighbouring pixels 8.3 to 1.7, average brightness 40 to 42 (of 255).
+- **Side effect:** outside at night the fence and the trees can be seen now. The dots used to hide them.
+- **Tested in Play:** PC, Galaxy A06 and iPhone 17 Pro simulators, inside and outside. The camera screen was only checked for its look (UI and
+  grade switched on by hand). No new errors.
+- **Not tested:** a real phone, the endings.
+- **Tried and left out:** a `BlurEffect` of size 2. It is hardly visible and makes small parts harder to inspect. Roblox has no colour bleed effect.
+- **Lobby:** still has the old dots (same image, 0.15). Not changed.
+- **Backup:** `TemplateBackups.2026-12-24_BeforeSoftScreen` (PSXScreenEffect, ColorCorrection).
+
+## 2026-12-24 (Pandu + Claude): volume settings work in a shift, MENU button back on phones (saved Gameplay v955, not published)
+
+- **Volume settings (bug):** the three volume sliders in the lobby Settings (Ambience, Sound Effects, Interface & Scenes) were saved, but no Gameplay
+  script read them. They now work during a shift, with the same formula as the lobby (value / default), so the default sound is unchanged.
+  - New `ShopClient.SoundMix` and `ReplicatedStorage.Shop.SoundMixConfig`. `SoundService` has three parent groups: `AmbienceBus`, `EffectsBus`,
+    `InterfaceBus`. The old seven groups sit under them. 115 sounds without a group got one.
+  - Rules for new sounds: [CLEANING_AUDIO_HANDOFF.md](CLEANING_AUDIO_HANDOFF.md), "Volume settings".
+  - `PlayerDataConfig` (Gameplay) knows `UiVolume` now, like the lobby one.
+- **MENU and PLAYERS buttons on phones (bug):** `MainHUD.TopRight.Buttons.MenuButton` was switched off in Studio and no script turned it on, so phone
+  players couldn't open the pause menu: no Leave Shift, Night Notice, Controls or Case Files. PLAYERS didn't show in the phone simulator either.
+  Both now show whenever `InputHint.IsTouch()` is true. PC is unchanged.
+- **Keyboard keys on touch:** gone from the dialogue choices, the Controls list (own touch list, `COPY.Menu.ControlsTouch`), the crew list, the restock
+  panel and the build mode buttons.
+- **Controls list on PC:** added Tool wheel `Q`, items `5 - 9` and cursor `ALT`. The CCTV row is gone, because the prompt at the desk shows its own key.
+- Long dialogue answers have 6 px of space above and below.
+- **Tested in Play:** PC and Galaxy A06 simulator. Menu, Controls, the Leave Shift question, crew list and a dialogue answer by tap. Volumes at
+  0, 0.2, 0.25, 0.4 and 1. A Face scare still turns the background down and back up while the setting stays put. No new errors.
+- **Not tested:** by ear, a real phone, co-op, build mode (it is switched off), and a changed value carried over from the lobby by teleport.
+- **Still open:** Reduce Motion from the lobby only stops the screen grain in Gameplay (entry above). The pause menu has no volume sliders of its own. `CameraSensitivity` is saved,
+  but it has no row in the lobby and nothing reads it.
+- Backups: `ScriptBackups.2026-12-24_BeforeSettings`, `TemplateBackups.2026-12-24_BeforeSettings`.
+
 ## 2026-12-24 (Pandu + Claude): plan for night events (docs only, nothing built)
 
 - **New document:** [NIGHT_EVENTS_PLAN.md](NIGHT_EVENTS_PLAN.md). From night 2 on, one short event per night with a warning, one simple rule and an end.

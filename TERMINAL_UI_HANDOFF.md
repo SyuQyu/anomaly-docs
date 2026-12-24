@@ -66,6 +66,8 @@ Since 2026-12-24 the HUD, the tool wheel, the item slots, the SERVICE ORDER tab 
   position comes back on PC. Don't set `RestPosition` or `RestSize` by hand, the script writes those while playing.
 - **A key inside a sentence:** pass the text through `InputHint.Plain(text)`. On touch it removes `[X]`.
 - **A sentence that says "Press ...":** write a second line for touch, like `InspectWheelTouch` in `TutorialConfig`.
+- **Controls list in the pause menu:** `ShiftShared.COPY.Menu.Controls` for the keyboard, `ControlsTouch` for phones. Update both when a control changes.
+- **MENU and PLAYERS (top right):** only on touch, shown by `PauseController` and `CrewController`. They are `Visible = false` in Studio on purpose.
 
 `InputHint` and `KeycapController` are in `ShopClient`. The tag name is `ShopClientConfig.KEYCAP_TAG`.
 
@@ -73,6 +75,6 @@ Since 2026-12-24 the HUD, the tool wheel, the item slots, the SERVICE ORDER tab 
 
 - The admin-only `ADM` button covers other text on phones. Players don't see it.
 - A short message can cover part of the procedure card on phones.
-- On touch, dialogue choices still show their number (`[1]`, `[2]`) and the pause menu still lists the keyboard keys.
+- On the Galaxy A06, three dialogue choices with a long one among them reach up over the objective's second line.
 
 Backup of all screens and scripts: `ScriptBackups.2026-12-24_BeforeTerminalUI`.

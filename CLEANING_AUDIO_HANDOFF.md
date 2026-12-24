@@ -245,7 +245,23 @@ Done and passing:
   (−128.5, 109). A mess right next to a car prompt could still compete with it.
 - Cleanliness value / appeal effect: **not implemented** (optional in the brief; it would interact with
   DecorationService Appeal).
-- Audio settings sliders: not built (the pause menu has no settings yet). The SoundGroups are ready for them.
+- Volume sliders in the pause menu: not built. The sliders in the lobby Settings do work in a shift since 2026-12-24, see "Volume settings" below.
+
+## Volume settings (2026-12-24, Pandu + Claude)
+
+The lobby saves three volumes. The server sets them as player attributes (`Setting_MusicVolume`, `Setting_SfxVolume`, `Setting_UiVolume`), and
+`ShopClient.SoundMix` writes them to three parent SoundGroups. The pairs are in `ReplicatedStorage.Shop.SoundMixConfig`.
+
+| Group in `SoundService` | Lobby slider | What is in it |
+| --- | --- | --- |
+| `AmbienceBus` | Ambience | `Ambience` group, office radio, guest songs |
+| `EffectsBus` | Sound Effects | `Vehicles`, `Footsteps`, `Cleaning`, `Mechanical`, `Horror`, `Slam`, plus repair, scanner and anomaly sounds |
+| `InterfaceBus` | Interface & Scenes | paper, menu, buy, cash and camera switch sounds |
+
+- **Only `SoundMix` writes the volume of the three `...Bus` groups.** Scares turn down the groups below them (`Ambience`, `Mechanical`), so the two never clash.
+- **Find a group with `SoundMix.Group("Horror")`.** `SoundService:FindFirstChild("Horror")` returns nil now, the groups are one level deeper.
+- **Every new sound needs a SoundGroup**, or the sliders don't reach it.
+- **Don't use `SoundService:PlayLocalSound`.** Creators report that it ignores SoundGroups. Use `SoundMix.PlayLocal(template)`.
 
 ## Broom held steady while walking (2026-12-15, Pandu + Claude)
 

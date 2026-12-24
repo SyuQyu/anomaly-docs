@@ -112,6 +112,8 @@ Read in this order:
 39. [ACHIEVEMENTS_HANDOFF.md](ACHIEVEMENTS_HANDOFF.md): the Achievements screen in the lobby (Awards button), how to add one. Saved Lobby v601, not published.
 40. [PROFILE_HANDOFF.md](PROFILE_HANDOFF.md): the player profile in the lobby (click a name in the crew list), and the saved right/wrong calls.
     Saved Lobby v601, not published.
+41. [NIGHT_EVENTS_PLAN.md](NIGHT_EVENTS_PLAN.md): proposal for one special event per night (fog, stranger car, lights out, inspection). Plan only,
+    nothing is built.
 
 Also here (added 2026-11-21):
 

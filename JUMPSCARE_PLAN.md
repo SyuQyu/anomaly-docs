@@ -133,6 +133,7 @@ Best first. "Size" is the amount of work: S = config and one script, M = a new s
   The laptop screen stays black for 1 s first, with a faint shape in it.
 
 ### 8. The Quiet Minute (once per run, last night only)
+- Now also event 3 in [NIGHT_EVENTS_PLAN.md](NIGHT_EVENTS_PLAN.md). Build it once, as an event.
 - The radio cuts out. The owner's voice: "Turn the light off. Don't move while it's inside." The power dies.
 - For 60 seconds tonight's visitor walks through the shop on its own route. You hear every step.
 - **The rule is simple:** stand still while it faces you, move when it looks away. The office is safe if the door is closed.

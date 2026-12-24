@@ -2,6 +2,14 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-24 (Pandu + Claude): plan for night events (docs only, nothing built)
+
+- **New document:** [NIGHT_EVENTS_PLAN.md](NIGHT_EVENTS_PLAN.md). From night 2 on, one short event per night with a warning, one simple rule and an end.
+- **Four ideas:** the fog, the stranger car, lights out ("The Quiet Minute" from the jumpscare plan) and the inspection. Recommended first: the fog
+  and the stranger car.
+- It also lists what the game already has for this, eight things to solve first, and four decisions for the owner.
+- **Waiting for the owner's pick.** No script or instance in Studio was changed.
+
 ## 2026-12-24 (Pandu + Claude): both places saved: Gameplay v951, Lobby v601 (not published)
 
 - **Everything from 2026-12-24 is now saved**, also the entries below that still say "not saved": the winning run and mouse fix, the guests with their

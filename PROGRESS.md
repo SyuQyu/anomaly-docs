@@ -2,6 +2,20 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-24 (Pandu + Claude): full winning run, mouse fix on the shift report, dancing guests (not saved, not published)
+
+- **Winning run on Gameplay v928, story Easy:** nights 1 to 3 cleared (3/3, 3/3, 4/4 customers), 0 strikes, ending OFF AIR. A test bot did the
+  talking, the repairs and the decisions, so the repair minigames were not played by hand.
+- **Fixed: the mouse stayed locked on the shift report**, so NEXT NIGHT could not be clicked. Seen on nights 1 and 2. The first person
+  cursor now shows whenever a menu needs the mouse (`FirstPersonCameraController`). Tested with the fix: the mouse moves, the click starts night 2,
+  and the camera locks the mouse again. Why the engine ignored the Modal button there is not known.
+- **New: special guests** who drive in, dance and are not anomalies (idea from the staff thread "event2 unik untuk bengkel"). Details, tests
+  and what is missing: [GUEST_CUSTOMERS_HANDOFF.md](GUEST_CUSTOMERS_HANDOFF.md). Silent until the dances are uploaded.
+- **Admin:** new button "Next customer is a dancing guest". It voids the leaderboards. `LeaderboardConfig` changed in **both places**.
+- **Found, not changed (Aizu):** two rat textures do not load: `74417256119607` (ScareRatFace) and `87673577538445` (ScareRat).
+- **Not tested:** Medium and Hard, co-op, phones, the endings TAKEN, STILL STANDING and CLEAN BOOKS, saving to the leaderboards.
+- Backup in both places: `ScriptBackups.2026-12-24_BeforeGuests`.
+
 ## 2026-12-24 (Aizu + Claude): louder rat, new motion for every monster, terminal look for the whole Gameplay UI (saved Gameplay v928, not published)
 
 - **Rat:** the bin rat is 50% on every bag you throw in (the first one was always sure before). The bang is much louder and has more

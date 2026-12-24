@@ -108,6 +108,7 @@ Read in this order:
 36. [MONSTER_MOTION_HANDOFF.md](MONSTER_MOTION_HANDOFF.md): how all monsters move (generated clips, how to change one). Saved v928, not published.
 37. [TERMINAL_UI_HANDOFF.md](TERMINAL_UI_HANDOFF.md): the security-monitor look of the whole Gameplay UI, with phone rules.
     **Read it before you add Gameplay UI.** Saved v928, not published.
+38. [GUEST_CUSTOMERS_HANDOFF.md](GUEST_CUSTOMERS_HANDOFF.md): special guests who dance and are not anomalies. Not saved yet, silent until the dances are uploaded.
 
 Also here (added 2026-11-21):
 

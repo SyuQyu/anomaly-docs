@@ -2,6 +2,30 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-25 (Aizu + Claude): new customer clue "feet, then a face" at the tire (saved Gameplay v1008, not published)
+
+- **Last of four new clues** the owner approved. All four are built now.
+- **How it plays:** you jack up the car to change a tire. On the other side, under the car, feet walk by, stop, and turn their toes to you. While you line up the spare and
+  tighten the nuts you look away. When you look low again to put the car down, that customer's face lies on the floor and looks at you. No scream. It slides away when the
+  car comes down. Quarantine.
+- **Harmless look-alike:** some normal customers leave a pair of empty boots behind the car. They never move. They are only put down or taken away when nobody is looking.
+- **The mechanic says no:** he won't change the tire on these cars ("I'm not getting down next to that car. You change the tire."). He also refuses the cars with empty
+  boots, so his refusal alone proves nothing.
+- A customer with this clue always comes with a flat tire.
+- **Changed for every tire job:** the camera now crouches low while you jack up and lower the car, so it gives nothing away. The old tire is laid on the other side of the
+  wheel, because it blocked that low view (`VehicleConfig.REMOVED_WHEEL_ALONG`, 3.6 to -3.4).
+- **On the car lift** the feet come while you line up the spare, because the car is high by then. The camera looks past the steel post of the lift.
+- New clue `TireFeet` (A21) in `AnomalyDefinitions`, with its line on the blackboard. Details: [TIRE_FEET_HANDOFF.md](TIRE_FEET_HANDOFF.md).
+- **Admin panel:** new button "Next customer: feet, then a face, at the tire".
+- **Tested in Play (solo, PC):** three real customers ordered with the admin button and played by hand: jack to Repaired, jack to Quarantine, and on the car lift with a
+  stop halfway and a second start. Feet, turn, footsteps, face, and the normal camera afterwards. The mechanic's refusal and his line. The 10 customer cars in both bays
+  without a lift; 5 cars next to a lift, the rest only by measuring. Empty boots appear, stay while you look, go when you turn away. Blackboard text fits. One phone size in Studio's simulator.
+  No errors from the game.
+- **Not tested:** co-op, a real phone, a live server, the empty boots on a real normal customer (only on test cars, their odds were measured apart), Release, endless mode,
+  the whole tutorial with the new camera (the clue is blocked there; the camera was looked at on a test car). Nobody has judged the footsteps by ear yet.
+- **Also in this save:** whatever Pandu had open in the shared place.
+- Backup: `ScriptBackups.2026-12-25_BeforeUnderFeet`.
+
 ## 2026-12-24 (Aizu + Claude): new customer clue "the camera is wrong" (saved Gameplay v984, not published)
 
 - **Third of four new clues** the owner approved. Still to build: feet, then a face.

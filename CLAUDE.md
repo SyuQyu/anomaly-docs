@@ -43,7 +43,8 @@ shared memory, kept in sync with https://github.com/SyuQyu/anomaly-docs. Read [R
   `AnomalyPresent = true` in its `Requires`.
 - **A new customer clue** needs an entry in `AnomalyDefinitions`, a line in `BlackboardShared.SIGNS`, and something similar but harmless on normal customers.
   Examples: [PHONE_CALL_HANDOFF.md](PHONE_CALL_HANDOFF.md), [CAR_SITTER_HANDOFF.md](CAR_SITTER_HANDOFF.md),
-  [WRONG_CAMERA_HANDOFF.md](WRONG_CAMERA_HANDOFF.md).
+  [WRONG_CAMERA_HANDOFF.md](WRONG_CAMERA_HANDOFF.md),
+  [TIRE_FEET_HANDOFF.md](TIRE_FEET_HANDOFF.md).
 - **NPCs and cars (since 2026-12-23):**
   - Move cars only through `VehicleService.DriveAlong` with a route from `BayRoute`, `ExitRoute` or `ParkRoute`. Turn NPCs with
     `NpcPath.Turn`, never by setting the root's CFrame while they walk.

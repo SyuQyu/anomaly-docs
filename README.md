@@ -120,6 +120,8 @@ Read in this order:
     Saved v980, not published.
 44. [WRONG_CAMERA_HANDOFF.md](WRONG_CAMERA_HANDOFF.md): the clue "on CAM 02 you turn around and look into the camera" and the harmless picture cut.
     Saved v984, not published.
+45. [TIRE_FEET_HANDOFF.md](TIRE_FEET_HANDOFF.md): the clue "feet, then a face" while you change a tire, the empty boots that look like it, and the low tire camera.
+    Saved v1008, not published.
 
 Also here (added 2026-11-21):
 

@@ -95,7 +95,7 @@ Every part in the model can have an attribute. `HandPropView` reads them once, s
 
 ## Meshes
 
-The gloves and the pencil are our own, built by script in Blender: [art/hands](art/hands). `build.sh` makes everything again in about three minutes (fingers, texture, preview pictures,
+The gloves and the pencil are our own, built by script in Blender: [art/hands](art/hands). `build.sh` makes everything again in about four minutes (fingers, texture, preview pictures,
 `WorkGloves.glb`). The pose is in `make_hands.py`, the colours are in `texture.py`. `box_view.py s=P` (or `s=G`) makes a preview picture of the two toolbox hands. The clip and the board come from Roblox Studio's mesh generator. Not Toolbox assets.
 
 | Part | Mesh | Texture | Triangles |

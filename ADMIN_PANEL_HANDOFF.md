@@ -66,7 +66,7 @@ Built 2026-12-09 (Syu + Claude). Both places have the same shape. Saved as Gamep
 - **Force anomaly:** one button per `AnomalyCatalog` id, `AnomalyDirector.Force(id)`. It can still refuse with
   "requirements not met", for example when an event needs a customer car.
 - **Force anomaly customer:** "Next customer is an anomaly" picks one of tonight's clues. "Next customer: same name on the phone" (v975) forces
-  the clue `WrongCaller`, "Next customer: somebody in the parked car" (v980) forces `StillInCar`, "Next customer: you turn around on CAM 02" (v984) forces `WrongCamera`, "Next customer: feet, then a face, at the tire" (v1008) forces `TireFeet`. A new clue button is one line in `AdminConfig`: `Id = "NextAnomaly"`, `Arg = <clue id>`.
+  the clue `WrongCaller`, "Next customer: somebody in the parked car" (v980) forces `StillInCar`, "Next customer: you turn around on CAM 02" (v984) forces `WrongCamera`, "Next customer: crawls to you at the tire" (v1008, renamed in v1022) forces `TireFeet`. A new clue button is one line in `AdminConfig`: `Id = "NextAnomaly"`, `Arg = <clue id>`.
 - **Tycoon:**
   - "Install every upgrade" grants the rack, tools, renovation, mechanic, security and countermeasure levels and a
     lift for every bay.

@@ -2,6 +2,29 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-25 (Aizu + Claude): tire clue is now "don't stare": walk, crouch, crawl, jumpscare (saved Gameplay v1022, not published)
+
+- **The owner's idea:** the customer walks up, crouches, then crawls to you. Look too long and they jumpscare you. Look away in time and nothing happens. Both ways it is
+  still an anomaly, so quarantine is still the right choice.
+- **How it plays:** at step 1 (jack) they walk up on the other side, stop and turn to you. If you do nothing they crouch, put their hands down and look at you sideways, then
+  drop and crawl. At step 4 (lower the car) they are already bending down when the camera gets there, so fast players see the face too.
+- **Warning first:** heartbeat, whisper, the head tilts, the light flickers and goes out for a moment. When it comes back they are closer. Then they jump at your face.
+- **Staying safe:** go on with the job. Finish pumping, or lower the car, and they slide back into the dark. From the start of step 4 you have about 11 seconds.
+- **Once per car:** after the jumpscare the customer is gone from under that car and the job goes on as normal.
+- A teammate who only helps with the tire sees the crawl but never gets the jumpscare. No jumpscare in the tutorial.
+- The jumpscare counts as a loud scare for `ScareDirector`: that player gets 90 calm seconds after it. It is not blocked by the calm time itself, because the player causes it.
+- **78 new clips** (`Crouch`, `CrouchWait`, `Lunge` for each of the 26 customers), uploaded to group 225192202, in `ServerStorage.AnomalyTemplates.CrawlClips`.
+  No new sounds and no Toolbox assets.
+- The camera slowly zooms in and turns toward the face. This also keeps the face out from behind the task panel on phones.
+- New text: blackboard line, the explanation in the case file, and the admin button (now "Next customer: crawls to you at the tire").
+- **Tested in Play (solo, PC):** one real customer ordered with the admin button: pressure check, jack, nuts, stared until the jumpscare, lowered the car, checked the tire,
+  quarantined (counted as right: +25 coins, no strike). Test cars: 13 bodies, 6 car types, one lift, both sides. Lowering at 7 different moments, also just before the jump:
+  never a jumpscare. Closing the panel in the middle of the jumpscare, the helper view, coming back to the same car. All 26 bodies measured: nothing sinks into the floor,
+  no twisted joints. One phone size in Studio's simulator. No errors from the game.
+- **Not tested:** two real players, a real phone, a live server, a real customer on the lift (only the test lift). Nobody has judged the sounds by ear yet.
+- **Also in this save:** whatever Pandu had open in the shared place.
+- Backup: `ScriptBackups.2026-12-25_BeforeStare`.
+
 ## 2026-12-25 (Aizu + Claude): the figure under the car now crawls (saved Gameplay v1013, not published)
 
 - **Why:** in v1008 the customer's body lay on its side in a normal standing pose. It looked like a doll. The owner asked for a crawl animation.

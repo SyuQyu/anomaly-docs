@@ -1,15 +1,19 @@
-# Feet, then a face (customer clue A21, `TireFeet`)
+# Don't stare: they crawl to you at the tire (customer clue A21, `TireFeet`)
 
-Built 2026-12-25 (Aizu + Claude). Saved Gameplay v1008, the crawl in v1013, not published.
+Built 2026-12-25 (Aizu + Claude). Saved Gameplay v1008, the crawl in v1013, "don't stare" in v1022, not published.
 
 ## What the player sees
 
 1. The customer's car has a flat tire. The player starts changing it. The camera crouches low, as on every tire job.
-2. While the player pumps the jack, feet walk by on the other side of the car. They stop, wait, and turn their toes to the player. The footsteps can be heard.
+2. While the player pumps the jack, feet walk up on the other side of the car. They stop, wait, and turn their toes to the player. The footsteps can be heard. If the player
+   is slow, the customer crouches, puts both hands on the floor and looks at the player sideways, then drops and crawls.
 3. The player lines up the spare and tightens the nuts. The camera is close to the wheel, so the feet are out of sight.
-4. The camera goes low again to put the car down. The customer lies on the belly far under the car and looks into the camera. The shop gets quiet. They crawl closer arm by
-   arm, drag one leg, wait, do two quick pulls, duck under the edge of the car and lift their face next to the player. Then they stay, breathe and tilt their head. No scream.
-5. The player lowers the car and the customer slides back into the dark. After that everything is normal.
+4. The camera goes low again to put the car down. The customer is just crouching down (or already kneels there, if the player saw them crouch in step 2). The shop gets quiet.
+   They drop on the belly, crawl closer arm by arm, drag one leg, duck under the edge of the car and lift their face next to the player.
+5. **The player lowers the car in time:** the customer slides back into the dark. No jumpscare. After that everything is normal.
+6. **The player keeps looking:** heartbeat, whisper, tilted head, flickering light, a short moment of dark with the face closer after it. Then they jump at the camera with a
+   scream, black screen, gone. The job goes on, and they don't come back under this car.
+7. In both cases the customer is an anomaly. **Quarantine.**
 
 On a **car lift** step 2 happens while lining up the spare, because the car is only high enough by then.
 
@@ -30,6 +34,9 @@ On a **car lift** step 2 happens while lining up the spare, because the car is o
 | Templates | `ServerStorage.AnomalyTemplates`: `TireFeetFigure`, `EmptyBoots` |
 | Crawl clips | `ServerStorage.AnomalyTemplates.CrawlClips.<character>`: `Crawl` (5.6 s, once) and `CrawlWait` (8 s, loop) |
 | How the crawl is made | `ServerStorage.NpcMotionAuthoring`: `CrawlSpec` (the feel), `CrawlMotion`, `BodyMeasure` |
+| Crouch and jump clips | same folders: `Crouch` (3.6 s, once: stand, kneel at 2.7 s, drop on the belly), `CrouchWait` (7 s, loop), `Lunge` (1.5 s, once) |
+| How those are made | `NpcMotionAuthoring`: `StareSpec`, `StareMotion`, and `CheckStare` to measure floor and joints |
+| Server side of the jumpscare | `RepairService.onStare`, action `TireFeetShared.STARE_ACTION` |
 | Switch on the car | attribute `TireFeet` = name of the figure in `ReplicatedStorage.Shop.TireFeetFigures` |
 | Mechanic refuses | attribute `MechanicRefuses` on the car, read by `StaffService` |
 | Blackboard line | `BlackboardShared.SIGNS.TireFeet` |
@@ -45,7 +52,8 @@ On a **car lift** step 2 happens while lining up the spare, because the car is o
 - **Decoys:** 50% of the other flat tire customers get the boots when the clue is on tonight's board, 12% on other nights (`DECOY_TONIGHT`, `DECOY_OTHER`). Never 0.
 - No scene and no boots for `Training` customers (tutorial) or guests.
 - The slipping jack scare never plays on a car with this clue.
-- This is a quiet clue, not a jumpscare, so it does not ask `ScareDirector`.
+- **The jumpscare does not ask `ScareDirector` for permission**, because the player causes it by staring. It does tell it (`Claim(player, "Loud")`), so 90 calm seconds follow.
+  It uses the customer's own body, not the `Visitor()`.
 - If a new car or a new lift comes in, look at the jack and lower steps once. Something may stand in front of the low camera.
 - **Assets:** the boots mesh and its texture were made with Roblox Studio's own mesh generator. No Toolbox assets and no new sounds: the steps are the shop's own footsteps.
 
@@ -63,7 +71,21 @@ On a **car lift** step 2 happens while lining up the spare, because the car is o
   `BodyMeasure.Read(model)`, `CrawlMotion.Plan(rig, facts, CrawlSpec)`, `MotionRig.Compile` of `CrawlMotion.Crawl` (Action, once) and `CrawlMotion.Wait` (Action2, loop),
   `BuildNpcMotion.Upload`. Put both IDs and the two numbers in a folder with the character's name in `CrawlClips`.
 
+## Don't stare
+
+- **All times and strengths are in `TireFeetShared.STARE`.** The parts in order: `Walk`, `Stand`, `Down`, `Hold`, `Drop`, `Crawl`, `Warn`, `Strike`. Want more time before the
+  jumpscare? Raise `WARN.SECONDS` or `HOLD`. Step 4 starts the crouch at `LOWER_FROM`, so nobody misses the face.
+- **About 11 seconds** from the start of step 4 to the jump, about 19 at step 1.
+- **Pressing the button always wins.** The moment the car goes down (`view.lowered`) the figure leaves, also one frame before the jump.
+- **On a lift** they only stand and look during step 2. The crouch and the crawl come at the end.
+- **Helpers** (`view.helper`) stop at the crawl. Only the player who does the job gets jumped.
+- **During the jump** `RepairWheelController.Cover(true)` hides the task panel and blocks the button, `HudCover.Set("Stare", true)` hides the HUD. The HUD must go through `HudCover`:
+  `ShiftController` turns `MainHUD` on again if you only switch it off.
+- **`FaceUp` and `FaceOut`** on the clip folder say where the middle of the face is. The jump puts that point in front of the camera, so big hats and beards still fit.
+- **The camera leans to the face** (`ZOOM`, `LEAN`). Without `LEAN` the zoom pushes the face behind the task panel on phones.
+- **Light:** two short dips and one dark moment, no strobe. The jump is lit from below.
+
 ## Try it
 
-Admin panel (F2 or ADM), "FORCE ANOMALY CUSTOMER", **Next customer: feet, then a face, at the tire**. Accept the job, find the flat tire with the gauge and change it. Look
-under the car while you pump the jack, and again when you lower the car. The blackboard only lists the clue on nights that picked it.
+Admin panel (F2 or ADM), "FORCE ANOMALY CUSTOMER", **Next customer: crawls to you at the tire**. Accept the job, find the flat tire with the gauge and change it. At
+the last step don't press anything to get the jumpscare, or lower the car to stay safe. The blackboard only lists the clue on nights that picked it.

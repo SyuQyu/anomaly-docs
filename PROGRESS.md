@@ -2,6 +2,24 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-25 (Aizu + Claude): the figure under the car now crawls (saved Gameplay v1013, not published)
+
+- **Why:** in v1008 the customer's body lay on its side in a normal standing pose. It looked like a doll. The owner asked for a crawl animation.
+- **What you see now:** when you look low to put the car down, the customer lies on the belly far under the car and looks at you. They pull themselves closer arm by arm and
+  drag one leg, wait a moment, then do two quick pulls. They duck to fit under the edge of the car and slowly lift their face next to you, with one hand reaching out.
+  Then they stay there, breathe and tilt their head. When the car comes down they slide back into the dark, still looking at you.
+- **52 new clips** (`Crawl` and `CrawlWait` for each of the 26 customers), made for each body and uploaded to group 225192202. They are in
+  `ServerStorage.AnomalyTemplates.CrawlClips`, not in the `Animations` folder of the characters, because every customer loads everything in that folder.
+- **Sound:** a soft hand on the floor and a short drag with each pull. Only sounds the shop already had.
+- The figure stays hidden until its crawl clip is loaded, so nobody sees it standing up for a moment.
+- Feet, empty boots, odds, the blackboard line and the mechanic did not change.
+- **Tested in Play (solo, PC):** one real customer ordered with the admin button, played by hand from the pressure check to Repaired with the jack. Test cars: 12 bodies,
+  6 car types without a lift and one next to a lift, both sides. Space at once, in the middle and at the end of the crawl, and stopping the job. All 26 bodies checked by
+  measuring that nothing sinks into the floor. One phone size in Studio's simulator. No errors from the game.
+- **Not tested:** a real customer on the lift with the new crawl (only the test lift), co-op, a real phone, a live server. Nobody has judged the crawl sounds by ear yet.
+- **Also in this save:** whatever Pandu had open in the shared place.
+- Backup: `ScriptBackups.2026-12-25_BeforeFloorCrawl`.
+
 ## 2026-12-25 (Aizu + Claude): new customer clue "feet, then a face" at the tire (saved Gameplay v1008, not published)
 
 - **Last of four new clues** the owner approved. All four are built now.

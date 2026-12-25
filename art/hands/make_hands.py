@@ -1,0 +1,284 @@
+import bpy, sys, math, os, json
+import numpy as np
+import openvdb
+
+ARGS = dict(a.split("=", 1) for a in sys.argv[sys.argv.index("--") + 1:]) if "--" in sys.argv else {}
+OUT = ARGS.get("out", os.path.dirname(os.path.abspath(__file__)))
+VOX = float(ARGS.get("vox", "0.14"))
+CM = 21.0
+
+def v(*a): return np.array(a, dtype=np.float64)
+def unit(a): return a / np.linalg.norm(a)
+def rot(axis, deg):
+    a = math.radians(deg); c, s = math.cos(a), math.sin(a)
+    return {"x": np.array([[1,0,0],[0,c,-s],[0,s,c]]), "y": np.array([[c,0,s],[0,1,0],[-s,0,c]]), "z": np.array([[c,-s,0],[s,c,0],[0,0,1]])}[axis]
+
+MCP = {"index": v(-2.75, 8.9, 0.0), "middle": v(-0.85, 9.3, 0.25), "ring": v(1.05, 8.95, 0.1), "pinky": v(2.8, 8.1, -0.35)}
+LEN = {"index": (4.5, 2.6, 2.1), "middle": (4.9, 3.0, 2.2), "ring": (4.6, 2.8, 2.2), "pinky": (3.6, 2.0, 1.9)}
+RAD = {"index": (1.12, 0.98, 0.92, 0.82), "middle": (1.14, 1.0, 0.94, 0.83), "ring": (1.1, 0.96, 0.9, 0.8), "pinky": (1.0, 0.86, 0.8, 0.72)}
+BASE = {"index": v(-1.5, 1.2, 0.05), "middle": v(-0.5, 1.0, 0.2), "ring": v(0.55, 1.0, 0.15), "pinky": v(1.5, 1.2, -0.05)}
+CMC = v(-2.1, 2.1, -1.1)
+THUMB_LEN = (4.4, 3.3, 2.6)
+THUMB_RAD = (1.45, 1.2, 1.08, 0.92)
+
+def chain(name, spread, mcp, pip, dip, drop=None):
+    p = MCP[name] + (drop if drop is not None else 0)
+    pts = [p]; ang = 0
+    for flex, length in zip((mcp, pip, dip), LEN[name]):
+        ang += flex
+        d = rot("z", -spread) @ v(0, math.cos(math.radians(ang)), -math.sin(math.radians(ang)))
+        p = p + d * length
+        pts.append(p)
+    return pts
+
+def solve(fn, x0, target, weight=0.02, steps=200):
+    x0 = np.array(x0, float); x = x0.copy()
+    def res(x): return np.concatenate([fn(x)[-1] - target, weight * (x - x0) / 10])
+    for _ in range(steps):
+        r = res(x); J = np.zeros((len(r), len(x)))
+        for i in range(len(x)):
+            e = np.zeros(len(x)); e[i] = 0.05
+            J[:, i] = (res(x + e) - r) / 0.05
+        x = x + np.linalg.solve(J.T @ J + 1e-6 * np.eye(len(x)), -J.T @ r) * 0.7
+    return x
+
+def aim(name, target, start=(0, 40, 50)):
+    f = lambda x: chain(name, x[0], x[1], x[2], x[2] * 0.55)
+    x = solve(f, start, target)
+    print("IK", name, np.round(x, 1), "miss", round(float(np.linalg.norm(f(x)[-1] - target)), 2))
+    return f(x)
+
+def thumb_chain(x):
+    p = CMC; pts = [p]
+    for i, length in enumerate(THUMB_LEN):
+        az, el = math.radians(x[2 * i]), math.radians(x[2 * i + 1])
+        p = p + length * v(math.sin(az) * math.cos(el), math.cos(az) * math.cos(el), math.sin(el))
+        pts.append(p)
+    return pts
+
+def aim_thumb(target, start):
+    x = solve(thumb_chain, start, target, 0.05)
+    print("IK thumb", np.round(x, 1), "miss", round(float(np.linalg.norm(thumb_chain(x)[-1] - target)), 2))
+    return thumb_chain(x)
+
+def smin(a, b, k):
+    h = np.clip(k - np.abs(a - b), 0, None) / k
+    return np.minimum(a, b) - h * h * k * 0.25
+
+def smax(a, b, k): return -smin(-a, -b, k)
+
+def cone(P, a, b, r1, r2):
+    ba = (b - a); l2 = float(ba @ ba); rr = r1 - r2; a2 = l2 - rr * rr; il2 = 1 / l2
+    pa = P - a.astype(np.float32)
+    y = pa @ ba.astype(np.float32); z = y - l2
+    c = pa * np.float32(l2) - y[:, None] * ba.astype(np.float32)
+    x2 = np.einsum("ij,ij->i", c, c)
+    y2 = y * y * l2; z2 = z * z * l2
+    k = np.sign(rr) * rr * rr * x2
+    d = (np.sqrt(x2 * a2 * il2) + y * rr) * il2 - r1
+    m1 = np.sign(z) * a2 * z2 > k
+    m2 = np.sign(y) * a2 * y2 < k
+    d = np.where(m2, np.sqrt(x2 + y2) * il2 - r1, d)
+    d = np.where(m1, np.sqrt(x2 + z2) * il2 - r2, d)
+    return d
+
+def tube(Q, y0, y1, r0, r1, flat, round_=0.15):
+    t = np.clip((Q[:, 1] - y0) / (y1 - y0), 0, 1)
+    r = r0 + (r1 - r0) * t
+    rad = np.sqrt(Q[:, 0] ** 2 + (Q[:, 2] / flat) ** 2)
+    side = (rad - r) * (0.5 + 0.5 * flat)
+    cap = np.abs(Q[:, 1] - (y0 + y1) / 2) - abs(y1 - y0) / 2
+    a = np.clip(np.stack([side + round_, cap + round_], 1), 0, None)
+    return np.minimum(np.maximum(side, cap) + round_, 0) + np.sqrt((a * a).sum(1)) - round_
+
+def field(P, pose):
+    parts = {}
+    wr = pose.get("wr", 1.0)
+    fingers = None
+    for name, pts in pose["fingers"].items():
+        r = RAD[name]
+        f = cone(P, pts[0], pts[1], r[0], r[1])
+        f = smin(f, cone(P, pts[1], pts[2], r[1] * 1.03, r[2]), 0.25)
+        f = smin(f, cone(P, pts[2], pts[3], r[2] * 1.02, r[3]), 0.2)
+        for j in (1, 2):
+            t = unit(unit(pts[j + 1] - pts[j]) + unit(pts[j] - pts[j - 1]))
+            q = P - pts[j].astype(np.float32)
+            s = q @ t.astype(np.float32)
+            near = np.exp(-(s / 0.75) ** 2) * (np.einsum("ij,ij->i", q, q) < 6.0)
+            f = f - wr * 0.055 * np.cos(2 * math.pi * s / 0.62) * near + 0.02 * near
+        fingers = f if fingers is None else smin(fingers, f, 0.12)
+    palm = None
+    for name in MCP:
+        m = cone(P, BASE[name], pose["fingers"][name][0], 1.35, 1.24)
+        palm = m if palm is None else smin(palm, m, 0.9)
+    palm = smin(palm, cone(P, v(1.9, 1.9, -0.7), v(2.5, 6.0, -0.75), 1.25, 1.05), 1.0)
+    T = pose["thumb"]
+    palm = smin(palm, cone(P, v(-1.3, 1.5, -0.6), T[1], 1.45, THUMB_RAD[1]), 1.1)
+    palm = smin(palm, cone(P, T[0] * 0.3 + T[1] * 0.7 + v(0.5, 0.4, 0.4), BASE["index"] * 0.35 + pose["fingers"]["index"][0] * 0.65 + v(0, 0, -0.35), 0.75, 0.9), 1.5)
+    thumb = smin(cone(P, T[1], T[2], THUMB_RAD[1], THUMB_RAD[2]), cone(P, T[2], T[3], THUMB_RAD[2] * 1.04, THUMB_RAD[3]), 0.25)
+    for j in (1, 2):
+        t = unit(unit(T[j + 1] - T[j]) + unit(T[j] - T[j - 1]))
+        q = P - T[j].astype(np.float32); s = q @ t.astype(np.float32)
+        near = np.exp(-(s / 0.85) ** 2) * (np.einsum("ij,ij->i", q, q) < 7.0)
+        thumb = thumb - wr * 0.06 * np.cos(2 * math.pi * s / 0.7) * near + 0.02 * near
+    hand = smin(palm, fingers, 0.55)
+    if "carve" in pose:
+        b, n, e, inward = (a.astype(np.float32) for a in pose["carve"])
+        hand = smax(hand, np.minimum((P - b) @ n, (P - e) @ inward), 0.7)
+    hand = smin(hand, thumb, 0.7)
+    Q = P @ pose["forearm"].astype(np.float32)
+    hand = smin(hand, tube(Q, -2.5, 1.6, 2.35, 2.5, 0.78, 0.6), 1.1)
+    parts["glove"] = hand
+    knuckles = cone(P, pose["fingers"]["index"][0] + v(0.1, -0.35, 0.55), pose["fingers"]["pinky"][0] + v(-0.1, -0.1, 0.55), 1.05, 0.95)
+    for a, b in (("index", "middle"), ("middle", "ring"), ("ring", "pinky")):
+        knuckles = smin(knuckles, cone(P, pose["fingers"][a][0] + v(0, -0.3, 0.45), pose["fingers"][b][0] + v(0, -0.3, 0.45), 1.05, 1.05), 0.3)
+    parts["pad"] = smax(hand - 0.17, np.maximum(knuckles, -(P[:, 2] + 0.1)), 0.12)
+    parts["cuff"] = tube(Q, -4.6, -0.2, 2.95, 2.72, 0.8, 0.25) - wr * 0.05 * np.cos(2 * math.pi * Q[:, 1] / 0.55) * (Q[:, 1] < -2.4)
+    strap = tube(Q, -2.15, -0.65, 3.08, 2.98, 0.81, 0.14)
+    parts["strap"] = strap
+    tab = np.maximum(tube(Q, -2.3, -0.5, 3.24, 3.14, 0.82, 0.14), np.maximum(np.abs(Q[:, 0] - 0.6) - 1.5, -Q[:, 2]))
+    parts["tab"] = tab
+    th = np.arctan2(Q[:, 2], Q[:, 0])
+    y = Q[:, 1]
+    fold = 0.16 * np.sin(y * 1.15 + 1.4 * np.sin(2 * th + 0.6)) + 0.12 * np.sin(y * 0.62 - 1.9 * np.sin(th + 1.1) + 2.0)
+    fade = np.clip((-y - 6.2) / 2.0, 0, 1)
+    sleeve = tube(Q, -34, -3.4, 5.5, 3.75, 0.86, 0.3) - fold * fade
+    hem = tube(Q, -6.0, -3.2, 4.12, 3.95, 0.87, 0.25)
+    sleeve = np.minimum(sleeve, hem)
+    inner = tube(Q, -4.6, -1.0, 3.45, 3.45, 0.86, 0.1)
+    parts["sleeve"] = smax(sleeve, -inner, 0.1)
+    return parts
+
+def build(pose, vox):
+    pts = np.array([p for f in pose["fingers"].values() for p in f] + pose["thumb"] + [v(-4, 0, -3), v(4, 0, 3)] + [pose["forearm"] @ v(x, -float(pose.get("cut", 24)), z) for x in (-5.5, 5.5) for z in (-5, 5)])
+    lo = pts.min(0) - 2.2; hi = pts.max(0) + 2.2
+    n = np.ceil((hi - lo) / vox).astype(int)
+    axes = [np.float32(lo[i]) + np.arange(n[i], dtype=np.float32) * np.float32(vox) for i in range(3)]
+    G = np.empty(n, np.float32); step = 24
+    for i in range(0, n[0], step):
+        X, Y, Z = np.meshgrid(axes[0][i:i + step], axes[1], axes[2], indexing="ij")
+        P = np.stack([X.ravel(), Y.ravel(), Z.ravel()], 1)
+        parts = field(P, pose)
+        d = None
+        for a in parts.values(): d = a if d is None else np.minimum(d, a)
+        Q = P @ pose["forearm"].astype(np.float32)
+        d = np.maximum(d, -Q[:, 1] - float(pose.get("cut", 24)))
+        G[i:i + step] = d.reshape(X.shape)
+    grid = openvdb.FloatGrid(); grid.background = 3.0
+    grid.copyFromArray(np.clip(G, -3, 3))
+    P, tris, quads = grid.convertToPolygons(0.0, 0.0)
+    P = P * vox + lo
+    faces = np.concatenate([quads[:, [0, 1, 2]], quads[:, [0, 2, 3]]]) if len(quads) else tris
+    return P, quads, tris
+
+COLORS = {"glove": (0.030, 0.031, 0.034), "pad": (0.014, 0.014, 0.016), "cuff": (0.020, 0.021, 0.024), "strap": (0.011, 0.011, 0.013), "tab": (0.055, 0.055, 0.058), "sleeve": (0.040, 0.055, 0.105)}
+
+def paint(P, pose):
+    parts = field(P.astype(np.float32), pose)
+    names = list(parts); stack = np.stack([parts[n] for n in names], 1)
+    who = stack.argmin(1)
+    return np.array([COLORS[n] for n in names])[who], who, names
+
+def to_mesh(name, P, quads, tris, col=None):
+    me = bpy.data.meshes.new(name)
+    me.from_pydata(P.tolist(), [], [tuple(int(i) for i in q) for q in quads] + [tuple(int(i) for i in t) for t in tris])
+    if col is not None:
+        at = me.color_attributes.new("Col", "FLOAT_COLOR", "POINT")
+        at.data.foreach_set("color", np.concatenate([col, np.ones((len(col), 1))], 1).astype(np.float32).ravel())
+    me.polygons.foreach_set("use_smooth", np.ones(len(me.polygons), bool))
+    me.update()
+    ob = bpy.data.objects.new(name, me)
+    bpy.context.scene.collection.objects.link(ob)
+    return ob
+
+def left_pose():
+    flex = float(ARGS.get("flex", "14"))
+    fingers = {
+        "index": chain("index", -7, flex - 1, 7, 5),
+        "middle": chain("middle", -1, flex, 7, 5),
+        "ring": chain("ring", 4, flex, 7, 5),
+        "pinky": chain("pinky", 9, flex - 1, 7, 5),
+    }
+    d = rot("x", -(flex + 7)) @ v(0, 1, 0)
+    n = rot("x", -(flex + 7)) @ v(0, 0, -1)
+    mid = (fingers["index"][2] + fingers["middle"][2]) / 2
+    return fingers, d, n, mid
+
+def board_basis():
+    X = v(0.999780655, 0.0206242576, -0.00363661302)
+    Y = v(-0.0209424198, 0.984591722, -0.173610091)
+    Z = np.cross(X, Y)
+    return np.stack([X, Y, Z], 1)
+
+def make_left():
+    fingers, d, n, mid = left_pose()
+    back = mid + n * 0.98
+    t = 1.0
+    phi = float(ARGS.get("phi", "36"))
+    edge = float(ARGS.get("edge", "1.0"))
+    side = np.cross(d, n)
+    target = fingers["index"][0] * 0.5 + fingers["middle"][0] * 0.5
+    along = lambda p: (p - back) @ d
+    front = lambda p: (p - back) @ n
+    tipd = along(target) + float(ARGS.get("reach", "5.4"))
+    thumb_side = v(-1, 0, 0)
+    tip = back + d * tipd + thumb_side * float(ARGS.get("tside", "1.0")) + n * (t + 0.92)
+    T = aim_thumb(tip, [-38, -38, -16, -22, 4, -6])
+    pose = {"fingers": fingers, "thumb": T, "forearm": rot("z", float(ARGS.get("ldev", "8"))) @ rot("x", float(ARGS.get("lflex", "-14"))), "cut": 21}
+    B = board_basis()
+    c, s = math.cos(math.radians(phi)), math.sin(math.radians(phi))
+    dw = B @ v(c, s, 0); uw = B @ v(-s, c, 0); nw = B @ v(0, 0, 1)
+    H = np.stack([-thumb_side * -1, d, n], 1)
+    M = np.stack([uw, dw, nw], 1) @ np.stack([v(1, 0, 0), d * v(-1, 1, 1), n * v(-1, 1, 1)], 1).T
+    pose["carve"] = (back - n * 0.05, n, back + d * (along(target) + edge), c * d - s * thumb_side)
+    anchor_hand = (back + d * (along(target) + edge)) * v(-1, 1, 1)
+    y = float(ARGS.get("ly", "-0.24"))
+    anchor_world = v(0.0001, -0.0503, -1.0297) + B @ v(-0.79, y + 0.05, -0.025)
+    M = M / CM
+    off = anchor_world - M @ anchor_hand
+    return pose, M, off
+
+def make_right():
+    tipdir = unit(v(float(ARGS.get("px", "0.27")), 0.40, -0.92))
+    grip = v(-2.35, 10.9, -6.6)
+    r = 0.42
+    out = v(-1, 0, 0) - tipdir * (v(-1, 0, 0) @ tipdir); out = unit(out)
+    up = unit(np.cross(tipdir, out)); up = up if up[1] > 0 else -up
+    fingers = {
+        "index": aim("index", grip + up * (r + 0.80) - out * 0.15 + tipdir * 0.5, (0, 45, 45)),
+        "middle": aim("middle", grip - out * (r + 0.72) - up * 0.55 + tipdir * 0.5, (-4, 50, 60)),
+        "ring": chain("ring", -2, 58, 74, 38),
+        "pinky": chain("pinky", 0, 60, 72, 38),
+    }
+    T = aim_thumb(grip + out * (r + 0.80) - up * 0.45 - tipdir * 0.5, [-28, -32, -8, -38, 14, -36])
+    pose = {"fingers": fingers, "thumb": T, "forearm": rot("z", float(ARGS.get("rdev", "-6"))) @ rot("x", float(ARGS.get("rflex", "18"))), "cut": 21}
+    pencil = (grip + tipdir * 3.6, grip - tipdir * 11.0, r)
+    vec = lambda k, d: np.array([float(x) for x in ARGS.get(k, d).split(",")])
+    Yh = unit(vec("yh", "-0.02,0.94,-0.2")); Zh = -vec("pn", "-0.61,0.13,-0.75"); Zh = unit(Zh - Yh * (Zh @ Yh))
+    R = np.stack([np.cross(Yh, Zh), Yh, Zh], 1)
+    M = R / CM
+    tip_world = v(float(ARGS.get("tx", "0.62")), float(ARGS.get("ty", "-0.36")), float(ARGS.get("tz", "-0.95")))
+    off = tip_world - M @ pencil[0]
+    return pose, M, off, pencil
+
+def pencil_mesh(a, b, r):
+    axis = unit(b - a); L = np.linalg.norm(b - a)
+    u = unit(np.cross(axis, v(0.3, 0.8, 0.1))); w = np.cross(axis, u)
+    rings = [(0.0, 0.05), (0.55, 0.13), (1.9, r * 0.92), (2.0, r), (L - 2.3, r), (L - 2.3, r * 1.07), (L - 1.1, r * 1.07), (L - 1.1, r * 0.98), (L - 0.15, r * 0.95), (L, r * 0.7)]
+    cols = [(0.012, 0.012, 0.014), (0.55, 0.33, 0.15), (0.55, 0.33, 0.15), (0.60, 0.27, 0.035), (0.60, 0.27, 0.035), (0.32, 0.32, 0.33), (0.32, 0.32, 0.33), (0.42, 0.11, 0.11), (0.42, 0.11, 0.11), (0.42, 0.11, 0.11)]
+    V, F, C = [], [], []
+    for k in range(len(rings) - 1):
+        (s0, r0), (s1, r1) = rings[k], rings[k + 1]
+        base = len(V)
+        for s, rr in ((s0, r0), (s1, r1)):
+            for i in range(6):
+                g = math.radians(60 * i); V.append(a + axis * s + (u * math.cos(g) + w * math.sin(g)) * rr)
+        c = cols[k] if k else cols[0]
+        C += [c] * 6
+        for i in range(6):
+            j = (i + 1) % 6
+            F.append((base + i, base + j, base + 6 + j, base + 6 + i))
+    base = len(V)
+    F.append(tuple(range(base - 1, base - 7, -1))[::-1]); C.append(cols[-1])
+    F.append(tuple(range(5, -1, -1))); C.append(cols[0])
+    return np.array(V), F, C

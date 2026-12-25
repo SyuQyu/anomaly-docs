@@ -2,6 +2,21 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-25 (Aizu + Claude): new gloves and a paper that moves (saved Gameplay v1034, not published)
+
+- **The owner asked for two changes** to the clipboard: better hands, and more movement in the paper. Size and brightness stay the same.
+- **New hands:** real work gloves with separate fingers. The left thumb lies on the page, the right hand holds the pencil between thumb and finger. Leather palm, knitted back,
+  stitched patches, blue sleeve. The old left hand was a stump with one thumb, the old right hand looked like a mitten.
+- **The paper moves:** the page hangs from the clip. It lifts when you turn, flutters when you walk, flaps once when it arrives and then lies flat again. The bottom edge bends up a
+  little, and there is a second sheet under it. The board swings a bit more, and the pencil hand follows a moment later.
+- Players who turned on Reduce Motion get a quarter of this movement.
+- The gloves and the pencil are our own models, made with Blender scripts in [art/hands](art/hands). Uploaded to group 225192202 as model 106184572935823. No Toolbox assets, no new sounds.
+- The pencil is now its own part, ready for step 2 (it draws the check marks).
+- **Tested in Play (solo, PC, test order):** lift, put away, turn, walk, up to a wall, in the dark, Release stamp by mouse. The page never covers the clip. Steady 60 frames per second.
+  Galaxy A06 simulator: open, turn, X to close, every text fits. No errors from the game.
+- **Not tested:** a real phone, a real controller, two players, the Reduce Motion setting (Studio can't switch it on from a script).
+- Backup: `ScriptBackups.2026-12-25_BeforeNewHands`. Details: [HAND_PROPS_HANDOFF.md](HAND_PROPS_HANDOFF.md).
+
 ## 2026-12-25 (Aizu + Claude): the service order is now a real clipboard in your hands (saved Gameplay v1029, not published)
 
 - **The owner's idea** (two screenshots): no popup for the journal, but real paper you hold. The tool wheel becomes a real toolbox later.

@@ -2,6 +2,24 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-25 (Aizu + Claude): the pencil writes and you press a real stamp (saved Gameplay v1040, not published)
+
+- **Step 2 of the paper journal.** Step 3 is the toolbox on Q, after the owner tried this.
+- **Pencil:** open the order (J) and the right hand draws an X in each new box, writes the pressure behind it, and writes what you found. Every mark is drawn once. If the paper is
+  already open when something changes, the hand writes it right away. Close the paper early and everything is filled in at once, so nobody has to wait.
+- **Stamp:** at the counter the pencil goes away and the hand comes back with a stamp. Point at RELEASED or QUARANTINE and the stamp turns green or red. Click, and the hand slams it
+  down: the board shakes and the ink stays on the paper. "Not yet" and a locked Release work as before.
+- The choice is sent about 1.2 seconds after the click (it was 0.35), so you can see the ink before the paper goes down. If the paper is interrupted in that time, the choice is still sent.
+- **Fixed on the way:** the first time you opened the paper, the board and gloves showed up a moment after the sheet. The glove also got blurry close to the camera (near blur of
+  `Lighting.DepthOfField`). That near blur is now off while the paper is up and comes back after.
+- One new glove (a fist) in the same gloves model, version 4. The stamp is built from normal parts. One new sound for the pencil: 9113781512, a chalk recording from the Roblox library,
+  see [ASSET_SECURITY_REPORT.md](ASSET_SECURITY_REPORT.md). It was picked by measuring, so somebody should listen to it.
+- **Tested in Play (solo, PC, test order):** marks when opening and while open, findings, closing in the middle of writing, a new order while open, a repair that is taken back,
+  Release, Quarantine, "Not yet", locked Release, the server closing the choice in the middle of the press, J twice during the choice. About 60 frames per second.
+  Galaxy A06 simulator: writing and Release by touch. No errors from the game.
+- **Not tested:** a real phone, a real controller, two players, the Reduce Motion setting, a real night with a real customer. Quarantine by touch was not tapped again.
+- Backup: `ScriptBackups.2026-12-25_BeforePencilAndStamp`. Details: [HAND_PROPS_HANDOFF.md](HAND_PROPS_HANDOFF.md).
+
 ## 2026-12-25 (Aizu + Claude): new gloves and a paper that moves (saved Gameplay v1034, not published)
 
 - **The owner asked for two changes** to the clipboard: better hands, and more movement in the paper. Size and brightness stay the same.

@@ -1126,3 +1126,16 @@ WeldConstraint, no scripts, no PackageLinks, no remotes. Mesh 79209860566554, it
 **Horn:** no new audio. `SitterHorn` is a copy of `CustomerTemplates.DriverHorn`, sound 9114402205, already in the game.
 
 Limits: checked in Studio only, not on a live server.
+
+## Pencil sound for the service order (2026-12-25, Aizu + Claude)
+
+Only the audio ID is used, on our own Sound `WorkOrderUI.PencilSound`. No Toolbox model was inserted. Creator: ProSoundEffects.
+
+| Use | ID | Library name | URL | Length | Descendants | Scripts | Loads | Decision |
+|---|---|---|---|---|---|---|---|---|
+| `PencilSound` | 9113781512 | Chalkboard 8 (SFX) | https://create.roblox.com/store/asset/9113781512 | 3.10 s | 0 | none | yes | STATIC ASSET |
+
+Also checked and not used: 9120980667 (Writing Soft Scraping Movements 1, almost silent), 9117187720 (Paint Canvas 11), 9118839359 (Scraping Brisk Plastic Wood 13) and
+135232107264478 (pencil writing, uploaded by a normal user, quiet and only 1.2 s).
+
+Limits: chosen by measuring loudness and pitch, nobody has listened to it yet. Loading was checked in Studio only, not on a live server.

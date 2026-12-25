@@ -1,11 +1,11 @@
 # Things you hold: the service order as real paper
 
-Built 2026-12-25 (Aizu + Claude), owner decision from two screenshots. Saved Gameplay v1034 (new gloves and paper movement), not published.
+Built 2026-12-25 (Aizu + Claude), owner decision from two screenshots. Saved Gameplay v1040 (pencil and stamp), not published.
 
 ## The plan
 
 1. **Done:** hands, clipboard and paper, with the same text as the old popup. Then the owner asked for better hands: new gloves and a paper that moves (v1034).
-2. The pencil hand draws the check marks and writes the findings. A real stamp for Release / Quarantine.
+2. **Done:** the pencil hand draws the check marks and writes the findings. A real stamp for Release / Quarantine (v1040).
 3. The tool wheel (Q) becomes a metal toolbox: the lid opens, every tool has its place, the hand goes to the tool. Keys 1 to 4 stay instant.
 4. Later: the case file as a real folder.
 
@@ -15,12 +15,15 @@ The gloves are the same for everybody. The fingers don't bend one by one, each h
 
 | What | Where |
 |---|---|
-| Model (hands, pencil, board, clip, paper) | `ReplicatedStorage.Shop.HandProps.ServiceOrder` |
+| Model (hands, pencil, stamp, board, clip, paper) | `ReplicatedStorage.Shop.HandProps.ServiceOrder` |
 | Text and buttons on the paper | `StarterGui.WorkOrderPaper` (SurfaceGui, 1200 x 800) |
 | Lift, sway, walking, fit to the screen | `ShopClient.HandPropView` (made to be used again for the toolbox) |
 | What the paper says, J, putting away | `ShopClient.WorkOrderController` |
 | Release / Quarantine / Not yet | `ShopClient.DecisionController` |
-| Numbers to tune | `ShopClientConfig.HAND_PROPS` (movement) and `ORDER_VIEW` (size on screen) |
+| What the pencil still has to draw, and drawing it | `ShopClient.OrderPencil` |
+| How the stamp hovers, slams and lifts | `ShopClient.OrderStamp` |
+| Moves a hand step by step (used by both) | `ShopClient.HandPath` |
+| Numbers to tune | `ShopClientConfig.HAND_PROPS` (movement) and `ORDER_VIEW` (size on screen), `ORDER_PENCIL`, `ORDER_STAMP`, `DECISION_PRINT` |
 | Tab button, X for touch, sounds | `StarterGui.WorkOrderUI` |
 
 ## How it works
@@ -35,7 +38,7 @@ The gloves are the same for everybody. The fingers don't bend one by one, each h
 - **Text size:** every text on the paper has a `UITextSizeConstraint`, so Roblox's Text Size setting can't push it out of its box. New texts need one too.
 - **Light:** `WorkOrderPaper.LightInfluence` 0.55. Higher is darker in a dark room.
 - `TerminalSkin` skips `WorkOrderUI` and `WorkOrderPaper` (`TerminalSpec.SKIP`).
-- Weight: about 7,200 triangles, only while the paper is up. The model leaves the world when it is put away.
+- Weight: about 7,200 triangles on screen, only while the paper is up. The glove that is not in use (about 3,000) waits behind the camera. The model leaves the world when it is put away.
 
 ## How the paper moves
 
@@ -43,7 +46,8 @@ Every part in the model can have an attribute. `HandPropView` reads them once, s
 
 | Attribute | On | What it does |
 |---|---|---|
-| `Late` = true | `HandRight`, `Pencil` | follows the board a moment later |
+| `Grip` = `Pencil` or `Stamp` | right hand and what it holds | follows the board a moment later. Only one grip is in view, the other waits behind the camera |
+| `Ink` = true | `StampBlock`, `StampBand` | gets the colour of the choice. `Plain` is its normal colour |
 | `Page` = 0 to 1 | `Paper` (1), `PaperUnder` (0.4) | how much this sheet lifts. The hinge is the top edge of `Paper` |
 | `Curl` = 1, 2 | `PaperCurl1`, `PaperCurl2` | the two strips that bend up at the bottom edge, in this order |
 
@@ -54,9 +58,24 @@ Every part in the model can have an attribute. `HandPropView` reads them once, s
 - `CALM` (0.25) is what is left of all this when the player turned on Reduce Motion.
 - The strips have their own colour (`Tint.Sheet`). It matches the yellow bottom of the page, so change both together.
 
+## The right hand: pencil and stamp
+
+- **Where it touches the paper:** an attachment called `Tip`, one in `Pencil` (the point) and one in `HandStamp` (the middle of the rubber). It is turned like the paper.
+- **`HandPropView:Hold(grip, driver)`** puts something in the hand. `driver(dt)` gives back x, y, lift and weight. x and y are pixels on the paper (1200 x 800), lift is how far above it,
+  weight 0 is the resting hand and 1 is exactly on that spot. So the tip stays on the paper while the page and the board move.
+- With another grip the hand dips out of view, changes and comes back. `Knock` shakes the board, `Carry` smooths a jump.
+- **`OrderPencil` remembers what is drawn** for this order number. `Mark` and `Write` put new things in a waiting list and the pencil works through it when the paper is up. All of it
+  together takes at most about 2.6 seconds (`BATCH_SECONDS`). `Finish` fills in everything at once: it runs when the paper goes down, when the choice starts and with Reduce Motion.
+- The X is two thin frames in `LineTemplate.Box` (`StrokeA`, `StrokeB`), the text uses `MaxVisibleGraphemes`.
+- **The stamp:** the printed boxes are pale guides, `Ink` in each button is the real ink and shows when the rubber hits. `DECISION_STAMP_HOLD` (1.2 s) is the time from the click until the
+  choice is sent. It runs on its own clock, so an interruption doesn't lose the choice. Keep it longer than the press (about 0.6 s).
+- The hand stays below the boxes while you choose, so it never covers the other option. On paper pixels that is `REST` and `AIM_Y`.
+- `Lighting.DepthOfField.NearIntensity` is 0 while the paper is up. Without that the glove gets blurry.
+- The model is put under the camera for 3 seconds after joining (`WARM_SECONDS`), so the first open doesn't show the sheet without the board.
+
 ## Meshes
 
-The gloves and the pencil are our own, built by script in Blender: [art/hands](art/hands). `build.sh` makes everything again in a little over a minute (fingers, texture, preview pictures,
+The gloves and the pencil are our own, built by script in Blender: [art/hands](art/hands). `build.sh` makes everything again in about two minutes (fingers, texture, preview pictures,
 `WorkGloves.glb`). The pose is in `make_hands.py`, the colours are in `texture.py`. The clip and the board come from Roblox Studio's mesh generator. Not Toolbox assets.
 
 | Part | Mesh | Texture | Triangles |
@@ -64,10 +83,13 @@ The gloves and the pencil are our own, built by script in Blender: [art/hands](a
 | `HandLeft` | 81729610535098 | 76734259086638 | 2,993 |
 | `HandRight` | 122639420761381 | 122594712264659 | 3,368 |
 | `Pencil` | 105468109128798 | 127997104225327 | 116 |
+| `HandStamp` | 81626305445651 | 107896225247877 | 2,991 |
 | `Clip` | 83684872240269 | 131209759811265 | 383 |
 | `Board` | 130746764317116 | 131209759811265 | 325 |
 
 **Bringing in a new version:** upload `WorkGloves.glb` as a new version of model 106184572935823 (group 225192202) and insert it. The parts arrive 10 times too big and turned around.
 Copy each MeshPart into `ServiceOrder`, set the size and centre that `export.py` prints, and turn it with `CFrame.Angles(0, math.pi, 0)`. The left hand sits 0.012 further left and 0.002 lower than its printed centre, so the thumb stays off the text. Then give the parts their attributes again and delete the inserted model.
+
+The stamp itself (`StampKnob`, `StampHandle`, `StampCollar`, `StampBlock`, `StampBand`, `StampRubber`) is made of normal parts.
 
 An open left hand from the first try is still uploaded (73782286178167), not used.

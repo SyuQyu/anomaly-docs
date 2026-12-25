@@ -2,7 +2,7 @@ import bpy, sys, os, math, mathutils
 A = dict(a.split("=", 1) for a in sys.argv[sys.argv.index("--") + 1:]); D = os.path.dirname(os.path.abspath(__file__))
 import numpy as np
 bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene
-for s, names in (("L", ["HandLeft"]), ("R", ["HandRight", "Pencil"])):
+for s, names in ((("S", ["HandStamp"]),) if A["v"][0] == "s" else (("L", ["HandLeft"]), ("R", ["HandRight", "Pencil"]))):
     with bpy.data.libraries.load(os.path.join(D, s + "_tex.blend")) as (a, b): b.objects = [n for n in names if n in a.objects]
     for o in b.objects: sc.collection.objects.link(o)
 X = np.array((0.999780655, 0.0206242576, -0.00363661302)); Y = np.array((-0.0209424198, 0.984591722, -0.173610091)); B = np.stack([X, Y, np.cross(X, Y)], 1)
@@ -17,6 +17,6 @@ for loc, e in (((0.8, 1.3, 0.6), 26), ((-1.4, 0.6, 0.2), 10)):
     o.rotation_euler = (mathutils.Vector((0, -0.2, -1)) - mathutils.Vector(loc)).to_track_quat("-Z", "Y").to_euler(); sc.collection.objects.link(o)
 cam = bpy.data.cameras.new("c"); cam.sensor_fit = "VERTICAL"; cam.clip_start = 0.01; co = bpy.data.objects.new("c", cam); sc.collection.objects.link(co); sc.camera = co
 sc.render.engine = "CYCLES"; sc.cycles.samples = 8; sc.cycles.use_denoising = True; sc.view_settings.view_transform = "Standard"
-v = {"main": (None, None, 70, (1400, 584)), "l": ((-0.55, -0.1, -0.35), (-0.82, -0.38, -1.0), 50, (700, 600)), "r": ((0.55, 0.0, -0.35), (0.78, -0.42, -0.9), 55, (700, 600))}[A["v"]]
+v = {"main": (None, None, 70, (1400, 584)), "l": ((-0.55, -0.1, -0.35), (-0.82, -0.38, -1.0), 50, (700, 600)), "r": ((0.55, 0.0, -0.35), (0.78, -0.42, -0.9), 55, (700, 600)), "s": (None, None, 70, (1400, 584)), "sb": ((0.15, -0.75, -0.35), (0.55, -0.15, -0.8), 50, (700, 600)), "sr": ((0.35, 0.35, -0.2), (0.6, -0.15, -0.75), 50, (700, 600))}[A["v"]]
 if v[0]: co.location = v[0]; co.rotation_euler = (mathutils.Vector(v[1]) - mathutils.Vector(v[0])).to_track_quat("-Z", "Y").to_euler()
 cam.angle_y = math.radians(v[2]); sc.render.resolution_x, sc.render.resolution_y = v[3]; sc.render.filepath = os.path.join(D, "look_" + A["v"] + ".png"); bpy.ops.render.render(write_still=True)

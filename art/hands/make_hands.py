@@ -282,3 +282,24 @@ def pencil_mesh(a, b, r):
     F.append(tuple(range(base - 1, base - 7, -1))[::-1]); C.append(cols[-1])
     F.append(tuple(range(5, -1, -1))); C.append(cols[0])
     return np.array(V), F, C
+
+STAMP = {"y": 7.75, "z": -2.75, "top": -5.2, "tip": 6.3}
+
+def make_stamp():
+    a = lambda k, d: float(ARGS.get(k, d))
+    m, p, d = a("smcp", "60"), a("spip", "98"), a("sdip", "52")
+    fingers = {
+        "index": chain("index", -1, m - 4, p - 2, d),
+        "middle": chain("middle", 0, m, p, d),
+        "ring": chain("ring", 1, m + 3, p + 1, d),
+        "pinky": chain("pinky", 2, m + 6, p + 2, d - 4),
+    }
+    T = aim_thumb(v(a("thx", "-5.9"), a("thy", "8.7"), a("thz", "-3.6")), [-34, -4, -14, -16, 22, -28])
+    pose = {"fingers": fingers, "thumb": T, "forearm": rot("z", a("sdev", "10")) @ rot("x", a("sflex", "-6")), "cut": 21}
+    n = board_basis()[:, 2]
+    Xw = -n
+    Yw = v(*[float(q) for q in ARGS.get("sy", "-0.55,0.83,0").split(",")]); Yw = unit(Yw - Xw * (Yw @ Xw))
+    M = np.stack([Xw, Yw, np.cross(Xw, Yw)], 1) / CM * a("ss", "0.82")
+    tip = v(STAMP["tip"], STAMP["y"], STAMP["z"])
+    at = v(0, -0.04, -0.997) + board_basis() @ v(a("px_", "0.498"), a("py_", "-0.074"), 0)
+    return pose, M, at - M @ tip

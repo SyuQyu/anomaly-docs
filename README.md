@@ -112,8 +112,8 @@ Read in this order:
 39. [ACHIEVEMENTS_HANDOFF.md](ACHIEVEMENTS_HANDOFF.md): the Achievements screen in the lobby (Awards button), how to add one. Saved Lobby v601, not published.
 40. [PROFILE_HANDOFF.md](PROFILE_HANDOFF.md): the player profile in the lobby (click a name in the crew list), and the saved right/wrong calls.
     Saved Lobby v601, not published.
-41. [NIGHT_EVENTS_PLAN.md](NIGHT_EVENTS_PLAN.md): proposal for one special event per night (fog, stranger car, lights out, inspection). Plan only,
-    nothing is built.
+41. [NIGHT_EVENTS_HANDOFF.md](NIGHT_EVENTS_HANDOFF.md): six special events, one per night from night 2 (fog, stranger car, lights out, inspection, knock, false call).
+    Saved v979, not published. The idea and research: [NIGHT_EVENTS_PLAN.md](NIGHT_EVENTS_PLAN.md).
 42. [PHONE_CALL_HANDOFF.md](PHONE_CALL_HANDOFF.md): the phone on the service counter and the clue "a caller has the same name as the customer here".
     Saved v975, not published.
 43. [CAR_SITTER_HANDOFF.md](CAR_SITTER_HANDOFF.md): the clue "somebody sits at the wheel of a parked car" and the coat that looks like it.

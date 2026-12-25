@@ -80,7 +80,7 @@ shift, max 35 %) so findings stay truthful.
 | WrongPurchase | asks for a product that doesn't exist | **yes** |
 | RepeatedShopper | a copy stands at another shelf, vanishes when you get close | no |
 | EmptyBasket | full basket, till counts nothing, shelf full again | no |
-| UnregisteredCustomer | CCTV only: customer in queue spot 2 on Cam02 | no |
+| UnregisteredCustomer | CCTV only: customer in queue spot 2 on Cam04 (since v979) | no |
 | DisappearingStock | shelf shows fewer items than the record | no |
 | WrongLabel | price tag shows a wrong name/price (shopper may comment) | no |
 | EndlessShelf | more items on the shelf than it can hold | no |

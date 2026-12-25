@@ -39,6 +39,39 @@ Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLI
 - **Also in this save:** whatever Pandu had open in the shared place.
 - Backup: `ScriptBackups.2026-12-24_BeforeStillInCar`.
 
+## 2026-12-24 (Pandu + Claude): six night events, same screen effect in the lobby, camera numbers fixed (saved Gameplay v979, Lobby v609, not published)
+
+- **Night events (Gameplay):** one short situation per story night from night 2: fog, stranger car, lights out, inspection, a knock at the back door, a false
+  call. Each has a warning, one rule and an end. Losing never gives a strike, keeping to the rule pays 25 coins. Admin panel section "NIGHT EVENT (BEFORE THE
+  NEXT CUSTOMER)". Details: [NIGHT_EVENTS_HANDOFF.md](NIGHT_EVENTS_HANDOFF.md).
+- **Camera numbers were wrong (Gameplay):** the screen said CAM 04 to CAM 08 while every text says CAM 03 or "camera 3". The labels are now CAM 01 to CAM 05, the
+  same as the marker names `Cam01` to `Cam05`: 01 shelves / back door, 02 cashier, 03 front lot, 04 shop floor, 05 back lot.
+- **Things nobody could see on camera:**
+  - `PassengerShadow` (OnlyOnCamera) and `FutureFootage` used `Cam01`, which looks at the shelves. Now `Cam03`.
+  - `UnregisteredCustomer` used `Cam07`, which does not exist any more. Now `Cam04`.
+  - The tutorial's camera figure stood in the waiting room, out of view of every camera. Now in the front lot (`-67, 3.2, 85`).
+- **"Ring the bell" (Gameplay):** the bell on the counter was removed long ago. The tutorial and the HUD now say to call the customer in the waiting room.
+- **SKIP TUTORIAL on phones:** shorter text ("SKIP 0/1", "CANCEL 0/1") and a narrower button, it ran into the objective title.
+- **Inspect texts:** removed two entries in `ShopDetailsShared` for things that are gone (coffee cup, office chair).
+- **Lobby, screen effect:** the same tape look as Gameplay (`StarterGui.PSXScreenEffect`, `LobbyClient.ScreenEffectController` + `ScreenEffectConfig`). The old dots are gone.
+  Panels are drawn above the effect, `Lighting.ColorCorrection.Brightness` is 0.05.
+- **Lobby, fixes:** button fonts follow the TypeSheet again, wardrobe layout and ODDS panel on phones, the CREW button.
+- **Purchases (both places):** a receipt only counts as saved when the stored data really contains that purchase ID (`PlayerDataService`).
+- **Tested in Play (solo, Studio):**
+  - Tutorial from start to end (the inspect, repair and verify steps were ticked off by a test script, not by hand), a winning run of three nights (ending "CLEAN BOOKS"), a losing run on the Galaxy A06 ("TAKEN"), a run on the iPhone 17 Pro
+    ("STILL STANDING").
+  - All six events, won and lost. The stranger car also through the real path: forced, waited for the shopper to leave, watched on CAM 03, won.
+  - The three moved camera anomalies, each seen on its camera. The figure in the back seat is faint, you have to zoom in.
+  - Lobby on PC, Galaxy A06 and iPhone 17 Pro: gacha, wardrobe, class, supplies, car panel, start, rejoin.
+  - Data: loading broken data (481 tries in the lobby, 441 in Gameplay, no error) and 30 ProfileStore checks in Play with mock storage.
+  - All scripts compile (272 Gameplay, 114 Lobby).
+- **Not tested:** real phone, co-op, sounds by ear, endless mode, real DataStore saves (Studio has no API access), the phone call clue together with a night event.
+- **Known, not changed:** the admin button "Skip current customer" really ends the night after the current customer. Shelves D1, D2 and D5 are hard to see on any camera.
+- **State:** everything above is in Gameplay v979 and Lobby v609. Earlier parts of the night events were already in Aizu's saves v966 and v975.
+- **Also in Gameplay v979:** whatever Aizu had open in the shared place (backup `BeforeStillInCar`, folder `Workspace.CarSitters`). I did not test that part.
+- Backups: `ScriptBackups` / `TemplateBackups`, names starting with `2026-12-24_Before`: `NightEvents`, `SkipPhone`, `CamLabels`, `ReceiptCheck`, and in the lobby `VhsLook`,
+  `WardrobePhone`, `ReceiptCheck`.
+
 ## 2026-12-24 (Aizu + Claude): new customer clue "the wrong caller", the shop has a phone (saved Gameplay v975, not published)
 
 - **First of four new clues** the owner approved. The other three (somebody in the driver's seat, the camera shows you, feet then a face) are not built yet.

@@ -1,7 +1,7 @@
 # Night events plan: one thing that makes tonight different
 
-Written 2026-12-24 (Pandu + Claude). **This is a proposal. Nothing is built, and the owner has not picked an event yet.** The game code was only
-read (Gameplay v951), not changed.
+**Built on 2026-12-24, with six events instead of four. How it works now: [NIGHT_EVENTS_HANDOFF.md](NIGHT_EVENTS_HANDOFF.md).** The text below is the
+original proposal, written the same day (Pandu + Claude) before anything was built.
 
 ## The short version
 

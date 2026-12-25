@@ -39,6 +39,8 @@ Owner feedback: the tutorial was confusing and too wordy. Changes (Gameplay v508
 - **Skip vote** (owner request: returning players shouldn't have to sit through it again):
   - Button `MainHUD.TopLeft.Head.SkipVote` (moved next to the clock on 2026-12-08, was `TopLeft.SkipVote`; cloned from a tool slot) "SKIP TUTORIAL  0/2", key **K**
     (`ShopClientConfig.TUTORIAL.SKIP_KEY`); voting again cancels ("CANCEL SKIP"). Shown while `TutorialActive`.
+  - On touch (2026-12-24) the text is shorter ("SKIP 0/2", "CANCEL 0/2": `COPY.Skip.VoteTouch`, `VotedTouch`) and the button takes its
+    `TouchSize` attribute, because it ran into the objective title.
   - Server: `TutorialAction` remote action `Skip` toggles the player's vote. State attributes
     `TutorialSkipVotes` / `TutorialSkipNeeded`, player attribute `TutorialSkipVoted` (`TutorialConfig.SKIP`).
   - Needs **every player in the server** (ghosts don't count), so a returning player can't skip it for a new one.
@@ -351,7 +353,7 @@ Backups: `ServerStorage.ScriptBackups.2026-12-04_BeforeTutorial` (every script t
 | INSPECT | all four tyres checked, scanned, diagnosed, every trainee has `Gauge` | `Gauge`: a real gauge reading on the training car |
 | REPAIR | order `Repaired` (real FIT THE WHEEL) | `Repair`: whoever finished the tyre change |
 | VERIFY | order `Verified` and every trainee has `Verify` | `Verify`: a good reading on the repaired wheel |
-| CALL | the customer was called back | – |
+| CALL | the customer was called back (the prompt on the customer in the waiting room, there is no bell) | – |
 | DECIDE | the training car has left (Release only) | – |
 | OBSERVE | (individual) | `Observe`: the server sees this player's `CctvWatching` = `Cam03` while the figure is staged |
 | QUARANTINE | (individual) | `Quarantine`: evidence card answered QUARANTINE (server checks the answer) |
@@ -367,7 +369,8 @@ Backups: `ServerStorage.ScriptBackups.2026-12-04_BeforeTutorial` (every script t
 - **CCTV demo:**
   - New `AnomalyDirector.Stage(id, cam, kind, data, seconds)` / `Unstage(id)` put one entry in `State.CctvEvents`
     with no record, history or listeners.
-  - The tutorial stages a `Figure` on Cam03 (waiting room, `-131, 3.2, 44`) and refreshes it while the step lasts.
+  - The tutorial stages a `Figure` on Cam03 (front lot, `-67, 3.2, 85`, `TutorialConfig.CCTV`) and refreshes it while the step lasts. Until
+    2026-12-24 it stood in the waiting room, where no camera could see it any more.
   - `CctvAnomalyController` draws it only on that camera, only on the client.
 - **Evidence drill:**
   - `StarterGui.OrientationUI.Evidence` was made in Studio from the procedure card (`ProcedureUI.Panel` frame,

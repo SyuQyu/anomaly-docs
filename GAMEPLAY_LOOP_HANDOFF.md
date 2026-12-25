@@ -131,8 +131,8 @@ reach 8, in front of you), only works on entities marked `Vulnerable` (the Lurke
   one-off `Camera.CFrame`. Hold the aim with `RunService:BindToRenderStep(..., Last + 100)` while calling
   `InputHoldBegin/End`, then unbind.
 - Server scripts can't be searched or read with the MCP while Play is running; stop Play first.
-- Stamp buttons: `LocalPlayer.PlayerGui.WorkOrderUI.Clipboard.Paper.Columns.Right.Decide.Stamps.ReleaseButton` /
-  `QuarantineButton` (click with `user_mouse_input`). Dialogue options: keys 1–4.
+- Stamp buttons are on the 3D paper since v1029: `LocalPlayer.PlayerGui.WorkOrderPaper.Paper.Columns.Right.Decide.Stamps.ReleaseButton` /
+  `QuarantineButton`. Click with `user_mouse_input` at the place seen in a screenshot, y minus 58 (top bar). Dialogue options: keys 1–4.
 
 ## 2026-12-04: First Night Orientation in front of the loop
 

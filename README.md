@@ -122,6 +122,8 @@ Read in this order:
     Saved v984, not published.
 45. [TIRE_FEET_HANDOFF.md](TIRE_FEET_HANDOFF.md): the clue where the customer walks up, crouches and crawls to you while you change a tire (don't stare), the empty boots that look like it, and the low tire camera.
     Saved v1008, not published.
+46. [HAND_PROPS_HANDOFF.md](HAND_PROPS_HANDOFF.md): the service order as a real clipboard in gloved hands, and the plan for the pencil, stamp and toolbox.
+    Saved v1029, not published.
 
 Also here (added 2026-11-21):
 

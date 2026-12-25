@@ -2,6 +2,24 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-25 (Aizu + Claude): the service order is now a real clipboard in your hands (saved Gameplay v1029, not published)
+
+- **The owner's idea** (two screenshots): no popup for the journal, but real paper you hold. The tool wheel becomes a real toolbox later.
+- **What you see:** press J and two gloved hands lift a clipboard. The left hand holds it, the right hand has a pencil. The text, the stamps and the "Not yet" line are printed on
+  the paper. It moves a little when you turn and walk, and it gets darker in a dark shop. J puts it away.
+- **This is step 1 of 4.** Same text as before. Next: 2. the pencil draws the check marks and a real stamp. 3. the toolbox on Q. 4. later: the case file as a real folder.
+- **Your hands are busy:** the HUD, the aiming dot and the held tool hide while you read. Q, a number key, the scanner, a menu, a camera shot or a scare puts the paper away. In the
+  middle of Release / Quarantine it comes back after the interruption.
+- **Tutorial:** the next camera shot now waits until the player puts the order away. Without that it cut the paper off right after J.
+- **Phones:** the paper is closer and sits to the right, so the thumbstick stays free. X closes it. Talking shows beside the paper.
+- The gloves, pencil and clipboard were made with Roblox Studio's own mesh generator (group 225192202). No Toolbox assets, no new sounds.
+- **Tested in Play (solo, PC):** the tutorial's real customer up to reading the order and 15 seconds of reading. With a test order: every stamp by mouse, controller selection moving on the
+  paper, a locked Release, long names and texts, against a wall, in the dark, with the flashlight, Q, tool key, pause menu, scanner window, camera shot, respawn.
+  Galaxy A06 simulator: open, read, talk, Quarantine by touch. No errors from the game.
+- **Not tested:** a real phone, a real controller, two players, a whole night from the first car to the stamp with the new paper.
+- Seen, not changed: the tutorial's "check the tires" camera shot was almost black in both runs.
+- Backup: `ScriptBackups.2026-12-25_BeforePaperJournal`. Details: [HAND_PROPS_HANDOFF.md](HAND_PROPS_HANDOFF.md).
+
 ## 2026-12-25 (Aizu + Claude): tire clue is now "don't stare": walk, crouch, crawl, jumpscare (saved Gameplay v1022, not published)
 
 - **The owner's idea:** the customer walks up, crouches, then crawls to you. Look too long and they jumpscare you. Look away in time and nothing happens. Both ways it is

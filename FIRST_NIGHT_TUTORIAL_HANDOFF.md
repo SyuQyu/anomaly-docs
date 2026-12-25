@@ -102,6 +102,7 @@ Phase 2 item "Cinematic tutorial at the start". Owner picked: a short camera sho
   (evidence panel) and Finish. Each step plays once per session.
 - **Client only.** The server and `TutorialService` are untouched. The shot starts on `State.TutorialStep`, and
   only for a trainee (`TutorialTrainee`, not `TutorialDone`) while `TutorialActive`.
+- **It never cuts off reading** (v1029): while the service order is up the shot waits, and the 10 seconds below start after it is put away.
 - **It waits, then gives up:** up to `TARGET_WAIT` (10 s) for the target to exist and for the screen to be free
   (camera Custom, no `HudCover`, none of `TUTORIAL.BLOCKING` open, the orientation title `Card` hidden). If it
   never is, the shot is skipped, not queued.

@@ -6,6 +6,7 @@ t0 = time.time()
 side = ARGS["side"]; TRIS = int(ARGS.get("tris", "2800")); SIZE = int(ARGS.get("tex", "1024"))
 if side == "L": pose, M, off = make_left(); mirror = np.array([-1.0, 1, 1])
 elif side == "S": pose, M, off = make_stamp(); mirror = np.array([1.0, 1, 1])
+elif side in "PG": pose, M, off, tip = make_point() if side == "P" else make_grab(); mirror = np.array([1.0, 1, 1]); print("done tip", side, (M @ tip + off).round(5).tolist())
 else: pose, M, off, pencil = make_right(); mirror = np.array([1.0, 1, 1])
 P, quads, tris = build(pose, VOX)
 P = np.asarray(P, float)
@@ -58,7 +59,7 @@ W = W @ M.T + off
 lo.data.vertices.foreach_set("co", W.astype(np.float32).ravel())
 if side == "L": lo.data.flip_normals()
 lo.data.materials.clear(); lo.data.update()
-lo.name = {"L": "HandLeft", "R": "HandRight", "S": "HandStamp"}[side]; lo.data.name = lo.name
+lo.name = {"L": "HandLeft", "R": "HandRight", "S": "HandStamp", "P": "HandPoint", "G": "HandGrab"}[side]; lo.data.name = lo.name
 bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, side + ".blend"))
 import pickle
 pickle.dump({"pose": pose, "M": M, "off": off, "pencil": pencil if side == "R" else None}, open(os.path.join(OUT, side + ".pkl"), "wb"))

@@ -90,7 +90,7 @@ WN = (N * mir) @ M.T; WN /= np.linalg.norm(WN, axis=1, keepdims=True)
 C *= (0.90 + 0.22 * WN[:, 1] + 0.05 * WN[:, 2])[:, None] * GAIN
 full = np.zeros((SIZE * SIZE, 3), np.float32); full[mask] = np.clip(C, 0, 1); full[~mask] = np.median(C, 0)
 img = bpy.data.images.new("HandTex", SIZE, SIZE); img.pixels.foreach_set(np.concatenate([full, np.ones((SIZE * SIZE, 1), np.float32)], 1).ravel())
-name = {"L": "HandLeft", "R": "HandRight", "S": "HandStamp"}[side]
+name = {"L": "HandLeft", "R": "HandRight", "S": "HandStamp", "P": "HandPoint", "G": "HandGrab"}[side]
 img.filepath_raw = os.path.join(OUT, name + ".png"); img.file_format = "PNG"; img.save()
 print("tex", round(time.time() - t0, 1), {k: int((who == k).sum()) for k in names})
 ob = bpy.data.objects[name]

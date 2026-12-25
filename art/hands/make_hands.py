@@ -303,3 +303,44 @@ def make_stamp():
     tip = v(STAMP["tip"], STAMP["y"], STAMP["z"])
     at = v(0, -0.04, -0.997) + board_basis() @ v(a("px_", "0.498"), a("py_", "-0.074"), 0)
     return pose, M, at - M @ tip
+
+
+def case_basis():
+    t = math.radians(float(ARGS.get("tilt", "-22")))
+    return np.stack([v(1, 0, 0), v(0, math.cos(t), math.sin(t)), v(0, -math.sin(t), math.cos(t))], 1)
+
+CASE = v(0.0, -0.02, -1.04)
+
+def reach_frame():
+    vec = lambda k, d: np.array([float(x) for x in ARGS.get(k, d).split(",")])
+    Yh = unit(vec("ry", "-0.34,0.80,-0.50")); Zh = vec("rz", "-0.10,0.42,0.90"); Zh = unit(Zh - Yh * (Zh @ Yh))
+    return np.stack([np.cross(Yh, Zh), Yh, Zh], 1) / CM * float(ARGS.get("rs", "0.66"))
+
+def make_point():
+    a = lambda k, d: float(ARGS.get(k, d))
+    fingers = {
+        "index": chain("index", a("ispr", "-3"), a("imcp", "13"), a("ipip", "12"), a("idip", "8")),
+        "middle": chain("middle", 1, 58, 88, 50),
+        "ring": chain("ring", 2, 62, 90, 50),
+        "pinky": chain("pinky", 3, 60, 86, 46),
+    }
+    T = aim_thumb(v(a("thx", "-2.5"), a("thy", "10.3"), a("thz", "-4.9")), [-30, -24, 0, -34, 22, -22])
+    pose = {"fingers": fingers, "thumb": T, "forearm": rot("z", a("pdev", "-10")) @ rot("x", a("pflex", "10")), "cut": 33}
+    M = reach_frame()
+    tip = fingers["index"][3] + v(0, 0.5, -0.7)
+    at = CASE + case_basis() @ v(a("atx", "0.33"), a("aty", "0.06"), 0.03)
+    return pose, M, at - M @ tip, tip
+
+def make_grab():
+    a = lambda k, d: float(ARGS.get(k, d))
+    fingers = {
+        "index": chain("index", -3, a("gi", "38"), 52, 34),
+        "middle": chain("middle", 0, a("gm", "42"), 56, 36),
+        "ring": chain("ring", 3, a("gr", "46"), 58, 36),
+        "pinky": chain("pinky", 6, a("gp", "46"), 56, 34),
+    }
+    T = aim_thumb(v(a("gtx", "-3.4"), a("gty", "9.6"), a("gtz", "-6.6")), [-34, -30, -8, -40, 14, -40])
+    pose = {"fingers": fingers, "thumb": T, "forearm": rot("z", a("pdev", "-10")) @ rot("x", a("pflex", "10")), "cut": 33}
+    M = reach_frame()
+    _, _, off, _ = make_point()
+    return pose, M, off, v(a("gx", "-1.6"), a("gy", "12.6"), a("gz", "-5.6"))

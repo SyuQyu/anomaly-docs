@@ -1139,3 +1139,18 @@ Also checked and not used: 9120980667 (Writing Soft Scraping Movements 1, almost
 135232107264478 (pencil writing, uploaded by a normal user, quiet and only 1.2 s).
 
 Limits: chosen by measuring loudness and pitch, nobody has listened to it yet. Loading was checked in Studio only, not on a live server.
+
+## Toolbox sounds (2026-12-26, Aizu + Claude)
+
+Only the audio IDs are used, on our own Sounds in `StarterGui.ToolWheelUI`. No Toolbox model was inserted. Creator: ProSoundEffects. Both are public.
+
+| Use | ID | Library name | URL | Length | Descendants | Scripts | Loads | Decision |
+|---|---|---|---|---|---|---|---|---|
+| `OpenSound` | 9116439227 | Mailbox Opening Closing 23 (SFX) | https://create.roblox.com/store/asset/9116439227 | 1.50 s | 0 | none | yes | STATIC ASSET |
+| `ShutSound` | 9116438440 | Mailbox Opening Closing 13 (SFX) | https://create.roblox.com/store/asset/9116438440 | 2.21 s | 0 | none | yes | STATIC ASSET |
+
+`FallSound` (a tool dropping back) is 9113134439, already in the game. Also checked and not used: 9116822963 (Metal Scrapes Metal Lid Movements Over Box 6, 2.15 s).
+
+The two new glove poses are our own meshes, not Toolbox assets. The box is made of parts and unions in Studio. The tools in it are copies of the tool models that were already in the game.
+
+Limits: chosen by measuring loudness and timing, nobody has listened to them yet. Loading was checked in Studio only, not on a live server.

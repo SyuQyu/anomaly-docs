@@ -2,6 +2,24 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-26 (Aizu + Claude): Q opens a real metal toolbox (saved Gameplay v1053, not published)
+
+- **Step 3 of the paper journal and toolbox plan.** Step 4 (the case file as a real folder) waits until the owner tried this.
+- **The round tool wheel is gone.** Hold Q and a red metal toolbox comes up in your hands. The lid opens, every tool lies in its own cut-out. Point at one: the finger goes there, the tool
+  lifts up, its label lights up and the card in the lid shows the name. Let go of Q and the hand takes it out.
+- **The tool you hold is missing from the box**, so you can see what you have. Point at the empty place and let go to put it back. Pick another one and the old tool drops back in first.
+- **The broom and the oil kit** are in the lid, under the straps. If you carry none, the straps are empty.
+- **Keys 1 to 4 are as fast as before.** A short press on Q without pointing changes nothing.
+- **Phone:** tap TOOLS, then tap a tool. The X or a tap beside the box closes it. Labels show no key numbers there.
+- The box has a small lamp in the lid, so you can use it in a dark room.
+- Two new glove poses (pointing and grabbing) in the same gloves model, version 5. The box is built from normal parts. Two new sounds (a metal mailbox opening and closing) from the Roblox library, see
+  [ASSET_SECURITY_REPORT.md](ASSET_SECURITY_REPORT.md). They were picked by measuring, so somebody should listen to them.
+- **Tested in Play (solo, PC, tutorial):** take, swap, put back, broom and oil kit, 1 to 4 while the box is open, Q again while it closes, a short press, a quick flick, the TOOLS button, the paper up while
+  Q is pressed and the other way around, the stamp choice (Q does nothing there), a repair game starting, a camera shot starting, respawn, walking into a wall, full darkness.
+  About 60 frames per second. Galaxy A06 simulator: open, take, put back, X, tap outside. The paper, the pencil and the stamp still work. No errors from the game.
+- **Not tested:** a real phone, a real controller, two players, the Reduce Motion setting, a full night with it.
+- Backup: `ScriptBackups.2026-12-26_BeforeToolbox` (with the old wheel UI). Details: [HAND_PROPS_HANDOFF.md](HAND_PROPS_HANDOFF.md).
+
 ## 2026-12-25 (Aizu + Claude): the pencil writes and you press a real stamp (saved Gameplay v1040, not published)
 
 - **Step 2 of the paper journal.** Step 3 is the toolbox on Q, after the owner tried this.

@@ -3,7 +3,7 @@ import numpy as np
 D = os.path.dirname(os.path.abspath(__file__)); K = 10.0
 bpy.ops.wm.read_factory_settings(use_empty=True)
 info = {}
-for s, names in (("L", ["HandLeft"]), ("R", ["HandRight", "Pencil"]), ("S", ["HandStamp"])):
+for s, names in (("L", ["HandLeft"]), ("R", ["HandRight", "Pencil"]), ("S", ["HandStamp"]), ("P", ["HandPoint"]), ("G", ["HandGrab"])):
     with bpy.data.libraries.load(os.path.join(D, s + "_tex.blend")) as (a, b): b.objects = [n for n in names if n in a.objects]
     for o in b.objects:
         bpy.context.scene.collection.objects.link(o)

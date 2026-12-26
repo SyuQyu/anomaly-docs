@@ -2,6 +2,33 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-27 (Aizu + Claude): tester feedback checked in the game, nothing changed yet (Gameplay v1098)
+
+The testers sent a list. Every point was checked in the code and, where marked (Play), in Studio Play (solo, PC). **No fix is made yet, the owner decides first.** SS = `ShopSystem`, SC = `ShopClient`.
+
+**Bugs, confirmed:**
+- [ ] **Refusing a customer counts against the night** (Play). An anomaly refused at the start gets "RIGHT" in the report, but `Served` stays 0/3 and reputation goes down by 1. Easy nights 1 and 2 need 3 of 3 customers, so one refusal loses the night.
+  The blackboard says "turn the car away", so the game punishes its own advice. Place: the `Declined` hook in `SS.ShiftService.serveCar`. The report also says "held in quarantine" for a refused car.
+- [ ] **No part means the night is stuck** (Play). Only a repaired car can be released, and a waiting customer never leaves. The only way out is quarantine, which is a strike for a normal customer. Three ways to get there:
+  - The parts rack is full (8) of other parts: "The rack is full." Parts can't be thrown away, so Rack II ($400) is the only way out.
+  - No money: the free delivery at the start of a night gives 1 tire and 1 battery, never polish or a radiator.
+  - The free delivery gives nothing when the rack is full.
+- [ ] **"NEEDS RACK II" is confusing** (Play). The SUPPLIER tab locks tires, batteries and tools, but the PARTS tab sells tires and batteries without it. Three of the five shelves in the shop (tires, batteries, tools) can't be filled before Rack II.
+  The Rack II text still says it "adds radiators", which is old.
+- [ ] **Tutorial cameras** (Play, recorded):
+  - Opening: the van drives through the camera (`ArrivalConfig.SHOTS.Leave`). After it the player looks at the floor.
+  - "Open the shop": the calendar is in the middle, not the shutter panel. The camera flies back through a wall.
+  - "A car's pulling in": the camera flies about 160 studs in 1 s to a car on the dark road, the picture is black.
+  - "Check the tires" and "Change the tire": from all 7 player spots tried, the camera ends up in or against the car, the picture is black. `SC.TutorialCinema.solidHit` starts its ray inside the car body and doesn't see it.
+  - The customer and laptop shots get a good position (calculated, not watched in a real run). The order shot was skipped because the car needed 39 s to park and the shot waits 10 s.
+- [ ] **The old wheel stays with a towed car** (Play). `VehicleService.ClearRemoved` only runs on release. `TowService.attach` welds the old wheel to the truck, so it floats beside the car.
+- [ ] **Dispatch says "Do not answer the next customer" at random** from night 3 (`RulesShared.DISPATCH.LINES.Direct`), also before a normal customer. The plate warnings were fixed in v1098, so testers on the published version may still have the old ones.
+- [ ] Seen on the way: the objective shows RESTOCK for a moment in the tutorial. The "Press ALT" hint is partly behind the orientation card.
+
+**Balance, confirmed:** a contained anomaly pays $0 (`ShiftService.settle`), only 25 coins, and the part is gone.
+
+**Ideas from the testers (not decided):** pay for contained cars, a checklist or a call to Dispatch to check a plate, a pump game for a flat tire and a new wheel only for a damaged one.
+
 ## 2026-12-27 (Aizu + Claude): the bugs from the playtest are fixed (saved Gameplay v1098, not published)
 
 All bugs from the list in the entry below. Old scripts: `ServerStorage.ScriptBackups.2026-12-26_BeforePlaytestFixes` (25 scripts). SS = `ShopSystem`, SC = `ShopClient`, RS = `ReplicatedStorage.Shop`.

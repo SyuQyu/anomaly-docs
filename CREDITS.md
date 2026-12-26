@@ -11,11 +11,17 @@ The owner's speech at the start of the first night is spoken by **Damos** from o
 
 ## Voice lines (ElevenLabs, paid plan)
 
-All other voices in Gameplay and in the Lobby were made with [ElevenLabs](https://elevenlabs.io) on a paid plan (Starter, December 2026). That plan includes commercial use. A credit is not required, but nice to have.
+All other voices in Gameplay and in the Lobby, except the grandma (below), were made with [ElevenLabs](https://elevenlabs.io) on a paid plan (Starter, December 2026). That plan includes commercial use. A credit is not required, but nice to have.
 
 - Used as: `ReplicatedStorage.Shop.VoiceLines` in Gameplay and `ReplicatedStorage.Voice.VoiceLines` in the Lobby. Details: [VOICE_LINES_HANDOFF.md](VOICE_LINES_HANDOFF.md)
 - Credit line: Voices by ElevenLabs (elevenlabs.io)
 - Do not use the older recordings in `TemplateBackups["2026-12-26_VoiceLinesFreePlan"]`: they are from the free plan (non-commercial).
+
+## Grandma customer voice (Google Gemini)
+
+The grandma customers were made with [Google AI Studio](https://aistudio.google.com), model `gemini-3.8-flash-tts`, ready-made voice "Lumi", on the free tier (December 2026). Used as `ReplicatedStorage.Shop.VoiceLines.Female_Grandma` in Gameplay.
+
+- No credit line is asked for. The terms do not clearly say that free-tier results may be used commercially: check this before publishing.
 
 ## Battery charger (CC BY 4.0)
 

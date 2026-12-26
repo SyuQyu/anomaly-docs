@@ -1192,7 +1192,8 @@ MeshParts and one PackageLink, no scripts. It was deleted after the parts were c
 | `Gacha` | Callum | 130123502024464 | 26.3 s | 10 | Approved | STATIC ASSET |
 | `Opening` | none, recorded by Damos (team) | 88852302380205 | 42.2 s | 11 | Approved | STATIC ASSET |
 | `Guest` | Liam and Jessica | 129251491971178 | 60.2 s | 18 | Approved | STATIC ASSET |
-| `Female_Grandma` | Grandma Rachel | 135718158884664 | 111.8 s | 44 | Approved | STATIC ASSET |
+| `Female_Grandma` | Lumi (Google Gemini, not ElevenLabs), since 2026-12-27 | 95744666697795 | 143.2 s | 59 | Approved | STATIC ASSET |
+| `Female_Grandma`, old | Grandma Rachel | 135718158884664 | 111.8 s | 44 | Approved | only in `TemplateBackups["2026-12-27_BeforeGeminiGrandma"]` |
 | `Male_Grandpa` | Spuds Oxley | 101437344341204 | 73.7 s | 39 | Approved | STATIC ASSET |
 
 **Two files were rejected by moderation** (`Male_Tired`, `Male_Curt`). The words are the normal customer lines, the same as in the approved female versions. We do not know which clip it was. On

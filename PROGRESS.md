@@ -2,6 +2,19 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-27 (Pandu + Claude): new grandma voice, Google Gemini "Lumi" (Gameplay, not saved, not published)
+
+Pandu chose the free Gemini voice **Lumi** for the two grandma customers. All 59 of her lines were recorded again, so the voice stays the same in a whole talk. Everyone else keeps the ElevenLabs voices.
+
+- **Changed:** `Shop.VoiceLines.Female_Grandma` (new sound 95744666697795, Approved) and her rows in `Shop.VoiceClips` (44 to 59). No code was changed.
+- **New for her:** "I already paid...", "Why is it closed?...", "That's not my name on the order...", "It has always been..." and every "Name's ..." as one recording. She has no silent lines of her own any more. Grandpa still has some.
+- **Tested in Play (solo, PC):** two characters (speeds 0.97 and 1.05): hello, name, complaint, both questions, accept, paying at the counter until she drives off, "later", "I already paid", keeping the car and all three angry lines at the shutter, and the shop closing in front of her.
+  Client side: all 59 clips were played one by one, each loaded, was not silent and stopped at its end. By script: all 108 names, also in "That's not my name..." and "It has always been...".
+  The payment itself, the finished repair and the decision buttons were filled in by a test script, because only the voice was tested.
+- **Not tested:** by ear (a computer checked the words), next to rain and engines, two players, a phone, the body-swap clue with her voice.
+- **Before publishing:** Google's terms do not clearly say that free-tier results may be used commercially. See the licence part of [VOICE_LINES_HANDOFF.md](VOICE_LINES_HANDOFF.md).
+- Backups: `ScriptBackups["2026-12-27_BeforeGeminiGrandma"]` and `TemplateBackups["2026-12-27_BeforeGeminiGrandma"]`. Always put both back together.
+
 ## 2026-12-27 (Aizu + Claude): tester feedback checked in the game, nothing changed yet (Gameplay v1098)
 
 The testers sent a list. Every point was checked in the code and, where marked (Play), in Studio Play (solo, PC). **No fix is made yet, the owner decides first.** SS = `ShopSystem`, SC = `ShopClient`.

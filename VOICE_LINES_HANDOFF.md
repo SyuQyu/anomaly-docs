@@ -2,8 +2,8 @@
 
 Places: Gameplay (82609083848662) and Lobby (111351856377896). Built 2026-12-26 by Pandu + Claude.
 
-**State:** almost everything that is said in the game has a recording now. It is in Team Create in both places. The last saved versions (Gameplay v1080, Lobby v613) are from **before** this change.
-Not published. Voices are ElevenLabs recordings, except the owner's opening speech: that is **Damos** from the team.
+**State:** almost everything that is said in the game has a recording now. It is in Team Create in both places. The Lobby (last saved v613) has never been saved with its voices.
+In Gameplay the new grandma voice (2026-12-27) is newer than the last save (v1098). Not published. Voices are ElevenLabs recordings, except the owner's opening speech (**Damos** from the team) and the grandma (Google Gemini, voice "Lumi").
 
 ## What players hear
 
@@ -28,7 +28,7 @@ Not published. Voices are ElevenLabs recordings, except the owner's opening spee
 | Curt | Callum (**rejected, not used**) | Lily |
 | Shopper | Chris | Matilda |
 | Phone | Eric | Laura |
-| Grandpa / Grandma | Spuds Oxley | Grandma Rachel |
+| Grandpa / Grandma | Spuds Oxley | **Lumi (Google Gemini)**, since 2026-12-27 |
 
 Radio is Daniel, the owner is Bill (his opening speech is Damos), the stranger is River. Guests: Bang Windah is Liam, the cats are Jessica. Lobby: supply keeper Roger, gacha keeper Callum.
 
@@ -66,7 +66,7 @@ below 1 is deeper and slower, above 1 is higher and faster. Keep it between abou
 | What | Why |
 |---|---|
 | The guests MrBeast and IShowSpeed | nobody chose a voice for them yet. A stock voice is fine, never a cloned or imitated one |
-| Grandma and Grandpa: "That's not my name on the order...", "It has always been...", "I already paid...", "Why is it closed?..." | not recorded, the ElevenLabs credits are used up |
+| Grandpa: "That's not my name on the order...", "It has always been...", "I already paid...", "Why is it closed?..." | not recorded, the ElevenLabs credits are used up |
 | Grandpa: waiting outside a closed shop and the angry lines | same reason |
 | Orders of three or more of the same thing | cannot happen now (`RetailCustomerConfig.FETCH`), so not recorded |
 | The old lines of browsing shoppers (`LINES.Total`, `Checkout`, `OutOfStock`, `Blocked`, `Nothing`, `Hollow`) | not used while `FETCH.Enabled` is on |
@@ -88,7 +88,7 @@ Source files are on Pandu's PC in `assets/voice` (`done/paid` = one WAV per clip
 
 ## How it works
 
-- **One sound file per voice.** Each clip is a part of it (`PlaybackRegion`), half a second apart. 995 clips in Gameplay, 12 in the Lobby.
+- **One sound file per voice.** Each clip is a part of it (`PlaybackRegion`), half a second apart. 1010 clips in Gameplay, 12 in the Lobby.
 - **`VoiceBook.Find(voice, text)`** ignores capitals and punctuation. First it looks for the whole sentence. If there is none, it builds the sentence from recorded pieces, longest first.
   The pieces must cover the **whole** text, otherwise it stays silent. So a sentence is never cut off halfway.
 - Single letters and numbers only match plates (capital letters).
@@ -103,19 +103,32 @@ Source files are on Pandu's PC in `assets/voice` (`done/paid` = one WAV per clip
 ## Add or change a line
 
 1. Changing a text in a config makes that line silent, unless the new text can be built from pieces. A new customer name, product or fault needs a recording for **every** voice that says it.
-2. Record it, bring it to about -18 LUFS, add it to the **end** of the voice file, upload the file to the group (100 sounds in 30 days, about 58 used) and wait for "Approved".
+2. Record it, bring it to about -18 LUFS, add it to the **end** of the voice file, upload the file to the group (100 sounds in 30 days, about 59 used) and wait for "Approved".
 3. Set the new id on the `Sound`, and add the row (text, start, seconds) in `VoiceClips`.
 4. **A voice must never tell who is an anomaly.** Normal and strange customers use the same voices. The stranger only says lines whose text already gives it away.
 
+## The grandma voice (Google Gemini)
+
+Pandu chose this voice from five Gemini samples to replace the ElevenLabs grandma. All her lines were recorded again, so the voice never changes in the middle of a talk. 59 clips, 15 more than before.
+
+- **Where:** [Google AI Studio](https://aistudio.google.com/generate-speech), model `gemini-3.8-flash-tts`, the ready-made voice **Lumi**. Free, no card. "Voice Design", voice copying and the big voice library ask for billing: don't use them.
+- **Style text** (use the same one, or she sounds like another person): "A real 78-year-old grandmother from a small American town. Low, worn, naturally aged voice with a soft crackle. Warm, unhurried, everyday conversation. Not acting, not theatrical."
+  Added for several lines at once: "Each line is a separate recording: leave a full second of silence after every line."
+  For the lines outside the locked shop: "She stands outside a locked garage, annoyed and hurt, raising her old voice so somebody inside hears her."
+- **Two takes** of each part. The pauses are not regular, so every clip was cut by the words that were recognised, not by silence.
+- **Go back to the old voice:** put `TemplateBackups["2026-12-27_BeforeGeminiGrandma"].Female_Grandma` and `ScriptBackups["2026-12-27_BeforeGeminiGrandma"].VoiceClips` back. Always both: the clip times belong to one sound file.
+
 ## Licence
 
-Recorded in December 2026 on a **paid ElevenLabs plan (Starter)**, which includes commercial use. The plan ends on 2027-01-26 and has no credits left: new lines need a new month. The opening speech was recorded by Damos for this game. The older recordings from the free plan are no longer used by the game. They are only in
+Recorded in December 2026 on a **paid ElevenLabs plan (Starter)**, which includes commercial use. The plan ends on 2027-01-26 and has no credits left: new lines need a new month. The opening speech was recorded by Damos for this game.
+The grandma was made with the free tier of Google AI Studio. Google does not claim to own what you make, but the terms do not clearly say that free-tier results may be used commercially. Check that before publishing, or record her again. The older recordings from the free plan are no longer used by the game. They are only in
 `ServerStorage.TemplateBackups["2026-12-26_VoiceLinesFreePlan"]`: do not put them back in the game.
 
 ## Tested in Play (solo, PC)
 
 - **One voice per character:** all 26 characters say their hello with the right voice, and the sound is as long as expected at its speed. A script checked that every character has a voice for every fault, answer and name.
   Two real talks from hello to yes or no: grandma (0.97) and grandpa (0.94). Also a shopper (1.092) and a phone call (0.884).
+- **Grandma (Gemini, 2026-12-27):** both characters, whole talks, paying at the counter, "later", "I already paid", keeping the car and all three angry lines, and the shop closing in front of her.
 - **Guests:** Bang Windah and Banana Cat from hello to yes, all sentences with sound. All lines of the three talking guests are found. The two silent ones give no error.
 - **Opening speech:** three times, subtitles fit, skipping stops it.
 - **Coverage by script:** 8349 sentences (every voice with every line, all 108 customer names, all orders of one or two products, plates) find their clips. The four that were missing were recorded afterwards.
@@ -129,6 +142,6 @@ Recorded in December 2026 on a **paid ElevenLabs plan (Starter)**, which include
 - **Nobody has listened to all of it.** A computer checked the words. It is worst at names. Listen to the names and to sentences built from pieces first.
 - Loudness next to rain and engines, two players, a real phone or tablet (memory: about 30 minutes of sound), a full night, the locked-in event and the ending with the escaped customer.
 - First names do not follow the look, so a man can be called Ratna. That was already so, but with a voice you notice it more.
-- Grandma and Grandpa paying at the counter, being locked out and the car being kept: the clips are there, but only the talk outside was played. The body swap clue with an old voice was not played either.
+- Grandpa paying at the counter and the car being kept: the clips are there, but only the talk outside was played. The body swap clue with an old voice was not played either.
 
 Backups: Gameplay `ScriptBackups["2026-12-26_BeforeVoicePerCharacter"]`, before that `2026-12-26_BeforeOpeningAndGuestVoices` and `2026-12-26_BeforePaidVoices`, Lobby `ScriptBackups["2026-12-26_BeforeKeeperVoices"]`. Older: `2026-12-26_BeforeRobloxVoices`, `2026-12-26_BeforeVoices`.

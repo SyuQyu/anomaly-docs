@@ -1,12 +1,12 @@
 # Night events handoff
 
-Written 2026-12-24 (Pandu + Claude). Six short situations, one per night from night 2, each with a warning, one rule and a clear end. The idea and
+Written 2026-12-24, four events added 2026-12-25 (Pandu + Claude). Ten short situations, one per night from night 2, each with a warning, one rule and a clear end. The idea and
 the research are in [NIGHT_EVENTS_PLAN.md](NIGHT_EVENTS_PLAN.md). Pandu and Aizu both said yes on 2026-12-24 and asked for more variety, so the plan's four
-events became six.
+events became six. On 2026-12-25 Aizu asked for even more, so now there are ten.
 
-**Gameplay place only.** The lobby has none of this. Saved v979, not published.
+**Gameplay place only.** The lobby has none of this. Saved v997, not published.
 
-## The six events
+## The ten events
 
 | Id | What happens | What the crew does | How it is lost |
 | --- | --- | --- | --- |
@@ -16,6 +16,10 @@ events became six.
 | `Inspection` | An inspector is on his way | Clear every mess in 100 s. Then only footsteps walk through | Still dirty: the footsteps stop behind the nearest player, then a scare |
 | `Knock` | Somebody knocks at the back door with the voice of a crew member | Leave the door shut | Whoever opens it gets the scare |
 | `FalseCall` | "Dispatch" asks for the back door to be opened. **No objective on the HUD** | Remember the rule on the sheet | Whoever opens it gets the scare |
+| `Box` | A knocking box stands in the shop, far from everybody | Pick it up and throw it in the trash bins within 80 s. Keep walking while you hold it | Standing still with it: a warning after 1.6 s, lost after 4.5 s. Or time up |
+| `Radio` | A second radio plays somewhere, lower and slower each time | Find it by ear and switch it off, three times (45, 36 and 28 s). It gets louder, and for the last 12 s it is marked | One song that plays to its end |
+| `Light` | A pale light without a lamp shows up where somebody looks | Turn your back until it goes out (1.2 s), seven times | Looking for 2.2 s: first time a warning and the light comes closer, second time lost. People on the cameras don't count |
+| `Handles` | All shutters go down. Something tries the doors and shutters one by one | Stand within 9 studs of the banging one for 4 s, five times, 16 s each. With two or more players two at once from round 3 | The second one you miss. Opening the one it is on is lost at once |
 
 ## Rules that hold for all of them
 
@@ -41,12 +45,12 @@ events became six.
 | Shared tools for an event (phases, sounds, players, scare, pay, clean-up) | `ShopSystem.NightEventKit` |
 | The events, one module each | `ShopSystem.NightEvents.<Id>` |
 | Fog on the client | `ShopClient.FogController` |
-| Positions | `Workspace.ShopSetup.Markers.NightEvents`: `Car1` to `Car6`, `Bay1` to `Bay3`, `BackDoor1`, `Lure1` to `Lure3`, `Walk1` to `Walk9` |
-| The empty car, the invisible walker | `ServerStorage.NightEventAssets` |
+| Positions | `Workspace.ShopSetup.Markers.NightEvents`: `Car1` to `Car6`, `Bay1` to `Bay3`, `BackDoor1`, `Lure1` to `Lure3`, `Walk1` to `Walk9`, `Box1` to `Box8`, `Radio1` to `Radio10`, `Light1` to `Light24`, `Handle1` to `Handle5`. **No gaps in the numbers:** the kit stops at the first missing one |
+| The empty car, the invisible walker, the box, the radio, the pale light | `ServerStorage.NightEventAssets` |
 | Fog dome and drifting smoke | `ReplicatedStorage.Shop.WeatherAssets.FogDome`, `FogDrift` |
-| HUD objectives, hints and notices | `Shop.ShiftShared.COPY` (`ObjectiveWords`, `ObjectiveHints`, `Notices`, keys `Fog*`, `CarWatch`, `Dark*`, `Inspect*`, `KnockHold`, `NightEvent*`) |
+| HUD objectives, hints and notices | `Shop.ShiftShared.COPY` (`ObjectiveWords`, `ObjectiveHints`, `Notices`, keys `Fog*`, `CarWatch`, `Dark*`, `Inspect*`, `KnockHold`, `Box*`, `Radio*`, `LightAway`, `Handle*`, `NightEvent*`) |
 
-**One owner each:** `NightEventService` and its kit write `State.NightEvent` (JSON with `Id`, `Phase`, `Until`), `State.FogLevel` and the player attribute
+**One owner each:** `NightEventService` and its kit write `State.NightEvent` (JSON with `Id`, `Phase`, `Until`, and since 2026-12-25 `At`, the path of the thing to mark), `State.FogLevel` and the player attribute
 `NightEventInside`. `ShiftService` is still the only one that writes the clock, `GeneratorService` the only one that switches the lamps
 (`GeneratorService.Blackout(on)`, attribute `Blackout` on the generator).
 
@@ -62,10 +66,23 @@ events became six.
 | `DoorRamService`, `AnomalyDirector`, `MaintenanceService`, `DeliveryService` | Wait while an event runs |
 | `ObjectiveState`, `ShiftController` | Show the event's objective and timer. The stranger car gets the outline and the edge arrow |
 | `RainController` | `RainController.Indoors(position)` is public now, the fog uses it |
+| `HorrorService` | `CarryItem` takes `Holder` (the body part that holds the item), `DropItem(player, model)` is new. A dying player puts the item back at once |
 | `AdminConfig`, `AdminServer` | Section "NIGHT EVENT (BEFORE THE NEXT CUSTOMER)" |
 
 The camera labels were changed to CAM 01 to CAM 05 in the same work (attributes `Label` and `Order` on `Markers.CCTV.Cam01` to `Cam05`). Keep them equal to the
 marker names: texts and scripts say CAM 03 for the front lot.
+
+## The four events of 2026-12-25: good to know
+
+- **The carried box** hangs in front of the chest (`HOLDER = "HumanoidRootPart"`, position = attachment `Grip` in the asset) and lives in `Workspace.NightEvent`, not in the character.
+  In first person the character is invisible, so a box inside it would be too. While it is carried `CanQuery` is off. If you turn that on, the box blocks the view to the bin and
+  the "Throw out" prompt never shows.
+- **Check marker spots in Play, not in Edit.** The shelves in the waiting room only exist while the game runs. Keep a box or radio about 7 studs away from other prompts,
+  otherwise the player presses the wrong one.
+- **`Handle` markers** carry attributes: `Door` (path of the door) or `Shutter` (group in `ShopFrontService`), and `Sound`. The event shuts bays and window and puts them back afterwards.
+- **New kit functions:** `Spots()` (where everybody stands), `Far(markers, points, gap)` (a random marker away from them), `Clear(from, to, ignore)` (free line of sight, looks through glass),
+  `Bystanders()`, `Find(path)`, `MarkerPath(marker)`. `StrangerCar` uses `Clear` and `Bystanders` now instead of its own copy.
+- **Marking something on the HUD:** `kit:Phase("Find", seconds, { At = path })`. `ObjectiveState` turns the path into the outline and the edge arrow.
 
 ## Adding another event
 
@@ -88,3 +105,12 @@ customer" to get there: that ends the night after the customer who is there now,
 - The car can be seen on CAM 03 at `Car1`, `Car3` and `Car6`. A customer's parked car can partly hide it at `Car6`.
 - All HUD texts fit on the Galaxy A06 and the iPhone 17 Pro.
 - **Not tested:** co-op, a real phone, the sounds by ear, Endless (by code no events there), the phone call clue in the same night.
+
+## Tested (Studio, solo, 2026-12-25)
+
+- `Box`: won (thrown out, 25 coins), lost by standing still, lost by time. The holder died: the box went back to its spot and could be picked up again.
+- `Radio`: won (three radios), lost by time. `Light`: won (seven lights), lost on the second long look after one warning.
+- `Handles`: won, lost by missing two, lost at once by opening the service window it was on. The shutters went back to how they were.
+- `StrangerCar`: won again after its code moved to the kit.
+- HUD of the box event on the Galaxy A06 simulator: everything fits.
+- **Not tested:** two doors at once, co-op, a real phone, the sounds by ear, one of the four as the natural event of a night (they were started by hand).

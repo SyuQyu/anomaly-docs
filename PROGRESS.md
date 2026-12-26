@@ -2,6 +2,38 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-26 (Pandu + Claude): everybody speaks now, in the Lobby too (not saved as a version yet, not published)
+
+- **New voices for everything:** 883 clips in Gameplay and 12 in the Lobby, recorded on a paid ElevenLabs plan, so they may be used in the published game. The free-plan test voices from earlier today are out.
+- **New in Gameplay:** walk-in shoppers say their order, the phone caller speaks, the owner speaks in the tutorial, the voice at the back door, the whispers on the cameras, the escaped customer in the ending.
+- **Customers say their name** and the extra oil sentence. The radio spells the plate of a missing car letter by letter.
+- **New in the Lobby:** the supply keeper and the gacha keeper talk. The typing sound is silent while they do.
+- **How:** a sentence is looked up in `VoiceBook`. If it is not recorded as a whole, it is built from recorded pieces. One `Sound` per voice instead of one per line.
+- **Changed scripts:** `VoiceService`, `VoiceConfig`, `CustomerService`, `HorrorService.Complaint`, `RetailCustomerService.say`, `RetailAnomalyCatalog`, `TutorialService.say`, `DispatchService`, `PhoneService`,
+  `NightEventKit.Voice`, `NightEvents.Knock`, `EndingSequenceService`, `CCTVController`, `DialogueController`, `ShopClientConfig`. Lobby: `GachaScreen`, `SupplyCounter`, new `KeeperVoice`.
+- **Moderation rejected two voices** (`Male_Tired`, `Male_Curt`), probably by mistake. They are not used, so men are Chatty or Nervous for now. The group owner can appeal.
+- **If you change a text** that somebody says, or add a name, product or fault: it is silent until it is recorded for every voice that says it. See the handoff.
+- **Tested in Play (solo, PC):** tutorial line, a real customer, a phone call, the knock event, a shopper's order, plates, both Lobby keepers. A script checked 8349 sentences. All scripts compile in both places.
+- **Not tested:** nobody has listened to all of it, loudness next to rain and engines, two players, a real phone, a full night, the locked-in event, the ending with the escaped customer.
+- Backup: Gameplay `ScriptBackups.2026-12-26_BeforePaidVoices`, Lobby `ScriptBackups.2026-12-26_BeforeKeeperVoices`. Details: [VOICE_LINES_HANDOFF.md](VOICE_LINES_HANDOFF.md).
+
+## 2026-12-26 (Pandu + Claude): customers, the radio and the owner really speak (saved Gameplay v1080, not published)
+
+- **You hear a car customer from hello to goodbye:** greeting, what is wrong with the car, both answers to your questions, yes or no, "Is it done?", paying at the counter, and the line when you keep the car.
+- **Four voices do all the talking for now:** men are Tired or Nervous, women are Chatty or Curt. The other four personalities only have three lines, so car customers do not get them until they are recorded.
+  A normal customer and an anomaly use the same recordings, so a voice never gives anything away.
+- **The radio speaks too:** every report of the night events, the police warning, the weather, the guest reports and the calm lines. Switching the radio off cuts it in the middle of the sentence.
+- **The owner speaks** at the start of each night and in the endings.
+- **The radio waits its turn.** Its random lines wait until a customer is done talking (`VoiceConfig.TALK_HOLD`). Before this, both could talk at the same time. Reports about a night event do not wait.
+- **Fewer uploads:** all lines of one voice are in one sound file, and each template plays its own part of it (`PlaybackRegion`). 144 lines, 34 uploads. All approved by moderation.
+- **Test voices only** (replaced the same day, see above). ElevenLabs free plan: not for commercial use, credit needed. The game sells Robux items, so record them again on a paid plan before publishing.
+- **Tested in Play (solo, PC):** the training customer, a real "yes" customer and a real "no" customer from start to end, every counter line in all four voices, the oil sentence, the repeated sentence, the police
+  warning, radio off in the middle, an owner line in an ending. Every recording started and stopped at the right place. All 272 scripts compile, no errors from the new code.
+- **Not tested:** nobody has listened to the new recordings yet. A computer recognised only about half of the sentences for sure. Also open: loudness next to rain and engines, two players, a real phone, a full night.
+- **Still text only:** walk-in shoppers, the tutorial lines of the owner, phone calls, camera whispers, names and plates, and the two shopkeepers in the Lobby.
+- **Saving:** the finished version is v1080. v1076 and v1078 were saved while this was being built, so they can hold an unfinished part of it. Do not go back to those two for the voices.
+- Backup: `ScriptBackups.2026-12-26_BeforeRobloxVoices` (and `2026-12-26_BeforeVoices` from before the first voices). Details: [VOICE_LINES_HANDOFF.md](VOICE_LINES_HANDOFF.md).
+
 ## 2026-12-26 (Aizu + Claude): the Night Notice fits on small phones (saved Gameplay v1078, not published)
 
 - **The bug:** on a small phone the START SHIFT / CLOSE button of the Night Notice was below the screen. The notice opens by itself at the start of a shift, so a phone player could get stuck there.
@@ -53,6 +85,24 @@ Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLI
 - **Not tested:** a real phone, a real controller, two players, the car lift, the last "bag it" step of the oil spill.
 - Known: the needle on the gauge in your hand is part of the picture and always points at about 33. The real pressure is in the panel, as before.
 - Backup: `ScriptBackups.2026-12-26_BeforeNewTools` and `TemplateBackups.2026-12-26_BeforeNewTools`. Details: [HAND_PROPS_HANDOFF.md](HAND_PROPS_HANDOFF.md).
+
+## 2026-12-26 (Pandu + Claude): the shop stays calm while a normal customer is there (saved Gameplay v1057, not published)
+
+Aizu's rule: everything weird belongs to the anomaly, so players don't have to guess. A ghostly thing next to a normal customer made people quarantine the wrong person.
+
+- **While a normal car customer is there, nothing weird happens.** It starts when the car drives onto the lot and ends when the customer is decided and leaves.
+  - Held back: footsteps with nobody there, tools and equipment that move, the voice from the laptop, the recording of a car that has not come yet, the figures in the room (watcher,
+    three blinks, window peek, the loud scares) and the odd things at the shelves and the till (stock that vanishes, wrong labels, a till that rings by itself).
+  - **Still for everybody:** power failure, ceiling drip (without the moan), the false noise and the rat. Those are ordinary bad luck.
+- **With an anomaly customer or an empty lot all of it can happen**, so the horror stays between cars.
+- **What was already running stops** when a normal customer arrives: the event ends, a watcher disappears, the handprint fades.
+- The jack can still slip with a normal customer, but no figure follows.
+- Not changed: night events, the harmless look-alikes of the clues, and walk-in shoppers (they come without a car, so this rule does not cover them).
+- **Tested in Play (solo, PC):** every random event checked against the rule with an empty lot, a normal customer (car arriving, waiting, declined, gone) and an anomaly customer, in both
+  orders. Four running events ended by themselves when the normal customer came. A watcher that stands for 14 s is gone at once. All 267 scripts compile, no errors from the new code.
+- **Not tested:** two players, Endless mode, a real phone, a full night from start to finish, a repair on a normal car up to the report, a night event with the new rule.
+- **Expect fewer scares.** Most customers are normal. If only normal ones are left in the last quarter of the night, the loud scare may not come. Numbers are in `ScareConfig`.
+- Backup: `ScriptBackups.2026-12-26_BeforeNormalCalm`. Details: [SCARE_DIRECTOR_HANDOFF.md](SCARE_DIRECTOR_HANDOFF.md).
 
 ## 2026-12-26 (Aizu + Claude): Q opens a real metal toolbox (saved Gameplay v1053, not published)
 
@@ -187,6 +237,32 @@ Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLI
   the whole tutorial with the new camera (the clue is blocked there; the camera was looked at on a test car). Nobody has judged the footsteps by ear yet.
 - **Also in this save:** whatever Pandu had open in the shared place.
 - Backup: `ScriptBackups.2026-12-25_BeforeUnderFeet`.
+
+## 2026-12-25 (Pandu + Claude): four more night events and four new customer clues (saved Gameplay v997, not published)
+
+Aizu asked for more events and more anomalies, so there is more variety.
+
+- **Night events, 6 to 10.** Still one per night from night 2, no repeats in a run. Details: [NIGHT_EVENTS_HANDOFF.md](NIGHT_EVENTS_HANDOFF.md).
+  - **Box nobody ordered:** a knocking box stands in the shop. Carry it to the trash in 80 s and don't stop walking while you hold it.
+  - **Someone else's radio:** a radio plays somewhere. Find it by ear and switch it off, three times, each time faster.
+  - **Pale light:** a light without a lamp shows up. Turn your back until it goes out, seven times. The second long look is lost.
+  - **Something at the doors:** everything shuts and something tries the doors one by one. Stand at the door it is on.
+- **Customer clues, four new (A17 to A20).** Details: [CAR_CLUES_HANDOFF.md](CAR_CLUES_HANDOFF.md).
+  - **Writing on the glass:** backwards letters appear on the inside of the window while you stand next to the car. Harmless: "WASH ME" in the dust.
+  - **Seat belts:** the scanner counts fastened belts in an empty car, one more with every scan. Harmless: "SENSOR FAULT".
+  - **Signed with a crew name:** the new "Signed by" line on the service order shows a player's name. Harmless: only initials.
+  - **Plates in the trunk:** a pile of plates from other cars, some from cars you served earlier. Harmless: one plate with the car's own number.
+- **Service order:** new line "Signed by" for every customer. The values in that block went from size 15 to 17 so phones can read them.
+- **Fixed on the way:** a carried item (the box, but also the ones from `MaintenanceService`) fell through the floor when the player who held it died. `HorrorService` now puts it
+  back at the moment of death, not only at the respawn.
+- **Admin panel:** four new "Next customer" buttons. The four events show up under NIGHT EVENT by themselves.
+- **Tested in Play (solo, PC):** all four events won and lost. Box: standing still, and time up after its holder died. Radio: time up. Pale light: a warning, then the second
+  long look. Doors: two missed, and opening the service window while something was on it. The stranger car again, because its "who
+  sees it" code moved to the kit. One real customer with the glass writing. The scanner row (1, then 2 belts), the trunk plates and the look-alikes on that same car, the
+  signature by calling the code. Galaxy A06 simulator: box event HUD and the service order. All 261 scripts compile, no errors from the new code.
+- **Not tested:** two doors at once (needs two players), co-op, a real phone, the sounds by ear, a whole customer up to the report with one
+  of the new clues, one of the four events as the natural event of a night (they were started by hand), opening the trunk during a normal job, the glass and trunk positions in the other nine cars during Play.
+- Backups: `ScriptBackups.2026-12-25_BeforeMoreVariety`, `TemplateBackups["WorkOrderUI_2026-12-25_BeforeMoreVariety"]`.
 
 ## 2026-12-24 (Aizu + Claude): new customer clue "the camera is wrong" (saved Gameplay v984, not published)
 

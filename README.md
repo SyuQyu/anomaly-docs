@@ -112,8 +112,8 @@ Read in this order:
 39. [ACHIEVEMENTS_HANDOFF.md](ACHIEVEMENTS_HANDOFF.md): the Achievements screen in the lobby (Awards button), how to add one. Saved Lobby v601, not published.
 40. [PROFILE_HANDOFF.md](PROFILE_HANDOFF.md): the player profile in the lobby (click a name in the crew list), and the saved right/wrong calls.
     Saved Lobby v601, not published.
-41. [NIGHT_EVENTS_HANDOFF.md](NIGHT_EVENTS_HANDOFF.md): six special events, one per night from night 2 (fog, stranger car, lights out, inspection, knock, false call).
-    Saved v979, not published. The idea and research: [NIGHT_EVENTS_PLAN.md](NIGHT_EVENTS_PLAN.md).
+41. [NIGHT_EVENTS_HANDOFF.md](NIGHT_EVENTS_HANDOFF.md): ten special events, one per night from night 2 (fog, stranger car, lights out, inspection, knock, false call, box, radio,
+    pale light, doors). Saved v997, not published. The idea and research: [NIGHT_EVENTS_PLAN.md](NIGHT_EVENTS_PLAN.md).
 42. [PHONE_CALL_HANDOFF.md](PHONE_CALL_HANDOFF.md): the phone on the service counter and the clue "a caller has the same name as the customer here".
     Saved v975, not published.
 43. [CAR_SITTER_HANDOFF.md](CAR_SITTER_HANDOFF.md): the clue "somebody sits at the wheel of a parked car" and the coat that looks like it.
@@ -124,6 +124,10 @@ Read in this order:
     Saved v1008, not published.
 46. [HAND_PROPS_HANDOFF.md](HAND_PROPS_HANDOFF.md): the service order as a real clipboard in gloved hands, with a pencil that writes and a real stamp, the metal toolbox on Q, and the case files as a cardboard folder.
     Saved v1076, not published. The glove models are in [art/hands](art/hands), the tools and the box in [art/tools](art/tools), the folder in [art/folder](art/folder).
+47. [CAR_CLUES_HANDOFF.md](CAR_CLUES_HANDOFF.md): four clues on the car and the papers (writing on the glass, seat belts on the scanner, a crew name as signature,
+    plates in the trunk) and their harmless look-alikes. Saved v997, not published.
+48. [VOICE_LINES_HANDOFF.md](VOICE_LINES_HANDOFF.md): all spoken lines (customers, shoppers, phone, radio, owner, the Lobby keepers), who has which voice, how sentences are built from pieces, how to add one.
+    Paid ElevenLabs recordings. Newer than the saved versions Gameplay v1080 and Lobby v613, not published.
 
 Also here (added 2026-11-21):
 

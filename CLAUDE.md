@@ -41,6 +41,8 @@ shared memory, kept in sync with https://github.com/SyuQyu/anomaly-docs. Read [R
   timers, no random figures. Numbers live in `Shop.ScareConfig`. Details: [SCARE_DIRECTOR_HANDOFF.md](SCARE_DIRECTOR_HANDOFF.md).
 - **Figures (since v905):** camera figures, the door ram and neck scares only happen with an anomaly customer. A new camera figure needs
   `AnomalyPresent = true` in its `Requires`.
+- **Calm with normal customers (since 2026-12-26):** nothing weird happens while a normal car customer is there. A new weird random event needs `NotWithNormal = true` in its
+  `Requires`. Scares that ask `ScareDirector` get this for free. Details: [SCARE_DIRECTOR_HANDOFF.md](SCARE_DIRECTOR_HANDOFF.md).
 - **A new customer clue** needs an entry in `AnomalyDefinitions`, a line in `BlackboardShared.SIGNS`, and something similar but harmless on normal customers.
   Examples: [PHONE_CALL_HANDOFF.md](PHONE_CALL_HANDOFF.md), [CAR_SITTER_HANDOFF.md](CAR_SITTER_HANDOFF.md),
   [WRONG_CAMERA_HANDOFF.md](WRONG_CAMERA_HANDOFF.md),

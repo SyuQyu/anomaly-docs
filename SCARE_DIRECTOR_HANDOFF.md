@@ -55,8 +55,32 @@ It always says no during the tutorial and when no shift is running.
 - **A new camera figure:** put `AnomalyPresent = true` in its `Requires`. Other code asks `AnomalyDirector.AnomalyPresent()`, or
   `AnomalyDirector.IsAnomaly(model)` for one customer.
 - `AnomalyDebug` and the admin panel skip this rule, so you can still test at any time.
-- Scares in the room (door, box, window, watcher, blinks) are not tied to it.
+- Scares in the room (door, box, window, watcher, blinks) don't need an anomaly customer, but since 2026-12-26 they stay away from normal ones. See the next section.
 - Since v906 medium and loud scares can start with customer 1 (owner decision). They used to start with customer 2.
+
+## Calm while a normal customer is there (Aizu's rule, 2026-12-26, saved v1057)
+
+Everything weird belongs to the anomaly. A player who sees something ghostly next to a normal customer would blame that customer.
+
+| Who is on the lot | Weird events and scares |
+| --- | --- |
+| Nobody | allowed |
+| Anomaly car customer | allowed |
+| Normal car customer, not decided yet | **held back** |
+| Normal car customer, released or quarantined (`Leaving`) | allowed again |
+| Normal car customer, turned away in the talk | held back until the car is gone |
+
+- `AnomalyDirector.NormalPresent()` is the only place that knows. It is server only. Never put it in an attribute or send it to a client, it would give the answer away.
+- `ShiftService.serve` calls `AnomalyDirector.Expect(spec)` before the car drives in, so the calm starts on the road and not at the parking spot. `Expect(nil)` clears it.
+- **Scares:** `ScareDirector.Can`, `Take` and `Scene` answer no by themselves (`ScareDirector.Hushed()`). Nothing to do for a new scare.
+  - Levels in `ScareConfig.ORDINARY` (the rat) are not held back.
+  - `Can(player, level, kind, true)` asks only for the budget. The jack uses it: it slips, but `HorrorService.Scare` shows no figure.
+- **Random events:** put `NotWithNormal = true` in the `Requires` of every new weird event. It is not picked with a normal customer, and it ends when one arrives.
+  Leave it out only for ordinary bad luck (`PowerFailure`, `CeilingDrip`, `FalseAlarm`).
+- `ScareService.Settle()` clears what a player already sees or hears: footsteps, waiting blinks, the watcher, the handprint. It is sent for **every** arriving customer, so it tells nothing.
+  A three blinks scare that already started plays to its end (a few seconds).
+- `AnomalyDebug`, `ScareDebug` and the admin panel skip the rule.
+- Walk-in shoppers are not covered.
 
 ## The new scares
 
@@ -237,4 +261,5 @@ the game as soon as another window is in front. The Studio log shows it as `mute
 - The Roblox maturity questionnaire: the owner should answer it again before publishing, since the scares are stronger now.
 
 Backups: `ServerStorage.ScriptBackups.2026-12-23_BeforeScarePackage1` , `2026-12-23_BeforeLouderRam`,
-`2026-12-23_BeforePowerCut`, `2026-12-23_BeforeLensStare`, `2026-12-23_BeforeLensChase` and `2026-12-23_BeforeChaseFast`.
+`2026-12-23_BeforePowerCut`, `2026-12-23_BeforeLensStare`, `2026-12-23_BeforeLensChase`, `2026-12-23_BeforeChaseFast` and
+`2026-12-26_BeforeNormalCalm`.

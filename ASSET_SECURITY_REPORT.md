@@ -1166,3 +1166,36 @@ upload and load in Studio. Loading was not checked on a live server.
 **Not from the Toolbox.** The folder is our own model, made with the Blender scripts in [art/folder](art/folder) and uploaded to group 225192202 as model 138085218571135. The inserted import had only Models,
 MeshParts and one PackageLink, no scripts. It was deleted after the parts were copied. No new sounds: the folder uses 9125723307, already in the game, at three speeds. Textures 76501275397596 (folder) and
 130021643651887 (papers) come from the same upload and load in Studio. Loading was not checked on a live server.
+
+## Voice recordings (2026-12-26, Pandu + Claude)
+
+**Not from the Toolbox.** Made by us with a paid ElevenLabs plan (see [CREDITS.md](CREDITS.md)) and uploaded to group 225192202. They are plain sounds, so there are no scripts or descendants to inspect.
+
+| Voice | ElevenLabs voice | Sound id | Length | Clips in it | Moderation | Decision |
+|---|---|---|---|---|---|---|
+| `Male_Tired` | Brian | 130335088991399 | 172.6 s | 69 | Rejected | not used in the game |
+| `Female_Tired` | Sarah | 114737704098789 | 178.2 s | 69 | Approved | STATIC ASSET |
+| `Male_Nervous` | Liam | 83093375034271 | 171.8 s | 70 | Approved | STATIC ASSET |
+| `Female_Nervous` | Jessica | 129395585847365 | 179.3 s | 69 | Approved | STATIC ASSET |
+| `Male_Chatty` | George | 113376172359972 | 174.2 s | 69 | Approved | STATIC ASSET |
+| `Female_Chatty` | Alice | 75225490619032 | 182.8 s | 69 | Approved | STATIC ASSET |
+| `Male_Curt` | Callum | 126535397846607 | 175.0 s | 69 | Rejected | not used in the game |
+| `Female_Curt` | Lily | 109857303250287 | 172.5 s | 69 | Approved | STATIC ASSET |
+| `Male_Shopper` | Chris | 87682967400909 | 100.7 s | 62 | Approved | STATIC ASSET |
+| `Female_Shopper` | Matilda | 130331568453224 | 109.2 s | 62 | Approved | STATIC ASSET |
+| `Male_Phone` | Eric | 110678738651080 | 48.9 s | 30 | Approved | STATIC ASSET |
+| `Female_Phone` | Laura | 126816472584473 | 50.6 s | 30 | Approved | STATIC ASSET |
+| `Radio` | Daniel | 136404933117653 | 296.0 s | 90 | Approved | STATIC ASSET |
+| `Owner` | Bill | 118097106610572 | 66.3 s | 21 | Approved | STATIC ASSET |
+| `Stranger` | River | 126721485310048 | 59.0 s | 35 | Approved | STATIC ASSET |
+| `Supply` | Roger | 74936355505986 | 4.7 s | 2 | Approved | STATIC ASSET |
+| `Gacha` | Callum | 130123502024464 | 26.3 s | 10 | Approved | STATIC ASSET |
+
+**Two files were rejected by moderation** (`Male_Tired`, `Male_Curt`). The words are the normal customer lines, the same as in the approved female versions. We do not know which clip it was. They were not
+uploaded again and nothing in the game uses them. Only the group owner can appeal.
+
+`Radio` was uploaded twice: 74327384383138 (Approved) misses four calm lines and is not used any more.
+
+The earlier free-plan recordings (six long files and 28 short ones, all Approved) are out of the game. Their ids are on the sounds in `ServerStorage.TemplateBackups["2026-12-26_VoiceLinesFreePlan"]`.
+
+Limits: loading was checked in Studio only, not on a live server.

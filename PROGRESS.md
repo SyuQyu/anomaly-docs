@@ -2,6 +2,35 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-26 (Aizu + Claude): two full nights played, bug list and ideas (nothing changed in the place)
+
+Easy, night 1 and night 2, solo on PC in Studio Play. Both cleared: 4 car customers, 3 shoppers, 0 strikes, both anomalies held. A script did the walking and lost about 5 minutes per night, so the times below are
+longer than for a real player.
+
+**Works well:** 60 fps, no errors from game scripts in the log, money adds up, battery, paint and tire jobs, paper journal, stamps, scanner, phone and saved messages, power cut, lockdown, tow truck, closing time during a lockdown.
+Calling the customer before the repair is allowed, and then only QUARANTINE can be stamped.
+
+**Bugs, worst first (none fixed yet):**
+
+- [ ] **The radio can accuse a normal customer.** From night 2 `DispatchService.randomPlate` reads out the plate of any car on the lot as missing ("Do not approach the driver"), anomaly or not. Trusting it can cost a strike.
+  Nothing in the docs says this is a false lead on purpose. **Owner decision needed.**
+- [ ] **The night event can be skipped.** `NightEventService.BeginNight` picks customer 2 or a later one at random. In both nights the last car never arrived before closing time, so night 2 had no event.
+- [ ] **Shift report too long.** `AnomalyDirector` `Kit.Finding` adds a line at every escalation without checking for doubles: 13 entries for one customer, only 7 different. The last lines fall off the report.
+- [ ] **No door works while you carry trash** (`HorrorController.focusTrash` sets every other prompt to 0). You have to walk around. With bays and doors shut a player could be locked in: read in the code, not tested.
+- [ ] **Lockdown says GET INSIDE THE OFFICE while you stand inside,** right behind the closed door. `Markers.Areas.Office` ends at z 50, the door is at z 51.75.
+- [ ] **The repair card stays on screen** after battery and paint jobs, over the paper and even after the car left. `ProcedureController` ignores `PromptHidden` while the mini-game runs. Tires are fine. Paint also says SCAN TO CHECK.
+- [ ] **Wrong objective while the next customer waits for a clean shop:** the notice says clean up, the objective says RESTOCK (`ObjectiveState.Resolve` puts Restock before Clean). The hold can last 180 s (`CLEAN_HOLD_MAX`), and new
+  mess can appear during it.
+- [ ] **Robux items sit where you press E for the customer:** "Scare Everyone R$49" is the prompt you see at the counter.
+- [ ] Small: "one spark plugs (4)" (also recorded as a voice line), "Mop up" needs the broom, "Unclamp the charger" is wider than its box, the objective says CALL for about 3 s after RELEASED, the scanner window stays open during a
+  repair, the radio text covers buttons, the power cut has a notice but no objective, cleaning money is not in the report, the clock on the report says 00:50 while the HUD says 00:12.
+
+**Repeats:** 4 car customers used 2 greetings (one greeting per personality), the radio has 4 calm lines and said one of them 5 times. New lines need a recording ([VOICE_LINES_HANDOFF.md](VOICE_LINES_HANDOFF.md)).
+
+**Ideas (not decided):** tick on the paper what looks wrong and get paid for every right tick; something at the trash bins at night; a fifth repair job (broken headlight); more greetings and radio lines.
+
+**Not tested:** night 3, the night events, overheating, a wrong decision, phone, controller, two players. Nobody listened to the sound.
+
 ## 2026-12-26 (Pandu + Claude): voices fit the character, Damos is the owner, guests speak (not saved as a version yet, not published)
 
 - **Every character sounds like they look.** Old customers have a real grandma or grandpa voice with their own words, young ones a young voice. Two people with the same voice differ in pitch and pace.

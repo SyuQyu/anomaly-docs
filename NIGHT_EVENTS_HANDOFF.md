@@ -25,6 +25,7 @@ events became six. On 2026-12-25 Aizu asked for even more, so now there are ten.
 
 - **Story nights only**, from night 2 (`FROM_NIGHT`). One per night, no repeats in a run. Not in the tutorial, not in Endless.
 - **It starts between two customers**, before a random customer from the second one on. Shoppers finish and leave first.
+- **It is never too late (since v1098):** if the shop time left may not be enough for one more customer, it starts before the next one (`NightEventService.Late`, `NightEventConfig.LATE_MARGIN`).
 - **The closing time waits** while an event runs (`shift.HeldAt`), so nobody misses the quota because of it. Exception: `FalseCall`. A stopped clock
   would give the lie away.
 - **The rule stands on the EMPLOYEE RULES sheet that night** (last line, written by hand). About 14 s after the night starts a notice says somebody added a line.

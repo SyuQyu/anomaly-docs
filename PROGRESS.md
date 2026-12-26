@@ -2,6 +2,18 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-26 (Aizu + Claude): the Night Notice fits on small phones (saved Gameplay v1078, not published)
+
+- **The bug:** on a small phone the START SHIFT / CLOSE button of the Night Notice was below the screen. The notice opens by itself at the start of a shift, so a phone player could get stuck there.
+- **Now:** on a screen lower than 480 px the notice is wide and short: no letterhead, the rules use the full width, and "- The owner" stands beside the button. The whole notice and the button are on the screen.
+  PC and tablets look the same as before.
+- The button on a phone says START SHIFT. Before the first touch it said "START SHIFT [ENTER]".
+- Where: `ShopClient.BriefingController` (`layout`), `ShopClientConfig.BRIEFING_SHORT`, `StarterGui.BriefingUI.Dim.Sheet` (`Actions.Signature` is new, paper and button row follow the width of the sheet).
+- **Tested in Play:** Galaxy A06 (text 14 px, tapped START SHIFT and CLOSE), iPhone 7 (13 px), iPhone 16 Pro (15 px), iPad 9 and PC (Enter). All in the simulator. For the test of "opens by itself" the start of
+  the shift was faked on the client.
+- **Not tested:** a real phone, a real controller.
+- Backup: `ScriptBackups.2026-12-26_BeforeNoticeFit` and `TemplateBackups.2026-12-26_BeforeNoticeFit`.
+
 ## 2026-12-26 (Aizu + Claude): the case files are a real folder in your hands (saved Gameplay v1076, not published)
 
 - **Step 4, the last step of the paper journal and toolbox plan.** The flat case file screen is gone.
@@ -17,7 +29,7 @@ Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLI
   test cases: 0, 1, 2, 4 and 10 cases, a new case while the folder is open, the end of the shift with the three longest findings, all keys, mouse, wheel, click beside it, a camera shot starting, respawn, the folder
   while the stamp choice is up (the paper comes back after), a dark spot. 60 frames per second. Galaxy A06 simulator: open, tabs, case, X. Smallest text there is about 11 px. No errors from the new code.
 - **Not tested:** a real phone, a real controller, two players, the Reduce Motion setting.
-- **Found, not fixed:** on a small phone (Galaxy A06 simulator) the button that closes the Night Notice is below the screen. The notice opens by itself at the start of a shift, so a phone player could get
+- **Found, fixed in v1078:** on a small phone (Galaxy A06 simulator) the button that closes the Night Notice is below the screen. The notice opens by itself at the start of a shift, so a phone player could get
   stuck there. `BriefingUI` is 414 px high there, the screen 338.
 - Backup: `ScriptBackups.2026-12-26_BeforeCaseFolder` and `TemplateBackups.2026-12-26_BeforeCaseFolder`. Details: [HAND_PROPS_HANDOFF.md](HAND_PROPS_HANDOFF.md).
 

@@ -29,6 +29,7 @@ Built 2026-12-24 (Aizu + Claude), owner decision from two screenshots. Saved v92
 - Pictures: `art/terminal-ui/` (the script `make_terminal_art.py` makes them).
 
 **A new screen:** clone a matching panel, use `UITheme`, then run `Overflow` on it and look at it on the Galaxy A06 simulator.
+A tall panel gets too small there if you only shrink it. The Night Notice (`BriefingController`, `BRIEFING_SHORT`) shows the other way: wide and short below 480 px height.
 
 ## Phone rules
 

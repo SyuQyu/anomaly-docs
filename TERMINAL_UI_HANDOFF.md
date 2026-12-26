@@ -12,7 +12,7 @@ Built 2026-12-24 (Aizu + Claude), owner decision from two screenshots. Saved v92
 - **Lines:** 2 px, no rounded corners, no 3D button edges.
 - **Keys** are written `[E]`: use `UITheme.Key(text)`.
 - **Patterns** stay faint. Strong ones made the owner dizzy.
-- **Exception:** things you hold are real objects, not terminal panels. The service order is a paper clipboard and Q opens a metal toolbox instead of the tool wheel ([HAND_PROPS_HANDOFF.md](HAND_PROPS_HANDOFF.md)).
+- **Exception:** things you hold are real objects, not terminal panels. The service order is a paper clipboard and Q opens a metal toolbox instead of the tool wheel, the case files are a cardboard folder ([HAND_PROPS_HANDOFF.md](HAND_PROPS_HANDOFF.md)).
 - Text that floats over the world: white or yellow with `TextStrokeTransparency` 0.15, design size 16 or more.
 
 ## Where things are

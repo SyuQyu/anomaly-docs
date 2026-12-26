@@ -1160,3 +1160,9 @@ Limits: chosen by measuring loudness and timing, nobody has listened to them yet
 **Not from the Toolbox.** All tools and the box are our own models, made with the Blender scripts in [art/tools](art/tools) and uploaded to group 225192202 as model 124250128796444. The inserted import was
 inspected: only Models, MeshParts and one PackageLink, no scripts. The import was deleted after the parts were copied. No new sounds. Textures 79928612492360 (tools) and 120301008125131 (box) come from the same
 upload and load in Studio. Loading was not checked on a live server.
+
+## Case folder (2026-12-26, Aizu + Claude)
+
+**Not from the Toolbox.** The folder is our own model, made with the Blender scripts in [art/folder](art/folder) and uploaded to group 225192202 as model 138085218571135. The inserted import had only Models,
+MeshParts and one PackageLink, no scripts. It was deleted after the parts were copied. No new sounds: the folder uses 9125723307, already in the game, at three speeds. Textures 76501275397596 (folder) and
+130021643651887 (papers) come from the same upload and load in Studio. Loading was not checked on a live server.

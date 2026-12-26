@@ -89,7 +89,7 @@ clients is redacted (no Truth / Anomalies / Findings / Reputation) until `shift.
 - `UITheme`: colour tokens (Charcoal 171A18, Panel 292E29, Olive 303A31, Paper C5BEA8, PaperDark AFA58D, Sage, Brass,
   Crt A8C79A, Amber C19B53, Red A34B43, Ink 24221D, InkFaded, Light, LightDim…) and fonts (Oswald display,
   RobotoMono technical, Source Sans body, Special Elite stamps).
-- `State` (attributes = shared game state), `Remotes`, `UIAssets.SedanPhoto` (stripped car for the case-file photo).
+- `State` (attributes = shared game state), `Remotes`, `UIAssets.SedanPhoto` (old case-file photo, not used since v1076), `CasePhotos` (car models for the photo in the case folder, filled by the server).
 
 ### Server — `ServerScriptService.ShopSystem`
 - `ShopServer` (Script): starts Tool, Repair, Workshop, Decision, WaitingRoom services, Shift.

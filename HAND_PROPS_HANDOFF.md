@@ -1,13 +1,13 @@
-# Things you hold: the service order as real paper, the tools in a real toolbox
+# Things you hold: the service order as real paper, the tools in a real toolbox, the case files in a real folder
 
-Built 2026-12-25 (Aizu + Claude), owner decision from two screenshots. Saved Gameplay v1065 (new tools and box, 2026-12-26), not published.
+Built 2026-12-25 (Aizu + Claude), owner decision from two screenshots. Saved Gameplay v1076 (case folder, 2026-12-26), not published.
 
 ## The plan
 
 1. **Done:** hands, clipboard and paper, with the same text as the old popup. Then the owner asked for better hands: new gloves and a paper that moves (v1034).
 2. **Done:** the pencil hand draws the check marks and writes the findings. A real stamp for Release / Quarantine (v1040).
 3. **Done:** the tool wheel (Q) is a metal toolbox: the lid opens, every tool has its place, the hand takes the tool. Keys 1 to 4 stay instant (v1053). Then the owner asked for tools that everybody recognises: new models for all tools and the box (v1065).
-4. Later: the case file as a real folder.
+4. **Done:** the case files are a real folder (v1076).
 
 The gloves are the same for everybody. The fingers don't bend one by one, each hand is one fixed pose.
 
@@ -32,6 +32,14 @@ The gloves are the same for everybody. The fingers don't bend one by one, each h
 | Lid, lifting tools, finger, card text | `ShopClient.ToolboxView` |
 | Toolbox numbers and texts | `ShopClientConfig.TOOLBOX`, `ToolShared.COPY.Toolbox` |
 | Toolbox sounds, click area, X for touch | `StarterGui.ToolWheelUI` |
+| Case folder model | `ReplicatedStorage.Shop.HandProps.CaseFolder` |
+| Texts in the folder | `StarterGui.CaseIndex`, `CaseEvidence`, `CaseRecords`, `CaseNotes`, `CasePhoto` (SurfaceGuis) |
+| Which case and page, keys, mouse, touch | `ShopClient.CaseFileController` (kept its old name) |
+| Cover, sheets and finger moving | `ShopClient.CaseFolderView` |
+| Writing the texts and the photo | `ShopClient.CaseFolderPaper` |
+| Car models for the photo | `ShopSystem.CasePhotoService` puts them in `ReplicatedStorage.Shop.CasePhotos` |
+| Folder numbers and texts | `ShopClientConfig.CASE_FOLDER`, `CASE_PHOTO`, `CASE_STATUS`, `ShiftShared.COPY.Cases` |
+| Folder sounds, click area, X for touch | `StarterGui.CaseFileUI` |
 
 ## How it works
 
@@ -44,7 +52,7 @@ The gloves are the same for everybody. The fingers don't bend one by one, each h
 - **`HudCover.Set(key, true, true)`** is a light cover: the HUD hides, but `IsCovered()` stays false. So reading the order doesn't hold back scares.
 - **Text size:** every text on the paper has a `UITextSizeConstraint`, so Roblox's Text Size setting can't push it out of its box. New texts need one too.
 - **Light:** `WorkOrderPaper.LightInfluence` 0.55. Higher is darker in a dark room.
-- `TerminalSkin` skips `WorkOrderUI` and `WorkOrderPaper` (`TerminalSpec.SKIP`).
+- `TerminalSkin` skips `WorkOrderUI`, `WorkOrderPaper`, `CaseFileUI` and the five `Case...` pages (`TerminalSpec.SKIP`).
 - Weight: about 7,200 triangles on screen, only while the paper is up. The glove that is not in use (about 3,000) waits behind the camera. The model leaves the world when it is put away.
 
 ## How the paper moves
@@ -99,6 +107,41 @@ Every part in the model can have an attribute. `HandPropView` reads them once, s
   rotation, because our worker body has it turned differently than normal avatars. The bucket is a normal Roblox Tool: its `Grip` is set so it hangs from the handle.
 - **Lamp:** `Base.Glow`. Without it the box is too dark in a dark room.
 - The model stays loaded in `ReplicatedStorage` and is only in the world while you see it.
+
+## The case folder
+
+- **Groups:** `Back`, `Cover`, `Evidence`, `Records`, `Notes` and `Left` (the left hand). `CaseFolderView` moves them every frame. The cover turns around the attachment `Back.Spine` (`SHUT` 169 degrees, a small
+  spring: `STIFFNESS`, `DAMPING`, `BOUNCE`).
+- **Turning a page:** the sheet slides to the right (`SLIDE`), goes on top of the stack half way, and slides back (`TURN_SECONDS`). With a new case all three sheets go together and the texts change while they
+  are out.
+- **Texts of covered sheets are hidden.** Roblox draws a SurfaceGui a little in front of its part, so the text of a lower sheet would shine through the sheet on top. That is why each page has a `Page`
+  frame that `CaseFolderPaper.Cover` switches off. The tab label is outside that frame and stays.
+- **Mouse and touch** use the invisible sheets `FaceIndex` and `FaceEvidence`: `TABS` and `ROW_FROM` / `ROW_STEP` say where the tabs and rows are, from 0 to 1. Move a row in the UI and you have to change these too.
+- **The `Tip` of the pointing hand must be turned the same way as `Reach`**, or the hand is twisted and you look into the sleeve.
+- **Photo:** when a car is held or refused, the server copies the car model once, only the visible parts without scripts (`VehicleConfig.PHOTO_SKIP` leaves the underbody out). The client paints it in the
+  colour of the case. The log entry needs `Template` for it. `UIAssets.SedanPhoto` is not used any more.
+- **It is a full cover** (`HudCover.Set("CaseFolder", true)`), so scares wait, like with the old screen. A camera shot or a respawn takes it away at once.
+- **Ink colours:** keep them dark. On the phone simulator the paper is brighter and light brown text was hard to read.
+- Weight: about 1,400 triangles and two textures, plus the hands and the car in the photo. Only in the world while you see it.
+
+## Meshes: case folder
+
+Our own, built by script in Blender: [art/folder](art/folder). `build.sh` makes everything again in about 10 seconds (paper pictures with `paper.py`, shapes with `folder.py`, then `out/CaseFolder.glb`).
+Uploaded as model 138085218571135 (group 225192202), version 2. `out/info.json` has the size and centre of every part.
+
+| Part | Mesh | Triangles |
+|---|---|---|
+| `Back` | 124932337231023 | 148 |
+| `Cover` | 71417965738709 | 52 |
+| `IndexCard` | 140034508105095 | 92 |
+| `Stack` | 109561615437817 | 180 |
+| `SheetEvidence` | 110628396226568 | 188 |
+| `SheetRecords` | 110066049580166 | 188 |
+| `SheetNotes` | 132049126224410 | 188 |
+| `Photo` | 93074978744028 | 60 |
+| `Clip` | 96264395535093 | 320 |
+
+Textures: folder 76501275397596, papers 130021643651887. For another paper colour, change `paper.py`, upload the GLB again with PATCH and only copy the new `TextureID`s.
 
 ## Meshes: tools and box
 

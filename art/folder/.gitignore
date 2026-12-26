@@ -1,0 +1,5 @@
+img/
+out/*
+!out/CaseFolder.glb
+!out/info.json
+__pycache__/

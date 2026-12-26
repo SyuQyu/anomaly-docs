@@ -2,6 +2,25 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-26 (Aizu + Claude): the case files are a real folder in your hands (saved Gameplay v1076, not published)
+
+- **Step 4, the last step of the paper journal and toolbox plan.** The flat case file screen is gone.
+- **What you see:** a brown cardboard folder comes up with CASE FILES on the front. The left hand opens the cover. Left is an index card with all cases, right are three sheets with coloured tabs:
+  EVIDENCE (red), RECORDS (blue) and NOTES (yellow lined paper).
+- **Changing page:** the hand points at the tab, pulls that sheet out and puts it on top. For another case the whole stack is swapped. More than 7 cases: the list scrolls along.
+- **The photo shows the real car now**, clipped to the sheet: the same model and colour as the car you held (it was always the same sedan before).
+- **Controls are the same:** open it from the menu or from the shift report. Q / E page, Up / Down case, Backspace away. New: click a tab or a case, mouse wheel, click beside the folder to put it away.
+  Phone: tap a tab or a case, X or a tap beside it closes. The joystick is hidden while the folder is up.
+- **Fixed on the way:** the SERVICE ORDER [J] button hides while the case files, the menu, the cameras or another full screen is up. It did nothing there anyway.
+- The folder is our own model, made with the Blender scripts in [art/folder](art/folder). Uploaded to group 225192202 as model 138085218571135. No Toolbox assets, no new sounds.
+- **Tested in Play (solo, PC):** a real shift with a real customer: took the job, called them to the counter, stamped QUARANTINE, and the case was in the folder with the right car, colour and texts. With
+  test cases: 0, 1, 2, 4 and 10 cases, a new case while the folder is open, the end of the shift with the three longest findings, all keys, mouse, wheel, click beside it, a camera shot starting, respawn, the folder
+  while the stamp choice is up (the paper comes back after), a dark spot. 60 frames per second. Galaxy A06 simulator: open, tabs, case, X. Smallest text there is about 11 px. No errors from the new code.
+- **Not tested:** a real phone, a real controller, two players, the Reduce Motion setting.
+- **Found, not fixed:** on a small phone (Galaxy A06 simulator) the button that closes the Night Notice is below the screen. The notice opens by itself at the start of a shift, so a phone player could get
+  stuck there. `BriefingUI` is 414 px high there, the screen 338.
+- Backup: `ScriptBackups.2026-12-26_BeforeCaseFolder` and `TemplateBackups.2026-12-26_BeforeCaseFolder`. Details: [HAND_PROPS_HANDOFF.md](HAND_PROPS_HANDOFF.md).
+
 ## 2026-12-26 (Aizu + Claude): new tool models and a new toolbox that everybody recognises (saved Gameplay v1065, not published)
 
 - **Why:** the owner said the old tools were hard to recognise for normal players. Every tool is now the version people know from real life, with big shapes and bright colours.

@@ -2,6 +2,27 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-26 (Aizu + Claude): new tool models and a new toolbox that everybody recognises (saved Gameplay v1065, not published)
+
+- **Why:** the owner said the old tools were hard to recognise for normal players. Every tool is now the version people know from real life, with big shapes and bright colours.
+  - **Tire gauge:** a round red dial with numbers, a hose and "PSI / TIRE" on it.
+  - **Scanner:** a yellow handheld with a car on the screen, buttons and a plug on a cable.
+  - **Jack:** a red floor jack with wheels and a long handle, "2 TON" on the side.
+  - **Wrench:** a silver open-end wrench. For the wheel nuts you now see a bent wheel wrench with a red grip instead of the electric impact driver.
+  - **Broom:** wooden stick with yellow bristles. **Oil kit:** a blue bucket with a spray bottle, a brush and a glove, "OIL CLEANER" on the front.
+- **Toolbox:** a red metal box with two latches. The lid folds up at the back like a real one, the tools stand up behind each other's names, and the names are on the front. The broom or oil kit has its
+  own place on the right now (it was in the lid).
+- **Changed everywhere:** in your hand, in other players' hands, in the box, the small icon on the TOOLS button, the cleaning rack, under the car and in the wheel mini-game.
+- **Fixed on the way:** the jack under the car never made a sound (now you hear pumping, the clunk and the lowering). Other players saw your tool upside down. The bucket hung sideways. If you changed from the
+  jack to the wrench in the middle of a tire job, a huge wrench hung in the corner of the screen. On phones the tool in your hand was behind the TOOLS button, now it is beside it.
+- The text in the wheel mini-game says "THE WHEEL WRENCH IS ON THE NUT" (it said impact driver).
+- The models are our own, made with Blender scripts in [art/tools](art/tools). Uploaded to group 225192202 as model 124250128796444. No Toolbox assets, no new sounds.
+- **Tested in Play (solo, PC, tutorial):** take, swap and put back every tool, keys 1 to 4, broom and oil kit in the box, a whole tire change (gauge, scanner, jack, line up, nuts, lower), sweeping a mess,
+  pouring and scrubbing an oil spill, tools seen from outside, dark spots. 60 frames per second with the box open. Galaxy A06 simulator: open, take, swap, X, all four tools in the hand. No errors from the game.
+- **Not tested:** a real phone, a real controller, two players, the car lift, the last "bag it" step of the oil spill.
+- Known: the needle on the gauge in your hand is part of the picture and always points at about 33. The real pressure is in the panel, as before.
+- Backup: `ScriptBackups.2026-12-26_BeforeNewTools` and `TemplateBackups.2026-12-26_BeforeNewTools`. Details: [HAND_PROPS_HANDOFF.md](HAND_PROPS_HANDOFF.md).
+
 ## 2026-12-26 (Aizu + Claude): Q opens a real metal toolbox (saved Gameplay v1053, not published)
 
 - **Step 3 of the paper journal and toolbox plan.** Step 4 (the case file as a real folder) waits until the owner tried this.

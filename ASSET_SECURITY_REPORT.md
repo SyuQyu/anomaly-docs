@@ -1154,3 +1154,9 @@ Only the audio IDs are used, on our own Sounds in `StarterGui.ToolWheelUI`. No T
 The two new glove poses are our own meshes, not Toolbox assets. The box is made of parts and unions in Studio. The tools in it are copies of the tool models that were already in the game.
 
 Limits: chosen by measuring loudness and timing, nobody has listened to them yet. Loading was checked in Studio only, not on a live server.
+
+## New tools and toolbox (2026-12-26, Aizu + Claude)
+
+**Not from the Toolbox.** All tools and the box are our own models, made with the Blender scripts in [art/tools](art/tools) and uploaded to group 225192202 as model 124250128796444. The inserted import was
+inspected: only Models, MeshParts and one PackageLink, no scripts. The import was deleted after the parts were copied. No new sounds. Textures 79928612492360 (tools) and 120301008125131 (box) come from the same
+upload and load in Studio. Loading was not checked on a live server.

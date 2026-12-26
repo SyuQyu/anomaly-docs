@@ -1,12 +1,12 @@
 # Things you hold: the service order as real paper, the tools in a real toolbox
 
-Built 2026-12-25 (Aizu + Claude), owner decision from two screenshots. Saved Gameplay v1053 (toolbox), not published.
+Built 2026-12-25 (Aizu + Claude), owner decision from two screenshots. Saved Gameplay v1065 (new tools and box, 2026-12-26), not published.
 
 ## The plan
 
 1. **Done:** hands, clipboard and paper, with the same text as the old popup. Then the owner asked for better hands: new gloves and a paper that moves (v1034).
 2. **Done:** the pencil hand draws the check marks and writes the findings. A real stamp for Release / Quarantine (v1040).
-3. **Done:** the tool wheel (Q) is a metal toolbox: the lid opens, every tool has its place, the hand takes the tool. Keys 1 to 4 stay instant (v1053).
+3. **Done:** the tool wheel (Q) is a metal toolbox: the lid opens, every tool has its place, the hand takes the tool. Keys 1 to 4 stay instant (v1053). Then the owner asked for tools that everybody recognises: new models for all tools and the box (v1065).
 4. Later: the case file as a real folder.
 
 The gloves are the same for everybody. The fingers don't bend one by one, each hand is one fixed pose.
@@ -26,7 +26,8 @@ The gloves are the same for everybody. The fingers don't bend one by one, each h
 | Numbers to tune | `ShopClientConfig.HAND_PROPS` (movement) and `ORDER_VIEW` (size on screen), `ORDER_PENCIL`, `ORDER_STAMP`, `DECISION_PRINT` |
 | Tab button, X for touch, sounds | `StarterGui.WorkOrderUI` |
 | Toolbox model | `ReplicatedStorage.Shop.HandProps.Toolbox` |
-| Labels in the box, card in the lid | `StarterGui.ToolboxTray`, `StarterGui.ToolboxLid` (SurfaceGuis, 1000 x 1000) |
+| Names on the front, card in the lid | `StarterGui.ToolboxTray` (1500 x 120), `StarterGui.ToolboxLid` (1300 x 260), both SurfaceGuis |
+| The tool in your hand | `ReplicatedStorage.Shop.ToolModels` (also the icons), `ShopClient.HeldToolView`, `ShopSystem.ToolService` (what others see) |
 | Q, touch, controller, when it may open | `ShopClient.ToolWheelController` (kept its old name) |
 | Lid, lifting tools, finger, card text | `ShopClient.ToolboxView` |
 | Toolbox numbers and texts | `ShopClientConfig.TOOLBOX`, `ToolShared.COPY.Toolbox` |
@@ -82,18 +83,51 @@ Every part in the model can have an attribute. `HandPropView` reads them once, s
 ## The toolbox
 
 - **Groups:** a part with the attribute `Group` can move on its own. `HandPropView:Offset(group, cframe)` moves it, `Veil(group, true)` hides it, `Take(group)` puts it in the right hand while the box
-  goes down. `Lid` is a group too: the left hand is part of it, so the fingers never go through the lid.
-- **`HandPropView:Aim(position, sheet)`** tells which spot of a sheet (`Tray` or `LidFace`) is under the mouse, in the 1000 x 1000 pixels of that sheet. `TOOLBOX.SLOTS` says which area belongs to
-  which tool (`FROM`, `TO`), where the hand grabs (`GRAB`), and how far the finger reaches (`PULL`, 0 is the resting hand, 1 is on the tool). The areas are bigger than the tools on purpose.
+  goes down.
+- **`HandPropView:Aim(position, sheet)`** tells which spot of the invisible sheet `Reach` is under the mouse. The sheet stands upright through the tools, `TOOLBOX.CANVAS` (1800 x 900) is its size in
+  pixels. `TOOLBOX.SLOTS` says which area belongs to which tool (`FROM`, `TO`), where the hand grabs (`GRAB`) and where the finger points (`POINT`: x, y, and how far in front of the sheet). The finger points
+  from the right of each tool, so it never covers the name. The areas are bigger than the tools on purpose.
+- **The lid** turns around the attachment `Base.Hinge` (`LID_SHUT` 100 degrees, a small spring). While it is shut the tools are lowered (`SINK`) and hidden (`PEEK`: how far open the lid must be before you see
+  them), because the tools are taller than the box.
+- **Touch:** `HELD_VIEW.TOUCH_SHIFT` moves the tool in your hand to the left, so the TOOLS and LIGHT buttons don't cover it.
 - **Only one thing in the hands:** if the paper is still going down, the box waits until it is almost gone (`HAND_PROPS.MAKE_ROOM`), and the other way around.
 - **When it closes by itself:** a camera shot, a repair game, a full screen cover or a respawn takes it away at once. Opening the paper or pressing 1 to 4 closes it normally.
 - The HUD, the crosshair and the held tool come back when the box is gone, not earlier. Then the held tool comes up (`HELD_VIEW.RISE_SECONDS`).
 - `START_PIXELS` (14): the mouse has to move this far before a tool is picked. That is why a short press on Q changes nothing.
-- **New tool:** put a copy of the model in `Toolbox` with a new `Group`, cut a place in `Foam`, add a label in `ToolboxTray` with the same name and a line in `SLOTS`.
-- **Lamp:** `Shell.Glow.PointLight`, brightness 0.75, range 2.2. At 0.3 the box was too dark in a dark room.
+- **New tool:** put its MeshPart in `Toolbox` with a new `Group`, add a label in `ToolboxTray` with the same name and a line in `SLOTS`.
+- **How others see it:** `ToolModels.<tool>` has the attribute `Grip` (place in the hand) and `View` (place on your own screen). `ToolService` only uses the position of the hand's grip attachment, not its
+  rotation, because our worker body has it turned differently than normal avatars. The bucket is a normal Roblox Tool: its `Grip` is set so it hangs from the handle.
+- **Lamp:** `Base.Glow`. Without it the box is too dark in a dark room.
 - The model stays loaded in `ReplicatedStorage` and is only in the world while you see it.
 
-## Meshes
+## Meshes: tools and box
+
+Our own, built by script in Blender: [art/tools](art/tools). `build.sh` makes everything again in about a minute and a half (labels and dial with `decals.py`, tools with `tools.py`, box with `box.py`, then
+`out/ShopTools.glb`). Uploaded as model 124250128796444 (group 225192202). `out/info.json` has the size and centre of every part.
+
+| Part | Mesh | Triangles | Used in |
+|---|---|---|---|
+| `Gauge` | 98086259854671 | 2,070 | hand, box |
+| `Scanner` | 119917365407274 | 2,228 | hand, box |
+| `Jack` | 135028002593427 | 2,424 | hand, box |
+| `Wrench` | 126309804359348 | 1,492 | hand, box |
+| `Broom` | 125666780827869 | 1,544 | hand, rack |
+| `BroomShort` | 130323504968811 | 1,544 | box, icon |
+| `OilKit` | 114963528010368 | 2,552 | hand, box, rack, icon |
+| `LugWrench` | 103425574053955 | 862 | wheel mini-game (`RepairAssets.Wrench`) |
+| `JackBody` | 97834149073894 | 1,296 | under the car (`RepairTemplates.CarJack`) |
+| `JackArm` | 102514542077155 | 176 | under the car |
+| `JackSaddle` | 109711273864464 | 480 | under the car |
+| `JackHandle` | 134798258917315 | 472 | under the car |
+| `Base` | 102338850428709 | 2,800 | box |
+| `Lid` | 114633859890621 | 1,688 | box |
+
+Textures: all tools share 79928612492360, the box uses 120301008125131. So every tool on screen costs one texture.
+
+The parts arrive 10 times too big and turned around, like the gloves: set the size from `info.json`, turn with `CFrame.Angles(0, math.pi, 0)`. The whole box with tools and hands is only in the world while
+you see it.
+
+## Meshes: gloves, pencil and clipboard
 
 The gloves and the pencil are our own, built by script in Blender: [art/hands](art/hands). `build.sh` makes everything again in about four minutes (fingers, texture, preview pictures,
 `WorkGloves.glb`). The pose is in `make_hands.py`, the colours are in `texture.py`. `box_view.py s=P` (or `s=G`) makes a preview picture of the two toolbox hands. The clip and the board come from Roblox Studio's mesh generator. Not Toolbox assets.

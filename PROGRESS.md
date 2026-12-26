@@ -18,8 +18,8 @@ The testers sent a list. Every point was checked in the code and, where marked (
 - [ ] **Tutorial cameras** (Play, recorded):
   - Opening: the van drives through the camera (`ArrivalConfig.SHOTS.Leave`). After it the player looks at the floor.
   - "Open the shop": the calendar is in the middle, not the shutter panel. The camera flies back through a wall.
-  - "A car's pulling in": the camera flies about 160 studs in 1 s to a car on the dark road, the picture is black.
-  - "Check the tires" and "Change the tire": from all 7 player spots tried, the camera ends up in or against the car, the picture is black. `SC.TutorialCinema.solidHit` starts its ray inside the car body and doesn't see it.
+  - "A car's pulling in": the camera flies more than 100 studs in 1 s to a car on the dark road, the picture is almost black.
+  - "Check the tires" and "Change the tire": from all 7 player spots tried, the camera ends up in or against the car (calculated). Two of those spots were looked at and both pictures are almost black. `SC.TutorialCinema.solidHit` doesn't see the car body, most likely because its ray starts inside it.
   - The customer and laptop shots get a good position (calculated, not watched in a real run). The order shot was skipped because the car needed 39 s to park and the shot waits 10 s.
 - [ ] **The old wheel stays with a towed car** (Play). `VehicleService.ClearRemoved` only runs on release. `TowService.attach` welds the old wheel to the truck, so it floats beside the car.
 - [ ] **Dispatch says "Do not answer the next customer" at random** from night 3 (`RulesShared.DISPATCH.LINES.Direct`), also before a normal customer. The plate warnings were fixed in v1098, so testers on the published version may still have the old ones.

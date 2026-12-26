@@ -1190,9 +1190,13 @@ MeshParts and one PackageLink, no scripts. It was deleted after the parts were c
 | `Stranger` | River | 126721485310048 | 59.0 s | 35 | Approved | STATIC ASSET |
 | `Supply` | Roger | 74936355505986 | 4.7 s | 2 | Approved | STATIC ASSET |
 | `Gacha` | Callum | 130123502024464 | 26.3 s | 10 | Approved | STATIC ASSET |
+| `Opening` | none, recorded by Damos (team) | 88852302380205 | 42.2 s | 11 | Approved | STATIC ASSET |
+| `Guest` | Liam and Jessica | 129251491971178 | 60.2 s | 18 | Approved | STATIC ASSET |
+| `Female_Grandma` | Grandma Rachel | 135718158884664 | 111.8 s | 44 | Approved | STATIC ASSET |
+| `Male_Grandpa` | Spuds Oxley | 101437344341204 | 73.7 s | 39 | Approved | STATIC ASSET |
 
-**Two files were rejected by moderation** (`Male_Tired`, `Male_Curt`). The words are the normal customer lines, the same as in the approved female versions. We do not know which clip it was. They were not
-uploaded again and nothing in the game uses them. Only the group owner can appeal.
+**Two files were rejected by moderation** (`Male_Tired`, `Male_Curt`). The words are the normal customer lines, the same as in the approved female versions. We do not know which clip it was. On
+Pandu's request both were uploaded once more (104669944060839 and 111901996109954) and rejected again without a reason. Do not try a third time. Nothing in the game uses them. Only the group owner can appeal.
 
 `Radio` was uploaded twice: 74327384383138 (Approved) misses four calm lines and is not used any more.
 

@@ -2,6 +2,22 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-26 (Pandu + Claude): voices fit the character, Damos is the owner, guests speak (not saved as a version yet, not published)
+
+- **Every character sounds like they look.** Old customers have a real grandma or grandpa voice with their own words, young ones a young voice. Two people with the same voice differ in pitch and pace.
+  One row for each of the 26 characters in `VoiceConfig.LOOKS`.
+- **Damos speaks the owner's opening speech** on the first night, during the van scene. Subtitles run along, skipping the tutorial stops it.
+- **Guests speak:** Bang Windah and Banana Cat (and Ubi, once that guest is in the game). Stock voices, not imitations. MrBeast and IShowSpeed are still silent.
+- **Old customers only come by car,** not as walk-in shoppers (`CustomerConfig.NOT_SHOPPERS`): there is no old shopper voice.
+- **Fixed on the way:** a guest could say a car problem that was not recorded, so you only got the text.
+- **The two rejected men's voices** (`Male_Tired`, `Male_Curt`) were uploaded once more and rejected again, without a reason. Do not try a third time. The group owner can appeal.
+- **Adding a character?** Give it a row in `VoiceConfig.LOOKS`.
+- **Changed scripts:** `VoiceClips`, `VoiceBook`, `VoiceShared`, `VoiceConfig`, `VoiceService`, `CustomerConfig`, `CustomerLooks`, `CustomerService`, `RetailCustomerService`, `RetailAnomalyCatalog`, `PhoneService`,
+  `GuestConfig`, `GuestService`, `DispatchService`, `TutorialConfig`, `TutorialService`. Four new sounds in `Shop.VoiceLines`.
+- **Tested in Play (solo, PC):** the hello of all 26 characters, whole talks with a grandma, a grandpa, Bang Windah and Banana Cat, a shopper, a phone call, the opening speech. All 275 scripts compile, no errors from the new code.
+- **Not tested:** nobody has listened to all of it, old customers at the counter or locked out, two players, a real phone. A few lines of the old customers are text only (ElevenLabs credits are used up).
+- Backup: `ScriptBackups.2026-12-26_BeforeVoicePerCharacter` and `2026-12-26_BeforeOpeningAndGuestVoices`. Details: [VOICE_LINES_HANDOFF.md](VOICE_LINES_HANDOFF.md).
+
 ## 2026-12-26 (Pandu + Claude): everybody speaks now, in the Lobby too (not saved as a version yet, not published)
 
 - **New voices for everything:** 883 clips in Gameplay and 12 in the Lobby, recorded on a paid ElevenLabs plan, so they may be used in the published game. The free-plan test voices from earlier today are out.

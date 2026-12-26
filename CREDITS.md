@@ -3,9 +3,15 @@
 Anything that needs credit in the game description or a credits screen goes here. Keep this list complete before
 publishing.
 
+## Voice of the shop owner (opening speech)
+
+The owner's speech at the start of the first night is spoken by **Damos** from our team. Used as `ReplicatedStorage.Shop.VoiceLines.Opening` in Gameplay.
+
+- Credit line: Shop owner (opening) voiced by Damos
+
 ## Voice lines (ElevenLabs, paid plan)
 
-All voices in Gameplay and in the Lobby were made with [ElevenLabs](https://elevenlabs.io) on a paid plan (Starter, December 2026). That plan includes commercial use. A credit is not required, but nice to have.
+All other voices in Gameplay and in the Lobby were made with [ElevenLabs](https://elevenlabs.io) on a paid plan (Starter, December 2026). That plan includes commercial use. A credit is not required, but nice to have.
 
 - Used as: `ReplicatedStorage.Shop.VoiceLines` in Gameplay and `ReplicatedStorage.Voice.VoiceLines` in the Lobby. Details: [VOICE_LINES_HANDOFF.md](VOICE_LINES_HANDOFF.md)
 - Credit line: Voices by ElevenLabs (elevenlabs.io)

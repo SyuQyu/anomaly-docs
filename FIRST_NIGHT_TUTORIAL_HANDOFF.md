@@ -19,6 +19,14 @@ Three things must be proven in Play before this feature counts as done:
 
 The training job is a **flat tyre** (FIT THE WHEEL). Batteries and radiators are taught later, in real shifts.
 
+## The owner's opening speech (2026-12-26)
+
+- **What:** on the first night the owner (voiced by Damos) says 11 sentences: who they are, what the job is, and to shut the garage door when something looks wrong. Texts: `COPY.Opening` in `TutorialConfig`.
+- **When:** it starts during the van scene (`IntroPhase` Owner or Leave, `TutorialConfig.OPENING.PHASES`), once a player who still needs the tutorial has their data loaded. Without a van it starts with the first step.
+- It runs through the steps Open and Wait (`OPENING.THROUGH`). The radio line of those steps waits. The first line of any later step, or skipping the tutorial, stops the speech.
+- `Lines.Open` is shorter now ("First, open the shop."), because the speech already says welcome.
+- Tested in Play three times (solo, PC). Not tested: a second trainee who joins in the middle of the speech.
+
 ## Guidance pass: step list, tool spotlight, short text (2026-12-07, Aizu + Claude)
 
 Owner feedback: the tutorial was confusing and too wordy. Changes (Gameplay v508):

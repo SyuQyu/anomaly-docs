@@ -126,7 +126,7 @@ Read in this order:
     Saved v1076, not published. The glove models are in [art/hands](art/hands), the tools and the box in [art/tools](art/tools), the folder in [art/folder](art/folder).
 47. [CAR_CLUES_HANDOFF.md](CAR_CLUES_HANDOFF.md): four clues on the car and the papers (writing on the glass, seat belts on the scanner, a crew name as signature,
     plates in the trunk) and their harmless look-alikes. Saved v997, not published.
-48. [VOICE_LINES_HANDOFF.md](VOICE_LINES_HANDOFF.md): all spoken lines (customers, shoppers, phone, radio, owner, the Lobby keepers), who has which voice, how sentences are built from pieces, how to add one.
+48. [VOICE_LINES_HANDOFF.md](VOICE_LINES_HANDOFF.md): all spoken lines (customers, shoppers, phone, radio, owner, guests, the Lobby keepers), which character has which voice, how sentences are built from pieces, how to add one.
     Paid ElevenLabs recordings. Newer than the saved versions Gameplay v1080 and Lobby v613, not published.
 
 Also here (added 2026-11-21):

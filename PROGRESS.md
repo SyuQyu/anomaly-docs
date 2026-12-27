@@ -2,6 +2,21 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-28 (Aizu + Claude): the light comes out of the flashlight (saved Gameplay v1160, not published)
+
+Asked by Aizu: the flashlight pointed down and to the right, but the light went to the middle of the screen. Details: [HAND_PROPS_HANDOFF.md](HAND_PROPS_HANDOFF.md), "The flashlight hand".
+
+- **New angle:** the flashlight points to the middle of the screen. The light now leaves straight out of the barrel, it is not turned separately any more. Same glove, same grip.
+- **Visible beam:** a soft cone of light starts at the lens. On your own screen it stops just before the wall or car in front of you, so you never see a hard line where it cuts into something.
+- **Other players:** their flashlight has a beam and a glowing lens too.
+- **With the jack, toolbox, bag or a paper in the hands:** the beam goes away together with the flashlight. The light stays on.
+- **Nothing uploaded.** The beam uses the picture that the work lamp in the garage already uses (`901813002`).
+- **Where:** `Shaft`, `ShaftStart`, `ShaftEnd` and `LensGlow` in `Shop.HandFlashlight.Handle`, attribute `ViewOffset`, `Shop.FlashlightShared` (`SHAFT`, `GLOW`), `SC.FlashlightController`.
+- **Old versions:** `ServerStorage.ScriptBackups.2026-12-28_BeforeTorchBeam` (two scripts and the old flashlight).
+
+**Tested** (solo, Studio Play). PC: a wall at 5, 11 and about 50 studs, with wrench, gauge, jack, toolbox and job card (stand-in car), light on and off, another player's view on a copy of the character. Galaxy A06 simulator: with the wrench, light on by tap. No script errors.
+**Not tested:** a real phone (also not the frame rate), a controller, two real players, a full night.
+
 ## 2026-12-28 (Aizu + Claude): a hand for the flashlight (saved Gameplay v1159, not published)
 
 Asked by Aizu, built from a photo: left hand, held from above, thumb over the back end, light out on the little finger side. This closes the "Open" point of the entry below. Details: [HAND_PROPS_HANDOFF.md](HAND_PROPS_HANDOFF.md), "The flashlight hand".

@@ -1,6 +1,6 @@
 # Things you hold: service order, toolbox, case folder, scanner, job card, item bag
 
-Built 2026-12-25 (Aizu + Claude), owner decision from two screenshots. Newest part: scanner v1141, job card v1147, item bag v1151 and new hands v1157 (2026-12-27), flashlight hand v1159 (2026-12-28). Not published.
+Built 2026-12-25 (Aizu + Claude), owner decision from two screenshots. Newest part: scanner v1141, job card v1147, item bag v1151 and new hands v1157 (2026-12-27), flashlight hand v1159 and its light beam v1160 (2026-12-28). Not published.
 
 ## The plan
 
@@ -141,9 +141,11 @@ Every part in the model can have an attribute. `HandPropView` reads them once, s
 ## The flashlight hand
 
 - `ToolHands.Flashlight.HandTorch` is measured from the pivot of `Shop.HandFlashlight` (light along +X). `FlashlightController` copies it into the flashlight on your own screen. Other players don't see the glove, they see the flashlight in the avatar's own hand.
-- **Place on the screen:** attribute `ViewOffset` on `HandFlashlight`. The flashlight is turned inward, so the controller turns `Muzzle` back in that copy and the light stays on the look direction. You can change `ViewOffset` without touching the light. `TouchShift` on the
+- **Place on the screen:** attribute `ViewOffset` on `HandFlashlight`. The light goes straight out of the barrel, so a new `ViewOffset` also moves the light. Now the barrel points at a spot 20 studs ahead in the middle of the screen: keep that when you move it. `TouchShift` on the
   folder moves it on phones only (not used now).
 - **For other players:** attribute `Hold` says how the flashlight lies in the left hand compared to the body. `FlashlightService` works out `Grip` from it, so it also fits avatars whose hand attachment is turned another way.
+- **The beam** is the `Beam` object `Shaft` between `ShaftStart` and `ShaftEnd`. Color, strength and picture are set on the object. On your own screen the controller looks how far the first wall is and sets the length and width (`FlashlightShared.SHAFT`: `LENGTH`, `SPREAD`, `GAP` before the wall).
+  For other players it keeps the length it has in Studio (7 studs). `LensGlow` is the bright lens, visible only while the light is on.
 - **It hides** with `BothHands` (jack), `HeldToolView.Covered()` and `JobCardView.Shown()`. A new thing for the left hand: call `HeldToolView.Cover(key, on)`, then the flashlight goes away by itself.
 
 ## The case folder

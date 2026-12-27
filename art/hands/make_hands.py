@@ -439,16 +439,11 @@ def make_cradle():
     pose = {"fingers": fingers, "thumb": T, "forearm": arm_hand(v(0.053, 0.995, 0.087)), "cut": 46}
     return pose, M, -(M @ v(0, cy, cz))
 
-def lay_thumb(c, axis, side, R, lift=1.0, inward=0.3):
-    off = c + side * (R + lift); at = lambda d: off + d * axis; ds = np.linspace(-1, 8, 181); gaps = np.array([np.linalg.norm(at(d) - CMC) for d in ds])
-    k = int(np.argmin(gaps)); d = [q for q, g in zip(ds, gaps) if q >= ds[k] and g <= max(THUMB_LEN[0], gaps[k] + 0.05)][-1]
-    return [CMC, at(d), at(d + THUMB_LEN[1]), at(d + 5.85) + inward * unit(c - off)]
-
 def make_torch():
-    cy, cz = 5.9, -3.25; rad = math.radians; tilt, roll, over = rad(40), rad(-30), rad(20); ct, st = math.cos(tilt), math.sin(tilt)
+    cy, cz = 6.2, -3.25; rad = math.radians; tilt, roll = rad(18), rad(74); ct, st = math.cos(tilt), math.sin(tilt)
     fingers = {n: wrap(n, (cy - MCP[n][0] * math.tan(tilt), cz), 1.75, s, 1.5, range(40, 105, 4), range(30, 111, 5)) for n, s in (("index", -2), ("middle", 0), ("ring", 1), ("pinky", 3))}
-    T = lay_thumb(v(0, cy, cz), v(-ct, st, 0), math.cos(over) * v(-st, -ct, 0) + v(0, 0, -math.sin(over)), 1.7)
-    X = v(1, 0, 0); Y = v(0, 0, 1) * math.cos(roll) + v(0, 1, 0) * math.sin(roll); u, w = v(ct, st, 0), v(-st, ct, 0)
-    M = np.stack([X, Y, np.cross(X, Y)], 1) @ np.stack([u, w, np.cross(u, w)], 1).T
-    pose = {"fingers": fingers, "thumb": T, "forearm": arm_hand(v(-0.408, 0.875, -0.259)), "cut": 46}
-    M = M / CM; return pose, M, -(M @ v(0, cy, cz))
+    T = [CMC]
+    for q, l in zip((v(-5.2, 5.3, -2.2), v(-5.7, 8.6, -3.0), v(-5.1, 9.4, -5.4)), THUMB_LEN): T.append(T[-1] + unit(q - T[-1]) * l)
+    X = v(-1, 0, 0); Y = v(0, 0, 1) * math.cos(roll) + v(0, 1, 0) * math.sin(roll); u, w = v(ct, st, 0), v(-st, ct, 0)
+    M = np.stack([X, Y, np.cross(X, Y)], 1) @ np.stack([u, w, np.cross(u, w)], 1).T / CM
+    return {"fingers": fingers, "thumb": T, "forearm": arm_hand(v(0.263, 0.961, -0.079)), "cut": 46}, M, -(M @ v(0, cy, cz))

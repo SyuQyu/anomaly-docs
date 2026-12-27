@@ -31,7 +31,7 @@ The new hint and notice on the Galaxy A06. No script errors.
 **Not tested:** two players, touch and controller in the new shots, the free delivery with a full rack at a real night start, the mechanic on a dead battery, shoppers asking for tires at Rack I, a real radio warning on night 3 (only the line picker was called).
 
 **For the owner to decide:**
-- [ ] On Easy night 1 and 2 the goal is 3 of 3. One normal customer sent away (also for a missing part) still loses the night. A goal of 2 of 3 would forgive one mistake.
+- [x] On Easy night 1 and 2 the goal is 3 of 3. One normal customer sent away (also for a missing part) still loses the night. **Decided 2026-12-27 (Aizu): it stays 3 of 3.**
 - [ ] The shop still sells car batteries as a repair part, but dead batteries are charged now. Nothing uses the part.
 - [ ] The tester ideas in the entry below.
 

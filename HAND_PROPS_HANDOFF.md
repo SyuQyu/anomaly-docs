@@ -177,6 +177,17 @@ Every part in the model can have an attribute. `HandPropView` reads them once, s
 - `BagLid` and `BagTray` are SurfaceGuis in the paper look. `BagUI` has the click area, X and sounds.
 - Weight: up to about 15,000 triangles with hands and 5 items, two textures of 1024, only in the world while you see it.
 
+## Where the talk box goes
+
+While the bag or the toolbox is up, the talk box (`DialogueGui.Stack`) must not cover the things in it or their names (v1153).
+
+- **Marks:** three attachments on the model. `TalkAbove` = top edge of the open lid. `TalkFrom` and `TalkUntil` = top and bottom of a free strip on the front. The x of `TalkAbove` and `TalkUntil` is half the width of the spot.
+- **Frame:** `HandPropView:Talk(gui)` puts the invisible frame `Talk` of that ScreenGui on the free spot each time the prop is laid out, and shows it while the prop is on screen. It takes the space above the lid if that is at least
+  `HAND_PROPS.TALK.LEAST` (74 px) high, else the strip on the front (phones).
+- **Box:** `DialogueController` looks for a visible `Talk` frame. If there is one, and no service order, scanner or answer buttons, `squeeze` makes the text smaller in steps until it fits (`DIALOGUE_HELD`, never below scale 0.5 = 12 px text).
+- **For a new prop:** add the three marks, add an invisible `Talk` frame to its ScreenGui, call `view:Talk(screen)` in its view, and add the gui name to `rooms` in `DialogueController`.
+- **Text height:** always measured (`measure`, `fillHome`). Don't go back to `AutomaticSize` alone, it sometimes keeps the old height and the last line is lost.
+
 ## Meshes: item bag
 
 Our own, built by script in Blender: [art/bag](art/bag). `build.sh` makes everything again in about a minute: labels (`labels.py`), shapes (`bag.py`), `out/ItemBag.glb` (`export.py`) and preview pictures (`view.py`).

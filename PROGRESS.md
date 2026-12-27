@@ -2,6 +2,22 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-27 (Aizu + Claude): radio text no longer covers the bag and the toolbox (saved Gameplay v1153, not published)
+
+Asked by Aizu. Details: [HAND_PROPS_HANDOFF.md](HAND_PROPS_HANDOFF.md), "Where the talk box goes".
+
+- **PC:** while the bag or the toolbox is open, the talk box moves to the free space above the open lid. When you put it away, the box goes back to the bottom.
+- **Phone:** there is no space above the lid, so a smaller box (text 12 to 13 px) sits on the front of the bag or toolbox, above the names. A long line in the bag covers the lowest bit of the items, never the names.
+- **Also fixed:** a long line sometimes lost its last words, because the automatic text height did not always update. The height is now measured, at every position of the box.
+- **Also fixed:** on PC the talk box covered part of the TOOLS button. It now sits just above the buttons.
+- **Where:** `SC.DialogueController`, `SC.HandPropView` (`Talk`), `SC.BagView`, `SC.ToolboxView`, `ShopClientConfig` (`HAND_PROPS.TALK`, `DIALOGUE_HELD`, `DIALOGUE_TOOLS_GAP`), a `Talk` frame in `StarterGui.BagUI` and `ToolWheelUI`,
+  three marks in `HandProps.ItemBag` and `HandProps.Toolbox`.
+- **Old version of the scripts:** `ServerStorage.ScriptBackups.2026-12-27_BeforeTalkRoom`.
+
+**Tested** (solo, Studio Play, radio lines sent by script): PC and Galaxy A06 simulator, bag and toolbox, 1 to 3 lines of text, switching bag / toolbox / closed while the text is on screen. The box beside the service order and above the scanner was
+checked by switching those panels on by script, not in a real job. No script errors.
+**Not tested:** a real phone, two players, a customer's answer buttons while the bag is open (the box then stays at the bottom).
+
 ## 2026-12-27 (Aizu + Claude): the item bag, key T (saved Gameplay v1151, not published)
 
 Part 4 of the plan below, so all four parts are in the game. Details: [HAND_PROPS_HANDOFF.md](HAND_PROPS_HANDOFF.md), "The item bag".
@@ -20,7 +36,7 @@ Part 4 of the plan below, so all four parts are in the game. Details: [HAND_PROP
 **Tested** (solo, Studio Play, items given by script). PC: mouse, arrow keys, 5 to 9 with the bag open, 1 to 5 items, no items, energy drink, pocket watch, CCTV film, jump pack without a car (message, not used up), T / Q / J / P one after the other.
 Galaxy A06 simulator: two taps, X, tap beside the bag, tap on the card, the chip on a real customer car (the scanner opens by itself), then the jump pack on its dead battery. Controller buttons were only sent by script. No script errors.
 **Not tested:** two players, a real controller, a real phone, salt on a real lurker, tire patch and flare and lucky charm in use.
-**Open:** on PC the radio text box covers the name tags while the bag is open.
+**Fixed later the same day:** the radio text box covered the name tags, see the entry above.
 
 ## 2026-12-27 (Aizu + Claude): new box style, scanner and job card in the hand (saved Gameplay v1147, not published)
 

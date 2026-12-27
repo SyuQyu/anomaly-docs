@@ -23,9 +23,12 @@ else:
         pic(CASE @ T((i - 2) * .2825, -.232, .338) @ RZ((-1.5, 1, -.6, 1.4, -1)[i]), .236, .0772, "tag_" + n + ("_lit" if up else ""), .22 if up else .06)
     bpy.ops.import_scene.gltf(filepath=os.path.join(D, "..", "hands", "WorkGloves.glb")); H = {o.name.split(".")[0]: o for o in bpy.context.selected_objects if o.type == "MESH"}; F = Matrix(((.1, 0, 0, 0), (0, 0, .1, 0), (0, -.1, 0, 0), (0, 0, 0, 1)))
     for n, o in H.items():
-        o.parent = None; o.rotation_mode = "QUATERNION"; o.hide_render = n not in ("HandLeft", "HandPoint")
+        o.parent = None; o.rotation_mode = "QUATERNION"; o.hide_render = n not in (("HandLeft", "HandPoint") if "lh" in A else ("HandPoint",))
         if n == "HandLeft": o.matrix_world = T(*map(float, A.get("lh", "-.13,.02,-.16").split(","))) @ F
         if n == "HandPoint": o.matrix_world = T(*(Vector(map(float, A.get("tip", ".335,.02,-.80").split(","))) - Vector((.33, .046881, -1.03466)))) @ F
+    if "lh" not in A:
+        with bpy.data.libraries.load(os.path.join(A.get("hd", os.path.join(D, "..", "hands")), "H_tex.blend")) as (a, b): b.objects = ["HandLid"]
+        sc.collection.objects.link(b.objects[0])
     bg.inputs[0].default_value = (.020, .021, .020, 1); bg.inputs[1].default_value = 3; g = float(A.get("g", .85)); to = (0, -.05, -1.1); lamp((-.1, .75, -.45), 9 * g, .35, (1, .90, .72), to); lamp((1.3, .6, .3), 5 * g, .5, (.80, .86, .80), to); lamp((-1.4, .7, -.4), 4 * g, .4, (1, .92, .8), to)
-    c.sensor_fit = "VERTICAL"; c.angle_y = R(66); sc.render.resolution_x, sc.render.resolution_y = 1222, 676
+    c.sensor_fit = "VERTICAL"; c.angle_y = R(66); sc.render.resolution_x, sc.render.resolution_y = int(A.get("w", 1222)), 676
 sc.render.film_transparent = "sheet" not in A; sc.render.engine = "CYCLES"; sc.cycles.samples = 24; sc.cycles.use_denoising = True; sc.view_settings.view_transform = "Standard"; sc.render.filepath = os.path.join(D, "out", A["o"] + ".png"); bpy.ops.render.render(write_still=True)

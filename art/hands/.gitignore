@@ -3,6 +3,6 @@
 *.pkl
 *.npz
 look_*
-info.json
+info*.json
 upload/
 __pycache__/

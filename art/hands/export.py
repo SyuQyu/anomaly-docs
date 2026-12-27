@@ -2,9 +2,10 @@ import bpy, os, sys, json
 import numpy as np
 D = os.path.dirname(os.path.abspath(__file__)); K = 10.0
 bpy.ops.wm.read_factory_settings(use_empty=True)
-info = {}
-for s, names in (("L", ["HandLeft"]), ("R", ["HandRight", "Pencil"]), ("S", ["HandStamp"]), ("P", ["HandPoint"]), ("G", ["HandGrab"])):
-    with bpy.data.libraries.load(os.path.join(D, s + "_tex.blend")) as (a, b): b.objects = [n for n in names if n in a.objects]
+info = {}; ONLY = [a[5:] for a in sys.argv if a.startswith("only=")]
+for s, names in (("L", ["HandLeft"]), ("R", ["HandRight", "Pencil"]), ("S", ["HandStamp"]), ("P", ["HandPoint"]), ("G", ["HandGrab"]), ("H", ["HandLid"])):
+    if ONLY and not set(ONLY) & set(names): continue
+    with bpy.data.libraries.load(os.path.join(D, s + "_tex.blend")) as (a, b): b.objects = [n for n in names if n in a.objects and (not ONLY or n in ONLY)]
     for o in b.objects:
         bpy.context.scene.collection.objects.link(o)
         o.data.validate(); o.data.update()
@@ -26,5 +27,5 @@ for s, names in (("L", ["HandLeft"]), ("R", ["HandRight", "Pencil"]), ("S", ["Ha
         for m in o.data.materials:
             for n in m.node_tree.nodes:
                 if n.type == "TEX_IMAGE": n.image.pack()
-bpy.ops.export_scene.gltf(filepath=os.path.join(D, "upload", "WorkGloves.glb"), export_format="GLB", export_yup=False, export_apply=True, export_materials="EXPORT", export_image_format="AUTO")
-json.dump(info, open(os.path.join(D, "info.json"), "w"), indent=1); print(json.dumps(info))
+bpy.ops.export_scene.gltf(filepath=os.path.join(D, "upload", (ONLY[0] if ONLY else "WorkGloves") + ".glb"), export_format="GLB", export_yup=False, export_apply=True, export_materials="EXPORT", export_image_format="AUTO")
+json.dump(info, open(os.path.join(D, ("info_" + ONLY[0] if ONLY else "info") + ".json"), "w"), indent=1); print(json.dumps(info))

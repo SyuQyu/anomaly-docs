@@ -344,3 +344,34 @@ def make_grab():
     M = reach_frame()
     _, _, off, _ = make_point()
     return pose, M, off, v(a("gx", "-1.6"), a("gy", "12.6"), a("gz", "-5.6"))
+
+
+def lid_basis():
+    t = math.radians(12)
+    return np.stack([v(1, 0, 0), v(0, math.cos(t), math.sin(t)), v(0, -math.sin(t), math.cos(t))], 1)
+
+def forearm_to(M, world):
+    f = unit(unit(M.T @ unit(world)) * v(-1, 1, 1)); x = unit(v(1, 0, 0) - f * f[0])
+    return np.stack([x, f, np.cross(x, f)], 1)
+
+def make_lid():
+    a = lambda k, d: float(ARGS.get(k, d))
+    fl = a("lfl", "16")
+    fingers = {
+        "index": chain("index", -5, fl - 1, 9, 6),
+        "middle": chain("middle", -1, fl, 9, 6),
+        "ring": chain("ring", 3, fl, 9, 6),
+        "pinky": chain("pinky", 8, fl - 1, 9, 6),
+    }
+    d = rot("x", -(fl + 8)) @ v(0, 1, 0); n = rot("x", -(fl + 8)) @ v(0, 0, -1)
+    back = (fingers["index"][2] + fingers["middle"][2]) / 2 + n * 1.25
+    base = ((fingers["index"][0] + fingers["middle"][0]) / 2 - back) @ d
+    T = aim_thumb(back + d * (base + a("lreach", "4.3")) + v(-1, 0, 0) * a("lside", "-1.5") + n * 1.65, [-38, -38, -16, -22, 4, -6])
+    phi = math.radians(a("lphi", "36")); c, s = math.cos(phi), math.sin(phi)
+    B = lid_basis()
+    M = np.stack([B @ v(-s, c, 0), B @ v(c, s, 0), B[:, 2]], 1) @ np.stack([v(1, 0, 0), d * v(-1, 1, 1), n * v(-1, 1, 1)], 1).T
+    edge = back + d * (base + a("ledge", "-1.0"))
+    pose = {"fingers": fingers, "thumb": T, "forearm": forearm_to(M, v(0.42, 0.86, -0.28)), "cut": 23, "carve": (back - n * 0.05, n, edge, c * d + s * v(1, 0, 0))}
+    M = M / CM
+    hinge = v(0, -0.17 + 0.255 * math.sin(math.radians(26)), -1.16 - 0.255 * math.cos(math.radians(26)))
+    return pose, M, hinge + B @ v(-0.80, a("lh", "0.185"), -0.03) - M @ (edge * v(-1, 1, 1))

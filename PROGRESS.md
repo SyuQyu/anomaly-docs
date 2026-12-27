@@ -2,6 +2,16 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-27 (Aizu + Claude): the pump is read from the real gauge, no dial on the screen (saved Gameplay v1122, not published)
+
+Asked by Aizu. The AIR dial is gone. While pumping, the camera moves in on the round gauge on the wheel, and its needle and green zone tell when to let go. When the tire pops or leaks, the camera moves back so you see the hole.
+
+- **Where:** `SC.TirePumpController`, `ShopClientConfig.TIRE_PUMP` (`GAUGE_CAMERA`, `GAUGE_CAMERA_SMALL`), `StarterGui.ProcedureUI.Game.Air` deleted, `RepairShared.COPY.Pump.Readout` deleted. The hose is a bit thinner where it meets the gauge.
+- **Old version:** `ServerStorage.ScriptBackups.2026-12-27_BeforeGaugeCloseUp` (3 scripts and the dial).
+
+**Tested** (solo, Studio Play, PC and Galaxy A06 simulator, five car models): pumping, good, too much, let out, pop, leak. No script errors.
+**Not tested:** two players, a real phone, all other car models.
+
 ## 2026-12-27 (Aizu + Claude): tire pump game (saved Gameplay v1120, not published)
 
 Second idea from the testers, approved by Aizu. A flat tire is now one of two kinds, about half and half. All details: [TIRE_PUMP_HANDOFF.md](TIRE_PUMP_HANDOFF.md). Old scripts: `ServerStorage.ScriptBackups.2026-12-27_BeforePumpGame` (17 scripts).

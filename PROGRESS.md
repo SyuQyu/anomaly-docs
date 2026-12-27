@@ -2,6 +2,25 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-27 (Aizu + Claude): new box style, scanner and job card in the hand (saved Gameplay v1147, not published)
+
+Asked by Aizu, from four screenshots. Plan of four parts, three are in the game. Details: [HAND_PROPS_HANDOFF.md](HAND_PROPS_HANDOFF.md) and [TERMINAL_UI_HANDOFF.md](TERMINAL_UI_HANDOFF.md), "The boxes".
+
+- **1. Boxes:** every panel and button in Gameplay is now a dark grey plate with small round corners, a thin light edge, a dark lip under it and a little grain. Same font and colours as before.
+- **2. Scanner:** the diagnostic screen is a real yellow scanner in your hands. The finger presses the caps, F1 / F2 / Backspace still work.
+- **3. Job card:** the flat step box and the CONNECT / DISCONNECT box are gone. A small card in the hand shows short steps, the pencil ticks them. Battery, radiator and paint use it.
+  A mistake is written on the card in red. Battery: a glowing yellow clamp shows where the real one goes.
+- **4. Item bag (key T): not in the game yet.** Models are ready in `art/bag` (bag + 9 items). They go in after Aizu says yes to the upload.
+- **Phone:** the movement stick is hidden during every hands-on repair that uses `BatteryGameKit.HideScreens`, it was drawn on top of the card.
+- **Where:** new `HandProps.CarScanner`, `HandProps.JobCard`, `StarterGui.ScannerScreen`, `StarterGui.JobCard`, `SC.ScannerView`, `SC.JobCardView`, `TerminalSkin.BoxSpec` / `BoxSkin`. Changed: `ScannerController`,
+  `ProcedureController`, `BatteryChargeController`, `PaintPolishController`, `BatteryGameKit`, `HandPropView`, `DialogueController`, `ShopClientConfig`, `ProcedureShared`, `ShiftShared` (scanner texts).
+- **Old versions:** `ServerStorage.ScriptBackups` `2026-12-27_BeforeBoxStyle`, `_BeforeScanner3D`, `_BeforeJobCard`.
+
+**Tested** (solo, Studio Play, endless mode, real customer cars): a full battery job on PC with both mistakes, the scan before and after it, F1, F2, Backspace. All 6 radiator steps, on the Galaxy A06 simulator. Battery by touch on the
+simulator up to the first clamp. Paint: one scratch on PC, the whole job (4 scratches) by touch on the simulator. No script errors.
+**Not tested:** two players, a real controller, a real phone, the evidence page of the scanner with an anomaly, the talk box above the scanner on PC after its last move.
+**Open:** the tire change still has its own flat step box. On the Galaxy A06 a long prompt text can run under the SERVICE ORDER button.
+
 ## 2026-12-27 (Aizu + Claude): plate check and calling Dispatch (saved Gameplay v1137, not published)
 
 Approved by Aizu. All details: [PLATE_CHECK_HANDOFF.md](PLATE_CHECK_HANDOFF.md). Old scripts: `ServerStorage.ScriptBackups.2026-12-27_BeforePlateCheck`.

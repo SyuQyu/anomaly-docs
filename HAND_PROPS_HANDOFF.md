@@ -1,6 +1,6 @@
-# Things you hold: the service order as real paper, the tools in a real toolbox, the case files in a real folder
+# Things you hold: service order, toolbox, case folder, scanner, job card
 
-Built 2026-12-25 (Aizu + Claude), owner decision from two screenshots. Saved Gameplay v1076 (case folder, 2026-12-26), not published.
+Built 2026-12-25 (Aizu + Claude), owner decision from two screenshots. Newest part: scanner v1141 and job card v1147 (2026-12-27). Not published.
 
 ## The plan
 
@@ -8,6 +8,12 @@ Built 2026-12-25 (Aizu + Claude), owner decision from two screenshots. Saved Gam
 2. **Done:** the pencil hand draws the check marks and writes the findings. A real stamp for Release / Quarantine (v1040).
 3. **Done:** the tool wheel (Q) is a metal toolbox: the lid opens, every tool has its place, the hand takes the tool. Keys 1 to 4 stay instant (v1053). Then the owner asked for tools that everybody recognises: new models for all tools and the box (v1065).
 4. **Done:** the case files are a real folder (v1076).
+
+Second plan (owner decision 2026-12-27, from four screenshots):
+
+5. **Done:** the diagnostic screen is a real scanner (v1141).
+6. **Done:** the repair steps are on a small job card that the pencil ticks (v1147). Battery, radiator and paint. The tire change still has its own flat box.
+7. **Open:** the items (keys 5 to 9) go into a real bag: one BAG button (key T), the items as 3D models inside, a card in the lid. Bag and 9 models are ready in [art/bag](art/bag), **not uploaded yet: ask the owner first**.
 
 The gloves are the same for everybody. The fingers don't bend one by one, each hand is one fixed pose.
 
@@ -40,6 +46,14 @@ The gloves are the same for everybody. The fingers don't bend one by one, each h
 | Car models for the photo | `ShopSystem.CasePhotoService` puts them in `ReplicatedStorage.Shop.CasePhotos` |
 | Folder numbers and texts | `ShopClientConfig.CASE_FOLDER`, `CASE_PHOTO`, `CASE_STATUS`, `ShiftShared.COPY.Cases` |
 | Folder sounds, click area, X for touch | `StarterGui.CaseFileUI` |
+| Scanner model | `ReplicatedStorage.Shop.HandProps.CarScanner` |
+| What is on its screen | `StarterGui.ScannerScreen` (SurfaceGui), filled by `ShopClient.ScannerController` |
+| Finger, caps, click areas | `ShopClient.ScannerView`, `ShopClientConfig.SCANNER_VIEW` |
+| Scanner click area and sounds | `StarterGui.DiagnosticUI` |
+| Job card model | `ReplicatedStorage.Shop.HandProps.JobCard` |
+| Text on the card | `StarterGui.JobCard` (SurfaceGui, 720 x 480), pencil sound in `StarterGui.ProcedureUI` |
+| Place on screen, pencil, ticks, red notes | `ShopClient.JobCardView`, `ShopClientConfig.JOB_CARD` |
+| Which steps are on the card | `ShopClient.ProcedureController`, texts in `ProcedureShared` (`Card`, `Short`, `Last`, `CARD`) |
 
 ## How it works
 
@@ -123,6 +137,30 @@ Every part in the model can have an attribute. `HandPropView` reads them once, s
 - **It is a full cover** (`HudCover.Set("CaseFolder", true)`), so scares wait, like with the old screen. A camera shot or a respawn takes it away at once.
 - **Ink colours:** keep them dark. On the phone simulator the paper is brighter and light brown text was hard to read.
 - Weight: about 1,400 triangles and two textures, plus the hands and the car in the photo. Only in the world while you see it.
+
+## The scanner
+
+- **The main face of a hand prop must be at z = -1** in the model, else the size on screen is wrong.
+- **`COMPACT`** in a view's config is a second layout for low screens (`BELOW` 480 px): the scanner comes closer and lower, so the screen stays readable.
+- `SPOTS` are the click areas on the invisible sheet `Reach` (1400 x 1600), `Point` is where the finger goes. A cap and the text above it do the same thing.
+- `ScannerScreen` is not a ScreenGui: hide and show it through `ScannerView`, not with `Enabled`.
+
+## The job card
+
+- It has its own view, not `HandPropView`, because it must also be there during a hands-on repair with its own camera. It runs after those cameras (`PRIORITY`) and goes away while anything else is in the hands
+  (`HandPropView.Busy()`).
+- **The model's pivot is the middle of the paper**, not the eye. `LEFT`, `BOTTOM`, `SHARE`, `MIN_PIXELS` and `MAX_PIXELS` say where it sits and how big it gets.
+- Three rows are visible (`ROWS`). They scroll with the current step.
+- **A new hands-on repair:** call `ProcedureController.SetGame(car, { rows = ... })` with rows `{ Id, Text, Done }`. A row that turns `Done` gets a pencil tick. `SetGame(car, nil)` at the end. `ProcedureController.Note(text)`
+  writes a red note for 2.4 seconds.
+- **Keep the texts short:** one line, about 24 letters ("Red clamp on +").
+- `ProcedureUI.Panel` is an empty invisible frame with the place and size of the card. `BatteryGameKit.ClearOfPanel` needs it to keep the parts out from behind the card. Don't delete it.
+- **Yellow clamp:** a copy of the real clamp, `BATTERY_CHARGE.GHOST`. It gets green when the real one is close enough.
+
+## Meshes: item bag (not uploaded yet)
+
+Our own, built by script in Blender: [art/bag](art/bag). `build.sh` makes everything again in about a minute: labels (`labels.py`), shapes (`bag.py`), `out/ItemBag.glb` (`export.py`) and preview pictures (`view.py`).
+Bag 4,196 triangles, the 9 items together 7,010, never more than 5 items at once. Two textures of 1024. `out/info.json` has the size and centre of every part.
 
 ## Meshes: case folder
 

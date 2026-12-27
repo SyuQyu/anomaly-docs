@@ -3,6 +3,7 @@ import numpy as np
 from mathutils import Vector, Matrix
 D = os.path.dirname(os.path.abspath(__file__))
 def V(*a): return Vector(a)
+SIZES, FLAT = {}, set()
 class Tool:
     def __init__(s, name): s.name = name; s.v = []; s.f = []; s.m = []; s.uv = []; s.mats = []; s.M = Matrix.Identity(4)
     def mat(s, n):
@@ -73,6 +74,7 @@ class Tool:
         o = bpy.data.objects.new("c", cu); bpy.context.scene.collection.objects.link(o); dg = bpy.context.evaluated_depsgraph_get(); dg.update(); me = bpy.data.meshes.new_from_object(o.evaluated_get(dg)); bm = bmesh.new(); bm.from_mesh(me)
         bpy.data.objects.remove(o); bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-5); bmesh.ops.dissolve_degenerate(bm, dist=1e-6, edges=bm.edges); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); s.add(bm, mat, M)
     def decal(s, c, w, h, mat, M=None, bend=None, seg=1, disc=0):
+        SIZES[mat] = (w, h)
         bm = bmesh.new()
         if disc:
             vs = [bm.verts.new((math.cos(2 * math.pi * i / disc) * w / 2, math.sin(2 * math.pi * i / disc) * h / 2, 0)) for i in range(disc)]; bm.faces.new(vs)
@@ -143,6 +145,8 @@ def MATS(name):
     if kind == "straw": col = mul(col, math_("ADD", .25, math_("MULTIPLY", noise(70, 3, (1, .03, .6)), 1.5)))
     if kind == "grain": col = mul(col, math_("ADD", .35, math_("MULTIPLY", noise(190, 1), 1.3)))
     if kind == "cloth": col = mul(col, math_("ADD", .7, math_("MULTIPLY", noise(20, 3), .6)))
+    if kind == "canvas": col = mul(mul(col, math_("ADD", .42, math_("MULTIPLY", noise(6, 6), 1.1))), math_("ADD", .72, math_("MULTIPLY", noise(150, 1), .56)))
+    if kind == "leather": col = mul(mul(col, math_("ADD", .5, math_("MULTIPLY", noise(9, 6), 1))), math_("ADD", .8, math_("MULTIPLY", noise(80, 2), .4)))
     if kind == "rubber": col = mul(col, math_("ADD", .72, math_("MULTIPLY", noise(17, 5), .5)))
     if kind == "paint": col = mul(col, math_("ADD", .62, math_("MULTIPLY", noise(9, 6), .7)))
     if kind in ("metal", "paint", "rubber"):
@@ -159,11 +163,12 @@ def atlas(objs, size, file, boost=2.2, margin=0.004):
     bpy.context.view_layer.objects.active = objs[0]; bpy.ops.object.mode_set(mode="EDIT"); bpy.ops.mesh.select_all(action="SELECT")
     bpy.ops.uv.smart_project(angle_limit=math.radians(60), island_margin=margin, area_weight=0.2, correct_aspect=True, scale_to_bounds=False); bpy.ops.object.mode_set(mode="OBJECT")
     for o in objs:
-        u = o.data.uv_layers["atlas"].data
-        for p in o.data.polygons:
-            n = o.data.materials[p.material_index].name
-            if n.startswith("img:"):
-                pass
+        u = o.data.uv_layers["atlas"].data; q = o.data.uv_layers["src"].data; me = o.data; area = lambda p: abs(sum(u[i].uv.cross(u[j].uv) for i, j in zip(p.loop_indices, list(p.loop_indices)[1:] + [p.loop_indices[0]]))) / 2
+        rest = [p for p in me.polygons if not me.materials[p.material_index].name.startswith("img:")]; k = math.sqrt(sum(area(p) for p in rest) / max(1e-9, sum(p.area for p in rest)))
+        for p in me.polygons:
+            n = me.materials[p.material_index].name
+            if n in FLAT:
+                for i in p.loop_indices: u[i].uv = (q[i].uv.x * SIZES[n][0] * k, q[i].uv.y * SIZES[n][1] * k)
     boosted(objs, boost)
     bpy.ops.object.mode_set(mode="EDIT"); bpy.ops.mesh.select_all(action="SELECT"); bpy.ops.uv.select_all(action="SELECT"); bpy.ops.uv.pack_islands(udim_source="CLOSEST_UDIM", rotate=True, scale=True, margin_method="SCALED", margin=margin, shape_method="CONCAVE"); bpy.ops.object.mode_set(mode="OBJECT")
     img = bpy.data.images.new(os.path.basename(file), size, size); used = set()

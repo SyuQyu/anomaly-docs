@@ -5,15 +5,24 @@ Built 2026-12-24 (Aizu + Claude), owner decision from two screenshots. Saved v92
 
 ## The look
 
-- The whole UI looks like an old security monitor: near-black panels, thin grey lines, square corners, one typewriter-like font.
+- The whole UI looks like an old security monitor: dark panels, one typewriter-like font. The boxes have their own rules since v1138, see "The boxes".
 - **Font:** Roboto Mono everywhere (`UITheme.Fonts`). One letter is about 0.6 x its text size wide. Check long texts.
 - **Colours** (`UITheme.Colors`): panel 0D0E0D, line 8E8F8A, text F1F1EC, quiet text ACADA7. Green 6BE585 = good, amber F2C14E = hint,
   red FF4A3F = bad. Use them by name, don't type colours.
-- **Lines:** 2 px, no rounded corners, no 3D button edges.
 - **Keys** are written `[E]`: use `UITheme.Key(text)`.
 - **Patterns** stay faint. Strong ones made the owner dizzy.
-- **Exception:** things you hold are real objects, not terminal panels. The service order is a paper clipboard and Q opens a metal toolbox instead of the tool wheel, the case files are a cardboard folder ([HAND_PROPS_HANDOFF.md](HAND_PROPS_HANDOFF.md)).
+- **Exception:** things you hold are real objects, not terminal panels. The service order is a paper clipboard and Q opens a metal toolbox instead of the tool wheel, the case files are a cardboard folder, the scanner is a real scanner and the repair steps are on a small job card ([HAND_PROPS_HANDOFF.md](HAND_PROPS_HANDOFF.md)).
 - Text that floats over the world: white or yellow with `TextStrokeTransparency` 0.15, design size 16 or more.
+
+## The boxes (since 2026-12-27, v1138)
+
+Owner decision from a screenshot: the squares changed, the rest stayed.
+
+- A dark grey plate (2D2F34, a bit darker at the bottom) with a 1.5 px light edge (565A62), corners of 5 px, a dark lip of 5 px under it and faint grain. Boxes inside a box are sunk: darker (1B1C20), corners of 4 px.
+- The numbers are in `ServerStorage.UIAuthoring.TerminalSkin.BoxSpec`. `BoxSkin.Dress(root)` puts the style on a panel, in Edit only. It is safe to run again. What it has done has the attribute `Box`.
+- **The lip is a `UIShadow`** without blur. **A `UIGradient` also darkens the text and pictures of the same object**, so labels with their own text get the lighter `SHADE_TEXT`.
+- `SKIP_GUI` and `SKIP` list what it must leave alone: paper, things in the hand, the map, the laptop desktop.
+- Backup of all screens before this: `ScriptBackups.2026-12-27_BeforeBoxStyle`.
 
 ## The prompt is different (since 2026-12-27, v1130)
 
@@ -48,9 +57,9 @@ A tall panel gets too small there if you only shrink it. The Night Notice (`Brie
 
 ## Phone rules
 
-- **Scanner:** on small screens the HUD and the service order step aside while it is open (`HudCover`). The prompt hides on every screen.
+- **Scanner:** a real scanner in the hands. The HUD steps aside while it is up (`HudCover`), the talk box goes beside it on phones.
 - **Laptop:** the camera moves closer until the screen fills `LAPTOP_SCREEN_FILL` (0.88) of the height.
-- **Procedure card:** sits under the clock and shrinks to fit (`PROCEDURE_CARD`).
+- **Job card:** bottom left, beside the movement stick while walking (`JOB_CARD.LEFT_WALK_TOUCH`). The stick is hidden during a hands-on repair.
 - **Hands-on repair:** small screens get their own layout: card top left, hint top right, turn buttons at the sides (`WHEEL_COMPACT`).
 - **Tutorial film bars** cover the whole screen, also beside the notch.
 
@@ -91,7 +100,7 @@ Since 2026-12-24 the HUD, the tool wheel, the item slots, the SERVICE ORDER tab 
 ## Small known leftovers
 
 - The admin-only `ADM` button covers other text on phones. Players don't see it.
-- A short message can cover part of the procedure card on phones.
+- On the Galaxy A06, a long prompt text in the middle of the screen can run under the SERVICE ORDER button (seen with "Check the paint again").
 - On the Galaxy A06, three dialogue choices with a long one among them reach up over the objective's second line.
 
 Backup of all screens and scripts: `ScriptBackups.2026-12-24_BeforeTerminalUI`.

@@ -1,0 +1,5 @@
+img/
+out/*
+!out/ItemBag.glb
+!out/info.json
+__pycache__/

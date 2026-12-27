@@ -71,7 +71,9 @@ Every new screen, panel, label or button copies the look that is already in the 
   below. The other fonts, colours and brushed surfaces in this section are the old look. They only still apply to world signs. Don't build new UI
   with them.
 - **Gameplay UI, terminal look (v928):** an old security monitor. Details, phone rules and tools: [TERMINAL_UI_HANDOFF.md](TERMINAL_UI_HANDOFF.md).
-  - Near-black panels, 2 px grey lines, square corners, Roboto Mono only. No rounded corners, no 3D button edges, no wave pattern.
+  - **Boxes (owner decision 2026-12-27, v1138):** dark grey plates with small round corners (5 px), a thin light edge, a dark lip under them and faint grain. Roboto Mono only, no wave pattern.
+    Build the panel as before, then run `BoxSkin.Dress(root)` on it. Details: [TERMINAL_UI_HANDOFF.md](TERMINAL_UI_HANDOFF.md), "The boxes".
+  - **Things you use are real objects in the hand, not flat panels:** service order, toolbox, case folder, scanner, job card with the repair steps. Details: [HAND_PROPS_HANDOFF.md](HAND_PROPS_HANDOFF.md).
   - **Only the proximity prompt is different (owner decision 2026-12-27, v1130):** a key in a round ring with one short text, no box. It only shows the
     ActionText, so put everything the player needs there. Details: [TERMINAL_UI_HANDOFF.md](TERMINAL_UI_HANDOFF.md), "The prompt is different".
   - Colours and fonts come from `ReplicatedStorage.Shop.UITheme` and `ShopClientConfig`; use those instead of typing colours. Keys are written

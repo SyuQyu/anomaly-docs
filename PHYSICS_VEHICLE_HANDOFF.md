@@ -52,6 +52,7 @@ Replaces the older route and speed notes below where they differ.
 - **Mesh:** made by `ServerStorage.FlatTireAuthoring.BuildFlatTire` (2304 vertices, 4464 triangles). Rebuild and upload it
   there if the shape must change. The bones in `FlatTireShape` and in the mesh must match.
 - **Not tested:** the nut minigame on it, a towed car with a flat, and every car model.
+- **Half flat (v1120):** the car attribute `FlatSquash` (1 = flat, 0 = full) scales the sag for soft tires. Use `VehicleService.SetSquash`. Details: [TIRE_PUMP_HANDOFF.md](TIRE_PUMP_HANDOFF.md).
 
 ## Cars stop for people (2026-12-15, Pandu + Claude)
 

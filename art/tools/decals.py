@@ -49,3 +49,7 @@ label("ton", 512, 150, (186, 24, 18), [("2 TON", 76, 140, (244, 240, 230), "arib
 label("mm", 128, 512, (0, 0, 0), [])
 label("name", 1024, 170, (30, 31, 34), [("CAR SCANNER", 86, 118, (242, 176, 30), "arialbd.ttf")])
 label("spray", 256, 256, (232, 60, 40), [("CLEAN", 128, 72, (250, 248, 240), "arialbd.ttf")])
+def air():
+    im = Image.new("RGB", (768, 300), (186, 24, 18)); d = ImageDraw.Draw(im); mid(d, (384, 138), "AIR", font("ariblk.ttf", 262), (246, 243, 234))
+    d.rectangle([40, 268, 728, 284], fill=(246, 243, 234)); im.save(D + "/air.png")
+air()

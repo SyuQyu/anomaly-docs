@@ -4,3 +4,4 @@ rb(){ s=$1; shift; "$BL" -b --factory-startup --python "$(cygpath -w "$PWD/$s")"
 python decals.py && python tags.py
 (rb tools.py & rb box.py & wait)
 rb export.py
+rb pump.py && rb pump_export.py

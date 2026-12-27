@@ -1167,6 +1167,25 @@ upload and load in Studio. Loading was not checked on a live server.
 MeshParts and one PackageLink, no scripts. It was deleted after the parts were copied. No new sounds: the folder uses 9125723307, already in the game, at three speeds. Textures 76501275397596 (folder) and
 130021643651887 (papers) come from the same upload and load in Studio. Loading was not checked on a live server.
 
+## Tire pump sounds and models (2026-12-27, Aizu + Claude)
+
+Only the audio IDs are used, on our own Sounds in `ServerStorage.RepairTemplates.AirPump`. No Toolbox model was inserted. Creator: ProSoundEffects (7462895450). All are public.
+
+| Use | ID | Library name | URL | Length | Descendants | Scripts | Loads | Decision |
+|---|---|---|---|---|---|---|---|---|
+| `RunSound` | 9119194321 | Slee Air Compressor 1 (SFX) | https://create.roblox.com/store/asset/9119194321 | 20.93 s | 0 | none | yes | STATIC ASSET |
+| `AirSound` | 9120066422 | Tire Deflate 3 (SFX) | https://create.roblox.com/store/asset/9120066422 | 7.52 s | 0 | none | yes | STATIC ASSET |
+| `BlastSound` | 9120066240 | Tire Deflate 2 (SFX) | https://create.roblox.com/store/asset/9120066240 | 0.80 s | 0 | none | yes | STATIC ASSET |
+| `PopSound` | 9119236749 | Small Explosion 1 (SFX) | https://create.roblox.com/store/asset/9119236749 | 2.25 s | 0 | none | yes | STATIC ASSET |
+| `HissSound` | 9113046623 | Aerosol Spray Can 4 (SFX) | https://create.roblox.com/store/asset/9113046623 | 1.14 s | 0 | none | yes | STATIC ASSET |
+
+`HissSound` was already in the game (the tire gauge uses it).
+
+The pump, the gauge, the nail and the cut are **not from the Toolbox**. They are our own models, made with `art/tools/pump.py` and `pump_export.py` and uploaded to group 225192202 as model 78763878034057. The inserted import had no scripts.
+It was deleted after the parts were copied. Meshes: 132482092374350 (pump), 73896518438611 (gauge), 126548233807911 (needle), 128577450987965 (nail), 137258489119040 (cut). Texture: 110860279741547.
+
+Limits: the sounds were chosen by measuring loudness and timing, nobody has listened to them yet. Loading was checked in Studio only, not on a live server.
+
 ## Voice recordings (2026-12-26, Pandu + Claude)
 
 **Not from the Toolbox.** Made by us with a paid ElevenLabs plan (see [CREDITS.md](CREDITS.md)) and uploaded to group 225192202. They are plain sounds, so there are no scripts or descendants to inspect.

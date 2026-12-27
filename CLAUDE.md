@@ -47,6 +47,8 @@ shared memory, kept in sync with https://github.com/SyuQyu/anomaly-docs. Read [R
   Examples: [PHONE_CALL_HANDOFF.md](PHONE_CALL_HANDOFF.md), [CAR_SITTER_HANDOFF.md](CAR_SITTER_HANDOFF.md),
   [WRONG_CAMERA_HANDOFF.md](WRONG_CAMERA_HANDOFF.md),
   [TIRE_FEET_HANDOFF.md](TIRE_FEET_HANDOFF.md).
+- **Flat tires (since v1120):** a flat tire is soft (pump air, no part) or damaged (change the wheel). Anything that needs the wheel to come off must make it damaged first.
+  Details: [TIRE_PUMP_HANDOFF.md](TIRE_PUMP_HANDOFF.md).
 - **NPCs and cars (since 2026-12-23):**
   - Move cars only through `VehicleService.DriveAlong` with a route from `BayRoute`, `ExitRoute` or `ParkRoute`. Turn NPCs with
     `NpcPath.Turn`, never by setting the root's CFrame while they walk.

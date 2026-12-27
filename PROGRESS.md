@@ -2,6 +2,22 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-27 (Aizu + Claude): tire pump game (saved Gameplay v1120, not published)
+
+Second idea from the testers, approved by Aizu. A flat tire is now one of two kinds, about half and half. All details: [TIRE_PUMP_HANDOFF.md](TIRE_PUMP_HANDOFF.md). Old scripts: `ServerStorage.ScriptBackups.2026-12-27_BeforePumpGame` (17 scripts).
+
+- **Soft tire** (12-20 PSI, half sunk, no hole): pump air. Uses no tire, pays $90.
+- **Damaged tire** (3-9 PSI, a nail or a cut in the side): change the wheel as before. Uses a tire, pays $120.
+- **How it plays:** "Fix tire" on the low wheel opens a close-up. The player looks at the rubber and picks PUMP AIR or CHANGE TIRE. Hold to pump, let go in the green (30-36). Too much: let air out. Over 45 PSI it pops and has to be changed.
+- **Same as before:** the tutorial car is always damaged, "don't stare" and the slipping jack only come with the wheel change, no voice line changed. The hired mechanic pumps soft tires and doesn't waste a tire.
+- **New:** `RS.TirePumpShared`, `SS.TirePumpService`, `SS.TirePumpConfig`, `SC.TirePumpController`, three models in `ServerStorage.RepairTemplates` (`AirPump`, `TireNail`, `TireCut`), `ProcedureUI.Game.Air`, `AirControls`, `AirStop`.
+- **Changed:** `WorkshopService`, `VehicleService`, `ShiftService`, `StaffService`, `CustomerService`, `TireFeetService`, `ProcedureShared`, `RepairShared`, `ShiftShared`, `TycoonConfig`, `ObjectiveState`, `WheelController`, `RepairController`, `ShiftController`, `ShopClientConfig`.
+- **Fixed while testing:** the dial could show 36 but still say "too much air" (36.4). The dial and the result now round the same way.
+
+**Tested** (solo, Studio Play, PC and Galaxy A06 simulator): both kinds from start to pay, pop, too much air, pumping a damaged tire, stopping halfway, empty tire rack, held anomaly ($80), mechanic, changing a soft tire on purpose (one tire gone, $90 plus tip), simulated controller buttons. No script errors.
+**Not tested:** two players, a real controller or phone, the sounds by ear, a towed car with a soft tire, the nail and the cut on every car model.
+**Seen on the way, not changed:** the needle of the torque dial in the battery job doesn't touch its centre.
+
 ## 2026-12-27 (Pandu + Claude): both places are saved, and what Roblox marks as published
 
 - **Saved:** Gameplay **v1110** and Lobby **v617**. Pandu asked for a save of both. No new version was made, because nothing had changed since these two.
@@ -102,7 +118,7 @@ The testers sent a list. Every point was checked in the code and, where marked (
 
 **Balance, confirmed:** a contained anomaly pays $0 (`ShiftService.settle`), only 25 coins, and the part is gone.
 
-**Ideas from the testers (not decided):** ~~pay for contained cars~~ (done in v1110), a checklist or a call to Dispatch to check a plate, a pump game for a flat tire and a new wheel only for a damaged one.
+**Ideas from the testers (not decided):** ~~pay for contained cars~~ (done in v1110), a checklist or a call to Dispatch to check a plate, ~~a pump game for a flat tire and a new wheel only for a damaged one~~ (done in v1120).
 
 ## 2026-12-27 (Aizu + Claude): the bugs from the playtest are fixed (saved Gameplay v1098, not published)
 

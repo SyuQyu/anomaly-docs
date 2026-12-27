@@ -2,4 +2,6 @@ img/
 out/*
 !out/ShopTools.glb
 !out/info.json
+!out/TirePump.glb
+!out/pump_info.json
 __pycache__/

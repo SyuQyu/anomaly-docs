@@ -96,9 +96,27 @@ Owner feedback: the tutorial was confusing and too wordy. Changes (Gameplay v508
     advanced correctly at every step. Steps after INSPECT were checked earlier by setting client state only.
   - Not tested: the vote with 2+ real players, touch screens, a full real run past INSPECT this session.
 
+## Step shots with fixed cameras (2026-12-27, Aizu + Claude, saved v1109, not published)
+
+This replaces the camera part of the section below. The automatic angle search is gone: it put the camera inside the car and flew more than 100 studs to the dark road.
+
+- **What the player sees:** the screen fades to black (0.3 s), the shot runs 3.2 s with a slow push-in, fades to black, and the player is back in their own view. Bars, SKIP and the radio line work as before.
+- **`ShopClientConfig.TUTORIAL.CINEMA.SHOTS[step]`:** one entry per step, a step without an entry has no shot.
+  - `From`, `To`: camera start and end. `Focus`: the point it looks at.
+  - `Car = true`: these three are relative to the training car (its pivot, facing forward). Otherwise they are world positions.
+  - `Follow = true`: look at the middle of the objective target instead of `Focus` (Talk, Call).
+  - `Arriving = true`: the target is the training car while it drives in (Wait).
+  - `Spot` + `Near`: only start when the target is within `Near` studs of `Spot` (Wait, Decide).
+  - `Delay`: seconds before the shot may start, so the tire pressure popup is gone (Repair, Call).
+  - `Wait`: how long to wait for the target, default `TARGET_WAIT` 10 s. Order has 90 because the car needs up to 40 s to park.
+  - `Glow = true`: shows the objective outline on the target during the shot (Open, the panel is dark).
+- **If something is moved** (shutter panel, office window, laptop, waiting bench, bay 1), check its shot again. World positions don't follow the model.
+- `StarterGui.TutorialCinemaUI.Fade` is the black frame. The script needs it.
+- **Tested** in solo Play on PC: all nine shots in the real flow. Not tested: touch and controller skip, two players.
+
 ## Cinematic step shots (2026-12-16, Pandu + Claude, saved v749, not published)
 
-Phase 2 item "Cinematic tutorial at the start". Owner picked: a short camera shot at the start of each step.
+**The camera part is old, see the section above.** Phase 2 item "Cinematic tutorial at the start". Owner picked: a short camera shot at the start of each step.
 
 - **What the player sees:** when a step starts, letterbox bars slide in and the HUD hides. The camera flies 1 s to
   the step's target, holds 2.6 s with a slow push-in, then flies 0.8 s back to the player's view. The owner's radio

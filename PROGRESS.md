@@ -2,6 +2,39 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-27 (Aizu + Claude): the tester bugs are fixed (saved Gameplay v1109, not published)
+
+All bugs from the tester list in the entry below. The save also holds Pandu's new grandma voice. Old scripts: `ServerStorage.ScriptBackups.2026-12-27_BeforeTesterFixes` (28 scripts). SS = `ShopSystem`, SC = `ShopClient`, RS = `ReplicatedStorage.Shop`.
+
+- **Refusing a customer** (`SS.ShiftService.turnAway`, `ShiftShared.DECLINED`): an anomaly refused at the door is a right call, counts for the night and costs no reputation. A normal customer refused at the door doesn't count and costs 1 reputation, no strike. Both get a message.
+  Endless refusals are not counted. The report and the case folder say "Refused" / "TURNED AWAY", not "held".
+- **No part, no dead end:**
+  - A part you have 0 of can always be bought, also with a full rack (`SS.UpgradeService.buyPart`, `SS.EconomyService.AddPart`). A second one still needs room.
+  - The free delivery at the start of a night fills up all four parts to 1 (`TycoonConfig.FREE_DELIVERY`), also with a full rack. Before: only tire and battery.
+  - New line on the service order: "Can't fix it, no polish · no pay" (`StarterGui.WorkOrderPaper ... Decide.RefuseButton`, a new instance). It only shows when the car was checked, needs a part and there is none.
+    The customer goes home: no pay, no strike, 1 reputation less for a normal customer. It never counts for the night, so an empty rack is not a free way out (`ShiftShared.NO_PART`).
+  - New objective NO PART FOR THIS JOB, with what to do.
+- **Rack II is only more room.** Tires, batteries and tools can be ordered from the supplier at Rack I (`ProductConfig` `MinRack` 2 to 1). Shoppers only ask for them at Rack I when they are on the shelf (`AskRack` 2). The texts of the rack and the three displays are new.
+- **Towed car:** the old wheel is removed before the tow truck takes the car (`VehicleService.ClearRemoved` before `TowService.Tow`).
+- **Dispatch:** "Do not answer the next customer." only comes when the next customer really is an anomaly (`SS.ShiftService.NextIsAnomaly`, `RulesShared.DISPATCH.LINES.Warning`, still from night 3).
+- **Tutorial cameras** (`SC.TutorialCinema`, `ShopClientConfig.TUTORIAL.CINEMA.SHOTS`): every shot has a camera spot placed by hand. The screen fades to black and cuts, nothing flies through walls. Details in [FIRST_NIGHT_TUTORIAL_HANDOFF.md](FIRST_NIGHT_TUTORIAL_HANDOFF.md).
+  `StarterGui.TutorialCinemaUI.Fade` is a new instance.
+- **Opening:** the van drives past the camera, the shots cut instead of flying, and the player looks straight ahead after it (`RS.ArrivalConfig`, `SC.ArrivalController`).
+- **The tool spotlight is lighter:** `StarterGui.MainHUD.Spotlight` transparency 0.35 to 0.75. It made the walk to the car almost black.
+- **Report:** COMPLETED JOBS no longer counts customers who were sent away. Each note shows its own reputation (before, one note showed the total of the night).
+- **Found on the way:** the hired mechanic gave an error on a dead battery, because that job needs no part any more. Fixed in the code.
+
+**Tested** (solo, Studio Play, PC): the opening; the whole tutorial once, and all nine shots in the real flow (the final "open the shop" and "decide" shots in later runs); skip to night 1. In night 1: buying polish with a full rack (a second one was refused) and opening its box, a tire and tools from the supplier at Rack I,
+"can't fix it" on a scratched car, an anomaly refused at the door (served 1 of 3), a normal customer refused, a car towed after a wheel change, the report with all of these. Dispatch lines: 0 warnings in 200 before a normal customer, 46 and 70 in 200 before an anomaly.
+The new hint and notice on the Galaxy A06. No script errors.
+**Set up by script:** the old wheel of the towed car, the empty polish stock, and the kind of anomaly.
+**Not tested:** two players, touch and controller in the new shots, the free delivery with a full rack at a real night start, the mechanic on a dead battery, shoppers asking for tires at Rack I, a real radio warning on night 3 (only the line picker was called).
+
+**For the owner to decide:**
+- [ ] On Easy night 1 and 2 the goal is 3 of 3. One normal customer sent away (also for a missing part) still loses the night. A goal of 2 of 3 would forgive one mistake.
+- [ ] The shop still sells car batteries as a repair part, but dead batteries are charged now. Nothing uses the part.
+- [ ] The tester ideas in the entry below.
+
 ## 2026-12-27 (Pandu + Claude): new grandma voice, Google Gemini "Lumi" (Gameplay, not saved, not published)
 
 Pandu chose the free Gemini voice **Lumi** for the two grandma customers. All 59 of her lines were recorded again, so the voice stays the same in a whole talk. Everyone else keeps the ElevenLabs voices.
@@ -17,25 +50,25 @@ Pandu chose the free Gemini voice **Lumi** for the two grandma customers. All 59
 
 ## 2026-12-27 (Aizu + Claude): tester feedback checked in the game, nothing changed yet (Gameplay v1098)
 
-The testers sent a list. Every point was checked in the code and, where marked (Play), in Studio Play (solo, PC). **No fix is made yet, the owner decides first.** SS = `ShopSystem`, SC = `ShopClient`.
+The testers sent a list. Every point was checked in the code and, where marked (Play), in Studio Play (solo, PC). **Fixed the same day, see the entry above.** The points with a tick are done. SS = `ShopSystem`, SC = `ShopClient`.
 
 **Bugs, confirmed:**
-- [ ] **Refusing a customer counts against the night** (Play). An anomaly refused at the start gets "RIGHT" in the report, but `Served` stays 0/3 and reputation goes down by 1. Easy nights 1 and 2 need 3 of 3 customers, so one refusal loses the night.
+- [x] **Refusing a customer counts against the night** (Play). An anomaly refused at the start gets "RIGHT" in the report, but `Served` stays 0/3 and reputation goes down by 1. Easy nights 1 and 2 need 3 of 3 customers, so one refusal loses the night.
   The blackboard says "turn the car away", so the game punishes its own advice. Place: the `Declined` hook in `SS.ShiftService.serveCar`. The report also says "held in quarantine" for a refused car.
-- [ ] **No part means the night is stuck** (Play). Only a repaired car can be released, and a waiting customer never leaves. The only way out is quarantine, which is a strike for a normal customer. Three ways to get there:
+- [x] **No part means the night is stuck** (Play). Only a repaired car can be released, and a waiting customer never leaves. The only way out is quarantine, which is a strike for a normal customer. Three ways to get there:
   - The parts rack is full (8) of other parts: "The rack is full." Parts can't be thrown away, so Rack II ($400) is the only way out.
   - No money: the free delivery at the start of a night gives 1 tire and 1 battery, never polish or a radiator.
   - The free delivery gives nothing when the rack is full.
-- [ ] **"NEEDS RACK II" is confusing** (Play). The SUPPLIER tab locks tires, batteries and tools, but the PARTS tab sells tires and batteries without it. Three of the five shelves in the shop (tires, batteries, tools) can't be filled before Rack II.
+- [x] **"NEEDS RACK II" is confusing** (Play). The SUPPLIER tab locks tires, batteries and tools, but the PARTS tab sells tires and batteries without it. Three of the five shelves in the shop (tires, batteries, tools) can't be filled before Rack II.
   The Rack II text still says it "adds radiators", which is old.
-- [ ] **Tutorial cameras** (Play, recorded):
+- [x] **Tutorial cameras** (Play, recorded):
   - Opening: the van drives through the camera (`ArrivalConfig.SHOTS.Leave`). After it the player looks at the floor.
   - "Open the shop": the calendar is in the middle, not the shutter panel. The camera flies back through a wall.
   - "A car's pulling in": the camera flies more than 100 studs in 1 s to a car on the dark road, the picture is almost black.
   - "Check the tires" and "Change the tire": from all 7 player spots tried, the camera ends up in or against the car (calculated). Two of those spots were looked at and both pictures are almost black. `SC.TutorialCinema.solidHit` doesn't see the car body, most likely because its ray starts inside it.
   - The customer and laptop shots get a good position (calculated, not watched in a real run). The order shot was skipped because the car needed 39 s to park and the shot waits 10 s.
-- [ ] **The old wheel stays with a towed car** (Play). `VehicleService.ClearRemoved` only runs on release. `TowService.attach` welds the old wheel to the truck, so it floats beside the car.
-- [ ] **Dispatch says "Do not answer the next customer" at random** from night 3 (`RulesShared.DISPATCH.LINES.Direct`), also before a normal customer. The plate warnings were fixed in v1098, so testers on the published version may still have the old ones.
+- [x] **The old wheel stays with a towed car** (Play). `VehicleService.ClearRemoved` only runs on release. `TowService.attach` welds the old wheel to the truck, so it floats beside the car.
+- [x] **Dispatch says "Do not answer the next customer" at random** from night 3 (`RulesShared.DISPATCH.LINES.Direct`), also before a normal customer. The plate warnings were fixed in v1098, so testers on the published version may still have the old ones.
 - [ ] Seen on the way: the objective shows RESTOCK for a moment in the tutorial. The "Press ALT" hint is partly behind the orientation card.
 
 **Balance, confirmed:** a contained anomaly pays $0 (`ShiftService.settle`), only 25 coins, and the part is gone.

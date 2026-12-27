@@ -57,6 +57,8 @@ MovingEquipment, plus Lurker (physical threat that grabs, can be shoved).
 
 ### Economy, staff, countermeasure
 
+**Newer (v1109):** Rack I holds 8 and every part can be bought at Rack I. Rack II only gives more room. A part you have 0 of can be bought with a full rack.
+
 All prices and numbers in `ReplicatedStorage.Shop.TycoonConfig`. Bank, stock, rack, staff and countermeasure are one
 shared workshop, saved in the **host's** ProfileStore data under `Workshop` (host = first player whose data loads).
 Purchases go through RemoteFunction `WorkshopPurchase` (server checks: at the rack, rate limit, money, capacity,

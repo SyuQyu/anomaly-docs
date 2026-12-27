@@ -54,6 +54,7 @@ Workshop.Stock  = repair reserve (unchanged: Tire, Battery, Radiator, used by re
 
 ## Rules and numbers (all in config)
 
+- **Since 2026-12-27 (v1109)** tires, batteries and tools can be ordered and sold at Rack I. Rack II is only more room. The next point is older.
 - **Rack I vs II:** Rack II lets you stock and sell tires, batteries and tools, raises shelf capacity
   (e.g. oil 6 → 10) and backroom capacity (40 → 90), on top of its old effects.
 - **Decor effects** (`DecorationConfig.EFFECTS`): appeal → more shoppers (up to +45 % rate) and higher buy chance

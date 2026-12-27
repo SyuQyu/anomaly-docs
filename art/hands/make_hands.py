@@ -142,7 +142,7 @@ def field(P, pose):
     y = Q[:, 1]
     fold = 0.16 * np.sin(y * 1.15 + 1.4 * np.sin(2 * th + 0.6)) + 0.12 * np.sin(y * 0.62 - 1.9 * np.sin(th + 1.1) + 2.0)
     fade = np.clip((-y - 6.2) / 2.0, 0, 1)
-    sleeve = tube(Q, -34, -3.4, 5.5, 3.75, 0.86, 0.3) - fold * fade
+    sleeve = tube(Q, -max(34, pose.get("cut", 24) + 1), -3.4, 5.5, 3.75, 0.86, 0.3) - fold * fade
     hem = tube(Q, -6.0, -3.2, 4.12, 3.95, 0.87, 0.25)
     sleeve = np.minimum(sleeve, hem)
     inner = tube(Q, -4.6, -1.0, 3.45, 3.45, 0.86, 0.1)
@@ -429,8 +429,11 @@ def make_hold():
     M = M / CM; return pose, M, -(M @ edge)
 
 def make_cradle():
-    fingers = {n: chain(n, s, 14 + k, 52 + 2 * k, 20) for n, s, k in (("index", -4, 0), ("middle", -1, 1), ("ring", 2, 2), ("pinky", 6, 4))}
-    T = aim_thumb(v(-5.4, 5.8, -5.6), [-60, -50, -20, -55, 20, -15]); t = math.radians(8)
-    X = v(-math.cos(t), 0, math.sin(t)); Y = v(-math.sin(t), 0, -math.cos(t)); M = np.stack([X, Y, np.cross(X, Y)], 1) / CM
-    pose = {"fingers": fingers, "thumb": T, "forearm": arm_hand(v(0.32, 0.88, -0.35)), "cut": 33}
-    return pose, M, -(M @ v(0, 5.0, -1.4))
+    cy, cz, R = 7.4, -4.1, 2.6
+    fingers = {n: wrap(n, (cy + dy, cz), R, s) for n, s, dy in (("index", -3, -0.1), ("middle", 0, 0.02), ("ring", 2, -0.02), ("pinky", 5, -0.1))}
+    T = aim_thumb(v(-4.2, 7.6, -6.9), [-50, -40, -12, -50, 30, -30]); rad = math.radians
+    a, b = v(0.055, 0.102, 0), v(-0.135, 0.197, 0); X = unit(b - a); up = np.cross(v(0, 0, 1), -X); lean, skew = rad(38), rad(12)
+    Y = -v(0, 0, 1) * math.cos(lean) + up * math.sin(lean); X, Y = X * math.cos(skew) + Y * math.sin(skew), Y * math.cos(skew) - X * math.sin(skew)
+    M = np.stack([X, Y, np.cross(X, Y)], 1) / CM
+    pose = {"fingers": fingers, "thumb": T, "forearm": arm_hand(v(0.053, 0.995, 0.087)), "cut": 46}
+    return pose, M, -(M @ v(0, cy, cz))

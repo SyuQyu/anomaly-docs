@@ -84,7 +84,7 @@ A tall panel gets too small there if you only shrink it. The Night Notice (`Brie
 
 ## Keys on touch
 
-Since 2026-12-24 the HUD, the tool wheel, the item slots, the SERVICE ORDER tab and the hints show no keyboard keys when
+Since 2026-12-24 the HUD, the tool wheel, the BAG button, the SERVICE ORDER tab and the hints show no keyboard keys when
 `UserInputService.PreferredInput` is `Touch`. It follows the device live, both ways.
 
 - **A key label on a button:** give the label the tag `Keycap`. `KeycapController` hides it on touch.

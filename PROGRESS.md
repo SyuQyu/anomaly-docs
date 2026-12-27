@@ -2,6 +2,26 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-27 (Aizu + Claude): the item bag, key T (saved Gameplay v1151, not published)
+
+Part 4 of the plan below, so all four parts are in the game. Details: [HAND_PROPS_HANDOFF.md](HAND_PROPS_HANDOFF.md), "The item bag".
+
+- **HUD:** the row of item boxes is gone. There is one BAG button with the number of items. Without items the button is hidden.
+- **T (or tap BAG):** a canvas bag opens in your hands with the items as real things inside. Point at one: the card in the lid says what it does and how many are left. Click uses it, and the hand takes it out of the bag.
+- **Phone:** the first tap shows the card, the second tap uses the item. Items cost coins, so one wrong tap must not use one up. A tap on the card does nothing, a tap beside the bag or on X closes it.
+- **Controller:** L1 opens, D-pad chooses, A uses, B closes.
+- **Keys 5 to 9** still use an item at once, with the bag open or closed.
+- **Same as before:** what the items do, prices, how many you can take (3, with class and pass up to 5). The server code was not touched.
+- **Uploaded** (Aizu said yes): our own models, "Item Bag" 117862790847357.
+- **Where:** new `HandProps.ItemBag`, `StarterGui.BagUI` / `BagLid` / `BagTray`, `MainHUD.BottomRight.Tools.Bag`, `SC.BagController`, `SC.BagView`, `ShopClientConfig.BAG`, `ShiftShared.COPY.Bag`. Changed: `ItemController` (only data and keys now),
+  `ToolWheelController`, `ScannerController`, `ShopClient`, `TerminalOverrides`, the controls list. Removed: `MainHUD.BottomRight.Items`.
+- **Old version:** `ServerStorage.ScriptBackups.2026-12-27_BeforeItemBag`.
+
+**Tested** (solo, Studio Play, items given by script). PC: mouse, arrow keys, 5 to 9 with the bag open, 1 to 5 items, no items, energy drink, pocket watch, CCTV film, jump pack without a car (message, not used up), T / Q / J / P one after the other.
+Galaxy A06 simulator: two taps, X, tap beside the bag, tap on the card, the chip on a real customer car (the scanner opens by itself), then the jump pack on its dead battery. Controller buttons were only sent by script. No script errors.
+**Not tested:** two players, a real controller, a real phone, salt on a real lurker, tire patch and flare and lucky charm in use.
+**Open:** on PC the radio text box covers the name tags while the bag is open.
+
 ## 2026-12-27 (Aizu + Claude): new box style, scanner and job card in the hand (saved Gameplay v1147, not published)
 
 Asked by Aizu, from four screenshots. Plan of four parts, three are in the game. Details: [HAND_PROPS_HANDOFF.md](HAND_PROPS_HANDOFF.md) and [TERMINAL_UI_HANDOFF.md](TERMINAL_UI_HANDOFF.md), "The boxes".
@@ -10,7 +30,7 @@ Asked by Aizu, from four screenshots. Plan of four parts, three are in the game.
 - **2. Scanner:** the diagnostic screen is a real yellow scanner in your hands. The finger presses the caps, F1 / F2 / Backspace still work.
 - **3. Job card:** the flat step box and the CONNECT / DISCONNECT box are gone. A small card in the hand shows short steps, the pencil ticks them. Battery, radiator and paint use it.
   A mistake is written on the card in red. Battery: a glowing yellow clamp shows where the real one goes.
-- **4. Item bag (key T): not in the game yet.** Models are ready in `art/bag` (bag + 9 items). They go in after Aizu says yes to the upload.
+- **4. Item bag (key T):** done later the same day, see the entry above.
 - **Phone:** the movement stick is hidden during every hands-on repair that uses `BatteryGameKit.HideScreens`, it was drawn on top of the card.
 - **Where:** new `HandProps.CarScanner`, `HandProps.JobCard`, `StarterGui.ScannerScreen`, `StarterGui.JobCard`, `SC.ScannerView`, `SC.JobCardView`, `TerminalSkin.BoxSpec` / `BoxSkin`. Changed: `ScannerController`,
   `ProcedureController`, `BatteryChargeController`, `PaintPolishController`, `BatteryGameKit`, `HandPropView`, `DialogueController`, `ShopClientConfig`, `ProcedureShared`, `ShiftShared` (scanner texts).

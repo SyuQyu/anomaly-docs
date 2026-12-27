@@ -1,6 +1,6 @@
-# Things you hold: service order, toolbox, case folder, scanner, job card
+# Things you hold: service order, toolbox, case folder, scanner, job card, item bag
 
-Built 2026-12-25 (Aizu + Claude), owner decision from two screenshots. Newest part: scanner v1141 and job card v1147 (2026-12-27). Not published.
+Built 2026-12-25 (Aizu + Claude), owner decision from two screenshots. Newest part: scanner v1141, job card v1147 and item bag v1151 (2026-12-27). Not published.
 
 ## The plan
 
@@ -13,7 +13,7 @@ Second plan (owner decision 2026-12-27, from four screenshots):
 
 5. **Done:** the diagnostic screen is a real scanner (v1141).
 6. **Done:** the repair steps are on a small job card that the pencil ticks (v1147). Battery, radiator and paint. The tire change still has its own flat box.
-7. **Open:** the items (keys 5 to 9) go into a real bag: one BAG button (key T), the items as 3D models inside, a card in the lid. Bag and 9 models are ready in [art/bag](art/bag), **not uploaded yet: ask the owner first**.
+7. **Done:** the items are in a real bag (v1151): one BAG button (key T), the items as 3D models inside, a card in the lid. Keys 5 to 9 stay instant.
 
 The gloves are the same for everybody. The fingers don't bend one by one, each hand is one fixed pose.
 
@@ -54,6 +54,13 @@ The gloves are the same for everybody. The fingers don't bend one by one, each h
 | Text on the card | `StarterGui.JobCard` (SurfaceGui, 720 x 480), pencil sound in `StarterGui.ProcedureUI` |
 | Place on screen, pencil, ticks, red notes | `ShopClient.JobCardView`, `ShopClientConfig.JOB_CARD` |
 | Which steps are on the card | `ShopClient.ProcedureController`, texts in `ProcedureShared` (`Card`, `Short`, `Last`, `CARD`) |
+| Bag model with the 9 items | `ReplicatedStorage.Shop.HandProps.ItemBag` |
+| Card in the lid, name tags | `StarterGui.BagLid` (1100 x 380), `StarterGui.BagTray` (1420 x 130), both SurfaceGuis |
+| T, BAG button, click, tap, controller | `ShopClient.BagController`, button `MainHUD.BottomRight.Tools.Bag` |
+| Lid, items, finger, card text | `ShopClient.BagView` |
+| What you carry, keys 5 to 9 | `ShopClient.ItemController` |
+| Bag numbers and texts | `ShopClientConfig.BAG`, `ShiftShared.COPY.Bag`, item texts in `PlayerData.ItemConfig` |
+| Bag click area, X for touch, sounds | `StarterGui.BagUI` |
 
 ## How it works
 
@@ -157,10 +164,39 @@ Every part in the model can have an attribute. `HandPropView` reads them once, s
 - `ProcedureUI.Panel` is an empty invisible frame with the place and size of the card. `BatteryGameKit.ClearOfPanel` needs it to keep the parts out from behind the card. Don't delete it.
 - **Yellow clamp:** a copy of the real clamp, `BATTERY_CHARGE.GHOST`. It gets green when the real one is close enough.
 
-## Meshes: item bag (not uploaded yet)
+## The item bag
+
+- Works like the toolbox: `Group` for every item, lid on the attachment `Hinge` (`LID_SHUT` 99 degrees), items hidden until the lid is open far enough (`PEEK`), `Reach` + `SPOTS` for the mouse.
+- **Places:** every item model stands on the attachment `Stand`. `BagView` moves it to `Slot1` to `Slot5`. `BAG.PLACES` says which slots are used for 1, 2, 3, 4 or 5 items, so a half empty bag still looks tidy.
+- **Order and keys:** the first item of the loadout is key 5, always. Don't sort the bag: the Gluttony skill looks at the place in the loadout.
+- **`ItemController` has only the data** (what you carry, how many, keys 5 to 9, `Use`). `BagController` says when the bag may open and what a click does, `BagView` moves things. To use an item from other code call `ItemController.Use(index)`:
+  if the bag is open, the hand takes the item and the bag goes down.
+- **`BagController.PutAway()`** closes it for something else that wants the hands. The toolbox calls it. The order board and the scanner have their own way: the bag closes when the board shows, and the scanner lets T through.
+- **Touch:** `armed` in `BagController` is the item of the first tap. `LID_AREA` is the lid, taps there do nothing.
+- **New item:** model from `art/bag` into `HandProps.ItemBag` with `Group` = the item id, standing on `Stand`. Name, short name and text come from `ItemConfig.COPY.Items` (shared with the lobby: change both places).
+- `BagLid` and `BagTray` are SurfaceGuis in the paper look. `BagUI` has the click area, X and sounds.
+- Weight: up to about 15,000 triangles with hands and 5 items, two textures of 1024, only in the world while you see it.
+
+## Meshes: item bag
 
 Our own, built by script in Blender: [art/bag](art/bag). `build.sh` makes everything again in about a minute: labels (`labels.py`), shapes (`bag.py`), `out/ItemBag.glb` (`export.py`) and preview pictures (`view.py`).
-Bag 4,196 triangles, the 9 items together 7,010, never more than 5 items at once. Two textures of 1024. `out/info.json` has the size and centre of every part.
+Uploaded as model 117862790847357 (group 225192202). `out/info.json` has the size and centre of every part.
+
+| Part | Mesh | Triangles |
+|---|---|---|
+| `BagBody` | 81579783981155 | 2,720 |
+| `BagFlap` | 136501105851973 | 1,476 |
+| `TirePatch` | 80969627366824 | 46 |
+| `DiagnosticChip` | 113017761690850 | 452 |
+| `JumpPack` | 118425463396984 | 1,126 |
+| `SaltPouch` | 75162143430186 | 976 |
+| `EnergyDrink` | 123065324888097 | 578 |
+| `Flare` | 86020108111842 | 868 |
+| `PocketWatch` | 139534140008264 | 1,482 |
+| `CctvFilm` | 89575977397715 | 114 |
+| `LuckyCharm` | 112145530932827 | 1,368 |
+
+Textures: all items share 99270402109920, the bag uses 72783264231069. The hands are the ones of the toolbox.
 
 ## Meshes: case folder
 

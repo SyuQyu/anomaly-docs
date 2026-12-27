@@ -2,26 +2,24 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
-## 2026-12-27 (Aizu + Claude): clean HUD, keys in a ring (saved Gameplay v1127, not published)
+## 2026-12-27 (Aizu + Claude): clean proximity prompt, key in a ring (saved Gameplay v1130, not published)
 
-Asked by Aizu, from a screenshot of a `[F] Search` prompt. Text that floats over the game has no boxes any more. Rules for new HUD parts:
-[TERMINAL_UI_HANDOFF.md](TERMINAL_UI_HANDOFF.md), first section. Menus, papers, camera screens, dialogue and repair cards look the same as before.
+Asked by Aizu, from a screenshot of a `[F] Search` prompt. Only the proximity prompt changed. The rest of the HUD looks the same as before.
+Rules: [TERMINAL_UI_HANDOFF.md](TERMINAL_UI_HANDOFF.md), "The prompt is different".
 
-- **Prompt:** the key in a round ring with the action next to it. The small second line is gone. While a key is held, the ring fills up in yellow.
-- **Tools, Light, item slots, Service order, skip tutorial, continue:** the same ring.
-- **Objective:** one short line, for example "Raise the service window" (was: "OBJECTIVE:", "OPEN" and a long sentence).
-- **Font:** Titillium Web for everything that floats over the game.
-- **Phone:** a tapping finger in the ring, a small toolbox and flashlight for Tools and Light, round Players and Menu buttons.
-- **Changed:** `StarterGui.MainHUD`, `StarterGui.WorkOrderUI.Tab`, `RS.UITheme`, `ShiftShared`, `TutorialConfig`, `ToolShared`, `FlashlightShared`, `SC.PromptController`,
-  `KeycapController`, `ShiftController`, `ToolWheelController`, `FlashlightController`, `ToolController`, `ItemController`, `TutorialGuide`, `WorkOrderController`, `ShopClientConfig`,
-  new `SC.ModelIcon`. `TerminalSkin` now skips `MainHUD` and the paper screens.
-- **No spoken line changed.**
-- **Fixed while testing:** on phones the Service order button lay over the item slots and stayed on screen while the toolbox was open.
+- **Prompt:** the key in a round ring with the action next to it, no box. The small second line is gone. While a key is held, the ring fills up in yellow.
+- **Phone:** a tapping finger in the ring.
+- **Prompt texts:** "Open", "Close", "Take" and "Restock" get the name of the thing behind them, for example "Open service window". A Robux price stays visible.
+- **Fixed:** on small phones the prompt lay over the yellow objective line. It now stays below it.
+- **Fixed:** the SERVICE ORDER button stayed on screen while the toolbox was open.
+- **Changed:** `StarterGui.MainHUD.PromptAnchor.Prompt`, `SC.PromptController`, `ShopClientConfig.PROMPT`, `WorkOrderController` (the button fix), `TerminalSkin` (skips the prompt and
+  the paper screens).
+- **v1127 had the whole HUD in this style.** Aizu chose the prompt only, so that was put back. A copy is in `ServerStorage.ScriptBackups.2026-12-27_CleanHudEverywhere`.
 - **Old version:** `ServerStorage.ScriptBackups.2026-12-27_BeforeCleanHud`.
 
-**Tested** (solo, Studio Play, PC and Galaxy A06 simulator): tutorial up to the first tire check, a normal shift up to polishing scratched paint, holding a key and holding a finger on the
-prompt, opening the service order and the toolbox, item slots, notice, tutorial pointer. No script errors.
-**Not tested:** two players (the Continue button), a real controller (one button picture was only placed by hand to see the size), a real phone, every objective line on screen.
+**Tested** (solo, Studio Play, PC and Galaxy A06 simulator): start of the tutorial and skip, laptop, service window, customer, wheel check, holding a key and a finger, item buttons, light,
+service order, toolbox. No script errors. The rest of the HUD was compared with the backup: no differences.
+**Not tested:** two players, a real controller (the button picture in the ring), a real phone.
 
 ## 2026-12-27 (Aizu + Claude): the pump is read from the real gauge, no dial on the screen (saved Gameplay v1122, not published)
 

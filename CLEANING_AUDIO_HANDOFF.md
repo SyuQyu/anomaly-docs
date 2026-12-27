@@ -45,7 +45,7 @@ waiting.
 - `CleaningSounds`: Sweep, SweepAlt, Scrub, Pour, Collect, Pickup, BinDrop. Each has a `Source` attribute.
 - `Remotes.Maintenance` (RemoteEvent).
 - `ShiftShared.COPY`:
-  - `ObjectiveLines.Clean`.
+  - `ObjectiveWords.Clean` and `ObjectiveHints.Clean`.
   - Notices `CleanDone`, `CleanBusy`, `CleanNeedTool`, `CleanRackEmpty`.
 
 ### Server, `ServerScriptService.ShopSystem`

@@ -28,7 +28,7 @@ Gameplay place, built 2026-12-14 (Pandu + Claude). Saved as Gameplay v711 on 202
 | Templates | `ServerStorage.RepairTemplates.ScratchPatch` (Part + Decal "Scratch"), `ServerStorage.RepairTemplates.PaintSpot` (Attachment + ProximityPrompt "PaintPrompt") |
 | Part / price / pay | `TycoonConfig.PARTS.Polish` (Cost 20, MinRack 1), `START_STOCK.Polish = 2`, `PAY.Scratched = 110` |
 | Fault weight | `RepairConfig.FAULTS` `{ Fault = "Scratched", Weight = 3, MinRack = 1 }` |
-| Dialogue | `CustomerConfig.FAULT_LINES.Scratched`, `ShiftShared.COPY.Faults.Scratched`, `ShiftShared.COPY.ObjectiveLines.*Paint` |
+| Dialogue | `CustomerConfig.FAULT_LINES.Scratched`, `ShiftShared.COPY.Faults.Scratched`, `ShiftShared.COPY.ObjectiveHints.*Paint` |
 
 ## How it works
 

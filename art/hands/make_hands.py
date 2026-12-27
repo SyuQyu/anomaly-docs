@@ -154,16 +154,21 @@ def build(pose, vox):
     lo = pts.min(0) - 2.2; hi = pts.max(0) + 2.2
     n = np.ceil((hi - lo) / vox).astype(int)
     axes = [np.float32(lo[i]) + np.arange(n[i], dtype=np.float32) * np.float32(vox) for i in range(3)]
-    G = np.empty(n, np.float32); step = 24
-    for i in range(0, n[0], step):
-        X, Y, Z = np.meshgrid(axes[0][i:i + step], axes[1], axes[2], indexing="ij")
-        P = np.stack([X.ravel(), Y.ravel(), Z.ravel()], 1)
-        parts = field(P, pose)
+    n = (np.ceil(n / 8) * 8).astype(int); axes = [np.float32(lo[i]) + np.arange(n[i], dtype=np.float32) * np.float32(vox) for i in range(3)]
+    def value(P):
         d = None
-        for a in parts.values(): d = a if d is None else np.minimum(d, a)
+        for a in field(P, pose).values(): d = a if d is None else np.minimum(d, a)
         Q = P @ pose["forearm"].astype(np.float32)
-        d = np.maximum(d, -Q[:, 1] - float(pose.get("cut", 24)))
-        G[i:i + step] = d.reshape(X.shape)
+        return np.maximum(d, -Q[:, 1] - float(pose.get("cut", 24)))
+    m = n // 8; mid = [a.reshape(-1, 8).mean(1) for a in axes]
+    far = value(np.stack([g.ravel() for g in np.meshgrid(*mid, indexing="ij")], 1).astype(np.float32))
+    near = np.flatnonzero(np.abs(far) < 4 * vox * 1.7321 * 1.4 + 0.3)
+    B = np.repeat(np.clip(far, -3, 3).astype(np.float32)[:, None], 512, 1)
+    cell = np.stack([g.ravel() for g in np.meshgrid(*[np.arange(8)] * 3, indexing="ij")], 1)
+    for i in range(0, len(near), 1500):
+        k = near[i:i + 1500]; at = (np.stack(np.unravel_index(k, m), 1)[:, None] * 8 + cell[None]).reshape(-1, 3)
+        B[k] = value(np.stack([axes[q][at[:, q]] for q in range(3)], 1)).reshape(-1, 512)
+    G = B.reshape(*m, 8, 8, 8).transpose(0, 3, 1, 4, 2, 5).reshape(n)
     grid = openvdb.FloatGrid(); grid.background = 3.0
     grid.copyFromArray(np.clip(G, -3, 3))
     P, tris, quads = grid.convertToPolygons(0.0, 0.0)
@@ -375,3 +380,50 @@ def make_lid():
     M = M / CM
     hinge = v(0, -0.17 + 0.255 * math.sin(math.radians(26)), -1.16 - 0.255 * math.cos(math.radians(26)))
     return pose, M, hinge + B @ v(-0.80, a("lh", "0.185"), -0.03) - M @ (edge * v(-1, 1, 1))
+
+def arm_hand(f):
+    f = unit(f); x = unit(v(1, 0, 0) - f * f[0]); return np.stack([x, f, np.cross(x, f)], 1)
+
+def clamp_fingers(fl, pip):
+    fingers = {n: chain(n, s, fl - k, pip, 8) for n, s, k in (("index", -5, 1), ("middle", -1, 0), ("ring", 3, 0), ("pinky", 8, 1))}
+    d = rot("x", -(fl + 8)) @ v(0, 1, 0); n = rot("x", -(fl + 8)) @ v(0, 0, -1)
+    back = (fingers["index"][2] + fingers["middle"][2]) / 2 + n * 1.2
+    return fingers, d, n, back, ((fingers["index"][0] + fingers["middle"][0]) / 2 - back) @ d
+
+def make_tray():
+    a = lambda k, d: float(ARGS.get(k, d)); fingers, d, n, back, base = clamp_fingers(a("tfl", "14"), 12); mr = v(-1, 1, 1)
+    T = aim_thumb(back + d * (base + a("treach", "2.8")) + v(-1, 0, 0) * 0.4 + n * 7.3, [-38, -38, -16, -22, 4, -6])
+    t = math.radians(24); C = np.array([[1, 0, 0], [0, math.cos(t), -math.sin(t)], [0, math.sin(t), math.cos(t)]])
+    B = C @ np.stack([v(1, 0, 0), v(0, 0, -1), v(0, 1, 0)], 1); p = math.radians(a("tphi", "62")); c, s = math.cos(p), math.sin(p)
+    M = np.stack([B @ v(-s, c, 0), B @ v(c, s, 0), B[:, 2]], 1) @ np.stack([v(1, 0, 0), d * mr, n * mr], 1).T
+    edge = back + d * (base - 1.0)
+    pose = {"fingers": fingers, "thumb": T, "forearm": forearm_to(M, v(0.12, 0.80, -0.58)), "cut": 27, "carve": (back - n * 0.05, n, edge, c * d + s * v(1, 0, 0))}
+    M = M / CM * a("ts", "0.82"); return pose, M, v(0, -0.10, -1.17) + C @ v(-0.885, -0.27, a("tz", "0.10")) - M @ (edge * mr)
+
+def wrap(name, c, R, spread):
+    best = None; r = RAD[name]; o = v(0, c[0], c[1]); flat = v(0, 1, 1)
+    for m in range(30, 91, 4):
+        for p in range(40, 111, 5):
+            for d in range(20, 81, 6):
+                q = chain(name, spread, m, p, d); e = 0
+                for k in range(3):
+                    A, B = q[k] * flat, q[k + 1] * flat; t = np.clip(((o - A) @ (B - A)) / ((B - A) @ (B - A)), 0, 1)
+                    g = np.linalg.norm(o - A - t * (B - A)) - R - (r[k] + r[k + 1]) / 2; e += (g * (6 if g < 0 else 1)) ** 2
+                if best is None or e < best[0]: best = (e, q)
+    return best[1]
+
+FIST = (7.5, -3.0)
+
+def make_fist():
+    fingers = {n: wrap(n, (FIST[0] + dy, FIST[1] + dz), 1.5, s) for n, s, dy, dz in (("index", -2, 1.15, 0), ("middle", 0, 0.4, 0), ("ring", 1, -0.4, 0), ("pinky", 3, -1.25, -0.05))}
+    T = aim_thumb(v(-3.9, 9.4, -5.8), [-34, -30, -8, -40, 14, -40]); M = np.eye(3) / CM
+    vec = np.array([float(x) for x in ARGS.get("fa", "-0.50,0.86,-0.06").split(",")])
+    return {"fingers": fingers, "thumb": T, "forearm": arm_hand(vec), "cut": 33}, M, -(M @ v(0, *FIST))
+
+def make_hold():
+    fingers, d, n, back, base = clamp_fingers(22, 14)
+    T = aim_thumb(back + d * (base + 1.6) + v(-1, 0, 0) * -0.4 + n * 4.25, [-38, -38, -16, -22, 4, -6]); p = math.radians(30); c, s = math.cos(p), math.sin(p)
+    M = np.stack([v(s, c, 0), v(-c, s, 0), v(0, 0, 1)], 1) @ np.stack([v(-1, 0, 0), d, n], 1).T; edge = back + d * (base - 1.0)
+    vec = np.array([float(x) for x in ARGS.get("da", "-0.58,0.74,-0.34").split(",")])
+    pose = {"fingers": fingers, "thumb": T, "forearm": arm_hand(M.T @ vec), "cut": 33, "carve": (back - n * 0.05, n, edge, c * d + s * v(1, 0, 0))}
+    M = M / CM; return pose, M, -(M @ edge)

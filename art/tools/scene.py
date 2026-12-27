@@ -23,9 +23,15 @@ if "shut" in A:
 F = DP / 2 + .012
 for n, x in (("GAUGE", -.585), ("SCAN", -.305), ("JACK", .03), ("WRENCH", .325), ("BROOM" if A.get("c", "oil") != "oil" else "OIL", .60)): pic("tag_" + n + ("_lit" if hov == n else ""), .265, CASE @ T((x, -.215, F)))
 "shut" in A or pic("card_" + A.get("card", "pick"), 1.12, CASE @ T(hinge) @ X(-op) @ T(-hinge) @ T((0, .100, float(A.get("cz", .085)))) @ X(90), 1.4)
-def hand(f, n, M): o, = get(os.path.join(H, f + "_tex.blend"), [n]); o.matrix_world = M; return o
+GLOVES = {}
+def hand(f, n, M):
+    if os.path.exists(os.path.join(H, f + "_tex.blend")): o, = get(os.path.join(H, f + "_tex.blend"), [n]); o.matrix_world = M; return o
+    if not GLOVES:
+        bpy.ops.import_scene.gltf(filepath=os.path.join(H, "WorkGloves.glb")); GLOVES.update({o.name.split(".")[0]: o for o in bpy.context.selected_objects if o.type == "MESH"})
+        for o in GLOVES.values(): o.parent = None; o.rotation_mode = "QUATERNION"; o.hide_render = True
+    o = GLOVES[n]; o.hide_render = False; o.matrix_world = M @ Matrix(((.1, 0, 0, 0), (0, 0, .1, 0), (0, -.1, 0, 0), (0, 0, 0, 1))); return o
 if "hands" in A:
-    l = hand("L", "HandLeft", T(Vector([float(v) for v in A.get("lh", "0,.2,-.5").split(",")])) @ T((-.86, 0, -.85)) @ Z(float(A.get("lz", 0))) @ Y(float(A.get("ly", 0))) @ X(float(A.get("lx", 0))) @ T((.86, 0, .85)))
+    l = hand("T", "HandTray", Matrix.Identity(4)) if A["hands"] == "tray" else hand("L", "HandLeft", T(Vector([float(v) for v in A.get("lh", "0,.2,-.5").split(",")])) @ T((-.86, 0, -.85)) @ Z(float(A.get("lz", 0))) @ Y(float(A.get("ly", 0))) @ X(float(A.get("lx", 0))) @ T((.86, 0, .85)))
     tip = Vector([float(v) for v in A.get("tip", "-.33,-.05,-.95").split(",")]); base = Vector((.634372 - .304372, -.624390 + .671265, -.598145 - .436515)); hand("P", "HandPoint", T(tip - base))
 w = bpy.data.worlds.new("w"); sc.world = w; w.use_nodes = True; bg = w.node_tree.nodes["Background"]; bg.inputs[0].default_value = (.016, .019, .024, 1); bg.inputs[1].default_value = 1; wk = float(A.get("amb", 5)); bg.inputs[1].default_value = wk
 def lamp(p, e, size, col, kind="AREA", to=(0, 0, -1.1)):

@@ -49,6 +49,8 @@ shared memory, kept in sync with https://github.com/SyuQyu/anomaly-docs. Read [R
   [TIRE_FEET_HANDOFF.md](TIRE_FEET_HANDOFF.md).
 - **Flat tires (since v1120):** a flat tire is soft (pump air, no part) or damaged (change the wheel). Anything that needs the wheel to come off must make it damaged first.
   Details: [TIRE_PUMP_HANDOFF.md](TIRE_PUMP_HANDOFF.md).
+- **Dispatch never lies (since v1137):** the office phone and the radio must say the same about a car. A radio line that names a car asks `PlateCheckService.OnAir` for the plate. Both plates of a car always show
+  the same text. Details: [PLATE_CHECK_HANDOFF.md](PLATE_CHECK_HANDOFF.md).
 - **NPCs and cars (since 2026-12-23):**
   - Move cars only through `VehicleService.DriveAlong` with a route from `BayRoute`, `ExitRoute` or `ParkRoute`. Turn NPCs with
     `NpcPath.Turn`, never by setting the root's CFrame while they walk.

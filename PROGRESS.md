@@ -2,6 +2,24 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-27 (Aizu + Claude): plate check and calling Dispatch (saved Gameplay v1137, not published)
+
+Approved by Aizu. All details: [PLATE_CHECK_HANDOFF.md](PLATE_CHECK_HANDOFF.md). Old scripts: `ServerStorage.ScriptBackups.2026-12-27_BeforePlateCheck`.
+
+- **Check plate:** a prompt at the front and the back of the car. The pencil writes the plate on the service order, next to the one that should be there.
+- **Call Dispatch:** the office phone, once per car, free. Clean, same family name (harmless), never registered, stolen, owner dead, missing. The answer is written on the order.
+- **New clue A22 `BadRecord`:** the car is stolen or its owner is dead. After the call the customer freezes and only the head follows you.
+- **$30 extra** for plate + scanner + call + the right decision. Shown on the night report.
+- **Changed:** the scanner doesn't show the plate any more. The radio line "never registered. Disregard." is gone. A radio line about a missing car now fits what the phone says. The random event with only a wrong
+  rear plate is gone, both ends always match.
+- **Where:** new `RS.PlateShared`, `SS.PlateCheckService`, `SC.PlateController`, `ServerStorage.PlateCheck`. Changed: `PhoneService`, `DispatchService`, `ShiftService`, `AnomalyDefinitions`, `AnomalyCatalog`,
+  `WorkOrderController`, `OrderPencil`, `ObjectiveHighlight`, `ScannerController`, `WorkOrderPaper`, texts in `ShiftShared` and `BlackboardShared`.
+
+**Tested** (solo, Studio Play, PC and Galaxy A06 simulator): all answers, the stare, bonus on a right quarantine and a right release, no bonus on a wrong one, report, case file, board, Night Notice, tutorial car. No script
+errors. Some steps were set by script to save time, see the handoff.
+**Not tested:** two players, a real controller, a real phone, a real radio line about the car in the shop.
+**Open:** two Dispatch answers have no voice yet (see VOICE_LINES_HANDOFF.md).
+
 ## 2026-12-27 (Aizu + Claude): clean proximity prompt, key in a ring (saved Gameplay v1130, not published)
 
 Asked by Aizu, from a screenshot of a `[F] Search` prompt. Only the proximity prompt changed. The rest of the HUD looks the same as before.

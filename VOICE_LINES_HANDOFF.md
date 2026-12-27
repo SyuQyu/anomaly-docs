@@ -68,6 +68,7 @@ below 1 is deeper and slower, above 1 is higher and faster. Keep it between abou
 | The guests MrBeast and IShowSpeed | nobody chose a voice for them yet. A stock voice is fine, never a cloned or imitated one |
 | Grandpa: "That's not my name on the order...", "It has always been...", "I already paid...", "Why is it closed?..." | not recorded, the ElevenLabs credits are used up |
 | Grandpa: waiting outside a closed shop and the angry lines | same reason |
+| Dispatch on the phone: "Registered to ... Nothing on file." and "The registered owner is dead. They died in that car." | new in v1137, not recorded yet. The other Dispatch answers have a voice |
 | Orders of three or more of the same thing | cannot happen now (`RetailCustomerConfig.FETCH`), so not recorded |
 | The old lines of browsing shoppers (`LINES.Total`, `Checkout`, `OutOfStock`, `Blocked`, `Nothing`, `Hollow`) | not used while `FETCH.Enabled` is on |
 

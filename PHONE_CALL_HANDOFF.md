@@ -11,6 +11,7 @@ Built 2026-12-24 (Aizu + Claude). Saved Gameplay v975, not published.
    - **Other name:** just another customer. It means nothing.
 4. After a matching call the fake stops every small movement. Only its head turns, slowly, to the nearest player, from anywhere in the shop.
 5. Missed call: the red light blinks and the prompt says "Play message". After it was heard: "Play last call". The message is gone once you decide.
+6. Since v1137 the same phone calls Dispatch when nobody is ringing and no message is waiting: [PLATE_CHECK_HANDOFF.md](PLATE_CHECK_HANDOFF.md).
 
 ## Where it lives
 

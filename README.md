@@ -129,6 +129,8 @@ Read in this order:
 48. [VOICE_LINES_HANDOFF.md](VOICE_LINES_HANDOFF.md): all spoken lines (customers, shoppers, phone, radio, owner, guests, the Lobby keepers), which character has which voice, how sentences are built from pieces, how to add one.
     Paid ElevenLabs recordings, the grandma is Google Gemini. Saved: Gameplay v1109 and later (with the new grandma), Lobby v617. The new grandma is not published.
 49. [TIRE_PUMP_HANDOFF.md](TIRE_PUMP_HANDOFF.md): soft tires get air from the red pump, damaged tires get a new wheel. Saved v1122, not published. The models are in [art/tools](art/tools).
+50. [PLATE_CHECK_HANDOFF.md](PLATE_CHECK_HANDOFF.md): read the plate on the car, call Dispatch from the office phone, the clue "stolen car or dead owner", and the $30 for a full check.
+    Saved v1137, not published.
 
 Also here (added 2026-11-21):
 

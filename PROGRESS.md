@@ -2,6 +2,20 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-28 (Aizu + Claude): a hand for the flashlight (saved Gameplay v1159, not published)
+
+Asked by Aizu, built from a photo: left hand, held from above, thumb over the back end, light out on the little finger side. This closes the "Open" point of the entry below. Details: [HAND_PROPS_HANDOFF.md](HAND_PROPS_HANDOFF.md), "The flashlight hand".
+
+- **Your own screen:** the flashlight is held by a gloved left hand and points inward. The light itself still shines exactly where you look.
+- **Two left hands never show at once:** the flashlight and its hand go away while you carry the jack, or while something else is in your hands (toolbox, bag, clipboard, case folder, scanner screen, job card). The light stays on.
+- **Other players:** they now see the flashlight in the **left** hand, pointing forward. Before, it was in the right hand together with the tool and pointed about 60 degrees to the side.
+- **Model:** 1 new glove of our own (`HandTorch`, 3,020 triangles), uploaded to the group with the owner's OK. Source: [art/hands](art/hands).
+- **Where:** new folder `Shop.ToolHands.Flashlight`, attributes `ViewOffset` (changed) and `Hold` (new) on `Shop.HandFlashlight`, `Shop.FlashlightShared`, `ShopSystem.FlashlightService`, `SC.FlashlightController`, `SC.HeldToolView` (`Covered`), `SC.JobCardView` (`Shown`).
+- **Old versions:** `ServerStorage.ScriptBackups.2026-12-28_BeforeTorchHand` (five scripts, the old `ViewOffset` as an attribute).
+
+**Tested** (solo, Studio Play). PC: alone, with wrench, gauge, scanner and jack, toolbox and bag opened with the real key, job card (with a stand-in car), light on and off, the light on a wall 14 studs away, the left hand on a copy of the character, respawn. Galaxy A06 simulator: with the wrench, light button off and on by tap, toolbox by tap. No script errors.
+**Not tested:** clipboard, case folder and scanner screen with the flashlight on (they use the same switch as the toolbox), a full night, a real phone, a controller, two real players.
+
 ## 2026-12-27 (Aizu + Claude): new hands for the tools, the bag and the scanner (saved Gameplay v1157, not published)
 
 Asked by Aizu: the left hand beside the bag looked wrong, and the carried tools had no hand at all. Details: [HAND_PROPS_HANDOFF.md](HAND_PROPS_HANDOFF.md), "Hands on the carried tools".

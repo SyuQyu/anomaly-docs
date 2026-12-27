@@ -1,6 +1,6 @@
 # Things you hold: service order, toolbox, case folder, scanner, job card, item bag
 
-Built 2026-12-25 (Aizu + Claude), owner decision from two screenshots. Newest part: scanner v1141, job card v1147, item bag v1151 and new hands v1157 (2026-12-27). Not published.
+Built 2026-12-25 (Aizu + Claude), owner decision from two screenshots. Newest part: scanner v1141, job card v1147, item bag v1151 and new hands v1157 (2026-12-27), flashlight hand v1159 (2026-12-28). Not published.
 
 ## The plan
 
@@ -137,6 +137,14 @@ Every part in the model can have an attribute. `HandPropView` reads them once, s
 - **Attributes on the folder** (all optional): `ViewScale` (bigger on your own screen only, the jack has 1.2), `TouchShift` (replaces `HELD_VIEW.TOUCH_SHIFT` on phones), `BothHands` (hides the flashlight body, the light stays on).
 - **New tool:** `HandFist` fits a handle, `HandHold` fits a flat thing the size of the scanner. `art/hands/held_view.py tool=<name>` makes a picture and prints the place of the hand; the numbers are in `held.json`.
 - After changing `View` of a tool, look at it again with the hand: the arm must run off the screen, or you see where the sleeve ends.
+
+## The flashlight hand
+
+- `ToolHands.Flashlight.HandTorch` is measured from the pivot of `Shop.HandFlashlight` (light along +X). `FlashlightController` copies it into the flashlight on your own screen. Other players don't see the glove, they see the flashlight in the avatar's own hand.
+- **Place on the screen:** attribute `ViewOffset` on `HandFlashlight`. The flashlight is turned inward, so the controller turns `Muzzle` back in that copy and the light stays on the look direction. You can change `ViewOffset` without touching the light. `TouchShift` on the
+  folder moves it on phones only (not used now).
+- **For other players:** attribute `Hold` says how the flashlight lies in the left hand compared to the body. `FlashlightService` works out `Grip` from it, so it also fits avatars whose hand attachment is turned another way.
+- **It hides** with `BothHands` (jack), `HeldToolView.Covered()` and `JobCardView.Shown()`. A new thing for the left hand: call `HeldToolView.Cover(key, on)`, then the flashlight goes away by itself.
 
 ## The case folder
 
@@ -284,13 +292,14 @@ The gloves and the pencil are our own, built by script in Blender: [art/hands](a
 | `HandFist` (wrench, jack) | 102301510644186 | 106980527611903 | 2,966 |
 | `HandHold` (gauge, carried scanner) | 123474208978246 | 115111401640998 | 2,996 |
 | `HandCradle` (jack, left) | 83714092519094 | 84636962442896 | 3,076 |
+| `HandTorch` (flashlight, left) | 87913084538384 | 96903935867888 | 3,020 |
 | `Clip` | 83684872240269 | 131209759811265 | 383 |
 | `Board` | 130746764317116 | 131209759811265 | 325 |
 
 **Bringing in a new version:** upload `WorkGloves.glb` as a new version of model 106184572935823 (group 225192202) and insert it. The parts arrive 10 times too big and turned around.
 Copy each MeshPart into `ServiceOrder`, set the size and centre that `export.py` prints, and turn it with `CFrame.Angles(0, math.pi, 0)`. The left hand sits 0.012 further left and 0.002 lower than its printed centre, so the thumb stays off the text. Then give the parts their attributes again and delete the inserted model.
 
-**The five newer hands** are one file each: `HandLid` 137122179354930, `HandTray` 83408994463952, `HandFist` 133826831456826, `HandHold` 100751185292109, `HandCradle` 85597735839810. `export.py only=<name>` makes one of them. They are measured
+**The six newer hands** are one file each: `HandTorch` 125705853239127, `HandLid` 137122179354930, `HandTray` 83408994463952, `HandFist` 133826831456826, `HandHold` 100751185292109, `HandCradle` 85597735839810. `export.py only=<name>` makes one of them. They are measured
 from the eye (`HandLid`, `HandTray`) or from the place where the hand touches the tool (the other three).
 
 The stamp itself (`StampKnob`, `StampHandle`, `StampCollar`, `StampBlock`, `StampBand`, `StampRubber`) is made of normal parts.

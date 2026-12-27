@@ -427,3 +427,10 @@ def make_hold():
     vec = np.array([float(x) for x in ARGS.get("da", "-0.58,0.74,-0.34").split(",")])
     pose = {"fingers": fingers, "thumb": T, "forearm": arm_hand(M.T @ vec), "cut": 33, "carve": (back - n * 0.05, n, edge, c * d + s * v(1, 0, 0))}
     M = M / CM; return pose, M, -(M @ edge)
+
+def make_cradle():
+    fingers = {n: chain(n, s, 14 + k, 52 + 2 * k, 20) for n, s, k in (("index", -4, 0), ("middle", -1, 1), ("ring", 2, 2), ("pinky", 6, 4))}
+    T = aim_thumb(v(-5.4, 5.8, -5.6), [-60, -50, -20, -55, 20, -15]); t = math.radians(8)
+    X = v(-math.cos(t), 0, math.sin(t)); Y = v(-math.sin(t), 0, -math.cos(t)); M = np.stack([X, Y, np.cross(X, Y)], 1) / CM
+    pose = {"fingers": fingers, "thumb": T, "forearm": arm_hand(v(0.32, 0.88, -0.35)), "cut": 33}
+    return pose, M, -(M @ v(0, 5.0, -1.4))

@@ -6,8 +6,8 @@ rb(){ s=$1; shift; "$BL" -b --factory-startup --python "$(cygpath -w "$PWD/$s")"
 (rb texture.py side=S & rb bake.py vox=0.13 side=P tris=3000 & rb bake.py vox=0.13 side=G tris=3000 & wait)
 (rb texture.py side=P & rb texture.py side=G & rb look.py v=main & wait)
 (rb look.py v=l & rb look.py v=r & rb look.py v=s & wait)
-for p in "H T" "F D"; do for s in $p; do (rb bake.py vox=0.13 side=$s tris=3000 && rb texture.py side=$s) & done; wait; done
+for p in "H T" "F D" "C"; do for s in $p; do (rb bake.py vox=0.13 side=$s tris=3000 && rb texture.py side=$s) & done; wait; done
 rb look.py v=sb
 python sheet.py look_close.jpg 2 look_l.png look_r.png look_s.png look_sb.png
 rb export.py
-for n in HandLid HandTray HandFist HandHold; do rb export.py only=$n; done
+for n in HandLid HandTray HandFist HandHold HandCradle; do rb export.py only=$n; done

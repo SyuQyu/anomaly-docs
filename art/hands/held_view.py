@@ -4,7 +4,7 @@ from mathutils import Matrix, Vector
 A = dict(a.split("=", 1) for a in sys.argv[sys.argv.index("--") + 1:]); D = os.path.dirname(os.path.abspath(__file__)); TD = os.path.join(D, "..", "tools", "out")
 bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene; T = lambda p: Matrix.Translation(Vector(p)); unit = lambda a: a / np.linalg.norm(a)
 VIEW = {"Wrench": ((.96, -.8, -2.2), (0.924024045, -0.264959633, -0.275637358, 0.344023734, 0.890736341, 0.297046214, 0.166814968, -0.369303644, 0.914214194), (0, .6, 0), 3.0),
-        "Jack": ((1.05, -1.02, -2.75), (0.88079679, 0.0615913048, -0.469471574, -0.150021017, 0.976722062, -0.153322235, 0.449099898, 0.205476329, 0.869533598), (.168, .364, 0), 2.8),
+        "Jack": ((.60, -.99, -2.45), [x for r in Matrix.Rotation(math.radians(4), 3, "X") @ Matrix.Rotation(math.radians(-35), 3, "Y") @ Matrix.Rotation(math.radians(-3), 3, "Z") for x in r], (.168 * 1.2, .364 * 1.2, 0), 2.8 * 1.2),
         "Gauge": ((1.05, -1.02, -2.25), (0.936116815, 0.0818996057, -0.342020124, -0.0510634892, 0.99385339, 0.098224625, 0.347962409, -0.074484989, 0.934544921), (-.038, .323, 0), 1.9),
         "Scanner": ((1.05, -1.12, -2.2), (0.934544921, 0.098224625, -0.342020124, -0.0191346332, 0.973629296, 0.227332219, 0.355330408, -0.205907747, 0.911779702), (0, .2775, 0), 1.85)}
 HOLD = json.load(open(os.path.join(D, "held.json")))
@@ -18,9 +18,10 @@ def grip(tool):
     f = Qm.T @ np.array(h["face"]); f = unit(f - ax * (f @ ax)); w = unit(np.array([math.sin(s), math.cos(s), 0]))
     return T(at) @ Matrix((np.stack([ax, f, np.cross(ax, f)], 1) @ np.stack([u, w, np.cross(u, w)], 1).T).tolist()).to_4x4()
 if A["tool"] != "Screen":
-    n = A["tool"]; pos, Q, piv, k = VIEW[n]; shift = Vector((-.42, .12, 0)) if "phone" in A else Vector((0, 0, 0)); base = T(Vector(pos) + shift) @ Matrix(np.array(Q).reshape(3, 3).tolist()).to_4x4()
+    n = A["tool"]; pos, Q, piv, k = VIEW[n]; shift = Vector((-.32, .06, 0) if n == "Jack" else (-.42, .12, 0)) if "phone" in A else Vector((0, 0, 0)); base = T(Vector(pos) + shift) @ Matrix(np.array(Q).reshape(3, 3).tolist()).to_4x4()
     o = get(os.path.join(TD, "tools.blend"), n); o.matrix_world = base @ T(-Vector(piv)) @ Matrix.Scale(k, 4)
     h = HOLD[n]; L = {"HandHold": "D", "HandFist": "F"}[h["hand"]]; G = grip(n); g = get(os.path.join(A.get("hd", D), L + "_tex.blend"), h["hand"]); g.matrix_world = base @ G; print("grip", n, [round(x, 5) for r in G for x in r])
+    if "left" in h: G = T(np.array(h["left"]["spot"]) * k - np.array(piv)); g = get(os.path.join(A.get("hd", D), "C_tex.blend"), h["left"]["hand"]); g.matrix_world = base @ G; print("grip left", n, [round(x, 5) for r in G for x in r], "view", [round(x, 6) for r in base for x in r])
 else:
     k = 1.5988439 / .312; E = [math.radians(float(x)) for x in A.get("turn", "8,-176,-1").split(",")]
     Rm = Matrix.Rotation(E[1], 4, "Y") @ Matrix.Rotation(E[0], 4, "X") @ Matrix.Rotation(E[2], 4, "Z") @ Matrix.Rotation(math.pi, 4, "Y"); base = T((.1482731, -.1381909, -1.1678393)) @ Rm @ T((-.032 * k, -.22848 * k, -.0075 * k))

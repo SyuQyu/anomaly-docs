@@ -3,7 +3,7 @@ import numpy as np
 D = os.path.dirname(os.path.abspath(__file__)); K = 10.0
 bpy.ops.wm.read_factory_settings(use_empty=True)
 info = {}; ONLY = [a[5:] for a in sys.argv if a.startswith("only=")]
-for s, names in (("L", ["HandLeft"]), ("R", ["HandRight", "Pencil"]), ("S", ["HandStamp"]), ("P", ["HandPoint"]), ("G", ["HandGrab"]), ("H", ["HandLid"]), ("T", ["HandTray"]), ("F", ["HandFist"]), ("D", ["HandHold"])):
+for s, names in (("L", ["HandLeft"]), ("R", ["HandRight", "Pencil"]), ("S", ["HandStamp"]), ("P", ["HandPoint"]), ("G", ["HandGrab"]), ("H", ["HandLid"]), ("T", ["HandTray"]), ("F", ["HandFist"]), ("D", ["HandHold"]), ("C", ["HandCradle"])):
     if ONLY and not set(ONLY) & set(names): continue
     with bpy.data.libraries.load(os.path.join(D, s + "_tex.blend")) as (a, b): b.objects = [n for n in names if n in a.objects and (not ONLY or n in ONLY)]
     for o in b.objects:

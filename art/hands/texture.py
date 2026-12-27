@@ -40,7 +40,10 @@ for name, pts in pose["fingers"].items():
         t = unit(pts[i + 1] - pts[i]); side_ax = v(1, 0, 0); up = np.cross(side_ax, t)
         seg(pts[i], pts[i + 1], up, RAD[name][i], i == 2)
 T = pose["thumb"]
+before = best.copy()
 for i in range(1, 3): seg(T[i], T[i + 1], v(-0.55, 0.1, 0.8), THUMB_RAD[i], i == 2)
+if side == "E":
+    seg(T[0], T[1], v(-0.55, 0.1, 0.8), THUMB_RAD[1], False); dors = np.where(best < before, -1, dors)
 n1 = noise(P, 0.55); n2 = noise(P + 9, 1.9); n3 = noise(P + 21, 7.0)
 C = np.zeros((len(P), 3), np.float32)
 def rgb(*c): return np.array(c, np.float32) / 255

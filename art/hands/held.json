@@ -3,5 +3,5 @@
   "Jack": {"hand": "HandFist", "spot": [0.185, 0.37, 0], "axis": [0.17, 1, 0], "face": [-0.45, 0.25, -0.86], "left": {"hand": "HandCradle", "spot": [-0.0742, 0.1666, 0.0]}},
   "Gauge": {"hand": "HandHold", "spot": [0.140, 0.25, -0.035]},
   "Scanner": {"hand": "HandHold", "spot": [0.150, 0.16, -0.035]},
-  "Torch": {"left": {"hand": "HandTorch", "spot": [-0.17, 0, 0]}}
+  "Torch": {"left": {"hand": "HandTorch", "spot": [-0.26, 0, 0]}}
 }

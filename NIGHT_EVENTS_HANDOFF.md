@@ -49,7 +49,7 @@ events became six. On 2026-12-25 Aizu asked for even more, so now there are ten.
 | Positions | `Workspace.ShopSetup.Markers.NightEvents`: `Car1` to `Car6`, `Bay1` to `Bay3`, `BackDoor1`, `Lure1` to `Lure3`, `Walk1` to `Walk9`, `Box1` to `Box8`, `Radio1` to `Radio10`, `Light1` to `Light24`, `Handle1` to `Handle5`. **No gaps in the numbers:** the kit stops at the first missing one |
 | The empty car, the invisible walker, the box, the radio, the pale light | `ServerStorage.NightEventAssets` |
 | Fog dome and drifting smoke | `ReplicatedStorage.Shop.WeatherAssets.FogDome`, `FogDrift` |
-| HUD objectives, hints and notices | `Shop.ShiftShared.COPY` (`ObjectiveWords`, `ObjectiveHints`, `Notices`, keys `Fog*`, `CarWatch`, `Dark*`, `Inspect*`, `KnockHold`, `Box*`, `Radio*`, `LightAway`, `Handle*`, `NightEvent*`) |
+| HUD objectives, hints and notices | `Shop.ShiftShared.COPY` (`ObjectiveLines`, `Notices`, keys `Fog*`, `CarWatch`, `Dark*`, `Inspect*`, `KnockHold`, `Box*`, `Radio*`, `LightAway`, `Handle*`, `NightEvent*`) |
 
 **One owner each:** `NightEventService` and its kit write `State.NightEvent` (JSON with `Id`, `Phase`, `Until`, and since 2026-12-25 `At`, the path of the thing to mark), `State.FogLevel` and the player attribute
 `NightEventInside`. `ShiftService` is still the only one that writes the clock, `GeneratorService` the only one that switches the lamps

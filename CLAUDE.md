@@ -69,6 +69,9 @@ Every new screen, panel, label or button copies the look that is already in the 
   below. The other fonts, colours and brushed surfaces in this section are the old look. They only still apply to world signs. Don't build new UI
   with them.
 - **Gameplay UI, terminal look (v928):** an old security monitor. Details, phone rules and tools: [TERMINAL_UI_HANDOFF.md](TERMINAL_UI_HANDOFF.md).
+  - **Text that floats over the game (since 2026-12-27, v1127) is clean, without boxes:** Titillium Web (`UITheme.Fonts.Hud`), a key in a round ring
+    with one short text next to it. Prompts only show the ActionText. The objective is one line (`ShiftShared.COPY.ObjectiveLines`). The points
+    below are for menus and screens. Details: [TERMINAL_UI_HANDOFF.md](TERMINAL_UI_HANDOFF.md), first section.
   - Near-black panels, 2 px grey lines, square corners, Roboto Mono only. No rounded corners, no 3D button edges, no wave pattern.
   - Colours and fonts come from `ReplicatedStorage.Shop.UITheme` and `ShopClientConfig`; use those instead of typing colours. Keys are written
     with `UITheme.Key("E")`, which gives `[E]`.
@@ -76,7 +79,7 @@ Every new screen, panel, label or button copies the look that is already in the 
     puts the old value back.
   - `PaintUI` and `PaintUIConfig` differ between the two places now. Don't copy them over each other. Scripts still only set `.Text` and
     `.BackgroundColor3` on a button.
-  - HUD text that floats over the world needs white or yellow text with `TextStrokeTransparency` 0.15.
+  - HUD text that floats over the world needs white or yellow text with `TextStrokeTransparency` 0.2.
   - Phone fit: `ShopClientConfig.PANEL_FLOOR` and `REPORT_FIT` let panels shrink enough for the Galaxy A06.
     An `AutomaticSize` text box stops growing at the screen height: measure long texts with `TextService:GetTextBoundsAsync`.
     The HUD never goes below `HUD_MIN_SCALE` 0.76, so HUD text needs a design size of 16 or more (about 12 px there).

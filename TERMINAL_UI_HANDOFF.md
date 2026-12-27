@@ -3,17 +3,36 @@
 Built 2026-12-24 (Aizu + Claude), owner decision from two screenshots. Saved v926 to v928, not published. It replaces the rounded "new panel" look
 **in the Gameplay place only**. The lobby keeps the rounded look.
 
-## The look
+## Text that floats over the game (since 2026-12-27, v1127)
+
+Owner decision, from a screenshot of a `[F] Search` prompt: everything that floats over the game is clean and has no boxes. Menus, papers, camera
+screens, dialogue boxes and the repair cards keep the terminal look below.
+
+- **Font:** Titillium Web (`UITheme.Fonts.Hud`, `HudBold`). White or yellow text with `TextStrokeTransparency` 0.2, normal case, no end period.
+- **A key or button** is a round ring with the key inside and one short text next to it. Copy `MainHUD.BottomRight.Tools.ToolPlate`: `Ring`
+  (`Stroke` colour `UITheme.Colors.HudRing`, `Key`, `Tap` or `Icon`) and `Label`.
+- **Prompts** (`MainHUD.PromptAnchor.Prompt`, `PromptController`) show **one line: the ActionText**. The ObjectText isn't shown, so put everything
+  the player needs in the ActionText.
+  - Exceptions are in `ShopClientConfig.PROMPT.JOIN`: "Open", "Close", "Take" and "Restock" get the ObjectText behind them ("Open service window").
+  - A Robux price in the ObjectText is always shown.
+  - While a key is held, the ring fills up in yellow (`Ring.Right` and `Ring.Left`).
+- **The objective** is one short line: `ShiftShared.COPY.ObjectiveLines` (and `TutorialConfig.Hints` in the first night). Keep it under about 45 letters.
+  `ObjectiveWords` and `ObjectiveHints` are gone.
+- **Longer messages** (notice, waiting, tutorial steps) sit on a soft dark plate: 101010, transparency 0.35, corner 8, no line.
+- **Don't run `TerminalSkin` on `MainHUD` or `WorkOrderUI`.** It skips them now (`TerminalSpec.SKIP_GUI`), together with the paper screens.
+- Old version: `ServerStorage.ScriptBackups.2026-12-27_BeforeCleanHud` (scripts, `MainHUD`, the order tab).
+
+## The look of menus and screens
 
 - The whole UI looks like an old security monitor: near-black panels, thin grey lines, square corners, one typewriter-like font.
-- **Font:** Roboto Mono everywhere (`UITheme.Fonts`). One letter is about 0.6 x its text size wide. Check long texts.
+- **Font:** Roboto Mono (`UITheme.Fonts`). One letter is about 0.6 x its text size wide. Check long texts.
 - **Colours** (`UITheme.Colors`): panel 0D0E0D, line 8E8F8A, text F1F1EC, quiet text ACADA7. Green 6BE585 = good, amber F2C14E = hint,
   red FF4A3F = bad. Use them by name, don't type colours.
 - **Lines:** 2 px, no rounded corners, no 3D button edges.
 - **Keys** are written `[E]`: use `UITheme.Key(text)`.
 - **Patterns** stay faint. Strong ones made the owner dizzy.
 - **Exception:** things you hold are real objects, not terminal panels. The service order is a paper clipboard and Q opens a metal toolbox instead of the tool wheel, the case files are a cardboard folder ([HAND_PROPS_HANDOFF.md](HAND_PROPS_HANDOFF.md)).
-- Text that floats over the world: white or yellow with `TextStrokeTransparency` 0.15, design size 16 or more.
+- HUD text needs a design size of 16 or more.
 
 ## Where things are
 
@@ -64,14 +83,16 @@ Since 2026-12-24 the HUD, the tool wheel, the item slots, the SERVICE ORDER tab 
 `UserInputService.PreferredInput` is `Touch`. It follows the device live, both ways.
 
 - **A key label on a button:** give the label the tag `Keycap`. `KeycapController` hides it on touch.
-- **The text or icon next to it:** set the attributes `TouchPosition` and `TouchSize` (UDim2) on it in Studio. They are used on touch, and the normal
-  position comes back on PC. Don't set `RestPosition` or `RestSize` by hand, the script writes those while playing.
+- **The icon that takes its place:** tag `TouchIcon`. It only shows on touch: a tapping finger, or a small 3D model in a `ViewportFrame`
+  (`ModelIcon.Fill`, used for Tools and Light).
+- **Another size or place on touch:** tag `TouchLayout` and set the attributes `TouchPosition`, `TouchSize` (UDim2) or `TouchTextSize` (number) in
+  Studio. The normal values come back on PC. Don't set the `Rest...` attributes by hand, the script writes those while playing.
 - **A key inside a sentence:** pass the text through `InputHint.Plain(text)`. On touch it removes `[X]`.
 - **A sentence that says "Press ...":** write a second line for touch, like `InspectWheelTouch` in `TutorialConfig`.
 - **Controls list in the pause menu:** `ShiftShared.COPY.Menu.Controls` for the keyboard, `ControlsTouch` for phones. Update both when a control changes.
-- **MENU and PLAYERS (top right):** only on touch, shown by `PauseController` and `CrewController`. They are `Visible = false` in Studio on purpose.
+- **Menu and Players (top right):** only on touch, shown by `PauseController` and `CrewController`. They are `Visible = false` in Studio on purpose.
 
-`InputHint` and `KeycapController` are in `ShopClient`. The tag name is `ShopClientConfig.KEYCAP_TAG`.
+`InputHint` and `KeycapController` are in `ShopClient`. The tag names are `KEYCAP_TAG`, `TOUCH_ICON_TAG` and `TOUCH_LAYOUT_TAG` in `ShopClientConfig`.
 
 ## Small known leftovers
 

@@ -2,6 +2,27 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-27 (Aizu + Claude): clean HUD, keys in a ring (saved Gameplay v1127, not published)
+
+Asked by Aizu, from a screenshot of a `[F] Search` prompt. Text that floats over the game has no boxes any more. Rules for new HUD parts:
+[TERMINAL_UI_HANDOFF.md](TERMINAL_UI_HANDOFF.md), first section. Menus, papers, camera screens, dialogue and repair cards look the same as before.
+
+- **Prompt:** the key in a round ring with the action next to it. The small second line is gone. While a key is held, the ring fills up in yellow.
+- **Tools, Light, item slots, Service order, skip tutorial, continue:** the same ring.
+- **Objective:** one short line, for example "Raise the service window" (was: "OBJECTIVE:", "OPEN" and a long sentence).
+- **Font:** Titillium Web for everything that floats over the game.
+- **Phone:** a tapping finger in the ring, a small toolbox and flashlight for Tools and Light, round Players and Menu buttons.
+- **Changed:** `StarterGui.MainHUD`, `StarterGui.WorkOrderUI.Tab`, `RS.UITheme`, `ShiftShared`, `TutorialConfig`, `ToolShared`, `FlashlightShared`, `SC.PromptController`,
+  `KeycapController`, `ShiftController`, `ToolWheelController`, `FlashlightController`, `ToolController`, `ItemController`, `TutorialGuide`, `WorkOrderController`, `ShopClientConfig`,
+  new `SC.ModelIcon`. `TerminalSkin` now skips `MainHUD` and the paper screens.
+- **No spoken line changed.**
+- **Fixed while testing:** on phones the Service order button lay over the item slots and stayed on screen while the toolbox was open.
+- **Old version:** `ServerStorage.ScriptBackups.2026-12-27_BeforeCleanHud`.
+
+**Tested** (solo, Studio Play, PC and Galaxy A06 simulator): tutorial up to the first tire check, a normal shift up to polishing scratched paint, holding a key and holding a finger on the
+prompt, opening the service order and the toolbox, item slots, notice, tutorial pointer. No script errors.
+**Not tested:** two players (the Continue button), a real controller (one button picture was only placed by hand to see the size), a real phone, every objective line on screen.
+
 ## 2026-12-27 (Aizu + Claude): the pump is read from the real gauge, no dial on the screen (saved Gameplay v1122, not published)
 
 Asked by Aizu. The AIR dial is gone. While pumping, the camera moves in on the round gauge on the wheel, and its needle and green zone tell when to let go. When the tire pops or leaks, the camera moves back so you see the hole.

@@ -2,6 +2,18 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-27 (Aizu + Claude): answer buttons and the open bag or toolbox (saved Gameplay v1154, not published)
+
+Asked by Aizu. The answer buttons of a customer came up behind the open bag, where a click reached the bag and not the button.
+
+- **A customer asks while the bag or toolbox is open:** it goes down by itself, then the buttons show (about half a second). The service order already closes the bag the same way.
+- **You open the bag or toolbox while the buttons are up:** the buttons hide and come back when you put it away. While they are hidden, keys 1 to 4 don't answer. If the 60 seconds run out meanwhile, they don't come back and you talk to the customer again.
+- **Where:** `SC.DialogueController` (`offer`, `handsBusy`, `OnAsked`), `SC.BagController`, `SC.ToolWheelController`. Old versions: `ServerStorage.ScriptBackups.2026-12-27_BeforeAnswerButtons`.
+
+**Tested** (solo, Studio Play), PC and Galaxy A06 simulator: both cases with bag and toolbox, answering by key and by tap afterwards. PC only: the time running out with the bag open. The question was sent by script. One real shopper at the counter
+on PC: bag opened over the real answers, buttons back, answer given. No script errors.
+**Not tested:** a real car customer asking while the bag is open, a real phone, a controller, two players.
+
 ## 2026-12-27 (Aizu + Claude): radio text no longer covers the bag and the toolbox (saved Gameplay v1153, not published)
 
 Asked by Aizu. Details: [HAND_PROPS_HANDOFF.md](HAND_PROPS_HANDOFF.md), "Where the talk box goes".
@@ -16,7 +28,7 @@ Asked by Aizu. Details: [HAND_PROPS_HANDOFF.md](HAND_PROPS_HANDOFF.md), "Where t
 
 **Tested** (solo, Studio Play, radio lines sent by script): PC and Galaxy A06 simulator, bag and toolbox, 1 to 3 lines of text, switching bag / toolbox / closed while the text is on screen. The box beside the service order and above the scanner was
 checked by switching those panels on by script, not in a real job. No script errors.
-**Not tested:** a real phone, two players, a customer's answer buttons while the bag is open (the box then stays at the bottom).
+**Not tested:** a real phone, two players, a customer's answer buttons while the bag is open (fixed in v1154, see the entry above).
 
 ## 2026-12-27 (Aizu + Claude): the item bag, key T (saved Gameplay v1151, not published)
 

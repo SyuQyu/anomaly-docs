@@ -184,8 +184,9 @@ While the bag or the toolbox is up, the talk box (`DialogueGui.Stack`) must not 
 - **Marks:** three attachments on the model. `TalkAbove` = top edge of the open lid. `TalkFrom` and `TalkUntil` = top and bottom of a free strip on the front. The x of `TalkAbove` and `TalkUntil` is half the width of the spot.
 - **Frame:** `HandPropView:Talk(gui)` puts the invisible frame `Talk` of that ScreenGui on the free spot each time the prop is laid out, and shows it while the prop is on screen. It takes the space above the lid if that is at least
   `HAND_PROPS.TALK.LEAST` (74 px) high, else the strip on the front (phones).
-- **Box:** `DialogueController` looks for a visible `Talk` frame. If there is one, and no service order, scanner or answer buttons, `squeeze` makes the text smaller in steps until it fits (`DIALOGUE_HELD`, never below scale 0.5 = 12 px text).
-- **For a new prop:** add the three marks, add an invisible `Talk` frame to its ScreenGui, call `view:Talk(screen)` in its view, and add the gui name to `rooms` in `DialogueController`.
+- **Box:** `DialogueController` looks for a visible `Talk` frame. If there is one, and no service order or scanner, `squeeze` makes the text smaller in steps until it fits (`DIALOGUE_HELD`, never below scale 0.5 = 12 px text).
+- **Answer buttons (v1154):** they are hidden while a `Talk` frame is visible (`offer`) and come back after. A new question calls `DialogueController.OnAsked` callbacks: the bag and the toolbox close themselves there.
+- **For a new prop:** add the three marks, add an invisible `Talk` frame to its ScreenGui, call `view:Talk(screen)` in its view, add the gui name to `rooms` in `DialogueController`, and connect its close function to `DialogueController.OnAsked`.
 - **Text height:** always measured (`measure`, `fillHome`). Don't go back to `AutomaticSize` alone, it sometimes keeps the old height and the last line is lost.
 
 ## Meshes: item bag

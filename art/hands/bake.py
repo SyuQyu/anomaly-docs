@@ -4,7 +4,7 @@ bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
 t0 = time.time()
 side = ARGS["side"]; TRIS = int(ARGS.get("tris", "2800")); SIZE = int(ARGS.get("tex", "1024"))
-if side in "LHTC": pose, M, off = {"L": make_left, "H": make_lid, "T": make_tray, "C": make_cradle}[side](); mirror = np.array([-1.0, 1, 1])
+if side in "LHTCE": pose, M, off = {"L": make_left, "H": make_lid, "T": make_tray, "C": make_cradle, "E": make_torch}[side](); mirror = np.array([-1.0, 1, 1])
 elif side in "SFD": pose, M, off = {"S": make_stamp, "F": make_fist, "D": make_hold}[side](); mirror = np.array([1.0, 1, 1])
 elif side in "PG": pose, M, off, tip = make_point() if side == "P" else make_grab(); mirror = np.array([1.0, 1, 1]); print("done tip", side, (M @ tip + off).round(5).tolist())
 else: pose, M, off, pencil = make_right(); mirror = np.array([1.0, 1, 1])
@@ -51,7 +51,7 @@ def overlap(size=1024):
         e = [(t[(i + 1) % 3, 0] - t[i, 0]) * (Y - t[i, 1]) - (t[(i + 1) % 3, 1] - t[i, 1]) * (X - t[i, 0]) for i in range(3)]
         hit[y0:y1, x0:x1] += (np.all([q > .01 for q in e], 0) | np.all([q < -.01 for q in e], 0))
     print("done uv", side, "used", round(float((hit > 0).mean()), 3), "overlap", round(float((hit > 1).sum() / max((hit > 0).sum(), 1)), 5))
-if side in "HTFDC": spread()
+if side in "HTFDCE": spread()
 else: unfold(np.ones(len(lo.data.polygons), bool))
 overlap()
 print("lo", len(lo.data.vertices), len(lo.data.polygons), round(time.time() - t0, 1))
@@ -78,9 +78,9 @@ bpy.data.objects.remove(hi)
 W = np.array([tuple(q.co) for q in lo.data.vertices]) * mirror
 W = W @ M.T + off
 lo.data.vertices.foreach_set("co", W.astype(np.float32).ravel())
-if side in "LHTC": lo.data.flip_normals()
+if side in "LHTCE": lo.data.flip_normals()
 lo.data.materials.clear(); lo.data.update()
-lo.name = {"L": "HandLeft", "R": "HandRight", "S": "HandStamp", "P": "HandPoint", "G": "HandGrab", "H": "HandLid", "T": "HandTray", "F": "HandFist", "D": "HandHold", "C": "HandCradle"}[side]; lo.data.name = lo.name
+lo.name = {"L": "HandLeft", "R": "HandRight", "S": "HandStamp", "P": "HandPoint", "G": "HandGrab", "H": "HandLid", "T": "HandTray", "F": "HandFist", "D": "HandHold", "C": "HandCradle", "E": "HandTorch"}[side]; lo.data.name = lo.name
 bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, side + ".blend"))
 import pickle
 pickle.dump({"pose": pose, "M": M, "off": off, "pencil": pencil if side == "R" else None}, open(os.path.join(OUT, side + ".pkl"), "wb"))

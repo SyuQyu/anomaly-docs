@@ -85,12 +85,12 @@ setc("sleeve", sl)
 grime = ramp(n1, 0.52, 0.86) * (0.35 + 0.65 * n2)
 C = C * (1 - 0.5 * grime)[:, None] + rgb(34, 28, 22) * (0.32 * grime)[:, None]
 C *= (0.30 + 0.70 * np.clip(a5, 0, 1) ** 1.1)[:, None] * (0.45 + 0.55 * np.clip(a1 * 1.08, 0, 1) ** 1.4)[:, None]
-mir = np.array([-1.0, 1, 1]) if side in "LHTC" else np.ones(3)
+mir = np.array([-1.0, 1, 1]) if side in "LHTCE" else np.ones(3)
 WN = (N * mir) @ M.T; WN /= np.linalg.norm(WN, axis=1, keepdims=True)
 C *= (0.90 + 0.22 * WN[:, 1] + 0.05 * WN[:, 2])[:, None] * GAIN
 full = np.zeros((SIZE * SIZE, 3), np.float32); full[mask] = np.clip(C, 0, 1); full[~mask] = np.median(C, 0)
 img = bpy.data.images.new("HandTex", SIZE, SIZE); img.pixels.foreach_set(np.concatenate([full, np.ones((SIZE * SIZE, 1), np.float32)], 1).ravel())
-name = {"L": "HandLeft", "R": "HandRight", "S": "HandStamp", "P": "HandPoint", "G": "HandGrab", "H": "HandLid", "T": "HandTray", "F": "HandFist", "D": "HandHold", "C": "HandCradle"}[side]
+name = {"L": "HandLeft", "R": "HandRight", "S": "HandStamp", "P": "HandPoint", "G": "HandGrab", "H": "HandLid", "T": "HandTray", "F": "HandFist", "D": "HandHold", "C": "HandCradle", "E": "HandTorch"}[side]
 img.filepath_raw = os.path.join(OUT, name + ".png"); img.file_format = "PNG"; img.save()
 print("tex", round(time.time() - t0, 1), {k: int((who == k).sum()) for k in names})
 ob = bpy.data.objects[name]

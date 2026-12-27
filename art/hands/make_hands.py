@@ -400,7 +400,7 @@ def make_tray():
     pose = {"fingers": fingers, "thumb": T, "forearm": forearm_to(M, v(0.12, 0.80, -0.58)), "cut": 27, "carve": (back - n * 0.05, n, edge, c * d + s * v(1, 0, 0))}
     M = M / CM * a("ts", "0.82"); return pose, M, v(0, -0.10, -1.17) + C @ v(-0.885, -0.27, a("tz", "0.10")) - M @ (edge * mr)
 
-def wrap(name, c, R, spread):
+def wrap(name, c, R, spread, tip=0.0):
     best = None; r = RAD[name]; o = v(0, c[0], c[1]); flat = v(0, 1, 1)
     for m in range(30, 91, 4):
         for p in range(40, 111, 5):
@@ -409,6 +409,7 @@ def wrap(name, c, R, spread):
                 for k in range(3):
                     A, B = q[k] * flat, q[k + 1] * flat; t = np.clip(((o - A) @ (B - A)) / ((B - A) @ (B - A)), 0, 1)
                     g = np.linalg.norm(o - A - t * (B - A)) - R - (r[k] + r[k + 1]) / 2; e += (g * (6 if g < 0 else 1)) ** 2
+                if tip: e += tip * (np.linalg.norm(o - q[3] * flat) - R - r[3]) ** 2
                 if best is None or e < best[0]: best = (e, q)
     return best[1]
 
@@ -436,4 +437,13 @@ def make_cradle():
     Y = -v(0, 0, 1) * math.cos(lean) + up * math.sin(lean); X, Y = X * math.cos(skew) + Y * math.sin(skew), Y * math.cos(skew) - X * math.sin(skew)
     M = np.stack([X, Y, np.cross(X, Y)], 1) / CM
     pose = {"fingers": fingers, "thumb": T, "forearm": arm_hand(v(0.053, 0.995, 0.087)), "cut": 46}
+    return pose, M, -(M @ v(0, cy, cz))
+
+def make_torch():
+    cy, cz = 6.7, -3.25; rad = math.radians
+    fingers = {n: wrap(n, (cy + dy, cz + dz), 1.75, s, 1.5) for n, s, dy, dz in (("index", -2, 1.15, 0), ("middle", 0, 0.4, 0), ("ring", 1, -0.4, 0), ("pinky", 3, -1.25, -0.05))}
+    T = aim_thumb(v(-3.9, 8.6, -6.5), [-34, -30, -8, -40, 14, -40]); roll, tilt = rad(28), rad(18)
+    X = v(1, 0, 0); Y = v(0, 0, 1) * math.cos(roll) + v(0, 1, 0) * math.sin(roll); u, w = v(math.cos(tilt), math.sin(tilt), 0), v(-math.sin(tilt), math.cos(tilt), 0)
+    M = np.stack([X, Y, np.cross(X, Y)], 1) @ np.stack([u, w, np.cross(u, w)], 1).T / CM
+    pose = {"fingers": fingers, "thumb": T, "forearm": arm_hand(v(-0.459, 0.864, -0.208)), "cut": 46}
     return pose, M, -(M @ v(0, cy, cz))

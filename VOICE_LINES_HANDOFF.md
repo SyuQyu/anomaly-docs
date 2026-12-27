@@ -2,8 +2,8 @@
 
 Places: Gameplay (82609083848662) and Lobby (111351856377896). Built 2026-12-26 by Pandu + Claude.
 
-**State:** almost everything that is said in the game has a recording now. It is in Team Create in both places. The Lobby (last saved v613) has never been saved with its voices.
-In Gameplay the new grandma voice (2026-12-27) is newer than the last save (v1098). Not published. Voices are ElevenLabs recordings, except the owner's opening speech (**Damos** from the team) and the grandma (Google Gemini, voice "Lumi").
+**State:** almost everything that is said in the game has a recording now. It is saved in both places: Lobby v617 and Gameplay v1110 (the new grandma voice is in there since v1109).
+The new grandma is not published. Voices are ElevenLabs recordings, except the owner's opening speech (**Damos** from the team) and the grandma (Google Gemini, voice "Lumi").
 
 ## What players hear
 

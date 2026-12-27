@@ -2,6 +2,15 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-27 (Pandu + Claude): both places are saved, and what Roblox marks as published
+
+- **Saved:** Gameplay **v1110** and Lobby **v617**. Pandu asked for a save of both. No new version was made, because nothing had changed since these two.
+  All voices are in them, also the two Lobby keepers. The two voice entries of 2026-12-26 that say "not saved as a version yet" are covered by this.
+- **Checked before saving:** every script compiles (275 in Gameplay, 88 in the Lobby), no test scripts left, nothing in `AssetReview`.
+- **Published:** the version list of Roblox marks Gameplay **v1083** (2026-12-26, 18:53 WIB) and Lobby **v615** (19:03 WIB) as published. Who did it is not written there, and it is not in this log.
+  If that is right, players do not have the fixes of v1098 and v1109, the pay for held cars (v1110) or the new grandma yet.
+- **Not tested:** the published game itself was not opened.
+
 ## 2026-12-27 (Aizu + Claude): Dispatch pays for held cars (saved Gameplay v1110, not published)
 
 First idea from the testers, approved by Aizu. Before, a night with many anomalies paid less than an easy night, and a part used on an anomaly was lost money. Old scripts: `ServerStorage.ScriptBackups.2026-12-27_BeforeHeldPay` (6 scripts).
@@ -55,7 +64,7 @@ The new hint and notice on the Galaxy A06. No script errors.
 - [ ] The shop still sells car batteries as a repair part, but dead batteries are charged now. Nothing uses the part.
 - [ ] The tester ideas in the entry below.
 
-## 2026-12-27 (Pandu + Claude): new grandma voice, Google Gemini "Lumi" (Gameplay, not saved, not published)
+## 2026-12-27 (Pandu + Claude): new grandma voice, Google Gemini "Lumi" (saved Gameplay v1109, not published)
 
 Pandu chose the free Gemini voice **Lumi** for the two grandma customers. All 59 of her lines were recorded again, so the voice stays the same in a whole talk. Everyone else keeps the ElevenLabs voices.
 

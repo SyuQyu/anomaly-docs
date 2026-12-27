@@ -127,7 +127,7 @@ Read in this order:
 47. [CAR_CLUES_HANDOFF.md](CAR_CLUES_HANDOFF.md): four clues on the car and the papers (writing on the glass, seat belts on the scanner, a crew name as signature,
     plates in the trunk) and their harmless look-alikes. Saved v997, not published.
 48. [VOICE_LINES_HANDOFF.md](VOICE_LINES_HANDOFF.md): all spoken lines (customers, shoppers, phone, radio, owner, guests, the Lobby keepers), which character has which voice, how sentences are built from pieces, how to add one.
-    Paid ElevenLabs recordings, the grandma is Google Gemini. The grandma is in the saved Gameplay v1109, the Lobby voices are newer than v613. Not published.
+    Paid ElevenLabs recordings, the grandma is Google Gemini. Saved: Gameplay v1109 and later (with the new grandma), Lobby v617. The new grandma is not published.
 
 Also here (added 2026-11-21):
 

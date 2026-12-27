@@ -2,6 +2,21 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-27 (Aizu + Claude): new hands for the tools, the bag and the scanner (saved Gameplay v1157, not published)
+
+Asked by Aizu: the left hand beside the bag looked wrong, and the carried tools had no hand at all. Details: [HAND_PROPS_HANDOFF.md](HAND_PROPS_HANDOFF.md), "Hands on the carried tools".
+
+- **Carried tools:** wrench, gauge, scanner and jack are now really held. The jack is heavy, so it takes two hands: right on the handle, left on the red arm. It is 20% bigger on your own screen only.
+- **Bag:** the left hand reaches in and holds the lid open. **Toolbox:** the left hand holds the box by its rim. **Scanner screen:** the thumb is on the edge, the fingers behind it.
+- **Flashlight with the jack:** both hands are full, so the flashlight body is hidden and the light stays on. It comes back with any other tool.
+- **Models:** 5 new gloves of our own (`HandLid`, `HandTray`, `HandFist`, `HandHold`, `HandCradle`), uploaded to the group with the owner's OK. Source: [art/hands](art/hands).
+- **Where:** new folder `ReplicatedStorage.Shop.ToolHands`, `SC.HeldToolView`, `SC.BagView`, `SC.FlashlightController`, `Shop.ToolShared`, `ShopClientConfig` (`BAG.HOLD*`, `HELD_VIEW.WARM_WAIT`), `HandLeft` in `HandProps.Toolbox`, `ItemBag` and `CarScanner`, `View` of `ToolModels.Jack`.
+- **Old versions:** `ServerStorage.ScriptBackups.2026-12-27_BeforeNewHands` (scripts, the three old hands, the old jack `View` as an attribute).
+
+**Tested** (solo, Studio Play), PC and Galaxy A06 simulator: all four carried tools, toolbox and bag opened with the real key and tap, picking the jack from the toolbox by tap. PC only: jack with the flashlight, the scanner screen (opened by script). No script errors.
+**Not tested:** using a real item from the bag with the new hand (the test items were not in the save data), a full night, a real phone, a controller, two players.
+**Open:** the flashlight itself still has no hand.
+
 ## 2026-12-27 (Aizu + Claude): answer buttons and the open bag or toolbox (saved Gameplay v1154, not published)
 
 Asked by Aizu. The answer buttons of a customer came up behind the open bag, where a click reached the bag and not the button.

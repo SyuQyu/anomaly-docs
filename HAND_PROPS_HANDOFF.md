@@ -1,6 +1,6 @@
 # Things you hold: service order, toolbox, case folder, scanner, job card, item bag
 
-Built 2026-12-25 (Aizu + Claude), owner decision from two screenshots. Newest part: scanner v1141, job card v1147 and item bag v1151 (2026-12-27). Not published.
+Built 2026-12-25 (Aizu + Claude), owner decision from two screenshots. Newest part: scanner v1141, job card v1147, item bag v1151 and new hands v1157 (2026-12-27). Not published.
 
 ## The plan
 
@@ -34,6 +34,7 @@ The gloves are the same for everybody. The fingers don't bend one by one, each h
 | Toolbox model | `ReplicatedStorage.Shop.HandProps.Toolbox` |
 | Names on the front, card in the lid | `StarterGui.ToolboxTray` (1500 x 120), `StarterGui.ToolboxLid` (1300 x 260), both SurfaceGuis |
 | The tool in your hand | `ReplicatedStorage.Shop.ToolModels` (also the icons), `ShopClient.HeldToolView`, `ShopSystem.ToolService` (what others see) |
+| The hands on the tool in your hand | `ReplicatedStorage.Shop.ToolHands.<tool>` |
 | Q, touch, controller, when it may open | `ShopClient.ToolWheelController` (kept its old name) |
 | Lid, lifting tools, finger, card text | `ShopClient.ToolboxView` |
 | Toolbox numbers and texts | `ShopClientConfig.TOOLBOX`, `ToolShared.COPY.Toolbox` |
@@ -129,6 +130,14 @@ Every part in the model can have an attribute. `HandPropView` reads them once, s
 - **Lamp:** `Base.Glow`. Without it the box is too dark in a dark room.
 - The model stays loaded in `ReplicatedStorage` and is only in the world while you see it.
 
+## Hands on the carried tools
+
+- `ToolHands.<tool>` is a folder with one or two gloves. Their place is measured from the pivot of `ToolModels.<tool>`. `HeldToolView` copies them onto the tool. Don't put hands inside `ToolModels`: the toolbox icons and what other players see use
+  that model too.
+- **Attributes on the folder** (all optional): `ViewScale` (bigger on your own screen only, the jack has 1.2), `TouchShift` (replaces `HELD_VIEW.TOUCH_SHIFT` on phones), `BothHands` (hides the flashlight body, the light stays on).
+- **New tool:** `HandFist` fits a handle, `HandHold` fits a flat thing the size of the scanner. `art/hands/held_view.py tool=<name>` makes a picture and prints the place of the hand; the numbers are in `held.json`.
+- After changing `View` of a tool, look at it again with the hand: the arm must run off the screen, or you see where the sleeve ends.
+
 ## The case folder
 
 - **Groups:** `Back`, `Cover`, `Evidence`, `Records`, `Notes` and `Left` (the left hand). `CaseFolderView` moves them every frame. The cover turns around the attachment `Back.Spine` (`SHUT` 169 degrees, a small
@@ -167,6 +176,7 @@ Every part in the model can have an attribute. `HandPropView` reads them once, s
 ## The item bag
 
 - Works like the toolbox: `Group` for every item, lid on the attachment `Hinge` (`LID_SHUT` 99 degrees), items hidden until the lid is open far enough (`PEEK`), `Reach` + `SPOTS` for the mouse.
+- **Left hand:** `HandLeft` has the group `Hold`. It comes from the left (`HOLD_FROM`, `HOLD_TURN`) and reaches the edge of the lid (`HOLD_SPOT`) when the lid is fully open.
 - **Places:** every item model stands on the attachment `Stand`. `BagView` moves it to `Slot1` to `Slot5`. `BAG.PLACES` says which slots are used for 1, 2, 3, 4 or 5 items, so a half empty bag still looks tidy.
 - **Order and keys:** the first item of the loadout is key 5, always. Don't sort the bag: the Gluttony skill looks at the place in the loadout.
 - **`ItemController` has only the data** (what you carry, how many, keys 5 to 9, `Use`). `BagController` says when the bag may open and what a click does, `BagView` moves things. To use an item from other code call `ItemController.Use(index)`:
@@ -269,11 +279,19 @@ The gloves and the pencil are our own, built by script in Blender: [art/hands](a
 | `HandStamp` | 81626305445651 | 107896225247877 | 2,991 |
 | `HandPoint` (toolbox) | 86243367815938 | 110407288424285 | 3,004 |
 | `HandGrab` (toolbox) | 121705457373030 | 85805157319075 | 3,006 |
+| `HandLid` (bag, scanner screen) | 92185553674421 | 138812818836739 | 2,942 |
+| `HandTray` (toolbox) | 76485730418218 | 82525997877077 | 2,937 |
+| `HandFist` (wrench, jack) | 102301510644186 | 106980527611903 | 2,966 |
+| `HandHold` (gauge, carried scanner) | 123474208978246 | 115111401640998 | 2,996 |
+| `HandCradle` (jack, left) | 83714092519094 | 84636962442896 | 3,076 |
 | `Clip` | 83684872240269 | 131209759811265 | 383 |
 | `Board` | 130746764317116 | 131209759811265 | 325 |
 
 **Bringing in a new version:** upload `WorkGloves.glb` as a new version of model 106184572935823 (group 225192202) and insert it. The parts arrive 10 times too big and turned around.
 Copy each MeshPart into `ServiceOrder`, set the size and centre that `export.py` prints, and turn it with `CFrame.Angles(0, math.pi, 0)`. The left hand sits 0.012 further left and 0.002 lower than its printed centre, so the thumb stays off the text. Then give the parts their attributes again and delete the inserted model.
+
+**The five newer hands** are one file each: `HandLid` 137122179354930, `HandTray` 83408994463952, `HandFist` 133826831456826, `HandHold` 100751185292109, `HandCradle` 85597735839810. `export.py only=<name>` makes one of them. They are measured
+from the eye (`HandLid`, `HandTray`) or from the place where the hand touches the tool (the other three).
 
 The stamp itself (`StampKnob`, `StampHandle`, `StampCollar`, `StampBlock`, `StampBand`, `StampRubber`) is made of normal parts.
 

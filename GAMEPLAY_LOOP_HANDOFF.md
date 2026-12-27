@@ -12,7 +12,7 @@ Open the shutters → a car drives up the road and stops out front → the custo
 accept = keys + work order, the car drives into a free bay (queues if all 3 are full), the customer sits in the
 waiting room → inspect (gauge, scanner) → repair (tire, battery or radiator; progress is kept on the car) → rescan
 to verify → ring the counter bell → the customer walks to the window, talks, the cash tray opens → stamp RELEASE
-(they pay into the tray, the bank gets it, tray closes) or QUARANTINE (no pay, car held). An anomalous customer can
+(they pay into the tray, the bank gets it, tray closes) or QUARANTINE (car held; a right call pays $80 plus the part, `TycoonConfig.HELD_PAY`, at the end of the night, in Endless at once). An anomalous customer can
 **lock** the tray (no payment possible, only quarantine resolves it), and an anomaly during the 2.6 s payment window
 cancels the payment. After 3 customers: wages, shift report with the truth and the anomaly findings.
 

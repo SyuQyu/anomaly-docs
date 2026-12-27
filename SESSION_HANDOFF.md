@@ -70,7 +70,7 @@ Nothing has been published. Everything was tested solo in Studio only.
    Verify pressure → Verified. Release is locked until Verified; quarantine is always allowed.
 6. **Call back** prompt on the seated customer → they walk to the counter → FINAL DISPOSITION (Release / Quarantine /
    Not yet) for the player who called them back.
-7. Release = pay 120 + tip 10–40, car drives off. Quarantine = no pay, car fades out; a normal car held costs −1
+7. Release = pay 120 + tip 10–40, car drives off. Quarantine = $80 plus the part for a real anomaly (since v1110), nothing for a normal car, car fades out; a normal car held costs −1
    reputation, **applied only at the end of the shift**.
 8. After 3 customers: **End of Shift ledger** reveals the truth (condition column, findings, unresolved count).
    START NEXT SHIFT restarts.

@@ -2,6 +2,26 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-27 (Aizu + Claude): Dispatch pays for held cars (saved Gameplay v1110, not published)
+
+First idea from the testers, approved by Aizu. Before, a night with many anomalies paid less than an easy night, and a part used on an anomaly was lost money. Old scripts: `ServerStorage.ScriptBackups.2026-12-27_BeforeHeldPay` (6 scripts).
+
+- **The rule:** every anomaly you hold correctly pays **$80, plus the price of the part you used**. Scratched $80 or $100, flat tire $80 or $115, dead battery $80 (uses no part), overheating $80 or $150.
+- **When:** in the nights, all at once at the end of the night, before the staff wages, also when the night is lost. In Endless right after the hold.
+- **Not paid:** holding a normal customer (still $0 and a strike), and an anomaly refused at the door (still counts as served). The 25 coins stay.
+- **Where:** `TycoonConfig.HELD_PAY` (80) and `TycoonConfig.PARTS[...].Cost`. The $80 goes through `EconomyService.PayMultiplier` like normal pay, the part money doesn't.
+  `SS.ShiftService`: `rewardHeld` (called in `settle`), `payHeld`, `payPendingHeld` (in `run`, before `UpgradeService.PayWages`). `ProcedureShared.PartSpent(car)` tells if a part really left the rack.
+  The log entry gets `Bounty`, `Part`, `PartPaid` and `Pay` only when the money is paid, so nothing shows during a night.
+- **What players see:** a message 2.5 s after the hold (`ShiftConfig.HELD_NOTICE_DELAY`): "Dispatch will pay $115.00 for this car at the end of the night." In Endless: "Dispatch paid $80.00 for the held car."
+  The QUARANTINE stamp says "paid if you're right" (was "keep car · no pay"). The report shows the money in the car's row, in TOTAL EARNED and in a note: "1 anomalous vehicle held. Dispatch paid $80.00, plus $35.00 for the tire."
+  The case folder shows the payment, or "Pending review" until the night ends. No new voice line.
+
+**Tested** (solo, Studio Play, PC): a flat-tire anomaly with the tire really changed and then held: tire stock 2 to 1, bank $0 until the end of the (lost) night, then $115, with the right row, total and note, and $115 in the case folder.
+Endless: a scratched anomaly held without a repair, bank $250 to $330 at once. A normal customer held: $0 and strike 1 of 3. No script errors.
+**Set up by script:** the anomaly, the early closing of the night, and the switch to Endless. The message and a report with two held cars on the Galaxy A06 used made-up numbers.
+**Not tested:** two players, a night with hired staff (the order pay, then wages is only read in the code), the WorkshopTycoon pass, a radiator or polish used on a held car, "Pending review" in the case folder.
+**Couldn't be looked at:** the Studio window was minimized, so the 3D view was grey. The stamp text was checked by its measured size, not by a picture.
+
 ## 2026-12-27 (Aizu + Claude): the tester bugs are fixed (saved Gameplay v1109, not published)
 
 All bugs from the tester list in the entry below. The save also holds Pandu's new grandma voice. Old scripts: `ServerStorage.ScriptBackups.2026-12-27_BeforeTesterFixes` (28 scripts). SS = `ShopSystem`, SC = `ShopClient`, RS = `ReplicatedStorage.Shop`.
@@ -73,7 +93,7 @@ The testers sent a list. Every point was checked in the code and, where marked (
 
 **Balance, confirmed:** a contained anomaly pays $0 (`ShiftService.settle`), only 25 coins, and the part is gone.
 
-**Ideas from the testers (not decided):** pay for contained cars, a checklist or a call to Dispatch to check a plate, a pump game for a flat tire and a new wheel only for a damaged one.
+**Ideas from the testers (not decided):** ~~pay for contained cars~~ (done in v1110), a checklist or a call to Dispatch to check a plate, a pump game for a flat tire and a new wheel only for a damaged one.
 
 ## 2026-12-27 (Aizu + Claude): the bugs from the playtest are fixed (saved Gameplay v1098, not published)
 

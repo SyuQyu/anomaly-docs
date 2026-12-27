@@ -40,7 +40,7 @@ Why: the testers wrote that changing a whole wheel because the pressure is low m
 - `SS.TirePumpService`: `Open` (close-up for one player), `Fill` (the mechanic), `AddDamage` (nail or cut). The server decides the pressure. The client only sends "pump", "let out" or "stop" and draws its own copy.
 - `SS.TirePumpConfig`: where the pump, the gauge, the nail and the cut go.
 - `SC.TirePumpController`, `ShopClientConfig.TIRE_PUMP`: camera and buttons. `LOOK_CAMERA` shows the whole wheel, `GAUGE_CAMERA` the gauge. Below 500 px screen height `GAUGE_CAMERA_SMALL` is used, so the gauge fits between the text and the buttons.
-  There is no dial on the screen (owner decision 2026-12-27): the needle on the model is the only read-out. Its green zone is painted in the texture, so a new green range needs a new texture (`art/tools/pump.py`).
+  There is no dial on the screen (owner decision 2026-12-27): the needle on the model is the only read-out. Its green zone is painted in the texture, so a new green range needs a new texture (`dial` in `art/tools/decals.py`).
 - `SS.WorkshopService`: decides between the close-up and the old wheel job. `SS.ShiftService` rolls soft or damaged and puts the nail or cut on when the car spawns.
 - `RS.ProcedureShared.PartFor(fault, soft)`: a soft tire needs no part. `RS.TycoonConfig.PAY.SoftTire` = 90.
 - **Models:** `ServerStorage.RepairTemplates.AirPump`, `TireNail`, `TireCut`. Our own, made with `art/tools/pump.py`. The five sounds are inside `AirPump`.

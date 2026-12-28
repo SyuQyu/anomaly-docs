@@ -2,6 +2,31 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-28 (Aizu + Claude): puddles that mirror the garage, boards you scroll with the mouse, tow truck driver (saved Gameplay v1243, Lobby v666, not published)
+
+Aizu asked for three things: better rain puddles with a planar reflection, bigger leaderboards you use directly without a prompt, and a driver in the tow truck. Backups: `ServerStorage.ScriptBackups.2026-12-28_BeforePuddlesAndTowDriver` (gameplay) and `2026-12-28_BeforeInteractiveBoards` (lobby).
+
+**Puddles (Gameplay)**
+- Puddles are flat, irregular pools now. The nearest ones show a real mirrored view: garage front, inside lights, lamp, trees, moon and nearby cars. It moves correctly when you walk.
+- **How:** Roblox has no planar reflection. New `ShopClient.PuddleMirror` puts a small 3D scene (`Shop.WeatherAssets.Mirror`) on the water and looks at it with a mirrored camera. `RainController` starts and stops it.
+- **Cost:** PC mirrors 4 puddles at once, touch devices 1, and it drops mirrors by itself when frames get slow. On this PC 52 fps with 4 mirrors, 53 without.
+- Five puddles always form near the garage doors (`PUDDLE_SPOTS`), the rest stay random. Tunables: `WeatherShared.PUDDLE_*` and `.MIRROR`.
+- Shutters and lamps follow the real ones: a power cut makes the reflection dark too.
+- **Not mirrored:** players and NPCs. **New building part near the garage?** It only shows in puddles after you add a simple copy to `Mirror.View.Scene` at the same world position.
+
+**Leaderboards (Lobby)**
+- The five boards and the Endings board grew from 8 x 5.4 to 8.8 x 6.8 studs. Six rows are visible, up to 50 to scroll, and your own rank stays in a blue row at the bottom.
+- All board prompts are gone. Point at a board: mouse wheel or finger drag scrolls, THIS WEEK / ALL TIME are buttons. Works within 45 studs. Each player has their own tab and scroll place.
+- New `LobbyClient.LeaderboardWall`. The 15 second auto swap is gone. The Ranks button still opens the big panel.
+- The donate board was not changed.
+- **Trap:** a part with a clickable SurfaceGui needs `CanQuery = true`, or the mouse goes straight through it. Roblox also does not finger-scroll lists on a SurfaceGui, so `LeaderboardWall` does that itself.
+
+**Tow truck (Gameplay)**
+- New `StaffTemplates.TowDriver` sits at the wheel for towing and for bringing a car (`TowService`, name in `TowConfig.DRIVER`). He leaves with the truck.
+
+- **Tested in Studio:** rain start, full rain, lamps off, rain end; PC and Galaxy A06 simulator; both tow trips from start to end; boards with 43 test names: wheel, tabs, drag, end of list, out of reach, Ranks button. No errors.
+- **Not tested:** a real phone, two players, real leaderboard data (Studio has no access), a full night.
+
 ## 2026-12-28 (Aizu + Claude): shoppers hold the basket in the hand and always park near the shop (saved Gameplay v1233, not published)
 
 Aizu reported two bugs: the basket floats beside the customer's hand, and a customer who only wants to buy a part parks very far away. Before this work: `ServerStorage.ScriptBackups.2026-12-28_BeforeBasketAndParking` (gameplay).

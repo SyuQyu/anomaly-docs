@@ -51,6 +51,8 @@ shared memory, kept in sync with https://github.com/SyuQyu/anomaly-docs. Read [R
   Details: [TIRE_PUMP_HANDOFF.md](TIRE_PUMP_HANDOFF.md).
 - **Dispatch never lies (since v1137):** the office phone and the radio must say the same about a car. A radio line that names a car asks `PlateCheckService.OnAir` for the plate. Both plates of a car always show
   the same text. Details: [PLATE_CHECK_HANDOFF.md](PLATE_CHECK_HANDOFF.md).
+- **Rain puddles (since v1243):** the reflection is a small copy of the garage in `Shop.WeatherAssets.Mirror`, drawn by `ShopClient.PuddleMirror`. If you move or rebuild the garage front, change that copy too. Details: PROGRESS.md,
+  2026-12-28.
 - **NPCs and cars (since 2026-12-23):**
   - Move cars only through `VehicleService.DriveAlong` with a route from `BayRoute`, `ExitRoute` or `ParkRoute`. Turn NPCs with
     `NpcPath.Turn`, never by setting the root's CFrame while they walk.

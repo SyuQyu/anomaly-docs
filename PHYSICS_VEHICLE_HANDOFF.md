@@ -39,6 +39,8 @@ Replaces the older route and speed notes below where they differ.
   `DriverFloor` under `Root`, in both the plain and the `Physics` template. The plain one also needs `WalkBlock`: invisible
   part, CanCollide off, **CanQuery on** (pathfinding ignores it otherwise), `PathfindingModifier` label `Vehicle`, and a
   `CarWeld` WeldConstraint to `Root`. Without the weld the car floats 2.4 studs up.
+- **Tow truck driver (since v1243):** `VehicleTemplates.TowTruck.Root` has the same three driver attachments and a `DriverSeat`. `TowService` seats
+  `StaffTemplates.TowDriver` (`TowConfig.DRIVER`). A new tow truck model needs them too, or it drives empty.
 
 ## Flat tyre (2026-12-23, Aizu + Claude, Gameplay v865, not published)
 

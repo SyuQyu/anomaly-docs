@@ -39,8 +39,8 @@ Each has THIS WEEK and ALL TIME. The week resets Monday 00:00 UTC.
 | Saved totals | `PlayerDataService.AddScore` in the profile |
 | Reading (Lobby) | `ServerScriptService.Leaderboard.LeaderboardService`: top 100, cached 90 s, retry 20 s; last good list stays up |
 | Panel (Lobby) | `StarterGui.LeaderboardScreen` + `LobbyClient.LeaderboardScreen`; colours, icons and wording in `ReplicatedStorage.PlayerData.LeaderboardLook` |
-| Wall boards (Lobby) | `Workspace.Leaderboards.<Id>`: tag `LeaderboardWall`, attribute `Board`; top 5, week / all time every 15 s (`LeaderboardLook.WALL`) |
-| Ways in | the prompt on each board (tag `LeaderboardPrompt`, attribute `Board`, opens that tab) and `LobbyHud.BottomBar.RanksButton` |
+| Wall boards (Lobby) | `Workspace.Leaderboards.<Id>`: tag `LeaderboardWall`, attribute `Board`; run by `LobbyClient.LeaderboardWall` since v666: scroll with the wheel or a finger, week / all time are buttons, own rank at the bottom (`LeaderboardLook.WALL`). The board part needs `CanQuery = true` |
+| Ways in | the boards themselves (no prompts since v666) and `LobbyHud.BottomBar.RanksButton` for the big panel |
 | Test hook | `LeaderboardService.SetStore(read, write)`: call it from a script inside Play, the command bar has its own copy of the module |
 
 - Stores: `ANOM_LB_v1_<Id>_All` and `ANOM_LB_v1_<Id>_W<week>`, key = UserId. In Studio every name starts with `DEV_`.

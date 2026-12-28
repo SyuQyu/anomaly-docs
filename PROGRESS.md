@@ -2,6 +2,18 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-28 (Aizu + Claude): players can't push NPCs any more (saved Gameplay v1229, not published)
+
+Aizu reported that players can push NPCs and make them bug. Players and NPCs shared the collision group `Default`. Before this work: `ServerStorage.ScriptBackups.2026-12-28_BeforeNpcNoPush` (gameplay).
+
+- **New collision groups:** `Player` and `Npc`. `Player` does not collide with `Npc` or `StaffNpc`. You walk through NPCs.
+- **NPCs:** the group is set on the templates themselves (customers, shoppers, courier, anomalies). Mechanic and security keep `StaffNpc`.
+- **New NPC template?** Set `CollisionGroup = "Npc"` on its parts, or players can push it again.
+- **Players:** new `ShopSystem.PlayerCollisionService`, started first in `ShopServer`. Things in the hand join the group and go back to `Default` when dropped. Name in `CustomerConfig.PLAYER_COLLISION_GROUP`.
+- **Tested in Studio:** walked into a customer, mechanic, security, courier and stand-in: pushed 0 studs (old setting: 1.5 to 10.5 studs). A real shopper walked on straight through the player. Walls, doors and parked cars still stop the player. Works after a respawn.
+- **Not tested:** two players, a full night. NPCs still collide with each other, as before.
+- Lobby: nothing changed, its NPCs are anchored.
+
 ## 2026-12-28 (Aizu + Claude): 35 second trailer (no change in the game)
 
 Aizu asked for a 35 second trailer with a hook at the start. It is made from the real game (Gameplay v1218): real map, cars, characters, repairs, clipboard and voice lines. Horror shots were staged in Play with the game's own characters, nothing was saved in the place.

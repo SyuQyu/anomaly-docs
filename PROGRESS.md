@@ -2,6 +2,23 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-29 (Aizu + Claude): studio logo intro when a player joins (saved Lobby v673, not published)
+
+- **What the player sees:** black screen, two lights draw the Jothem Studio logo, it locks in with a glow and a low boom, "JOTHEM STUDIO" slides together, a shine passes, then it fades into the lobby. About 5.5 seconds. Click, tap, A, Space
+  or Enter skips it.
+- **When:** only on a fresh join of the Lobby. A player who comes back from a night does not see it again.
+- **Where:** `ReplicatedFirst.StudioIntro` (LocalScript) with `StudioIntroConfig` (all timings, texts, `ENABLED`, `SHOW_IN_STUDIO`), `StudioIntroTimeline` (the animation) and `StudioIntroGui` (real UI and sounds).
+  `ServerScriptService.StudioIntroServer` sets the player attribute `StudioIntroFresh` from the join data.
+- **While it plays** the player has the attribute `StudioIntroPlaying` (client only). The free UGC window waits for it: one condition added to `ugcDeps.CanGreet` in `LobbyClient` (backup `ScriptBackups.2026-12-29_BeforeStudioIntro`).
+  A new window that opens by itself on join must wait for it too.
+- **Loading:** it waits up to 8 s for its pictures (small "LOADING" text after 1.2 s), and stays on the logo until the game has loaded. Pictures are drawn behind the black cover first, because an invisible ImageLabel never reports `IsLoaded`.
+- **Reduced motion** (Roblox setting): logo and name only fade in.
+- **Images** (uploaded to aizuaray's account): strokes 99224123830105, logo 140731055233248, glow 76825460312611, light 118688754167386. Source and cutting script: `art/studio-intro/`. Sounds are ones the lobby already used (9113840530, 9125484367,
+  9116418035).
+- **Tested in Studio:** fresh join on PC and Galaxy A06, skip, forced slow loading, reduced motion (forced), returning player (attribute forced), UGC window opens after the intro, no errors.
+- **Not tested:** a real return from a night (Studio cannot teleport), a real phone, a published server.
+- **Also:** the two UGC try-on avatars (`Workspace.UgcTryOn`) are removed. The loose `Workspace["Exhaust Antlers"]` is still there for the upload; delete it before publishing.
+
 ## 2026-12-29 (Aizu + Claude): repairs can use the tires on the shop shelf and in the backroom (saved Gameplay v1246, not published)
 
 A player reported: "We were told to change the tires, and we still have some in stock on the rack, but we can't use them. They even told us to order online instead." That was true. A repair only looked at the parts rack stock (`Workshop.Stock`), which you never see. The tires a player sees stand on the Tire Display, and every shop starts with one.

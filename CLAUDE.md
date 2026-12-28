@@ -169,6 +169,7 @@ Every new screen, panel, label or button copies the look that is already in the 
   class reveal card is tinted at runtime from `ClassAwakeningConfig.CLASSES[*].Color` through `TINT`, so don't colour its
   parts by hand. The RoleBoard name tags have that colour baked in: change it on each `NameTag` too.
   Backgrounds stay dark (151515, owner decision 2026-12-22); Sin colour is an accent only (name, pill, thin edge).
+- **Studio intro (lobby, v673):** `ReplicatedFirst.StudioIntro` plays the studio logo on a fresh join. A window that opens by itself on join must wait until the player attribute `StudioIntroPlaying` is gone. Timings: `StudioIntroConfig`.
 - **UI sounds (lobby, v543):** every new button gets tag `UISound` (or `PaintButton`) for hover + click; give
   templates the tag so clones inherit it. Attribute `Sound` picks another clip from `SoundService.UISounds`, `"None"`
   when the script plays its own sound. Tag a panel `PaintPanel` for the open sound; it plays when the panel or its

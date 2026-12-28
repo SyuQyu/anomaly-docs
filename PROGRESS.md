@@ -2,6 +2,31 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-28 (Aizu + Claude): one full night played, bug list (Gameplay v1181, nothing changed)
+
+Asked by Aizu: play one full night and look for bugs. Easy, night 1, solo in Studio, from opening to the report, then the first seconds of night 2. No script errors from the game. **Nothing is fixed yet.**
+
+**Bugs**
+
+1. **Dirt and water on the waiting bench.** Paper balls lie on the sitting customer and a puddle floats next to the bench. The marker `ShopSetup.Markers.Maintenance.FrontCorner` (-104, 108) is under the bench, so the floor ray hits the seat. The other 4 markers are fine.
+2. **Walking people slide behind their own position** for about 0.8 seconds, up to 2.9 studs (5 times this night: courier and 3 customers). A small network catch-up step (0.8 to 1.4 studs) passes the jump check in `NpcLifeController`. The v1181 fix only covers long freezes.
+3. **Scratches hang over the wheel arch and the tire.** `PaintService` only checks that the centre of the mark is on the body, but a mark is up to 1.95 studs wide.
+4. **Names do not match the person.** A woman was called Yusuf. Names and looks are picked separately, for shoppers and for car customers, so about half are wrong.
+5. **The tire gauge in the hand always points at about 33 PSI**, also when the tire has 13.5. The needle is part of the mesh.
+6. **The flashlight makes close-ups too bright** (pump gauge, paint polish): part of the picture is white.
+7. **Report:** TOTAL EARNED ($478) leaves out the $60 for cleaning, and a shopper's name is printed with a small letter ("yusuf's receipt").
+8. **Texts:** "two headlight bulb", "Put 4 Oil Filter on the shelf", and "The old parts from the last job are bagged up" after a job without old parts (battery charge).
+9. **Objective:** shows PICK UP THE RUBBISH or WAIT while a shopper stands at the counter, and WAIT for about 3 seconds after a job is accepted.
+
+**To decide (not bugs)**
+
+- The anomaly customer can be the last of the 3 cars (1 in 3). This night it was, and it drove in with about 2 minutes left. A slower player closes night 1 without ever seeing it.
+- The clock on screen jumps forward (23:52 to 00:05) when a new car is due.
+- After the last quarantine the player waits about 2 minutes (lockdown, then the recovery truck) before the report.
+
+**Worked:** battery, soft tire and paint jobs, scanner, plate check (paper KA 4497 HG, car KA 4487 HG), call to Dispatch, delivery with the courier during the night, power cut and generator, phone, 2 shoppers, guest arrival, quarantine, lockdown, recovery truck, report, case folder, NEXT NIGHT.
+**Not tested:** a real phone, two players, controller, sounds by ear, Normal and Hard, the rest of night 2.
+
 ## 2026-12-28 (Aizu + Claude): the courier moves like a real person (saved Gameplay v1181, not published)
 
 Asked by Aizu: the boxes floated ahead of his hands, and his head went into the box when he crouched. Details: [PHYSICS_VEHICLE_HANDOFF.md](PHYSICS_VEHICLE_HANDOFF.md), "The courier".

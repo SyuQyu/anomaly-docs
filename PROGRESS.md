@@ -2,6 +2,19 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-28 (Aizu + Claude): the way behind the garage is free again, engine sound for parts customers (saved Gameplay v1167, not published)
+
+Asked by Aizu: the parked parts customer blocked the way behind the garage, and those cars had no engine sound. Details: [PHYSICS_VEHICLE_HANDOFF.md](PHYSICS_VEHICLE_HANDOFF.md), "Wheels, the yard and the supplier truck".
+
+- **Parking:** the car stands about 9 studs further back, toward bay 1, and 2 studs closer to the road. Long and short cars all stop with the nose on the same line, so there are always about 9 studs between the car and the fence.
+- **Delivery boxes** moved out of the way too. They stand in a row against the fence, by the trash (4 places, then stacked).
+- **Supplier truck** stops about 4 studs further down the road. The tow truck that brings a car stands at 16 degrees (was 12).
+- **Engine sound:** parts customers' cars hum while driving, switch off when parked and start again before they leave. Same sounds as the repair customers' cars.
+- **Old versions:** `ServerStorage.ScriptBackups.2026-12-28_BeforeYardWalkway` and `2026-12-28_BeforeShopperEngine`.
+
+**Tested** (solo, Studio Play): the way in and out was calculated for all 10 car models, at least 1.3 studs from the wall and from a car at the repair stop. Four models (Fairheaven, Estate, Riverside, Milano) really drove it with a car at the repair stop and in both bays, without touching anything. Tow in and the supplier truck with 5 boxes next to a parked car. A walking route from the garage front to the back with a car parked and the boxes there. One full visit of a real parts customer with sound (wheels 99 %). No script errors.
+**Not tested:** a full night with everything at once, two real players, a real phone.
+
 ## 2026-12-28 (Aizu + Claude): all wheels turn, parts customers park next to the garage (saved Gameplay v1165, not published)
 
 Asked by Aizu: some cars drive with wheels that stand still, and customers who only buy parts stop too far away. Details: [PHYSICS_VEHICLE_HANDOFF.md](PHYSICS_VEHICLE_HANDOFF.md), "Wheels, the yard and the supplier truck".

@@ -128,9 +128,10 @@ Replaces the older route and speed notes below where they differ.
 - **Being towed:** the car gets the attribute `FrontLifted` (`ShiftShared.LIFTED_ATTRIBUTE`). The front wheels then stand still, the rear wheels turn.
 - **Physics car on the hook:** `PhysicsCarService.Tow` keeps the wheels on their `WheelMotor` and only frees the root. Do not go back to `Release` there: the tow truck moves by position, so free wheels feel no speed and drag.
 - **`VehicleTemplates.BoxTruck`** has real wheels now (Estate tire and rim, dark disc behind the spokes). They cover the wheels that are part of the truck's body mesh. `Root` is 0.2 high, so its bottom is at the bottom of the wheels.
-- **The yard:** `Markers.Retail.Parking.Spot1` has the attribute `Yard`. For such a spot the route uses `CAR.YardRadii` / `YardTurns`, and the car leaves with `VehicleService.BackOutRoute` to `Markers.Retail.BackOut` (the way in, reversed). `Spot2` is the old far spot, only used when `Spot1` is taken.
+- **The yard:** `Markers.Retail.Parking.Spot1` has the attribute `Yard`. For such a spot the marker is where the **nose** of the car stops, not its middle (`VehicleService.FrontOf`). The car first moves to the near lane (`Markers.Retail.YardLane`), then swings in with `CAR.YardSwing` (radius, turn, ramp, tail). `ParkRoute(start, spot, car, swing, lane)` joins both parts with `CarPath.Join`. The car leaves with `VehicleService.BackOutRoute` to `Markers.Retail.BackOut` (the way in, reversed). `Spot2` is the old far spot, only used when `Spot1` is taken.
 - **Waiting for cars:** a car with the attribute `YieldsToCars` also stops for other vehicles (`YIELD_WIDTH`, `YIELD_GIVE_UP` in `VehicleConfig`). Set on parts customers and the supplier truck. Repair cars do not have it.
-- **Keep free:** x -78 to -69, z 21 to 47 (parked car) and the curve from there to the road at z 60 to 98. Delivery boxes are at x -82.5, z 23 to 32.
+- **Keep free:** x -76 to -67, z 30 to 55 (parked car) and the curve from there to the road at z 55 to 112. Also keep x -90 to -67, z 26 to 36 empty: that is the only way behind the garage on this side. Delivery boxes stand against the fence at z 24.2, x -86.6 to -78.
+- **Engine sound:** `ShopClient.VehicleAudioController` listens to `Workspace.Vehicles` and `ShopSetup.RetailCars`. `RetailCustomerService` switches the engine on and waits `VehicleConfig.ENGINE_START_DELAY` before the car leaves. The supplier truck has no `EngineSound` in its `Root`, so it is silent.
 
 ## Parking height, freeze and top supports (2026-12-03, Aizu + Claude)
 

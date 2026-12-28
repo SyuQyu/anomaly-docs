@@ -2,6 +2,16 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-28 (Aizu + Claude): 35 second trailer (no change in the game)
+
+Aizu asked for a 35 second trailer with a hook at the start. It is made from the real game (Gameplay v1218): real map, cars, characters, repairs, clipboard and voice lines. Horror shots were staged in Play with the game's own characters, nothing was saved in the place.
+
+- **File:** on Aizu's PC, `ANMU/trailer_work/CarRepairShop_Trailer_35s.mp4` (1920x1080, 30 fps). Not in this repo because it is big. Scripts and notes to change it are in the same folder.
+- **Music** is our own (made with code). Sound effects and voices are the ones in the game.
+- **Before posting:** publish the newest Gameplay version, because the trailer shows the new polish, radiator and clipboard.
+- **Roblox game page:** Roblox does not allow added voice-overs there, and only very little text. This cut is for YouTube, TikTok and Discord. The game page needs a cut without voice and big words.
+- **Not checked by ear:** Claude only measured the sound (level, peaks, voice against music).
+
 ## 2026-12-28 (Aizu + Claude): never more than two hands on screen, radiator held properly (saved Gameplay v1218, not published)
 
 Aizu sent three screenshots: three hands at the paint polish, two left hands at the hoses, a wrong grip on the radiator. Before this work: `ServerStorage.ScriptBackups.2026-12-28_BeforeThreeHands` (gameplay).

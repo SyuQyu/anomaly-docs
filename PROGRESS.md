@@ -2,6 +2,23 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-28 (Aizu + Claude): lobby HUD has its own setup per device, small CREW list on phones (saved Lobby v628, not published)
+
+Aizu: make the CREW list smaller on mobile, and make it dynamic so every mobile device has its own tidy setup. Before this work: `ServerStorage.ScriptBackups.2026-12-28_BeforeHudSetup` (lobby).
+
+- **New `LobbyClient.HudSetup` + `HudSetupConfig`:** picks a device type from the screen's short side and the input: SmallPhone (< 360), Phone (< 500), Tablet (touch), Desktop. It switches live when the screen or input changes.
+  - Each UI object carries its own sizes as attributes: `Phone_<Property>`, `SmallPhone_<Property>`, `Tablet_<Property>` (for example `Phone_Size`, `Phone_TextSize`). SmallPhone uses the Phone value when it has none; without any value the normal PC property stays.
+  - Numbers a script needs: `Phone_Attr_<Name>`, read with `HudSetup.Value(item, "<Name>")`.
+  - Bound now: `TopbarHud`, `PlayerListUI` (rows too). `PromptHud.Fit.Prompt` and `BottomBar.TouchClear` read values from it. This replaces `PhoneScale`, `PhoneBelow`, `PhoneBottom` and `TouchClearTall`.
+- **CREW list:** small phone 182 px wide with 3 rows, phone 200 px with 4 rows, tablet 250 px with up to 6 rows (was 270 px everywhere). It always shows whole rows, the rest scrolls. No title inside the list on touch, the button above says "CREW 5" with the number of players. The tag (ADMIN, NIGHT OWL) is on the second line there, so long names fit.
+- **Top row:** coins and CREW are smaller on phones (34-36 px high).
+- Phone with a controller or keyboard: the list and the CREW button stay in the phone place.
+- Going from PC size to phone size closes the list, and it opens again on the way back unless the player closed it.
+- Lesson: at the very start the camera reports a 1 x 1 screen. `READY_ABOVE` ignores that, otherwise a PC counts as a tiny phone.
+
+**Tested in Play (solo, Studio simulators, 7 extra fake rows):** pictures on Galaxy A06, iPhone 16, iPhone 16 Pro Max, Redmi Pad SE, iPad 9 and PC, sizes only on iPhone 7 and Galaxy S25 Ultra; an overlap check between list, prompt, coins, menu and jump button found nothing at the end. Tap on CREW, on a name (profile opens and closes) and on the prompt; Tab and E on PC; PC to phone and back. No game errors in the console.
+**Not tested:** a real phone, a real full crew, a real controller.
+
 ## 2026-12-28 (Aizu + Claude): tidy lobby HUD on phones (saved Lobby v626, not published)
 
 Aizu: "in mobile device UI looks so messy and not tidy" (screenshot of the lobby on a small phone). Before this work: `ServerStorage.ScriptBackups.2026-12-28_BeforePhoneTidy` (lobby).

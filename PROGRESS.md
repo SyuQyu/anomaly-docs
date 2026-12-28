@@ -15,7 +15,7 @@ Asked by Aizu: the boxes by the fence were too far away. The truck should open a
 - **Night event:** the marker `Radio10` moved 2.5 studs, it was where the third pile stands.
 - **Old versions:** `ServerStorage.ScriptBackups.2026-12-28_BeforeCourier`.
 
-**Tested** (solo, Studio Play): a real order from the shop screen with 3 boxes; 1 to 5 boxes; ordering during a delivery; shutters closed on arrival, closed behind him and closed in front of him; a car driving into bay 1 while he walks (closest 5.3 studs); opening a box with the real prompt. No script errors.
+**Tested** (solo, Studio Play): a real order from the shop screen with 3 boxes; deliveries of 2 to 4 boxes; ordering during a delivery; shutters closed on arrival, closed behind him and closed in front of him; a car driving into bay 1 while he walks (closest 5.3 studs); opening a box with the real prompt. No script errors.
 **Not tested:** a car backing out of a bay while he walks, both bays full, the end of a night during a delivery, two real players, a real phone. Nobody has listened to the 4 new sounds yet.
 
 ## 2026-12-28 (Aizu + Claude): engine sound for the delivery truck (saved Gameplay v1168, not published)

@@ -2,6 +2,22 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-28 (Aizu + Claude): a courier carries the boxes from the truck to the office (saved Gameplay v1174, not published)
+
+Asked by Aizu: the boxes by the fence were too far away. The truck should open and a courier should bring them near the office. Details: [PHYSICS_VEHICLE_HANDOFF.md](PHYSICS_VEHICLE_HANDOFF.md), "The courier".
+
+- **Delivery:** the truck stops, a man in a green polo gets out, rolls up the back door, lifts up to 2 boxes, walks them in and crouches to put them down. He repeats that until the truck is empty, closes the door and gets back in.
+- **Box places:** against the garage wall, left of the office door (3 piles). No longer by the fence.
+- **Shutters closed when he arrives:** he leaves the boxes outside, between the two bay doors. If the shutters close while he is inside, he waits until they are fully open (at most 90 seconds).
+- **Ordering during a delivery:** the new boxes are added to the same truck.
+- **Opening a lower box:** the boxes on top drop down. Boxes also stand on the floor now, before they were half sunk into it.
+- **Time:** the first 2 boxes are ready about 44 seconds after the order, every next pair about 30 seconds later. That is longer than before, because he walks.
+- **Night event:** the marker `Radio10` moved 2.5 studs, it was where the third pile stands.
+- **Old versions:** `ServerStorage.ScriptBackups.2026-12-28_BeforeCourier`.
+
+**Tested** (solo, Studio Play): a real order from the shop screen with 3 boxes; 1 to 5 boxes; ordering during a delivery; shutters closed on arrival, closed behind him and closed in front of him; a car driving into bay 1 while he walks (closest 5.3 studs); opening a box with the real prompt. No script errors.
+**Not tested:** a car backing out of a bay while he walks, both bays full, the end of a night during a delivery, two real players, a real phone. Nobody has listened to the 4 new sounds yet.
+
 ## 2026-12-28 (Aizu + Claude): engine sound for the delivery truck (saved Gameplay v1168, not published)
 
 Asked by Aizu: the delivery truck was the only vehicle without an engine sound.

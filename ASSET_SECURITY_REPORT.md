@@ -1186,6 +1186,20 @@ It was deleted after the parts were copied. Meshes: 132482092374350 (pump), 7389
 
 Limits: the sounds were chosen by measuring loudness and timing, nobody has listened to them yet. Loading was checked in Studio only, not on a live server.
 
+## Courier sounds (2026-12-28, Aizu + Claude)
+
+| Asset | ID / URL | Creator | Descendants | Scripts by class | Script paths | Dependencies | Decision |
+|---|---|---|---|---|---|---|---|
+| Trailer door 3 (`DoorUp`) | [9120273070](https://create.roblox.com/store/asset/9120273070) | ProSoundEffects | 0 (one Sound) | 0 / 0 / 0 | none | SoundId only | **APPROVED FOR TESTING** |
+| Trailer door 5 (`DoorDown`) | [9120273047](https://create.roblox.com/store/asset/9120273047) | ProSoundEffects | 0 (one Sound) | 0 / 0 / 0 | none | SoundId only | **APPROVED FOR TESTING** |
+| Carton 2 (`PickUp`) | [9113578867](https://create.roblox.com/store/asset/9113578867) | ProSoundEffects | 0 (one Sound) | 0 / 0 / 0 | none | SoundId only | **APPROVED FOR TESTING** |
+| Box slide 18 (`PutDown`) | [9113721413](https://create.roblox.com/store/asset/9113721413) | ProSoundEffects | 0 (one Sound) | 0 / 0 / 0 | none | SoundId only | **APPROVED FOR TESTING** |
+
+- All four load (`ContentProvider` Success) and are public. They were inserted into `ServerStorage.AssetReview.CourierSounds`, checked, and that folder was deleted afterwards.
+- They live in `ReplicatedStorage.Shop.CourierSounds`. Only a short part of each file is played.
+
+Limits: the parts were chosen by measuring loudness and timing, nobody has listened to them yet. Loading was checked in Studio only, not on a live server.
+
 ## Voice recordings (2026-12-26, Pandu + Claude)
 
 **Not from the Toolbox.** Made by us with a paid ElevenLabs plan (see [CREDITS.md](CREDITS.md)) and uploaded to group 225192202. They are plain sounds, so there are no scripts or descendants to inspect.

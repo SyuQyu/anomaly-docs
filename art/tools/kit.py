@@ -157,20 +157,21 @@ def MATS(name):
     k = math_("ADD", .3, math_("MULTIPLY", math_("POWER", ao.outputs["AO"], 1.3), .7)) if kind != "decal" else math_("ADD", .7, math_("MULTIPLY", ao.outputs["AO"], .3))
     col = mul(col, k)
     em = node(t, "ShaderNodeEmission"); L(col, em.inputs[0]); out = node(t, "ShaderNodeOutputMaterial"); L(em.outputs[0], out.inputs[0]); return m
-def atlas(objs, size, file, boost=2.2, margin=0.004):
+def atlas(objs, size, file, boost=2.2, margin=0.004, shape="CONCAVE"):
     sc = bpy.context.scene; bpy.ops.object.select_all(action="DESELECT")
     for o in objs: o.data.uv_layers.active = o.data.uv_layers["atlas"]; o.select_set(True)
     bpy.context.view_layer.objects.active = objs[0]; bpy.ops.object.mode_set(mode="EDIT"); bpy.ops.mesh.select_all(action="SELECT")
     bpy.ops.uv.smart_project(angle_limit=math.radians(60), island_margin=margin, area_weight=0.2, correct_aspect=True, scale_to_bounds=False); bpy.ops.object.mode_set(mode="OBJECT")
     for o in objs:
         u = o.data.uv_layers["atlas"].data; q = o.data.uv_layers["src"].data; me = o.data; area = lambda p: abs(sum(u[i].uv.cross(u[j].uv) for i, j in zip(p.loop_indices, list(p.loop_indices)[1:] + [p.loop_indices[0]]))) / 2
-        rest = [p for p in me.polygons if not me.materials[p.material_index].name.startswith("img:")]; k = math.sqrt(sum(area(p) for p in rest) / max(1e-9, sum(p.area for p in rest)))
+        rest = [p for p in me.polygons if not me.materials[p.material_index].name.startswith("img:")]; k = math.sqrt(sum(area(p) for p in rest) / max(1e-9, sum(p.area for p in rest))) if rest else .13
         for p in me.polygons:
             n = me.materials[p.material_index].name
             if n in FLAT:
                 for i in p.loop_indices: u[i].uv = (q[i].uv.x * SIZES[n][0] * k, q[i].uv.y * SIZES[n][1] * k)
     boosted(objs, boost)
-    bpy.ops.object.mode_set(mode="EDIT"); bpy.ops.mesh.select_all(action="SELECT"); bpy.ops.uv.select_all(action="SELECT"); bpy.ops.uv.pack_islands(udim_source="CLOSEST_UDIM", rotate=True, scale=True, margin_method="SCALED", margin=margin, shape_method="CONCAVE"); bpy.ops.object.mode_set(mode="OBJECT")
+    bpy.ops.object.mode_set(mode="EDIT"); bpy.ops.mesh.select_all(action="SELECT"); bpy.ops.uv.select_all(action="SELECT"); bpy.ops.uv.pack_islands(udim_source="CLOSEST_UDIM", rotate=True, scale=True, margin_method="SCALED", margin=margin, shape_method=shape); bpy.ops.object.mode_set(mode="OBJECT")
+    inside(objs)
     img = bpy.data.images.new(os.path.basename(file), size, size); used = set()
     for o in objs:
         for m in o.data.materials:
@@ -194,4 +195,10 @@ def boosted(objs, k):
                     if vs & set(p.vertices): grp.append(p); vs |= set(p.vertices); left.remove(p); go = True
             li = [i for p in grp for i in p.loop_indices]; c = sum((u[i].uv for i in li), Vector((0, 0))) / len(li)
             for i in li: u[i].uv = c + (u[i].uv - c) * k
+def inside(objs):
+    P = [d.uv for o in objs for d in o.data.uv_layers["atlas"].data]; a = Vector((min(p.x for p in P), min(p.y for p in P))); b = Vector((max(p.x for p in P), max(p.y for p in P)))
+    if a.x >= 0 and a.y >= 0 and b.x <= 1 and b.y <= 1: return
+    k = .994 / max(b.x - a.x, b.y - a.y)
+    for o in objs:
+        for d in o.data.uv_layers["atlas"].data: d.uv = (d.uv - a) * k + Vector((.003, .003))
 def tris(o): return sum(len(p.vertices) - 2 for p in o.data.polygons)

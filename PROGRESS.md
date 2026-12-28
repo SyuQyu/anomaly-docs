@@ -2,6 +2,17 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-28 (Aizu + Claude): PLAN for a 3D radiator repair (nothing in the game yet, waiting for the owner)
+
+The radiator repair is still six "hold E" steps. Plan with example pictures: `art/radiator/out/show.jpg`. **Nothing was changed in the place and nothing was uploaded.**
+
+- **Six steps, all from above under the open hood:** open the hot cap slowly (steam), pull off both hoses, lift the old radiator out with two hands, put the new one in, push both hoses on, pour coolant to the MAX line.
+- **Dropped in the plan:** jack and wrench for this job. Radiator from the rack, pay, stock and the scan at the end stay the same.
+- **Models (Blender, `art/radiator/radiator.py`, about 17k triangles in total, only some shown at once):** RadiatorOld, RadiatorNew, HoseLeft, HoseRight, CoolantTank with TankLiquid / TankMarks / TankCap, CoolantJug with JugCap, RadiatorSeat (dark frame). No new gloves: `HandPress` on the cap, `HandPole` and its mirrored copy on hoses, radiator bars and jug handle.
+- **Checked on copies of all ten cars (removed again):** four have a deep bay, the others have an engine or a flat plate at about y 1.0 to 1.9. The radiator stands behind the grille and comes up out of the dark frame, so it can fit all of them. The hoses are higher than most closed hoods, so the set must go away before the hood closes, like `StowWhenClosed` on the Roadster battery.
+- **Shared kit:** `art/tools/kit.py` `atlas()` now keeps every piece inside the texture and has a `shape` option.
+- **Open:** owner's OK to upload the models and build it; sounds for steam and pouring.
+
 ## 2026-12-28 (Aizu + Claude): paint polish is a 3D repair with real hands (saved Gameplay v1203, not published)
 
 Aizu: paint polish was the only repair that was still flat UI; plan it in 3D, make the models in Blender, use them. Before this work: `ServerStorage.ScriptBackups.2026-12-28_BeforePaintHands` (gameplay).

@@ -2,6 +2,22 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-28 (Aizu + Claude): shoppers hold the basket in the hand and always park near the shop (saved Gameplay v1233, not published)
+
+Aizu reported two bugs: the basket floats beside the customer's hand, and a customer who only wants to buy a part parks very far away. Before this work: `ServerStorage.ScriptBackups.2026-12-28_BeforeBasketAndParking` (gameplay).
+
+- **Basket, cause:** it hung on the invisible `LeftHand` part. That part is fixed to the body, it does not follow the animated arm.
+- **Basket, now:** new `ShopClient.NpcCarryController` poses the arm on the player's screen: hand round the handle, small swing while walking, basket at the hand. Only runs while someone carries something and is in view (`RANGE`, `BEHIND`). Values in `ReplicatedStorage.Shop.NpcCarryConfig`.
+- **Tire and battery** floated in front of the chest in the same way. Now a tire hangs on the arm and a battery hangs on a black strap (`NpcCarryConfig.Strap`). First thing in the right hand, second in the left, never more than two.
+- Things in the basket no longer stick out through its sides (`BASKET_INNER`, `BASKET_ITEM_SCALE` in `RetailCustomerConfig`).
+- The basket is gone when the shopper gets into the car. Before, it stuck out through the door.
+- **New product with `Carry = "Hands"`?** Add it to `NpcCarryConfig.KINDS`, or it is not shown in the hand.
+- **Parking, cause:** the old far spot on the dark road (`Spot2`, z -36) was used whenever the last shopper's car had not left yet.
+- **Parking, now:** `Spot2` is removed (it is in the backup folder as `FarSpot2`). The next shopper only comes when the spot in front of the office is free (`waitForSpot` in `RetailCustomerService`), so it can take up to about half a minute longer.
+- **Studio only:** `RetailDebug:Invoke("Carry", { Shopper = id, Product = "EngineOil" })` gives a shopper something to hold.
+- **Tested in Studio:** five looks (two women, three men) and the banana cat, standing and walking, basket, tire, battery and both hands full. Reaching for a shelf uses the other hand. Three shoppers in a row through the real spawn loop: all parked in front of the office, each came after the last car had left. No errors.
+- **Not tested:** a real sale at the counter, a car customer taking parts from the shelves, two players, a real phone, a full night.
+
 ## 2026-12-28 (Aizu + Claude): players can't push NPCs any more (saved Gameplay v1229, not published)
 
 Aizu reported that players can push NPCs and make them bug. Players and NPCs shared the collision group `Default`. Before this work: `ServerStorage.ScriptBackups.2026-12-28_BeforeNpcNoPush` (gameplay).

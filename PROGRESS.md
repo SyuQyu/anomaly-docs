@@ -2,6 +2,18 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-28 (Aizu + Claude): engine sound for the delivery truck (saved Gameplay v1168, not published)
+
+Asked by Aizu: the delivery truck was the only vehicle without an engine sound.
+
+- **Sound:** same engine sound as the tow truck and the cars. Louder while driving, quiet hum while it unloads the boxes.
+- **Leaving:** the truck now fades out in 1.2 seconds at the end of the road, like the parts customers' cars. Before, it was removed at once, which would cut the sound off.
+- **Where:** `VehicleTemplates.BoxTruck.Root.EngineSound`, `DeliveryConfig.TRUCK.FadeSeconds`, end of `runTrip` in `DeliveryService`.
+- **Old versions:** `ServerStorage.ScriptBackups.2026-12-28_BeforeTruckEngine`.
+
+**Tested** (solo, Studio Play): one full delivery with 3 boxes. The sound plays from arrival to leaving and nothing stays behind. No script errors.
+**Not tested:** two real players, a real phone.
+
 ## 2026-12-28 (Aizu + Claude): the way behind the garage is free again, engine sound for parts customers (saved Gameplay v1167, not published)
 
 Asked by Aizu: the parked parts customer blocked the way behind the garage, and those cars had no engine sound. Details: [PHYSICS_VEHICLE_HANDOFF.md](PHYSICS_VEHICLE_HANDOFF.md), "Wheels, the yard and the supplier truck".

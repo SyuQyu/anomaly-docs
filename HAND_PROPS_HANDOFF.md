@@ -153,6 +153,8 @@ Made in `art/hands`. Mesh and texture numbers are in the table at the end.
 | `HandDevice` (left) | V | scanner close-up: thumb on the front, bigger hand |
 | `HandGrip` (right) | K | scanner while walking: four fingers around one side, thumb on the other |
 | `HandPole` (right, mirrored for left) | O | broom with two hands, cleaning bucket with one |
+| `HandPress` (right) | U | polishing pad and cloth: fingers over the top, palm down on it |
+| `HandCan` (left) | N | polish tin, held from below |
 
 - **Thumbs stay straight** (owner, 2026-12-28: "the thumb is bending"). Keep all three thumb pieces within about 10 degrees of each other as seen by the player. In `make_grip` these are `ta`, `tb`, `tc`; in `make_board` and `make_device` the tip bend is 0.
 - Quick look in about 10 seconds: `q.sh <name> scene=board|device|held|broom|down|bucket`. Add `tex=1` for the finished glove, `old=1` with `held` for the old scanner hand.
@@ -342,6 +344,8 @@ The gloves and the pencil are our own, built by script in Blender: [art/hands](a
 | `HandGrip` (carried scanner) | 89983411438841 | 120487169165053 | 3,004 |
 | `HandPole` (broom, bucket) | 88495263663103 | 95454769863931 | 3,014 |
 | `HandPoleLeft` (broom, mirrored) | 124278645792374 | 95454769863931 | 3,014 |
+| `HandPress` (polishing pad, cloth) | 131583954139300 | 70574077524882 | 2,972 |
+| `HandCan` (polish tin, left) | 115312934246322 | 81863427288192 | 3,033 |
 | `Clip` | 83684872240269 | 131209759811265 | 383 |
 | `Board` | 130746764317116 | 131209759811265 | 325 |
 
@@ -352,6 +356,9 @@ Copy each MeshPart into `ServiceOrder`, set the size and centre that `export.py`
 from the eye (`HandLid`, `HandTray`) or from the place where the hand touches the tool (the other three).
 
 **The four straight-thumb hands** are one file each too: `HandBoard` 130467208184613, `HandDevice` 139876715420336, `HandGrip` 83478295345011, `HandPole` 138356804216566 (this file also has `HandPoleLeft`, because Roblox can't mirror a mesh).
+
+**Paint polish (v1203):** `HandPress` 97230168395259 and `HandCan` 92456724313847 are one file each. The tin, paste, pad and cloth are one file, `CarPolish` 114119762522950, from [art/polish](art/polish) (`polish.py`, then `export.py`):
+meshes `Tin` 96432983140994, `Paste` 132129843467017, `Pad` 77801240224580, `Cloth` 139250559783378, one texture 138385344060388. In the game they are in `ReplicatedStorage.Shop.PaintProps`. How the repair works: [SCRATCHED_CARS_HANDOFF.md](SCRATCHED_CARS_HANDOFF.md).
 
 The stamp itself (`StampKnob`, `StampHandle`, `StampCollar`, `StampBlock`, `StampBand`, `StampRubber`) is made of normal parts.
 

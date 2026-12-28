@@ -73,7 +73,7 @@ Every new screen, panel, label or button copies the look that is already in the 
 - **Gameplay UI, terminal look (v928):** an old security monitor. Details, phone rules and tools: [TERMINAL_UI_HANDOFF.md](TERMINAL_UI_HANDOFF.md).
   - **Boxes (owner decision 2026-12-27, v1138):** dark grey plates with small round corners (5 px), a thin light edge, a dark lip under them and faint grain. Roboto Mono only, no wave pattern.
     Build the panel as before, then run `BoxSkin.Dress(root)` on it. Details: [TERMINAL_UI_HANDOFF.md](TERMINAL_UI_HANDOFF.md), "The boxes".
-  - **Things you use are real objects in the hand, not flat panels:** service order, toolbox, case folder, scanner, job card with the repair steps, item bag (key T), shift report. Details: [HAND_PROPS_HANDOFF.md](HAND_PROPS_HANDOFF.md).
+  - **Things you use are real objects in the hand, not flat panels:** service order, toolbox, case folder, scanner, job card with the repair steps, item bag (key T), shift report, paint polish (tin, pad, cloth). Details: [HAND_PROPS_HANDOFF.md](HAND_PROPS_HANDOFF.md).
   - **Only the proximity prompt is different (owner decision 2026-12-27, v1130):** a key in a round ring with one short text, no box. It only shows the
     ActionText, so put everything the player needs there. Details: [TERMINAL_UI_HANDOFF.md](TERMINAL_UI_HANDOFF.md), "The prompt is different".
   - Colours and fonts come from `ReplicatedStorage.Shop.UITheme` and `ShopClientConfig`; use those instead of typing colours. Keys are written

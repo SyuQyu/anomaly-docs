@@ -67,7 +67,7 @@ Read in this order:
     [GLUTTONY_AWAKENING_BRIEF.md](GLUTTONY_AWAKENING_BRIEF.md)). Done (Lobby v467, not published), clips uploaded. Final report (Indonesian):
     [GLUTTONY_AWAKENING_FINAL_REPORT_ID.md](GLUTTONY_AWAKENING_FINAL_REPORT_ID.md). Next: Envy (item 25), then Sloth.
 23. [SCRATCHED_CARS_HANDOFF.md](SCRATCHED_CARS_HANDOFF.md): the scratched-paint job (inspect the paint, rub each
-    scratch off in a close-up, Polish compound stock). Play-tested, fixes re-played. Saved v711, not published.
+    scratch off in a close-up, Polish compound stock). 3D since v1203: dip the pad in the tin, rub, wipe with the cloth. Not published.
 24. [ARRIVAL_VARIETY_HANDOFF.md](ARRIVAL_VARIETY_HANDOFF.md): customers now arrive three ways (drive in, stay in
     the car and honk, or get towed in by the tow truck); anomalies lean slightly to the new two. Play-tested. Saved v715, not published.
 25. [SCARE_CUES_HANDOFF.md](SCARE_CUES_HANDOFF.md): box, bin and generator jumpscares now warn from the object itself
@@ -122,7 +122,7 @@ Read in this order:
     Saved v984, not published.
 45. [TIRE_FEET_HANDOFF.md](TIRE_FEET_HANDOFF.md): the clue where the customer walks up, crouches and crawls to you while you change a tire (don't stare), the empty boots that look like it, and the low tire camera.
     Saved v1008, not published.
-46. [HAND_PROPS_HANDOFF.md](HAND_PROPS_HANDOFF.md): the service order as a real clipboard in gloved hands, with a pencil that writes and a real stamp, the metal toolbox on Q, the case files as a cardboard folder, the scanner, the job card with the repair steps, the item bag on T, and the shift report as paper with a stamp.
+46. [HAND_PROPS_HANDOFF.md](HAND_PROPS_HANDOFF.md): the service order as a real clipboard in gloved hands, with a pencil that writes and a real stamp, the metal toolbox on Q, the case files as a cardboard folder, the scanner, the job card with the repair steps, the item bag on T, the shift report as paper with a stamp, and the tin, pad and cloth of the paint polish.
     Saved v1076, not published. The glove models are in [art/hands](art/hands), the tools and the box in [art/tools](art/tools), the folder in [art/folder](art/folder).
 47. [CAR_CLUES_HANDOFF.md](CAR_CLUES_HANDOFF.md): four clues on the car and the papers (writing on the glass, seat belts on the scanner, a crew name as signature,
     plates in the trunk) and their harmless look-alikes. Saved v997, not published.

@@ -2,6 +2,24 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-28 (Aizu + Claude): paint polish is a 3D repair with real hands (saved Gameplay v1203, not published)
+
+Aizu: paint polish was the only repair that was still flat UI; plan it in 3D, make the models in Blender, use them. Before this work: `ServerStorage.ScriptBackups.2026-12-28_BeforePaintHands` (gameplay).
+
+- **How it plays:** the left hand holds a tin, the right hand holds a round pad and follows the mouse or finger.
+  - **Dip:** click the tin (or key E, tap, controller A). One dip is enough for about two scratches. A dry pad does nothing: the tin glows and the card says "Pad is dry! Dip it in the tin".
+  - **Rub:** a white smear appears and the scratch fades.
+  - **Wipe:** the hand changes to a blue cloth by itself. Wipe the smear away, the paint sparkles for a moment, the card ticks.
+  - About 5 seconds per scratch, 3-5 scratches per car. Pay, stock and "Check the paint" are the same as before.
+- **New:** `ReplicatedStorage.Shop.PaintProps` (`Pad`, `Cloth`, `Tin`), three sounds in `ProcedureUI.Game` (`RubSound`, `WipeSound`, `DipSound`, clips the game already had), `Haze` and `Shine` on `RepairTemplates.ScratchPatch`.
+- **Changed:** `PaintPolishController` (new), `PaintShared` (`TOOLS`, `PASTE_FULL`, `Take`), `PaintService` (the server also counts the paste), `ShopClientConfig.PAINT_POLISH`, four notes in `ProcedureShared.CARD.Notes`.
+- Models: [art/polish](art/polish) and two new gloves in [art/hands](art/hands). IDs: [HAND_PROPS_HANDOFF.md](HAND_PROPS_HANDOFF.md). Details: [SCRATCHED_CARS_HANDOFF.md](SCRATCHED_CARS_HANDOFF.md). In-game picture: [ingame.jpg](art/polish/ingame.jpg).
+- Lesson: keep the hand near the work (`ZONE_PAD`). When it could go to the top corner, the arm filled the screen.
+
+**Tested in Play (solo, Studio, a scratched test car standing in bay 2, real server session):** two whole cars with the mouse up to order "Verified", dry pad, dip with the mouse and with E, Backspace, four scratches side by side. Galaxy A06 simulator: dip by tap and rub; the X button shows but was not pressed. The lamp went from 0.45 to 0.38 after the last run. No errors in the console.
+**Controller:** only with a copy of the script and made-up stick values (four scratches, two dips, finished).
+**Not tested:** a real phone, a real controller, two players, a car with five scratches, a full night with a scratched customer.
+
 ## 2026-12-28 (Aizu + Claude): all five leaderboards on real boards in the lobby (saved Lobby v633, not published)
 
 Aizu: put all five leaderboards on real boards on the wall, and make sure the data comes from ProfileStore. Before this work: `ServerStorage.ScriptBackups.2026-12-28_BeforeLeaderboardWall` (lobby).

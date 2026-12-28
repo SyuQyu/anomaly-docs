@@ -2,6 +2,8 @@
 
 Gameplay place, built 2026-12-14 (Pandu + Claude). Saved as Gameplay v711 on 2026-12-15, not published.
 
+Since v1203 (2026-12-28, Aizu + Claude) the close-up is a 3D repair: tin, pad, cloth and two gloved hands. The placement, the prompts and the pay didn't change. The test notes from 2026-12-14 below are about the old flat version.
+
 ## What the player does
 
 1. A customer brings a car with the fault `Scratched`. The complaint mentions scratches (`WorkOrderConfig.COMPLAINTS.Scratched`).
@@ -10,9 +12,11 @@ Gameplay place, built 2026-12-14 (Pandu + Claude). Saved as Gameplay v711 on 202
 3. **Inspect paint** (hold E at the scratched side): the order becomes Diagnosed, Finding `Scratched`, with the notice
    "Scratched paint: N scratches on the right/left side."
 4. **Polish out the scratches** (E): this uses 1 **Polish compound** from stock. It opens a close-up of the panel.
-   - Mouse or finger: hold on a scratch and rub back and forth until it fades.
-   - Gamepad: hold A (or R2) and swing the left stick to rub the marked scratch.
-   - Backspace / X / B stops.
+   - **Dip:** click or tap the tin (or key E, controller A or X). One dip lasts for about two scratches.
+   - **Rub:** hold on a scratch and move back and forth. A white smear appears and the scratch fades.
+   - **Wipe:** the hand takes the cloth by itself. Wipe until the smear is gone. The paint sparkles and the card ticks the scratch.
+   - Controller: the hand goes to the next scratch by itself. Hold A (or R2) and swing the left stick.
+   - Backspace, controller B or the X button on a phone stops. The scratches keep how far they are, the paste on the pad is lost.
 5. When every scratch is gone, the procedure finishes: the order is Repaired, with the notice "Scratches polished out".
 6. **Check the paint** (E): the order is Verified. Then do the normal call-back and release. Pay is `TycoonConfig.PAY.Scratched` (110), plus the tip.
 
@@ -22,10 +26,12 @@ Gameplay place, built 2026-12-14 (Pandu + Claude). Saved as Gameplay v711 on 202
 |---|---|
 | Names, tunables, copy, `Transparency(wear)` | `ReplicatedStorage.Shop.PaintShared` |
 | Server: places the scratches, prompt, rub validation, steps | `ServerScriptService.ShopSystem.PaintService` (`PaintService.Watch(car)`, called at the end of `WorkshopService.Watch`) |
+| Tin, pad, cloth and hands | `ReplicatedStorage.Shop.PaintProps` (`Tin`, `Pad`, `Cloth`). The pivot of pad and cloth is the point that touches the paint, +Z away from the car, +Y to the fingers |
+| Sounds | `StarterGui.ProcedureUI.Game`: `RubSound`, `WipeSound`, `DipSound` |
 | Client minigame | `ShopClient.PaintPolishController`, registered in `RepairController` as `RepairShared.GAMES.PAINT_POLISH` |
 | Procedure card | `ProcedureShared.PROCEDURES.Scratched` (`Paint = true`, one step `Game = "Polish"`) + `GAME_COPY.Polish` |
 | Client tunables | `ShopClientConfig.PAINT_POLISH` |
-| Templates | `ServerStorage.RepairTemplates.ScratchPatch` (Part + Decal "Scratch"), `ServerStorage.RepairTemplates.PaintSpot` (Attachment + ProximityPrompt "PaintPrompt") |
+| Templates | `ServerStorage.RepairTemplates.ScratchPatch` (Part + Decal "Scratch", Decal "Haze" = the smear, ParticleEmitter "Shine"), `ServerStorage.RepairTemplates.PaintSpot` (Attachment + ProximityPrompt "PaintPrompt") |
 | Part / price / pay | `TycoonConfig.PARTS.Polish` (Cost 20, MinRack 1), `START_STOCK.Polish = 2`, `PAY.Scratched = 110` |
 | Fault weight | `RepairConfig.FAULTS` `{ Fault = "Scratched", Weight = 3, MinRack = 1 }` |
 | Dialogue | `CustomerConfig.FAULT_LINES.Scratched`, `ShiftShared.COPY.Faults.Scratched`, `ShiftShared.COPY.ObjectiveHints.*Paint` |
@@ -39,8 +45,13 @@ Gameplay place, built 2026-12-14 (Pandu + Claude). Saved as Gameplay v711 on 202
   - Each hit gets a clone of `ScratchPatch` facing outward, welded to that body part. It is tinted dark on light paint
     and light on dark paint (`LIGHT_LUMA`).
   - The `PaintSpot` prompt goes on `Root` at the centre of the scratches. The car gets the attribute `PaintSide` (1 right, -1 left).
-- **Rubbing:** the client sends `rub(index, amount)` about every 0.15 s. The server owns the wear: a token bucket caps
-  it at `MAX_WEAR_RATE` (0.8 / s) with a burst of `BURST_SECONDS`. A patch at `CLEAN_AT` or more snaps to 1 (gone).
+- **One number per scratch (`Wear`, 0 to 1):** 0 to `POLISHED` (0.8) is rubbing with the pad, the rest is wiping with the cloth. `PaintShared.ToolFor(wear)` says which tool is needed.
+- **Rubbing:** the client sends `rub(index, amount)` or `wipe(index, amount)` about every 0.15 s, and `dip`. The server owns the wear and the paste. Each tool has its own speed limit
+  (`PaintShared.TOOLS.<Tool>.Rate`, with a burst of `BURST_SECONDS`), and both sides count it with the same `PaintShared.Take`. A patch at `CLEAN_AT` or more snaps to 1 (gone).
+  - Faster or slower: `Studs` (how far you rub for one scratch) and `Rate` (most per second) in `PaintShared.TOOLS`.
+  - The paste runs out: the server sends `{paste = 0}`. `PASTE_FULL` 1.76 is a bit more than two scratches.
+- **Camera and hands:** the camera moves back until all scratches fit beside the job card (4.4 to 9 studs). The hand can't go further than `ZONE_PAD` from the scratches, so the arm stays short.
+  On touch the hand is a little above the finger (`TOUCH_LIFT`). A weak lamp (`LAMP_LIGHT`) goes with the camera.
 - The Polish part is taken when the minigame starts (`PartTaken`), so `ProcedureService.Advance(car, player, true)` does not take it twice.
 - `WorkshopService` scan / ItemScan, `ProcedureService` (the EnginePrompt stays off) and `CarBodyService` (the hood
   stays shut) all skip `procedure.Paint`.
@@ -76,8 +87,9 @@ Gameplay place, built 2026-12-14 (Pandu + Claude). Saved as Gameplay v711 on 202
 
 ## Not tested / open
 
-- Touch and gamepad rubbing, 2+ players, an anomaly on a scratched car, other car models (only Milano), the
+- 3D version (v1203): a real phone, a real controller, 2+ players and a full night with a scratched customer. Tests that were done: [PROGRESS.md](PROGRESS.md), 2026-12-28.
+- 2+ players, an anomaly on a scratched car, other car models (only Milano), the
   Backspace stop, and running out of Polish ("PaintNoPolish").
 - `WorkOrderController`'s Findings / Tasks text assumes a wheel (the battery job has the same issue). On a paint order
   it can show "Scratched paint, " with an empty wheel.
-- The close-up camera does not check for walls next to the bay.
+- The camera stops before a wall or another car (`roomOf`), but only solid parts count. Not tested right next to a wall.

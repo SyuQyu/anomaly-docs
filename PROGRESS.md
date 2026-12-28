@@ -19,10 +19,10 @@ Aizu said yes to the plan below ("Yes Build it"): upload the models and build it
 - Models: [art/radiator](art/radiator). IDs and rules: [HAND_PROPS_HANDOFF.md](HAND_PROPS_HANDOFF.md), "The radiator repair". In-game picture: [ingame.jpg](art/radiator/ingame.jpg).
 - Fixed while testing: step 5 could get stuck with both hoses on (a grab from step 2 was still remembered). The coolant tank stood too low, parts of the engine bay hid the level in most cars; it is 0.4 higher now.
 
-**Tested in Play (solo, Studio, a test car standing in bay 2, real server session):** whole repairs with the mouse on Saloon (twice) and Milano; only the pouring on Riverside (stopped half way with Backspace and continued, the level stays) and Negotiator. Too fast cap, crooked radiator, too much coolant. Galaxy A06 simulator: whole repair on Milano, only the pouring on Roadster and Kiri, the X button on Urban with continue. Mechanic path on Roadster, direct finish on Estate, empty rack on Milano. Camera, HUD and prompts come back. No errors from this work in the console.
+**Tested in Play (solo, Studio, a test car standing in bay 2, real server session):** whole repairs with the mouse on Saloon (twice) and Milano; only the pouring on Riverside (stopped half way with Backspace and continued, the level stays) and Negotiator. Too fast cap, crooked radiator, too much coolant. Galaxy A06 simulator: whole repair on Milano, only the pouring on Roadster and Kiri, the X button on Urban with continue. Scan before and after on Saloon (124 degrees "failed radiator", after the repair 89 degrees, order "Verified"; the scan was sent with the scanner's own remote). Mechanic path on Roadster, direct finish on Estate, empty rack on Milano. Camera, HUD and prompts come back. No errors from this work in the console.
 **Looked at only in Edit:** Fairheaven and Murphy.
 **Controller:** only with a copy of the script and made-up stick values (whole repair on Negotiator).
-**Not tested:** a real phone, a real controller, two players, high ping, a full night with an overheating customer, the scan after the repair on a real order.
+**Not tested:** a real phone, a real controller, two players, high ping, a full night with an overheating customer.
 
 ## 2026-12-28 (Aizu + Claude): PLAN for a 3D radiator repair (nothing in the game yet, waiting for the owner)
 

@@ -6,7 +6,13 @@ info = {}; ONLY = [a[5:] for a in sys.argv if a.startswith("only=")]
 for s, names in (("L", ["HandLeft"]), ("R", ["HandRight", "Pencil"]), ("S", ["HandStamp"]), ("P", ["HandPoint"]), ("G", ["HandGrab"]), ("H", ["HandLid"]), ("T", ["HandTray"]), ("F", ["HandFist"]), ("D", ["HandHold"]), ("C", ["HandCradle"]), ("E", ["HandTorch"]), ("B", ["HandBoard"]), ("V", ["HandDevice"]), ("K", ["HandGrip"]), ("O", ["HandPole"])):
     if ONLY and not set(ONLY) & set(names): continue
     with bpy.data.libraries.load(os.path.join(D, s + "_tex.blend")) as (a, b): b.objects = [n for n in names if n in a.objects and (not ONLY or n in ONLY)]
+    todo = list(b.objects)
     for o in b.objects:
+        if o.name == "HandPole":
+            m = o.copy(); m.data = o.data.copy(); m.name = "HandPoleLeft"; m.data.name = "HandPoleLeft"; todo.append(m)
+            for q in m.data.vertices: q.co.x = -q.co.x
+            m.data.flip_normals()
+    for o in todo:
         bpy.context.scene.collection.objects.link(o)
         o.data.validate(); o.data.update()
         o.data.calc_loop_triangles()

@@ -2,6 +2,20 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-28 (Aizu + Claude): new gloves in the game, hands on the broom and the bucket (saved Gameplay v1191, not published)
+
+Aizu gave the OK for the 4 new gloves. They are uploaded (group 225192202) and in the game. Scripts and old gloves before this work: `ServerStorage.ScriptBackups.2026-12-28_BeforeNewGloves`.
+
+- **Clipboard, case folder, job card:** new left hand `HandBoard`, thumb flat on the edge.
+- **Scanner close-up:** new left hand `HandDevice`. The pointing hand is 1.2 times bigger, so the two hands fit together.
+- **Scanner while walking:** `HandGrip`, all four fingers closed around it.
+- **Broom and oil kit:** in your own view you now see them with gloves (`ReplicatedStorage.Shop.CleaningViews`). The broom is held with two hands, stands on the floor and swings with every sweep. Other players still see the real tool.
+- The flashlight body hides while the broom is held (both hands are busy), the light stays on.
+- Scripts: `HeldToolView`, `CleaningController`, `FlashlightController`, `ShopClientConfig.HELD_VIEW`, `ToolShared`. Details: [HAND_PROPS_HANDOFF.md](HAND_PROPS_HANDOFF.md), "Broom and bucket in your own view".
+
+**Tested in Play (solo, Studio):** taking, swapping and putting back broom and kit, looking from straight ahead to straight down, sweep swing with a test task, flashlight with broom and with kit, a real scan of a customer car (pointing at a tab, F2, put away), service order, case folder, job card with test rows, broom / kit / scanner on the Galaxy A06 simulator. No game errors in the console.
+**Not tested:** cleaning a real dirt spot from start to end with the new view, what a second player sees, a real phone.
+
 ## 2026-12-28 (Aizu + Claude): night bugs fixed, headlights with beams, UI transitions (saved Gameplay v1187, not published)
 
 Asked by Aizu: fix the 9 bugs from the full night, add transitions to the dialogue "and etc", car headlights at night with volumetric light, hands on the broom, better hands on the clipboard and the scanner.
@@ -24,7 +38,7 @@ Scripts before this work: `ServerStorage.ScriptBackups.2026-12-28_BeforeNightFix
 - Headlights: every car, the tow truck, the box truck and the night visitor's car have lamps, a light on the road and two visible beams. On while driving, off when parked. Details: [PHYSICS_VEHICLE_HANDOFF.md](PHYSICS_VEHICLE_HANDOFF.md), "Headlights".
 - Transitions: dialogue box, answer buttons, notices, prompt, gauge box and report fade and slide in and out. Details: [TERMINAL_UI_HANDOFF.md](TERMINAL_UI_HANDOFF.md), "Transitions".
 
-**Not in the game yet:** 4 new gloves (clipboard, scanner close-up, scanner in hand, broom and bucket). Source is in `art/hands`, pictures were shown to Aizu, waiting for the OK to upload. Details: [HAND_PROPS_HANDOFF.md](HAND_PROPS_HANDOFF.md), "New hands, waiting".
+**Not in the game in v1187:** 4 new gloves (clipboard, scanner close-up, scanner in hand, broom and bucket). They came in v1191, see above.
 
 **Tested in Play (solo, Studio):** shopper car, customer car and delivery truck lights on and off, 5 shoppers in a row with fitting names, objective texts, gauge at 14 PSI, flashlight in a close-up, report total with test data ($320 + $30 = $350). No game errors in the console.
 **Not tested:** scratches in a live paint job (only on 10 cars in Edit), lights of the tow truck and the night visitor in Play, phone size, two players.

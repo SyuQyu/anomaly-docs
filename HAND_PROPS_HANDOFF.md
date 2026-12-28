@@ -138,9 +138,9 @@ Every part in the model can have an attribute. `HandPropView` reads them once, s
 - **New tool:** `HandFist` fits a handle, `HandHold` fits a flat thing the size of the scanner. `art/hands/held_view.py tool=<name>` makes a picture and prints the place of the hand; the numbers are in `held.json`.
 - After changing `View` of a tool, look at it again with the hand: the arm must run off the screen, or you see where the sleeve ends.
 
-## New hands, waiting for the OK (2026-12-28)
+## The four straight-thumb hands (2026-12-28, in the game since v1191)
 
-Made in `art/hands`, not uploaded and not in the game yet.
+Made in `art/hands`. Mesh and texture numbers are in the table at the end.
 
 | Glove | Side letter | For |
 |---|---|---|
@@ -152,8 +152,17 @@ Made in `art/hands`, not uploaded and not in the game yet.
 - **Thumbs stay straight** (owner, 2026-12-28: "the thumb is bending"). Keep all three thumb pieces within about 10 degrees of each other as seen by the player. In `make_grip` these are `ta`, `tb`, `tc`; in `make_board` and `make_device` the tip bend is 0.
 - Quick look in about 10 seconds: `q.sh <name> scene=board|device|held|broom|down|bucket`. Add `tex=1` for the finished glove, `old=1` with `held` for the old scanner hand.
 - Finished glove: `rb.sh bake.py vox=0.13 side=B tris=3000`, then `rb.sh texture.py side=B`, then `export.py only=HandBoard`.
-- The broom and the bucket are now held in the real world by the server (`MaintenanceService.holdBroom`) with no hand in first person. Plan: `HeldToolView` shows them with gloves in the own view, other players keep seeing the real tool.
-- `report_mock.py` draws the example of the shift report as paper.
+- `HandBoard` and `HandDevice` are measured from the eye, `HandGrip` from the pivot of the scanner tool, `HandPole` from the middle of the grip. In Studio every part gets `CFrame.Angles(0, math.pi, 0)`.
+- `CarScanner.HandPoint` is 1.2 times its normal size, scaled around its `Tip`. At 1.45 it covered half of the screen when you point at a tab.
+- `report_mock.py` draws the example of the shift report as paper. Not built, Aizu has not decided yet.
+
+## Broom and bucket in your own view
+
+- `ReplicatedStorage.Shop.CleaningViews.Broom` and `.OilKit` are models with `Body` and the gloves. The model's pivot is the eye. `HeldToolView` shows one when the attribute `CleaningTool` is set, no other tool is selected and the real Tool is in the character. It also hides your own real Tool in first person.
+- The server still gives the real Tool (`MaintenanceService.giveTool`, `holdBroom`). That is what other players see.
+- **Attributes on the model:** `Follow` (how much of looking up and down the tool follows: 0.35 for the broom, so it stays upright), `Hold` (point it turns around), `Reach` (lowest point, never goes under the floor; leave it out for things that are carried), `TouchShift` (phones), `BothHands` (hides the flashlight body).
+- **Numbers** in `ShopClientConfig.HELD_VIEW`: `SWEEP_*` for the swing, `LAG_LIMIT` (44 degrees: how far the arms may stay behind when you look down, else you see where the sleeves end), `FLOOR_GAP`.
+- `CleaningController` calls `HeldToolView.Sweep(side)` for every press on a dirt spot.
 
 ## The flashlight hand
 
@@ -309,9 +318,14 @@ The gloves and the pencil are our own, built by script in Blender: [art/hands](a
 | `HandLid` (bag, scanner screen) | 92185553674421 | 138812818836739 | 2,942 |
 | `HandTray` (toolbox) | 76485730418218 | 82525997877077 | 2,937 |
 | `HandFist` (wrench, jack) | 102301510644186 | 106980527611903 | 2,966 |
-| `HandHold` (gauge, carried scanner) | 123474208978246 | 115111401640998 | 2,996 |
+| `HandHold` (gauge) | 123474208978246 | 115111401640998 | 2,996 |
 | `HandCradle` (jack, left) | 83714092519094 | 84636962442896 | 3,076 |
 | `HandTorch` (flashlight, left) | 87913084538384 | 96903935867888 | 3,020 |
+| `HandBoard` (service order, case folder, job card, left) | 81672807778407 | 94025527994455 | 2,991 |
+| `HandDevice` (scanner close-up, left) | 129340378865780 | 123410993846533 | 3,036 |
+| `HandGrip` (carried scanner) | 89983411438841 | 120487169165053 | 3,004 |
+| `HandPole` (broom, bucket) | 88495263663103 | 95454769863931 | 3,014 |
+| `HandPoleLeft` (broom, mirrored) | 124278645792374 | 95454769863931 | 3,014 |
 | `Clip` | 83684872240269 | 131209759811265 | 383 |
 | `Board` | 130746764317116 | 131209759811265 | 325 |
 
@@ -320,6 +334,8 @@ Copy each MeshPart into `ServiceOrder`, set the size and centre that `export.py`
 
 **The six newer hands** are one file each: `HandTorch` 125705853239127, `HandLid` 137122179354930, `HandTray` 83408994463952, `HandFist` 133826831456826, `HandHold` 100751185292109, `HandCradle` 85597735839810. `export.py only=<name>` makes one of them. They are measured
 from the eye (`HandLid`, `HandTray`) or from the place where the hand touches the tool (the other three).
+
+**The four straight-thumb hands** are one file each too: `HandBoard` 130467208184613, `HandDevice` 139876715420336, `HandGrip` 83478295345011, `HandPole` 138356804216566 (this file also has `HandPoleLeft`, because Roblox can't mirror a mesh).
 
 The stamp itself (`StampKnob`, `StampHandle`, `StampCollar`, `StampBlock`, `StampBand`, `StampRubber`) is made of normal parts.
 

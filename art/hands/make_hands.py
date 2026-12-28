@@ -465,7 +465,7 @@ def lay_thumb(at, seen, p1, ang, lift, bend=0.0):
 
 def make_board():
     a = lambda k, d: float(ARGS.get(k, d)); t = 1.05; phi = math.radians(a("bphi", "34")); fingers, d, n, E, right, up, at, seen = press(t, phi, a("bedge", "1.4"), a("bfl", "16"))
-    T = lay_thumb(at, seen, (a("b1r", "0.8"), a("b1u", "1.6"), a("b1h", "1.6")), a("bang", "42"), (t + 1.25, t + 0.95), a("bbend", "-10"))
+    T = lay_thumb(at, seen, (a("b1r", "0.8"), a("b1u", "1.6"), a("b1h", "1.6")), a("bang", "44"), (t + 1.25, t + 0.95), a("bbend", "0"))
     B = board_basis(); mr = v(-1, 1, 1); M = np.stack([B @ v(1, 0, 0), B @ v(0, 1, 0), B @ v(0, 0, 1)], 1) @ np.stack([right * mr, up * mr, n * mr], 1).T
     pose = {"fingers": fingers, "thumb": T, "forearm": forearm_to(M, -v(*[float(q) for q in ARGS.get("barm", "-0.6,-0.75,0.28").split(",")])), "cut": 34, "carve": (E - n * 0.05, n, E, right), "nail": n - v(.35, 0, 0)}
     M = M / CM; return pose, M, v(.0001, -.0503, -1.0297) + B @ v(-.79, a("bh", "-0.26"), -.025) - M @ (E * mr)
@@ -474,27 +474,28 @@ DEV = np.array([[0.997348905, -0.0208480265, 0.0697170645], [0.0109929759, 0.990
 
 def make_device():
     a = lambda k, d: float(ARGS.get(k, d)); t = a("vt", "3.0"); phi = math.radians(a("vphi", "44")); fingers, d, n, E, right, up, at, seen = press(t, phi, a("vedge", "-0.6"), a("vfl", "8"), 12)
-    T = lay_thumb(at, seen, (a("v1r", "0.6"), a("v1u", "1.4"), a("v1h", "4.0")), a("vang", "52"), (t + 1.35, t + 1.0), a("vbend", "-10"))
+    T = lay_thumb(at, seen, (a("v1r", "0.6"), a("v1u", "1.4"), a("v1h", "4.0")), a("vang", "50"), (t + 1.35, t + 1.0), a("vbend", "0"))
     B = DEV; mr = v(-1, 1, 1); M = np.stack([B[:, 0], B[:, 1], B[:, 2]], 1) @ np.stack([right * mr, up * mr, n * mr], 1).T
     pose = {"fingers": fingers, "thumb": T, "forearm": forearm_to(M, -v(*[float(q) for q in ARGS.get("varm", "-0.52,-0.80,0.28").split(",")])), "cut": 40, "carve": (E - n * 0.05, n, E, right), "nail": n - v(.35, 0, 0)}
     M = M / CM * a("vs", "1.45"); return pose, M, v(-.0067, .107, -1.0) + B @ v(a("vx", "-.65"), a("vy", "-.55"), -.03) - M @ ((E + n * t) * mr)
 
 def make_grip():
-    a = lambda k, d: float(ARGS.get(k, d)); phi = math.radians(a("gphi", "14")); de = math.radians(a("gde", "4")); c, s = math.cos(phi), math.sin(phi); W, t = 7.8, a("gt", "2.6")
+    a = lambda k, d: float(ARGS.get(k, d)); phi = math.radians(a("gphi", "24")); de = math.radians(a("gde", "4")); c, s = math.cos(phi), math.sin(phi); W, t = 7.8, a("gt", "2.6")
     d, n, x = v(0, math.cos(de), -math.sin(de)), v(0, -math.sin(de), -math.cos(de)), v(1, 0, 0)
     fingers = {k: chain(k, sp, a("g1", "16") + e, a("g2", "70"), a("g3", "54")) for k, sp, e in (("index", 1, 0), ("middle", 1, 0), ("ring", 2, 0), ("pinky", 4, 6))}
     right, up = -c * d - s * x, s * d - c * x
     E = fingers["middle"][1] + right * a("gin", "0.75") + n * a("gback", "0.7") - up * a("gup", "1.2")
     at = lambda r, u, h: E + r * right + u * up + h * n; seen = lambda p: np.array([(p - E) @ right, (p - E) @ up, (p - E) @ n])
     print("fingers seen", {k: [seen(q).round(1).tolist() for q in p] for k, p in fingers.items()})
-    q = [CMC]; tgt = [(W + a("t1r", "1.5"), a("t1u", "1.0"), a("t1h", "2.0")), (W + a("t2r", "0.3"), a("t2u", "3.2"), t + 1.15), (W + a("t3r", "-0.6"), a("t3u", "5.4"), t + 0.95)]
-    for l, g in zip(THUMB_LEN, tgt): q.append(q[-1] + unit(at(*g) - q[-1]) * l)
+    q = [CMC]; k = seen(CMC)
+    for l, g, h in ((THUMB_LEN[0], a("ta", "63"), a("ha", "3.1")), (THUMB_LEN[1], a("tb", "73"), t + a("hb", "1.1")), (THUMB_LEN[2], a("tc", "75"), t + a("hc", "1.0"))):
+        w = math.radians(g); dh = h - k[2]; f = math.sqrt(max(l * l - dh * dh, .01)); k = k + np.array([-math.cos(w) * f, math.sin(w) * f, dh]); q.append(at(*k))
     print("thumb seen", [seen(p).round(2).tolist() for p in q])
     M = np.stack([v(1, 0, 0), v(0, 1, 0), v(0, 0, 1)], 1) @ np.stack([right, up, n], 1).T
     arm = unit(v(*[float(z) for z in ARGS.get("garm", "0.66,-0.66,0.36").split(",")])); Q = HELD[1]; vec = -(M.T @ (Q.T @ arm))
     pose = {"fingers": fingers, "thumb": q, "forearm": arm_hand(vec), "cut": 36, "nail": n - v(.5, 0, 0)}
     print("wrist bend", round(math.degrees(math.acos(unit(vec)[1])), 1))
-    M = M / CM * a("gs", "1.0"); return pose, M, v(-.100 * 1.85, a("gy", ".068") * 1.85 - .2775, -.030 * 1.85) - M @ E
+    M = M / CM * a("gs", "1.0"); return pose, M, v(-.100 * 1.85, a("gy", ".065") * 1.85 - .2775, -.030 * 1.85) - M @ E
 
 HELD = (v(1.05, -1.12, -2.2), np.array([[0.934544921, 0.098224625, -0.342020124], [-0.0191346332, 0.973629296, 0.227332219], [0.355330408, -0.205907747, 0.911779702]]))
 

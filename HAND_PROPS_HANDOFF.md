@@ -149,6 +149,7 @@ Made in `art/hands`, not uploaded and not in the game yet.
 | `HandGrip` (right) | K | scanner while walking: four fingers around one side, thumb on the other |
 | `HandPole` (right, mirrored for left) | O | broom with two hands, cleaning bucket with one |
 
+- **Thumbs stay straight** (owner, 2026-12-28: "the thumb is bending"). Keep all three thumb pieces within about 10 degrees of each other as seen by the player. In `make_grip` these are `ta`, `tb`, `tc`; in `make_board` and `make_device` the tip bend is 0.
 - Quick look in about 10 seconds: `q.sh <name> scene=board|device|held|broom|down|bucket`. Add `tex=1` for the finished glove, `old=1` with `held` for the old scanner hand.
 - Finished glove: `rb.sh bake.py vox=0.13 side=B tris=3000`, then `rb.sh texture.py side=B`, then `export.py only=HandBoard`.
 - The broom and the bucket are now held in the real world by the server (`MaintenanceService.holdBroom`) with no hand in first person. Plan: `HeldToolView` shows them with gloves in the own view, other players keep seeing the real tool.

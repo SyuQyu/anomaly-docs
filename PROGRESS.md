@@ -2,6 +2,23 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-28 (Aizu + Claude): all five leaderboards on real boards in the lobby (saved Lobby v633, not published)
+
+Aizu: put all five leaderboards on real boards on the wall, and make sure the data comes from ProfileStore. Before this work: `ServerStorage.ScriptBackups.2026-12-28_BeforeLeaderboardWall` (lobby).
+
+- **New `Workspace.Leaderboards`** (replaces the single `Workspace.Leaderboard`): five boards, two rows on the back wall. Top: Nights, Anomalies, Perfect. Bottom: Cars, Playtime, and `Workspace.EndingBoard`, which moved to the sixth spot. Same size and look as before, plus icon, player picture and THIS WEEK / ALL TIME.
+  - Each board has the tag `LeaderboardWall` and the attribute `Board` = the leaderboard id. The server finds them by tag, so a board can be moved or copied without code.
+  - Top 5 per board. All boards switch between THIS WEEK and ALL TIME every 15 seconds. Numbers: `LeaderboardLook.WALL`.
+  - Empty list, loading and "didn't load" each have a text. After a failed read the last good list stays.
+- **Every board opens its own tab:** the prompts carry the tag `LeaderboardPrompt` and the attribute `Board`; `LeaderboardScreen.Open(id)`.
+- **Data:** the score is saved in the player's ProfileStore profile (`profile.Data.Scores`). ProfileStore cannot sort all players, so the ranking uses Roblox's `OrderedDataStore`, filled from that profile.
+  - New: when the lobby reads a list, it compares it with the ProfileStore profile of everyone in that server. A wrong or missing score is corrected on the list and in the store (`matchProfiles`).
+- **Fix in `LobbyClient.PromptController`:** with several prompts in range the pill showed the last one that appeared. Now it follows the nearest one and doesn't switch while a finger is down.
+- Lesson: Roblox's `OnePerButton` can pick the wrong one of two close prompts on a phone. It seems to go by the middle of the screen, which was off on the simulated phone with a notch. Prompts that stand close together use `AlwaysShow`, and their code checks `PromptController.IsCurrent(prompt)` before doing anything.
+
+**Tested in Play (solo, Studio, made-up scores):** all five lists full, one empty, failed reads before and after a good list, both time tabs, the correction from the profile (right names and numbers sent, nothing else). E on PC and a tap on the Galaxy A06 open the right tab on all five; walking past in both directions. Gacha prompt and the supply counter still open. No game errors in the console.
+**Not tested:** real saved scores (Studio has no API access, so there the boards say "The list didn't load"), a real phone, a controller, several players.
+
 ## 2026-12-28 (Aizu + Claude): lobby HUD has its own setup per device, small CREW list on phones (saved Lobby v628, not published)
 
 Aizu: make the CREW list smaller on mobile, and make it dynamic so every mobile device has its own tidy setup. Before this work: `ServerStorage.ScriptBackups.2026-12-28_BeforeHudSetup` (lobby).

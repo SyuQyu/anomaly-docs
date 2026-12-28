@@ -25,6 +25,7 @@ Replaces the older route and speed notes below where they differ.
   | Into a bay | `VehicleService.BayRoute` | forward past the bay, then reverse in (radius 22-27) |
   | Leaving | `VehicleService.ExitRoute` | one turn, or a lane change when the car already faces the road's way |
   | Shopper parking | `VehicleService.ParkRoute` | late lane change that ends in the spot |
+  | Shopper leaving the yard | `VehicleService.BackOutRoute` | the way in, reversed |
 
 - **Always use `ExitRoute` / `ParkRoute` for a sideways move.** `Through` makes a tight kink (radius 5-13) at the start or
   end of one.
@@ -120,6 +121,16 @@ Replaces the older route and speed notes below where they differ.
   - the remaining 6 templates in bay 1 after the move.
 - **Watch out:** anything placed on the apron in front of the bay doors (x -84 to -60) blocks the physics bay legs.
   Build mode's `Blocked.Bays` zone does not cover the apron.
+
+## Wheels, the yard and the supplier truck (2026-12-28, Aizu + Claude)
+
+- **Which wheels turn:** `ShopClient.WheelController` turns every `WheelMotor` on cars in `Workspace.Vehicles` **and** `ShopSetup.RetailCars` (`ShiftShared.RETAIL_CARS_FOLDER`). A car in any other folder does not get turning wheels. A car that moves into the tow truck stays tracked.
+- **Being towed:** the car gets the attribute `FrontLifted` (`ShiftShared.LIFTED_ATTRIBUTE`). The front wheels then stand still, the rear wheels turn.
+- **Physics car on the hook:** `PhysicsCarService.Tow` keeps the wheels on their `WheelMotor` and only frees the root. Do not go back to `Release` there: the tow truck moves by position, so free wheels feel no speed and drag.
+- **`VehicleTemplates.BoxTruck`** has real wheels now (Estate tire and rim, dark disc behind the spokes). They cover the wheels that are part of the truck's body mesh. `Root` is 0.2 high, so its bottom is at the bottom of the wheels.
+- **The yard:** `Markers.Retail.Parking.Spot1` has the attribute `Yard`. For such a spot the route uses `CAR.YardRadii` / `YardTurns`, and the car leaves with `VehicleService.BackOutRoute` to `Markers.Retail.BackOut` (the way in, reversed). `Spot2` is the old far spot, only used when `Spot1` is taken.
+- **Waiting for cars:** a car with the attribute `YieldsToCars` also stops for other vehicles (`YIELD_WIDTH`, `YIELD_GIVE_UP` in `VehicleConfig`). Set on parts customers and the supplier truck. Repair cars do not have it.
+- **Keep free:** x -78 to -69, z 21 to 47 (parked car) and the curve from there to the road at z 60 to 98. Delivery boxes are at x -82.5, z 23 to 32.
 
 ## Parking height, freeze and top supports (2026-12-03, Aizu + Claude)
 

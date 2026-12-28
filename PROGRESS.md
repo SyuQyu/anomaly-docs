@@ -2,6 +2,33 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-28 (Aizu + Claude): all wheels turn, parts customers park next to the garage (saved Gameplay v1165, not published)
+
+Asked by Aizu: some cars drive with wheels that stand still, and customers who only buy parts stop too far away. Details: [PHYSICS_VEHICLE_HANDOFF.md](PHYSICS_VEHICLE_HANDOFF.md), "Wheels, the yard and the supplier truck".
+
+**Wheels.** Every car was measured: how far it drove against how far its wheels turned.
+
+| Vehicle | Before | Now |
+| --- | --- | --- |
+| Repair customers (10 cars) | fine | fine |
+| Parts customers (10 cars) | did not turn | 100 % |
+| Supplier truck | had no separate wheels, floated 0.6 studs | new wheels, 100 %, stands on the road |
+| Car behind the tow truck | dragged | rear wheels 100 %, the lifted front wheels stand still |
+| Tow truck, arrival van, Night Owl car | fine | fine |
+
+**Parking.** Parts customers now park right in front of the office wall, next to bay 1. They drive in from the road, walk in through the garage, and later back out onto the road with reverse lights. Before, they stopped about 60 studs down the road.
+
+**Changed because of that:**
+- Delivery boxes now stand by the fence at the corner of the office (4 places, then stacked). Before: in front of the office wall, where the car parks now.
+- The supplier truck stops a little closer to the road.
+- Parts customers and the supplier truck wait when another car is in their way (up to 30 seconds in one drive).
+- The tow truck that brings a car stands at a slight angle, so it does not touch a parked car.
+
+- **Old versions:** `ServerStorage.ScriptBackups.2026-12-28_BeforeWheelsAndYard` (scripts, markers, old truck).
+
+**Tested** (solo, Studio Play): all 10 car models into the yard and out again, with a car at the repair stop and in both bays. One full visit of a real parts customer (drives in, walks in, walks out, leaves). The supplier truck with 5 boxes next to a parked car. Tow away: one flat-tire car and two normal cars. Tow in, next to a parked car. Repair cars into bay 1 and bay 2 and out. A parts customer who waits for a tow truck. No script errors.
+**Not tested:** a full night with everything happening at once, two real players, a real phone.
+
 ## 2026-12-28 (Aizu + Claude): the light comes out of the flashlight (saved Gameplay v1160, not published)
 
 Asked by Aizu: the flashlight pointed down and to the right, but the light went to the middle of the screen. Details: [HAND_PROPS_HANDOFF.md](HAND_PROPS_HANDOFF.md), "The flashlight hand".

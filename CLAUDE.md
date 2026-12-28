@@ -127,6 +127,8 @@ Every new screen, panel, label or button copies the look that is already in the 
     dealer line plate use it too. PaintUI `PaintButton` TextButtons keep their API: the paint `Frame` was replaced
     by `Edge` + `Face` frames under the `PaintLabel`, so scripts still set `.Text` / `.BackgroundColor3`.
   - Since v624 the proximity prompt (`PromptHud`, at the NPC or board, not in the corner) and the top bar coins use it too.
+  - Phone HUD (v626): small touch buttons go in the top row `TopbarHud` (a `UIListLayout`, `LayoutOrder` from right side 2 = CREW, 1 = coins), never in the middle of the right side: the jump button and the
+    CREW list need that space.
   - Where a script fades an image (`LineShade`, `Odds.Paint`), the image is our rounded 9-slice
     `rbxassetid://135616909607116` (SliceCenter 24,24,72,72; source `art/panel-slice/`), so the fade still works.
   - Class `ActionButton`: face/edge colours per state come from its attributes `<State>Ink` / `<State>Edge`.

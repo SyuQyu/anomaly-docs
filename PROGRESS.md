@@ -2,6 +2,19 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-28 (Aizu + Claude): tidy lobby HUD on phones (saved Lobby v626, not published)
+
+Aizu: "in mobile device UI looks so messy and not tidy" (screenshot of the lobby on a small phone). Before this work: `ServerStorage.ScriptBackups.2026-12-28_BeforePhoneTidy` (lobby).
+
+- **CREW button:** moved from the middle of the right side into the top row beside the coins, same pill. It is now `StarterGui.TopbarHud.CrewToggle` (was `PlayerListUI.Toggle`), touch only. The row is a `UIListLayout`, so a long coin number pushes to the left.
+- **CREW list on touch:** opens right under that row and stops above the jump button; more players scroll. Attributes on `PlayerListUI.Panel`: `TouchTop` 8, `TouchRight` 12, `TouchClear` 98. It closes by itself when the input changes to touch. PC keeps the old place and the Tab key.
+- **Prompt on phones:** only the key and one short word ("TAP Gacha"), scale 0.8. The second line is only on PC and tablet. Turned away from the NPC, it now waits above the menu, not on top of it: attributes `Bottom` 136, `PhoneBottom` 90 on `PromptHud.Fit.Prompt`.
+- **Dark smoke behind the menu:** `BarStrip` and `BarStripBack` now shrink with the menu (`LobbyClient`, `smoke`). Before, they covered the whole bottom of a phone.
+- **Tablets:** `BottomBar` attribute `TouchClearTall` 176, so the menu no longer touches the bigger joystick and jump button there.
+
+**Tested in Play (solo, Studio simulators):** Galaxy A06, iPhone 16, iPad 9 and PC pictures; CREW opens and closes by tap (also with 4 fake extra rows), tap on the prompt opens the gacha, Daily / Ranks / Settings / Awards hide the top row, Tab and E on PC, the CREW button hides while the car panel is open. No game errors in the console.
+**Not tested:** a real phone, a real full crew, the prompt while turned away on a phone, a controller.
+
 ## 2026-12-28 (Aizu + Claude): lobby prompt at the NPC, coin display in the lobby look (saved Lobby v624, not published)
 
 Asked by Aizu with two screenshots: put the prompt at the gacha NPC in the same UI design as the lobby, and the coin display too. Before this work: `ServerStorage.ScriptBackups.2026-12-28_BeforeNpcPrompt` (lobby).

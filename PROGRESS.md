@@ -14,7 +14,7 @@ Asked by Aizu: the boxes floated ahead of his hands, and his head went into the 
 - **Time:** the first 2 boxes are ready about 52 seconds after the order (was 44), every next pair about 33 seconds later (was 30).
 - **Old versions:** `ServerStorage.ScriptBackups.2026-12-28_BeforeCourierPolish`.
 
-**Tested** (solo, Studio Play): deliveries of 2, 3 and 6 boxes, piles up to 4 boxes high, 1 and 2 boxes at a time, inside and outside with the shutters closed; 9 forced freezes while he carried boxes (body and boxes stayed together); a test NPC sitting down, standing up and walking through freezes. No script errors.
+**Tested** (solo, Studio Play): deliveries of 2, 3 and 6 boxes, piles up to 4 boxes high, 1 and 2 boxes at a time, inside and outside with the shutters closed; 6 forced freezes with the final version while he carried boxes (body and boxes stayed together); a test NPC sitting down, standing up and walking through freezes. No script errors.
 **Not tested:** a real phone, two real players, a delivery during a full night, a pile higher than 4 boxes in Play (he cannot reach that high, so his hands stop below the box).
 
 ## 2026-12-28 (Aizu + Claude): a courier carries the boxes from the truck to the office (saved Gameplay v1174, not published)

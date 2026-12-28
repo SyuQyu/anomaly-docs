@@ -135,11 +135,14 @@ Replaces the older route and speed notes below where they differ.
 
 ## The courier (2026-12-28, Aizu + Claude)
 
-- **Code:** `ShopSystem.DeliveryService` owns the orders and box places, `ShopSystem.CourierService` moves the courier, `ShopClient.CourierPoseController` bends his arms and legs on each player's screen. All numbers are in `Shop.DeliveryConfig.COURIER`.
+- **Code:** `ShopSystem.DeliveryService` owns the orders and box places, `ShopSystem.CourierService` moves the courier, `ShopClient.CourierPoseController` moves his body, the boxes and the truck door on each player's screen, `Shop.CourierPose` holds the pose math. All numbers are in `Shop.DeliveryConfig.COURIER`.
 - **Models:** `ServerStorage.StaffTemplates.Courier` (tag `CarriesBoxes`). The truck's back door is the part `RearDoor` in `VehicleTemplates.BoxTruck.Van`. Without that part or the courier the boxes are placed directly.
 - **Box places:** `Markers.Delivery` (inside, 3 piles) and `Markers.DeliveryOutside` (2 piles, used when the bay shutters are closed). The attribute `Stand` on the folder says where he stands, seen from the pile. More markers = more piles.
 - **Shutters:** he only walks through when `ShopFrontService.IsFullyOpen("Bays")` is true. `IsOpenNow` is already true while they are still moving, then he gets stuck.
 - **Cars:** he is in `Workspace.Staff`, so cars stop for him like for any person.
+- **Server and client:** the server only sets attributes and the end position, the client animates in between. On the courier: `Hands` (`DoorUp`, `DoorDown`, `Hold`). On a box: `GlideTo` + `GlideSeconds` while it is lifted or put down, `Rest` while it is carried. On the door: `ShutSize`, `ShutFrame`. A carried box hangs on a `Weld` called `Held`; it does not collide until it stands.
+- **Body:** the pose bends exactly as far as the hands need to reach (`CourierPose.Need`). `POSE.Lean` is for high boxes, `POSE.Squat` for low ones, first entry = 1 box, second = 2 boxes. After changing them, check that the head stays outside the box.
+- **Never set his `CFrame` after a step.** The client sees it as a jump and the body slides after it.
 - **Keep free:** x -122.5 to -113.9, z 52 to 57 (boxes and standing room), and x -84 to -79, z 74 to 84 next to the cone. The left side of the parked truck has no walking path, so he gets out on the road side.
 - **If something goes wrong** (no path, courier gone), the boxes that are left are placed inside directly. An order is never lost.
 

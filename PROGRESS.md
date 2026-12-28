@@ -2,6 +2,21 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-28 (Aizu + Claude): the courier moves like a real person (saved Gameplay v1181, not published)
+
+Asked by Aizu: the boxes floated ahead of his hands, and his head went into the box when he crouched. Details: [PHYSICS_VEHICLE_HANDOFF.md](PHYSICS_VEHICLE_HANDOFF.md), "The courier".
+
+- **Floating boxes:** fixed. When the game froze for a moment, the body of a walking NPC stayed about 2 studs behind for a second. This was in `NpcLifeController`, so it is fixed for customers and staff too.
+- **Head in the box:** fixed. He now squats with bent knees and an upright back, and his head stays above or behind the box at every pile height.
+- **Truck door:** he bends down, grips the bottom edge and pushes it up. Closing works the same way.
+- **Picking up:** he steps to the truck, reaches in, pulls the boxes to his chest, steps back, then turns. Before, the boxes flew into his hands.
+- **Carrying:** hands stay on the sides of the box, he leans back a little and looks past two stacked boxes. He walks slightly slower (6.6 instead of 7).
+- **Time:** the first 2 boxes are ready about 52 seconds after the order (was 44), every next pair about 33 seconds later (was 30).
+- **Old versions:** `ServerStorage.ScriptBackups.2026-12-28_BeforeCourierPolish`.
+
+**Tested** (solo, Studio Play): deliveries of 2, 3 and 6 boxes, piles up to 4 boxes high, 1 and 2 boxes at a time, inside and outside with the shutters closed; 9 forced freezes while he carried boxes (body and boxes stayed together); a test NPC sitting down, standing up and walking through freezes. No script errors.
+**Not tested:** a real phone, two real players, a delivery during a full night, a pile higher than 4 boxes in Play (he cannot reach that high, so his hands stop below the box).
+
 ## 2026-12-28 (Aizu + Claude): a courier carries the boxes from the truck to the office (saved Gameplay v1174, not published)
 
 Asked by Aizu: the boxes by the fence were too far away. The truck should open and a courier should bring them near the office. Details: [PHYSICS_VEHICLE_HANDOFF.md](PHYSICS_VEHICLE_HANDOFF.md), "The courier".

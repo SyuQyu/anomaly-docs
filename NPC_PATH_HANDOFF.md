@@ -47,6 +47,8 @@ Walk and Idle are no longer Mixamo clips. We generate them, one pair per charact
 - **Motion layer (client):** `ShopClient.NpcLifeController`, tunables in `Shop.NpcLifeConfig`. It adds to the clips and
   replaces none of them. It handles `Workspace.Customers` and `Workspace.Staff`. Cost about 0.08 ms per frame for one NPC on
   the dev PC.
+- **Jumps (client):** `NpcLifeController` blends the body over 0.95 s when an NPC sits, stands up or is moved. A jump after a
+  freeze is ignored (`SHIFT_SPARE`, `SHIFT_LAG_FADE`), and so is any jump while the Model has the attribute `Hands`.
 - **Drivers (client):** tag `CarDriver` turns on the IK pose (`DriverPoseController`). Attribute `BoardedFrom` starts the
   get-in blend; removing the tag starts the get-out blend.
 - **Stiff on purpose:** set the Model attribute `Rigid` to turn breathing, lean and glances off. The WrongBody anomaly uses it.

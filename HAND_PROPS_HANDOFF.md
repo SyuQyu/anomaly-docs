@@ -241,6 +241,40 @@ Made in `art/hands`. Mesh and texture numbers are in the table at the end.
 - **Layout:** `LOOSE` up to 4 customers (`ROWS_LOOSE`), `TIGHT` above that. The notes take the first size of `NOTE_SIZES` that fits, else they scroll. Keep new note texts short, they are handwriting.
 - **Test it without a night:** set the State attributes `ShiftLog` and `Shift` (`Ended = true`) on the server. Every finding needs `Short`, `Text` and `Kind`, every entry `Fault`, `Arrived` and `Closed`, else the case folder gives an error.
 
+## The radiator repair
+
+In the game since v1214. An Overheating car: six hand steps under the open hood, all from above. It is a repair close-up like the battery, not a prop held in front of the screen.
+
+| What | Where |
+|---|---|
+| Steps, speeds, limits, where hoses and tank are | `ReplicatedStorage.Shop.RadiatorShared` (server and client) |
+| Session, progress, stock, putting the set in the car and away | `ShopSystem.RadiatorBayService` |
+| Camera, hands, input, steam, drops, sounds | `ShopClient.RadiatorController`, numbers in `ShopClientConfig.RADIATOR` |
+| What stands in the car | `ServerStorage.RepairTemplates.RadiatorBay` |
+| Hands, jug, steam, drops | `ReplicatedStorage.Shop.RadiatorProps` |
+| Step names and card notes | `ProcedureShared` (`Overheating`, `CARD.Notes`) |
+| Sounds | `StarterGui.ProcedureUI.Game` (`SteamSound`, `BurstSound`, `PourSound`, `HoseOffSound`, `HoseOnSound`, `LiftSound`) |
+
+- **Progress stays on the car:** attributes on `RadiatorBay` (`CapOff`, `HoseLeftOff`, `HoseRightOff`, `OldOut`, `NewIn`, `FillShare`). The coolant level is saved when you stop.
+- **The client sends shares, the server limits the speed** (`RATE`) and decides when a step is done. Every "move" message carries the step number; an old one is ignored, so a slow phone can't finish the next step by accident.
+- **New car:** add an Attachment `RadiatorMount` to its `Root`, turned 180 degrees around y, at the middle of the radiator's top edge just behind the grille (existing cars: y 1.2 to 2.05, z -7.2 to -9.8). Look at it with the hood open: the tank (`RadiatorShared.TANK`) must be free down to the MIN line.
+- **Move the tank:** change `RadiatorShared.TANK`, the `Joint.C0` of `CoolantTank`, `TankLiquid`, `TankCap` and `TankMarks`, and the views `CapOff` and `FillUp` by the same amount.
+- **MAX and MIN** are a SurfaceGui on the invisible part `TankMarks`. The mesh version was blurry.
+- **Pouring:** done between `FILL_LOW` 0.93 and `FILL_HIGH` 1.2, spills at `SPILL_AT` 1.24 back to `SPILL_TO` 0.72. Keep `SPILL_AT` a bit above `FILL_HIGH`.
+- **Test it without a customer:** same way as the paint polish (temporary server script around the live `OrderService`), car attribute `Fault = "Overheating"`, then `CarBodyService.Watch(car)` and `ProcedureService.Watch(car)`. `ProcedureStep` 6 with `PartTaken` starts at the pouring.
+- Models: `art/radiator` (`radiator.py` draws, `export.py` writes `out/CarRadiator.glb`, scale 10; sizes and centres in `out/info.json`). Group model 71942857973467. No new gloves.
+
+| Mesh | ID | Texture |
+|---|---|---|
+| RadiatorOld | 95445640097158 | 120662259913134 |
+| RadiatorNew | 102007912496438 | 120662259913134 |
+| RadiatorSeat | 126573664104764 | 120662259913134 |
+| HoseLeft / HoseRight | 111053441991792 / 132669066853786 | 120662259913134 |
+| CoolantTank | 105448356553480 | 74452317768021 |
+| TankCap | 107248155355979 | 74452317768021 |
+| TankLiquid | 91129706632282 | none, plain colour |
+| Jug | 116962225201286 | 74452317768021 |
+
 ## Where the talk box goes
 
 While the bag or the toolbox is up, the talk box (`DialogueGui.Stack`) must not cover the things in it or their names (v1153).

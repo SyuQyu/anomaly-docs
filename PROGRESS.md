@@ -2,6 +2,28 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-28 (Aizu + Claude): radiator repair is a 3D repair with real hands (saved Gameplay v1214, not published)
+
+Aizu said yes to the plan below ("Yes Build it"): upload the models and build it. Before this work: `ServerStorage.ScriptBackups.2026-12-28_BeforeRadiatorHands` (gameplay).
+
+- **How it plays, from above under the open hood:**
+  1. Open the hot cap **slowly**. Too fast = hot steam, "Too fast! Hot steam", part of the turn is lost.
+  2. Pull off both hoses, green coolant drips.
+  3. Lift the old radiator out with two hands.
+  4. Put the new one in, straight above the frame (uses 1 Radiator from the rack). No radiator on the rack = a notice, no close-up.
+  5. Push both hoses on.
+  6. Hold to pour coolant. At MAX the line turns green and the card says "That is MAX. Let go!". Too much = it spills and you pour a bit again.
+- No jack and no wrench for this job any more. Pay, stock and the scan at the end are the same. No scare in it. The mechanic still does it without the close-up.
+- **New:** `ReplicatedStorage.Shop.RadiatorShared`, `ShopSystem.RadiatorBayService`, `ShopClient.RadiatorController`, `ServerStorage.RepairTemplates.RadiatorBay`, `ReplicatedStorage.Shop.RadiatorProps`, `ShopClientConfig.RADIATOR`, an Attachment `RadiatorMount` in the Root of all ten car templates, six sounds in `ProcedureUI.Game` (clips the game already had).
+- **Changed:** `ProcedureShared` (steps and card notes of Overheating), `ProcedureService`, `RepairShared`, `RepairController`.
+- Models: [art/radiator](art/radiator). IDs and rules: [HAND_PROPS_HANDOFF.md](HAND_PROPS_HANDOFF.md), "The radiator repair". In-game picture: [ingame.jpg](art/radiator/ingame.jpg).
+- Fixed while testing: step 5 could get stuck with both hoses on (a grab from step 2 was still remembered). The coolant tank stood too low, parts of the engine bay hid the level in most cars; it is 0.4 higher now.
+
+**Tested in Play (solo, Studio, a test car standing in bay 2, real server session):** whole repairs with the mouse on Saloon (twice) and Milano; only the pouring on Riverside (stopped half way with Backspace and continued, the level stays) and Negotiator. Too fast cap, crooked radiator, too much coolant. Galaxy A06 simulator: whole repair on Milano, only the pouring on Roadster and Kiri, the X button on Urban with continue. Mechanic path on Roadster, direct finish on Estate, empty rack on Milano. Camera, HUD and prompts come back. No errors from this work in the console.
+**Looked at only in Edit:** Fairheaven and Murphy.
+**Controller:** only with a copy of the script and made-up stick values (whole repair on Negotiator).
+**Not tested:** a real phone, a real controller, two players, high ping, a full night with an overheating customer, the scan after the repair on a real order.
+
 ## 2026-12-28 (Aizu + Claude): PLAN for a 3D radiator repair (nothing in the game yet, waiting for the owner)
 
 The radiator repair is still six "hold E" steps. Plan with example pictures: `art/radiator/out/show.jpg`. **Nothing was changed in the place and nothing was uploaded.**

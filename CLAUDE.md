@@ -54,7 +54,7 @@ shared memory, kept in sync with https://github.com/SyuQyu/anomaly-docs. Read [R
 - **NPCs and cars (since 2026-12-23):**
   - Move cars only through `VehicleService.DriveAlong` with a route from `BayRoute`, `ExitRoute` or `ParkRoute`. Turn NPCs with
     `NpcPath.Turn`, never by setting the root's CFrame while they walk.
-  - A new car template needs the driver attachments and the `WalkBlock`: checklist in
+  - A new car template needs the driver attachments, the `WalkBlock` and a `RadiatorMount` (place: [HAND_PROPS_HANDOFF.md](HAND_PROPS_HANDOFF.md), "The radiator repair"): checklist in
     [PHYSICS_VEHICLE_HANDOFF.md](PHYSICS_VEHICLE_HANDOFF.md).
   - An anomaly that should look stiff sets the Model attribute `Rigid`.
   - NPC Walk and Idle are generated in `ServerStorage.NpcMotionAuthoring`. Don't hand-edit keys. In every clip for a skinned
@@ -73,7 +73,7 @@ Every new screen, panel, label or button copies the look that is already in the 
 - **Gameplay UI, terminal look (v928):** an old security monitor. Details, phone rules and tools: [TERMINAL_UI_HANDOFF.md](TERMINAL_UI_HANDOFF.md).
   - **Boxes (owner decision 2026-12-27, v1138):** dark grey plates with small round corners (5 px), a thin light edge, a dark lip under them and faint grain. Roboto Mono only, no wave pattern.
     Build the panel as before, then run `BoxSkin.Dress(root)` on it. Details: [TERMINAL_UI_HANDOFF.md](TERMINAL_UI_HANDOFF.md), "The boxes".
-  - **Things you use are real objects in the hand, not flat panels:** service order, toolbox, case folder, scanner, job card with the repair steps, item bag (key T), shift report, paint polish (tin, pad, cloth). Details: [HAND_PROPS_HANDOFF.md](HAND_PROPS_HANDOFF.md).
+  - **Things you use are real objects in the hand, not flat panels:** service order, toolbox, case folder, scanner, job card with the repair steps, item bag (key T), shift report, paint polish (tin, pad, cloth), radiator repair (cap, hoses, radiator, coolant). Details: [HAND_PROPS_HANDOFF.md](HAND_PROPS_HANDOFF.md).
   - **Only the proximity prompt is different (owner decision 2026-12-27, v1130):** a key in a round ring with one short text, no box. It only shows the
     ActionText, so put everything the player needs there. Details: [TERMINAL_UI_HANDOFF.md](TERMINAL_UI_HANDOFF.md), "The prompt is different".
   - Colours and fonts come from `ReplicatedStorage.Shop.UITheme` and `ShopClientConfig`; use those instead of typing colours. Keys are written

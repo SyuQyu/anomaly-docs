@@ -2,6 +2,20 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-28 (Aizu + Claude): lobby prompt at the NPC, coin display in the lobby look (saved Lobby v624, not published)
+
+Asked by Aizu with two screenshots: put the prompt at the gacha NPC in the same UI design as the lobby, and the coin display too. Before this work: `ServerStorage.ScriptBackups.2026-12-28_BeforeNpcPrompt` (lobby).
+
+- **Prompt:** it was in the bottom left corner in the old brushed look. Now it is a dark rounded panel with a key button, right beside the gacha NPC, and it follows him on the screen. `StarterGui.PromptHud.Fit.Prompt`, `LobbyClient.PromptController`.
+  - It is one shared box, so the leaderboard prompt has the new look too and sits at the board.
+  - Attribute `Side` on a ProximityPrompt = studs to the right of its attachment (2.6 for the gacha NPC, so his face stays free). Without it the box is centred on the attachment.
+  - `LobbyClient`: the code that moved the old corner box around the menu (`placePrompt`) is gone.
+- **Coins:** `StarterGui.TopbarHud.Coins` is the same pill as in the shops: 0D0D0D, 2C2C2C edge, yellow coin stack, Builder Sans.
+- An `AlwaysOnTop` BillboardGui does not show in Studio captures, that is why the prompt is normal screen UI that follows the NPC.
+
+**Tested in Play (solo, Studio):** E, mouse click and tap (Galaxy A06 simulator) open the gacha, the prompt hides while it is open and comes back, walking away, camera turned away, leaderboard prompt. No game errors in the console.
+**Not tested:** a controller, a real phone, Reduce Motion, prompts with a hold time (the lobby has none now).
+
 ## 2026-12-28 (Aizu + Claude): shift report as real paper, shorter arms on the broom (saved Gameplay v1197, not published)
 
 Asked by Aizu: "Yes, build it" (the report at the end of the night on the clipboard) and "fix the hand when hold a broom, its really long and look weird and scary". Scripts and the old flat report before this work: `ServerStorage.ScriptBackups.2026-12-28_BeforePaperReport`.

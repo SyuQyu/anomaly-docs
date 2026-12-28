@@ -126,6 +126,7 @@ Every new screen, panel, label or button copies the look that is already in the 
   - Since v530 the HUD car panel, Rejoin, server list, toast, VIP prompt, Class screen, crew list, Gacha Odds and the
     dealer line plate use it too. PaintUI `PaintButton` TextButtons keep their API: the paint `Frame` was replaced
     by `Edge` + `Face` frames under the `PaintLabel`, so scripts still set `.Text` / `.BackgroundColor3`.
+  - Since v624 the proximity prompt (`PromptHud`, at the NPC or board, not in the corner) and the top bar coins use it too.
   - Where a script fades an image (`LineShade`, `Odds.Paint`), the image is our rounded 9-slice
     `rbxassetid://135616909607116` (SliceCenter 24,24,72,72; source `art/panel-slice/`), so the fade still works.
   - Class `ActionButton`: face/edge colours per state come from its attributes `<State>Ink` / `<State>Edge`.

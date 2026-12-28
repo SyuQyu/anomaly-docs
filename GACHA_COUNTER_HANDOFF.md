@@ -46,6 +46,7 @@ clients).
 | What | Path |
 | --- | --- |
 | Truck, keeper, sign, name tag, prompt (unchanged) | `Workspace.GachaBoard.Truck / GachaKeeper / Sign / NameTag`, `GachaKeeper.HumanoidRootPart.PromptAttachment.GachaPrompt` |
+| The prompt box beside the keeper (since v624) | `StarterGui.PromptHud.Fit.Prompt`, `LobbyClient.PromptController`; attribute `Side` on `GachaPrompt` = studs to the right |
 | Camera markers (invisible 0.4 parts) | `Workspace.GachaBoard.CounterCameras.Close`, `.Reveal` |
 | Token markers (invisible 0.2 parts) | `Workspace.GachaBoard.TokenStage.Spawn`, `.Landing`, `.Slot01`-`.Slot10` |
 | Token model (2 parts, no scripts) | `ReplicatedStorage.GachaAssets.TokenTemplate` |

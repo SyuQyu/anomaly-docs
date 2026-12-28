@@ -528,3 +528,25 @@ BUCKET = (v(.74, -1.42, -2.75), rot("x", 14) @ rot("y", 172))
 def make_bucket():
     a = lambda k, d: float(ARGS.get(k, d)); R = BUCKET[1]; axis = R @ v(-1, 0, 0) * a("side", "-1"); top = BUCKET[0] + R @ v(a("kx", "0"), a("ky", ".64"), a("kz", "0")); keep = BROOM["d"]; BROOM["d"] = unit(axis)
     out = on_pole(top, v(1.0, -1.35, -.3), True, False); BROOM["d"] = keep; return out
+
+
+PUCK = v(0.0, 8.2, -7.35)
+
+def make_press():
+    a = lambda k, d: float(ARGS.get(k, d)); cx, cy = 0.0, a("ucy", "8.6"); R = a("ur", "5.5"); z = a("uz", "-4.75")
+    at = lambda g, rr, zz: v(cx + math.sin(math.radians(g)) * rr, cy + math.cos(math.radians(g)) * rr, zz)
+    fingers = {k: aim(k, at(g, R + dr, z + dz), (s, 22, 46)) for k, g, dr, dz, s in (("index", -33, .35, 0, -6), ("middle", -9, .75, 0, -1), ("ring", 14, .6, 0, 4), ("pinky", 40, -.1, .1, 10))}
+    T = [CMC]
+    for d, l in zip(((-.52, .77, -.37), (-.27, .86, -.43), (-.03, .90, -.43)), THUMB_LEN): T.append(T[-1] + unit(v(*d)) * l)
+    ext = math.radians(a("uext", "24")); side = math.radians(a("uside", "-6"))
+    pose = {"fingers": fingers, "thumb": T, "forearm": arm_hand(v(math.sin(side) * math.cos(ext), math.cos(side) * math.cos(ext), -math.sin(ext))), "cut": 36, "nail": v(-.45, 0, .85)}
+    M = np.eye(3) / 10; return pose, M, -(M @ PUCK)
+
+def make_can():
+    a = lambda k, d: float(ARGS.get(k, d)); c, R = v(a("ncx", "-0.2"), a("ncy", "7.3"), 0), 5.2
+    fingers = {}
+    for k, s, m, p, d in (("index", -9, 4, a("np1", "76"), 46), ("middle", -2, 2, a("np1", "76") - 2, 48), ("ring", 5, 3, a("np1", "76"), 46), ("pinky", 17, 4, a("np1", "76") - 8, 42)): fingers[k] = chain(k, s, m, p, d)
+    T = aim_thumb(v(a("ntx", "-6.4"), a("nty", "8.8"), a("ntz", "-4.9")), [-50, -30, -20, -30, -4, -20])
+    pose = {"fingers": fingers, "thumb": T, "forearm": arm_hand(v(a("nfx", "0.05"), .97, a("nfz", "-0.18"))), "cut": 40, "nail": v(-.8, 0, .6)}
+    M = np.diag([-1., 1, -1]) / 10
+    return pose, M, v(-c[0] * .1, -c[1] * .1, -.48)

@@ -2,6 +2,18 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-28 (Aizu + Claude): never more than two hands on screen, radiator held properly (saved Gameplay v1218, not published)
+
+Aizu sent three screenshots: three hands at the paint polish, two left hands at the hoses, a wrong grip on the radiator. Before this work: `ServerStorage.ScriptBackups.2026-12-28_BeforeThreeHands` (gameplay).
+
+- **Extra hand:** the job card kept its own left thumb, and a pencil hand flew in for every tick, while the repair already showed two working hands. Now a repair can say `hands = true` in `ProcedureController.SetGame`: the thumb slides off the card and the tick is drawn without the pencil hand. Paint polish and radiator use it. The battery repair has no gloves, so its card keeps the thumb and the pencil.
+- The thumb also goes away while you hold a two-handed tool (jack, broom). Not looked at in play yet.
+- **Radiator grip:** the hands were turned upside down, fingers outside. Now the palm is outside, the thumb in front and the four fingers behind the side bar (`RadiatorController.poseRadiator`, `-pose.UpVector`).
+- **Lift:** almost straight up now (`RadiatorShared.LIFT_*`: 2.45, 0.05, -6, 0.5). Before, it tipped forward and the car's front edge cut through it. Looked at in all ten cars.
+- **White glove:** at the first repair of a night the glove could be white for a moment. Its picture is loaded early now (paint polish and radiator).
+- **Tested in Studio:** radiator start to end on PC with the old lift (Saloon), then with the new lift: steps 3 to 6 on the Galaxy A06 (Saloon, 6/6), steps 1, 3 and 4 on PC from a fresh start (Riverside). Paint polish on the Galaxy A06: dip, one scratch rubbed away, tick. Battery card on PC. No errors.
+- **Not tested:** a real phone, controller, two players, a full night.
+
 ## 2026-12-28 (Aizu + Claude): radiator repair is a 3D repair with real hands (saved Gameplay v1214, not published)
 
 Aizu said yes to the plan below ("Yes Build it"): upload the models and build it. Before this work: `ServerStorage.ScriptBackups.2026-12-28_BeforeRadiatorHands` (gameplay).

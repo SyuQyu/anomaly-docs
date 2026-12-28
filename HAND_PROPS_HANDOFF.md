@@ -213,6 +213,7 @@ Made in `art/hands`. Mesh and texture numbers are in the table at the end.
 - Three rows are visible (`ROWS`). They scroll with the current step.
 - **A new hands-on repair:** call `ProcedureController.SetGame(car, { rows = ... })` with rows `{ Id, Text, Done }`. A row that turns `Done` gets a pencil tick. `SetGame(car, nil)` at the end. `ProcedureController.Note(text)`
   writes a red note for 2.4 seconds.
+- **Never more than two hands, one left and one right (owner, 2026-12-28).** If the repair shows its own gloves, pass `hands = true` too: `SetGame(car, { rows = ..., hands = true })`. Then the card's thumb slides away (`HOLDER_AWAY`, `HOLDER_SECONDS`) and the ticks come without the pencil hand (since v1218).
 - **Keep the texts short:** one line, about 24 letters ("Red clamp on +").
 - `ProcedureUI.Panel` is an empty invisible frame with the place and size of the card. `BatteryGameKit.ClearOfPanel` needs it to keep the parts out from behind the card. Don't delete it.
 - **Yellow clamp:** a copy of the real clamp, `BATTERY_CHARGE.GHOST`. It gets green when the real one is close enough.
@@ -260,6 +261,8 @@ In the game since v1214. An Overheating car: six hand steps under the open hood,
 - **New car:** add an Attachment `RadiatorMount` to its `Root`, turned 180 degrees around y, at the middle of the radiator's top edge just behind the grille (existing cars: y 1.2 to 2.05, z -7.2 to -9.8). Look at it with the hood open: the tank (`RadiatorShared.TANK`) must be free down to the MIN line.
 - **Move the tank:** change `RadiatorShared.TANK`, the `Joint.C0` of `CoolantTank`, `TankLiquid`, `TankCap` and `TankMarks`, and the views `CapOff` and `FillUp` by the same amount.
 - **MAX and MIN** are a SurfaceGui on the invisible part `TankMarks`. The mesh version was blurry.
+- **Grip on the radiator:** `onPole` wants the direction from the little finger side to the thumb side turned DOWN, like at the hoses. With the direction up the hand is upside down and the fingers close on the outside.
+- **Lift:** keep it almost straight up (`LIFT_FORWARD`, `LIFT_TILT`). Tipping it forward pushes the lower half through the front of the car.
 - **Pouring:** done between `FILL_LOW` 0.93 and `FILL_HIGH` 1.2, spills at `SPILL_AT` 1.24 back to `SPILL_TO` 0.72. Keep `SPILL_AT` a bit above `FILL_HIGH`.
 - **Test it without a customer:** same way as the paint polish (temporary server script around the live `OrderService`), car attribute `Fault = "Overheating"`, then `CarBodyService.Watch(car)` and `ProcedureService.Watch(car)`. `ProcedureStep` 6 with `PartTaken` starts at the pouring.
 - Models: `art/radiator` (`radiator.py` draws, `export.py` writes `out/CarRadiator.glb`, scale 10; sizes and centres in `out/info.json`). Group model 71942857973467. No new gloves.

@@ -138,6 +138,22 @@ Every part in the model can have an attribute. `HandPropView` reads them once, s
 - **New tool:** `HandFist` fits a handle, `HandHold` fits a flat thing the size of the scanner. `art/hands/held_view.py tool=<name>` makes a picture and prints the place of the hand; the numbers are in `held.json`.
 - After changing `View` of a tool, look at it again with the hand: the arm must run off the screen, or you see where the sleeve ends.
 
+## New hands, waiting for the OK (2026-12-28)
+
+Made in `art/hands`, not uploaded and not in the game yet.
+
+| Glove | Side letter | For |
+|---|---|---|
+| `HandBoard` (left) | B | service order, case folder, job card: thumb flat on the paper, hand behind the board |
+| `HandDevice` (left) | V | scanner close-up: thumb on the front, bigger hand |
+| `HandGrip` (right) | K | scanner while walking: four fingers around one side, thumb on the other |
+| `HandPole` (right, mirrored for left) | O | broom with two hands, cleaning bucket with one |
+
+- Quick look in about 10 seconds: `q.sh <name> scene=board|device|held|broom|down|bucket`. Add `tex=1` for the finished glove, `old=1` with `held` for the old scanner hand.
+- Finished glove: `rb.sh bake.py vox=0.13 side=B tris=3000`, then `rb.sh texture.py side=B`, then `export.py only=HandBoard`.
+- The broom and the bucket are now held in the real world by the server (`MaintenanceService.holdBroom`) with no hand in first person. Plan: `HeldToolView` shows them with gloves in the own view, other players keep seeing the real tool.
+- `report_mock.py` draws the example of the shift report as paper.
+
 ## The flashlight hand
 
 - `ToolHands.Flashlight.HandTorch` is measured from the pivot of `Shop.HandFlashlight` (light along +X). `FlashlightController` copies it into the flashlight on your own screen. Other players don't see the glove, they see the flashlight in the avatar's own hand.

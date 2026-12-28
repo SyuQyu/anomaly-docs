@@ -2,6 +2,33 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-28 (Aizu + Claude): night bugs fixed, headlights with beams, UI transitions (saved Gameplay v1187, not published)
+
+Asked by Aizu: fix the 9 bugs from the full night, add transitions to the dialogue "and etc", car headlights at night with volumetric light, hands on the broom, better hands on the clipboard and the scanner.
+Scripts before this work: `ServerStorage.ScriptBackups.2026-12-28_BeforeNightFixes`.
+
+**Bugs fixed (numbers of the list below)**
+
+1. Dirt on the bench: `ShopSetup.Markers.Maintenance.FrontCorner` moved to (-96, 100), next to the bench.
+2. People sliding behind their position: `NpcLifeController.slip`, numbers `NpcLifeConfig.SLIP_*`. Walking offset is now about 0.06 to 0.28 studs (was up to 2.9).
+3. Scratches: `PaintService` and `PaintShared` check the whole mark, not only its centre.
+4. Names fit the person and do not repeat: `CustomerConfig`, `CustomerLooks`, `CustomerService.lookFor`, `RetailCustomerService.nameFor`, `PhoneService`.
+5. The needle on the tire gauge in the hand is its own mesh and glides to the real PSI: `ToolHands.Gauge.GaugeDial` and `GaugeNeedle`, `ToolShared`, `HeldToolView.Point`.
+6. The flashlight dims during close-ups: `FlashlightShared.CLOSE`.
+7. Report: TOTAL EARNED now includes the cleaning money, names start with a capital letter.
+8. Texts: "two headlight bulbs", "4 Oil Filters", "The rubbish from the last job is bagged up".
+9. The objective shows SHOP while a shopper waits, and no WAIT right after a job is accepted.
+
+**New**
+
+- Headlights: every car, the tow truck, the box truck and the night visitor's car have lamps, a light on the road and two visible beams. On while driving, off when parked. Details: [PHYSICS_VEHICLE_HANDOFF.md](PHYSICS_VEHICLE_HANDOFF.md), "Headlights".
+- Transitions: dialogue box, answer buttons, notices, prompt, gauge box and report fade and slide in and out. Details: [TERMINAL_UI_HANDOFF.md](TERMINAL_UI_HANDOFF.md), "Transitions".
+
+**Not in the game yet:** 4 new gloves (clipboard, scanner close-up, scanner in hand, broom and bucket). Source is in `art/hands`, pictures were shown to Aizu, waiting for the OK to upload. Details: [HAND_PROPS_HANDOFF.md](HAND_PROPS_HANDOFF.md), "New hands, waiting".
+
+**Tested in Play (solo, Studio):** shopper car, customer car and delivery truck lights on and off, 5 shoppers in a row with fitting names, objective texts, gauge at 14 PSI, flashlight in a close-up, report total with test data ($320 + $30 = $350). No game errors in the console.
+**Not tested:** scratches in a live paint job (only on 10 cars in Edit), lights of the tow truck and the night visitor in Play, phone size, two players.
+
 ## 2026-12-28 (Aizu + Claude): one full night played, bug list (Gameplay v1181, nothing changed)
 
 Asked by Aizu: play one full night and look for bugs. Easy, night 1, solo in Studio, from opening to the report, then the first seconds of night 2. No script errors from the game. **Nothing is fixed yet.**

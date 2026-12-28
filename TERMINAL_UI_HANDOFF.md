@@ -39,6 +39,15 @@ keeps the look above. Don't use the ring for other UI unless the owner asks.
 - Backups in `ServerStorage.ScriptBackups`: `2026-12-27_BeforeCleanHud` (old prompt) and `2026-12-27_CleanHudEverywhere` (a version with the whole HUD in
   this style, saved as v1127. The owner chose the prompt only).
 
+## Transitions (since 2026-12-28, v1187)
+
+`ShopClient.UiMotion` fades and slides panels in and out. It watches the panels listed in `ShopClientConfig.UI_MOTION.WATCH`, so scripts still only set `Visible` or `Enabled`.
+
+- New panel: add its path to `WATCH`. `Rise` = how many pixels it slides, `In` / `Out` = own times, `Pad` = a `UIPadding` to move when a layout holds the panel.
+- In 0.2 s, out 0.15 s. Closing never delays the game: a copy of the panel fades out while the real one is already hidden.
+- Off when the player uses Reduce Motion (Roblox setting or ours).
+- The answer buttons in the dialogue come in one after the other (`STAGGER`).
+
 ## Where things are
 
 - `ReplicatedStorage.Shop.UITheme`: colours, fonts, `Key`.

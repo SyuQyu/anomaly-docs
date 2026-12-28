@@ -447,3 +447,83 @@ def make_torch():
     X = v(-1, 0, 0); Y = v(0, 0, 1) * math.cos(roll) + v(0, 1, 0) * math.sin(roll); u, w = v(ct, st, 0), v(-st, ct, 0)
     M = np.stack([X, Y, np.cross(X, Y)], 1) @ np.stack([u, w, np.cross(u, w)], 1).T / CM
     return {"fingers": fingers, "thumb": T, "forearm": arm_hand(v(0.263, 0.961, -0.079)), "cut": 46}, M, -(M @ v(0, cy, cz))
+
+
+def press(t, phi, edge, fl=16.0, pip=9.0):
+    fingers, d, n, back, base = clamp_fingers(fl, pip); c, s = math.cos(phi), math.sin(phi); E = back + d * (base + edge)
+    right, up = c * d + s * v(1, 0, 0), s * d - c * v(1, 0, 0)
+    at = lambda r, u, h: E + r * right + u * up + h * n
+    seen = lambda p: np.array([(p - E) @ right, (p - E) @ up, (p - E) @ n])
+    return fingers, d, n, E, right, up, at, seen
+
+def lay_thumb(at, seen, p1, ang, lift, bend=0.0):
+    q = [CMC, at(*p1)]; a = math.radians(ang); b = math.radians(ang + bend)
+    q[1] = q[0] + unit(q[1] - q[0]) * THUMB_LEN[0]; k = seen(q[1])
+    for l, g, h in ((THUMB_LEN[1], a, lift[0]), (THUMB_LEN[2], b, lift[1])):
+        dh = h - k[2]; f = math.sqrt(max(l * l - dh * dh, .01)); k = k + np.array([math.cos(g) * f, math.sin(g) * f, dh]); q.append(at(*k))
+    print("thumb seen", [seen(x).round(2).tolist() for x in q]); return q
+
+def make_board():
+    a = lambda k, d: float(ARGS.get(k, d)); t = 1.05; phi = math.radians(a("bphi", "34")); fingers, d, n, E, right, up, at, seen = press(t, phi, a("bedge", "1.4"), a("bfl", "16"))
+    T = lay_thumb(at, seen, (a("b1r", "0.8"), a("b1u", "1.6"), a("b1h", "1.6")), a("bang", "42"), (t + 1.25, t + 0.95), a("bbend", "-10"))
+    B = board_basis(); mr = v(-1, 1, 1); M = np.stack([B @ v(1, 0, 0), B @ v(0, 1, 0), B @ v(0, 0, 1)], 1) @ np.stack([right * mr, up * mr, n * mr], 1).T
+    pose = {"fingers": fingers, "thumb": T, "forearm": forearm_to(M, -v(*[float(q) for q in ARGS.get("barm", "-0.6,-0.75,0.28").split(",")])), "cut": 34, "carve": (E - n * 0.05, n, E, right), "nail": n - v(.35, 0, 0)}
+    M = M / CM; return pose, M, v(.0001, -.0503, -1.0297) + B @ v(-.79, a("bh", "-0.26"), -.025) - M @ (E * mr)
+
+DEV = np.array([[0.997348905, -0.0208480265, 0.0697170645], [0.0109929759, 0.990250945, 0.138860479], [-0.0719323605, -0.137725964, 0.987854898]])
+
+def make_device():
+    a = lambda k, d: float(ARGS.get(k, d)); t = a("vt", "3.0"); phi = math.radians(a("vphi", "44")); fingers, d, n, E, right, up, at, seen = press(t, phi, a("vedge", "-0.6"), a("vfl", "8"), 12)
+    T = lay_thumb(at, seen, (a("v1r", "0.6"), a("v1u", "1.4"), a("v1h", "4.0")), a("vang", "52"), (t + 1.35, t + 1.0), a("vbend", "-10"))
+    B = DEV; mr = v(-1, 1, 1); M = np.stack([B[:, 0], B[:, 1], B[:, 2]], 1) @ np.stack([right * mr, up * mr, n * mr], 1).T
+    pose = {"fingers": fingers, "thumb": T, "forearm": forearm_to(M, -v(*[float(q) for q in ARGS.get("varm", "-0.52,-0.80,0.28").split(",")])), "cut": 40, "carve": (E - n * 0.05, n, E, right), "nail": n - v(.35, 0, 0)}
+    M = M / CM * a("vs", "1.45"); return pose, M, v(-.0067, .107, -1.0) + B @ v(a("vx", "-.65"), a("vy", "-.55"), -.03) - M @ ((E + n * t) * mr)
+
+def make_grip():
+    a = lambda k, d: float(ARGS.get(k, d)); phi = math.radians(a("gphi", "14")); de = math.radians(a("gde", "4")); c, s = math.cos(phi), math.sin(phi); W, t = 7.8, a("gt", "2.6")
+    d, n, x = v(0, math.cos(de), -math.sin(de)), v(0, -math.sin(de), -math.cos(de)), v(1, 0, 0)
+    fingers = {k: chain(k, sp, a("g1", "16") + e, a("g2", "70"), a("g3", "54")) for k, sp, e in (("index", 1, 0), ("middle", 1, 0), ("ring", 2, 0), ("pinky", 4, 6))}
+    right, up = -c * d - s * x, s * d - c * x
+    E = fingers["middle"][1] + right * a("gin", "0.75") + n * a("gback", "0.7") - up * a("gup", "1.2")
+    at = lambda r, u, h: E + r * right + u * up + h * n; seen = lambda p: np.array([(p - E) @ right, (p - E) @ up, (p - E) @ n])
+    print("fingers seen", {k: [seen(q).round(1).tolist() for q in p] for k, p in fingers.items()})
+    q = [CMC]; tgt = [(W + a("t1r", "1.5"), a("t1u", "1.0"), a("t1h", "2.0")), (W + a("t2r", "0.3"), a("t2u", "3.2"), t + 1.15), (W + a("t3r", "-0.6"), a("t3u", "5.4"), t + 0.95)]
+    for l, g in zip(THUMB_LEN, tgt): q.append(q[-1] + unit(at(*g) - q[-1]) * l)
+    print("thumb seen", [seen(p).round(2).tolist() for p in q])
+    M = np.stack([v(1, 0, 0), v(0, 1, 0), v(0, 0, 1)], 1) @ np.stack([right, up, n], 1).T
+    arm = unit(v(*[float(z) for z in ARGS.get("garm", "0.66,-0.66,0.36").split(",")])); Q = HELD[1]; vec = -(M.T @ (Q.T @ arm))
+    pose = {"fingers": fingers, "thumb": q, "forearm": arm_hand(vec), "cut": 36, "nail": n - v(.5, 0, 0)}
+    print("wrist bend", round(math.degrees(math.acos(unit(vec)[1])), 1))
+    M = M / CM * a("gs", "1.0"); return pose, M, v(-.100 * 1.85, a("gy", ".068") * 1.85 - .2775, -.030 * 1.85) - M @ E
+
+HELD = (v(1.05, -1.12, -2.2), np.array([[0.934544921, 0.098224625, -0.342020124], [-0.0191346332, 0.973629296, 0.227332219], [0.355330408, -0.205907747, 0.911779702]]))
+
+BROOM = {"top": v(.42, -.56, -2.25), "d": unit(v(.10, -.86, -.50)), "low": 1.2, "high": .30, "elbow": (v(1.02, -1.75, -.55), v(-.62, -1.65, -.5))}
+POLE = (7.3, -3.0)
+
+def make_pole():
+    a = lambda k, d: float(ARGS.get(k, d)); cy, cz = POLE; tl = math.tan(math.radians(a("plean", "8")))
+    fingers = {k: wrap(k, (cy - MCP[k][0] * tl, cz), a("pr", "1.45"), sp, a("ptip", "1.0"), range(40, 101, 4), range(40, 111, 5)) for k, sp in (("index", -1), ("middle", 0), ("ring", 1), ("pinky", 3))}
+    q = [CMC]; tgt = [(a("p1x", "-4.4"), a("p1y", "5.0"), a("p1z", "-3.6")), (a("p2x", "-4.2"), a("p2y", "7.4"), a("p2z", "-5.6")), (a("p3x", "-2.2"), a("p3y", "8.6"), a("p3z", "-6.6"))]
+    for l, g in zip(THUMB_LEN, tgt): q.append(q[-1] + unit(v(*g) - q[-1]) * l)
+    print("thumb", [p.round(1).tolist() for p in q])
+    ext = math.radians(a("pext", "14")); return {"fingers": fingers, "thumb": q, "forearm": arm_hand(v(0, math.cos(ext), -math.sin(ext))), "cut": 60, "nail": unit((q[2] + q[3]) / 2 - v(q[3][0], *POLE))}, ext, v(math.cos(math.atan(tl)), -math.sin(math.atan(tl)), 0)
+
+def on_pole(where, elbow, thumb_up, mirror):
+    pose, ext, ax = make_pole(); mr = v(-1, 1, 1) if mirror else v(1, 1, 1); c0 = v(0, *POLE)
+    axis = BROOM["d"]; to = unit(elbow - where); to = unit(to - axis * (to @ axis))
+    h = [ax * mr, unit(-pose["forearm"][:, 1] - ax * (-pose["forearm"][:, 1] @ ax)) * mr]; w = [axis, to]
+    H = np.stack([h[0], h[1], np.cross(h[0], h[1])], 1); W = np.stack([w[0], w[1], np.cross(w[0], w[1])], 1); M = W @ H.T / CM
+    return pose, M, where - M @ (c0 * mr)
+
+def make_low(): return on_pole(BROOM["top"] + BROOM["d"] * BROOM["low"], BROOM["elbow"][0], True, False)
+def make_top(): return on_pole(BROOM["top"] + BROOM["d"] * BROOM["high"], BROOM["elbow"][1], True, True)
+
+def make_bare():
+    pose, _, _ = make_pole(); M = np.eye(3) / CM; return pose, M, -(M @ v(0, *POLE))
+
+BUCKET = (v(.74, -1.42, -2.75), rot("x", 14) @ rot("y", 172))
+
+def make_bucket():
+    a = lambda k, d: float(ARGS.get(k, d)); R = BUCKET[1]; axis = R @ v(-1, 0, 0) * a("side", "-1"); top = BUCKET[0] + R @ v(a("kx", "0"), a("ky", ".64"), a("kz", "0")); keep = BROOM["d"]; BROOM["d"] = unit(axis)
+    out = on_pole(top, v(1.0, -1.35, -.3), True, False); BROOM["d"] = keep; return out

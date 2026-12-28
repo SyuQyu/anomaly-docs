@@ -133,6 +133,12 @@ Replaces the older route and speed notes below where they differ.
 - **Keep free:** x -76 to -67, z 30 to 55 (parked car) and the curve from there to the road at z 55 to 112. Also keep x -90 to -67, z 26 to 36 empty: that is the only way behind the garage on this side. Delivery boxes no longer stand there (see "The courier").
 - **Engine sound:** `ShopClient.VehicleAudioController` listens to `Workspace.Vehicles` and `ShopSetup.RetailCars`. `RetailCustomerService` switches the engine on and waits `VehicleConfig.ENGINE_START_DELAY` before the car leaves. A vehicle only has sound when its template has an `EngineSound` in `Root` (all of them do, the supplier truck since v1168).
 
+## Headlights (2026-12-28, Aizu + Claude, Gameplay v1187)
+
+- In every template in `ServerStorage.VehicleTemplates` and in `NightEventAssets.StrangerCar`: attachment `HeadLight` with one SpotLight (Brightness 5, Range 60, Angle 75, 3 degrees down) and two `HeadBeam` beams from the lamps. Shadows are on, so the light does not go through walls. One light per car and only while it drives, so phones never see many at once.
+- `CarBodyService` switches them: on while the car drives, off when it is parked. Every service that moves a car calls `CarBodyService.SetLights(car, "Drive" | "Reverse" | "Off")`.
+- A new car template needs the `HeadLight` attachment with the light and both beams: copy them from another car and move them to its lamps.
+
 ## The courier (2026-12-28, Aizu + Claude)
 
 - **Code:** `ShopSystem.DeliveryService` owns the orders and box places, `ShopSystem.CourierService` moves the courier, `ShopClient.CourierPoseController` moves his body, the boxes and the truck door on each player's screen, `Shop.CourierPose` holds the pose math. All numbers are in `Shop.DeliveryConfig.COURIER`.

@@ -41,8 +41,9 @@ for name, pts in pose["fingers"].items():
         seg(pts[i], pts[i + 1], up, RAD[name][i], i == 2)
 T = pose["thumb"]
 before = best.copy()
-for i in range(1, 3): seg(T[i], T[i + 1], v(-0.55, 0.1, 0.8), THUMB_RAD[i], i == 2)
-if side == "E":
+NAIL = unit(pose.get("nail", v(-0.55, 0.1, 0.8)))
+for i in range(1, 3): seg(T[i], T[i + 1], NAIL, THUMB_RAD[i], i == 2)
+if side in "EBVKO":
     seg(T[0], T[1], v(-0.55, 0.1, 0.8), THUMB_RAD[1], False); dors = np.where(best < before, -1, dors)
 n1 = noise(P, 0.55); n2 = noise(P + 9, 1.9); n3 = noise(P + 21, 7.0)
 C = np.zeros((len(P), 3), np.float32)
@@ -64,14 +65,14 @@ def patch(line, inside, dash, tint):
     glove = glove * (1 - 0.6 * np.exp(-(line / 0.075) ** 2))[:, None]
     s_ = (np.exp(-((line - 0.21) / 0.05) ** 2) * (np.mod(dash, 0.42) < 0.27))[:, None]
     glove = glove * (1 - 0.8 * s_) + rgb(150, 140, 120) * 0.8 * s_
-tn = T[3] - T[2]; tl = np.linalg.norm(tn); tu = unit(tn); td = unit(v(-0.55, 0.1, 0.8) - tu * (v(-0.55, 0.1, 0.8) @ tu)); tw = np.cross(tu, td)
+tn = T[3] - T[2]; tl = np.linalg.norm(tn); tu = unit(tn); td = unit(NAIL - tu * (NAIL @ tu)); tw = np.cross(tu, td)
 rt = P - T[2].astype(np.float32); fa = rt @ tu.astype(np.float32); ang = np.arctan2(rt @ tw.astype(np.float32), rt @ td.astype(np.float32)) * 1.05
 near = np.linalg.norm(P - (T[2] + tn * 0.7).astype(np.float32), axis=1) < 2.6
 patch(np.where(near, fa - 0.35 * tl, 9.0), near & (fa > 0.35 * tl), ang, (0.62, 0.62, 0.66))
 rb = P - T[1].astype(np.float32); ax = unit(T[1] - CMC).astype(np.float32); s0 = rb @ ax; rad0 = np.linalg.norm(rb - s0[:, None] * ax, axis=1)
 palm = (dors < 0.05) & (P[:, 1] < 9.2) & (P[:, 1] > 0.2)
 c0 = np.array([0.7, 5.0], np.float32); q0 = (P[:, :2] - c0) / np.array([2.7, 3.0], np.float32); r0 = np.sqrt((q0 ** 2).sum(1) + 1e-6)
-patch(np.where(palm & (P[:, 2] < -0.2), (1 - r0) * 2.6, 9.0), palm & (P[:, 2] < -0.2) & (r0 < 1), np.arctan2(q0[:, 1], q0[:, 0]) * 2.8, (0.72, 0.70, 0.70))
+if side not in "BVKO": patch(np.where(palm & (P[:, 2] < -0.2), (1 - r0) * 2.6, 9.0), palm & (P[:, 2] < -0.2) & (r0 < 1), np.arctan2(q0[:, 1], q0[:, 0]) * 2.8, (0.72, 0.70, 0.70))
 C[g] = glove[g]
 Q = P @ pose["forearm"].astype(np.float32); th = np.arctan2(Q[:, 2], Q[:, 0])
 def setc(name, c): C[who == name] = c[who == name]
@@ -88,12 +89,12 @@ setc("sleeve", sl)
 grime = ramp(n1, 0.52, 0.86) * (0.35 + 0.65 * n2)
 C = C * (1 - 0.5 * grime)[:, None] + rgb(34, 28, 22) * (0.32 * grime)[:, None]
 C *= (0.30 + 0.70 * np.clip(a5, 0, 1) ** 1.1)[:, None] * (0.45 + 0.55 * np.clip(a1 * 1.08, 0, 1) ** 1.4)[:, None]
-mir = np.array([-1.0, 1, 1]) if side in "LHTCE" else np.ones(3)
+mir = np.array([-1.0, 1, 1]) if side in "LHTCEBV" else np.ones(3)
 WN = (N * mir) @ M.T; WN /= np.linalg.norm(WN, axis=1, keepdims=True)
 C *= (0.90 + 0.22 * WN[:, 1] + 0.05 * WN[:, 2])[:, None] * GAIN
 full = np.zeros((SIZE * SIZE, 3), np.float32); full[mask] = np.clip(C, 0, 1); full[~mask] = np.median(C, 0)
 img = bpy.data.images.new("HandTex", SIZE, SIZE); img.pixels.foreach_set(np.concatenate([full, np.ones((SIZE * SIZE, 1), np.float32)], 1).ravel())
-name = {"L": "HandLeft", "R": "HandRight", "S": "HandStamp", "P": "HandPoint", "G": "HandGrab", "H": "HandLid", "T": "HandTray", "F": "HandFist", "D": "HandHold", "C": "HandCradle", "E": "HandTorch"}[side]
+name = {"L": "HandLeft", "R": "HandRight", "S": "HandStamp", "P": "HandPoint", "G": "HandGrab", "H": "HandLid", "T": "HandTray", "F": "HandFist", "D": "HandHold", "C": "HandCradle", "E": "HandTorch", "B": "HandBoard", "V": "HandDevice", "K": "HandGrip", "O": "HandPole"}[side]
 img.filepath_raw = os.path.join(OUT, name + ".png"); img.file_format = "PNG"; img.save()
 print("tex", round(time.time() - t0, 1), {k: int((who == k).sum()) for k in names})
 ob = bpy.data.objects[name]

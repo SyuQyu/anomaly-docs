@@ -1,4 +1,4 @@
-# Things you hold: service order, toolbox, case folder, scanner, job card, item bag
+# Things you hold: service order, toolbox, case folder, scanner, job card, item bag, shift report
 
 Built 2026-12-25 (Aizu + Claude), owner decision from two screenshots. Newest part: scanner v1141, job card v1147, item bag v1151 and new hands v1157 (2026-12-27), flashlight hand v1159 and its light beam v1160 (2026-12-28). Not published.
 
@@ -62,6 +62,11 @@ The gloves are the same for everybody. The fingers don't bend one by one, each h
 | What you carry, keys 5 to 9 | `ShopClient.ItemController` |
 | Bag numbers and texts | `ShopClientConfig.BAG`, `ShiftShared.COPY.Bag`, item texts in `PlayerData.ItemConfig` |
 | Bag click area, X for touch, sounds | `StarterGui.BagUI` |
+| Shift report model (board, left hand, stamp) | `ReplicatedStorage.Shop.HandProps.ShiftReport` |
+| Page of the report | `StarterGui.ShiftReportPaper` (SurfaceGui, 1200 x 800), sounds and free mouse in `StarterGui.ShiftReportUI` |
+| What the page says | `ShopClient.ReportPaper`, texts in `ShiftShared.COPY.Report` |
+| When it shows, keys, stamp | `ShopClient.ReportController` |
+| Report numbers | `ShopClientConfig.REPORT_VIEW` (size, keys, stamp speed), `REPORT_PAPER` (colours, rows, notes) |
 
 ## How it works
 
@@ -154,14 +159,15 @@ Made in `art/hands`. Mesh and texture numbers are in the table at the end.
 - Finished glove: `rb.sh bake.py vox=0.13 side=B tris=3000`, then `rb.sh texture.py side=B`, then `export.py only=HandBoard`.
 - `HandBoard` and `HandDevice` are measured from the eye, `HandGrip` from the pivot of the scanner tool, `HandPole` from the middle of the grip. In Studio every part gets `CFrame.Angles(0, math.pi, 0)`.
 - `CarScanner.HandPoint` is 1.2 times its normal size, scaled around its `Tip`. At 1.45 it covered half of the screen when you point at a tab.
-- `report_mock.py` draws the example of the shift report as paper. Not built, Aizu has not decided yet.
+- `report_mock.py` drew the example of the shift report as paper. Aizu said yes, it is in the game since v1197.
 
 ## Broom and bucket in your own view
 
 - `ReplicatedStorage.Shop.CleaningViews.Broom` and `.OilKit` are models with `Body` and the gloves. The model's pivot is the eye. `HeldToolView` shows one when the attribute `CleaningTool` is set, no other tool is selected and the real Tool is in the character. It also hides your own real Tool in first person.
 - The server still gives the real Tool (`MaintenanceService.giveTool`, `holdBroom`). That is what other players see.
-- **Attributes on the model:** `Follow` (how much of looking up and down the tool follows: 0.35 for the broom, so it stays upright), `Hold` (point it turns around), `Reach` (lowest point, never goes under the floor; leave it out for things that are carried), `TouchShift` (phones), `BothHands` (hides the flashlight body).
-- **Numbers** in `ShopClientConfig.HELD_VIEW`: `SWEEP_*` for the swing, `LAG_LIMIT` (44 degrees: how far the arms may stay behind when you look down, else you see where the sleeves end), `FLOOR_GAP`.
+- **Arms must look short** (owner, 2026-12-28: "really long and look weird and scary"). Keep the hands low and near, so the sleeves leave the screen at the bottom after a short piece. Check it looking ahead, halfway and straight down.
+- **Attributes on the model:** `Hold` (point of the tool that the hands hold), `Ahead` and `Down` (where that point is from the eye when you look ahead and when you look down, it glides between them), `Slant` (degrees the broom leans to the side), `Reach` (lowest point, stands on the floor; leave it out for things that are carried), `Follow` (carried things only: how much they tilt with looking up and down), `TouchShift` (phones), `BothHands` (hides the flashlight body).
+- **Numbers** in `ShopClientConfig.HELD_VIEW`: `SWEEP_*` for the swing, `LOOK_DOWN` (angle where the tool is fully at `Down`), `LOOK_UP` (how much it follows upwards), `LEAN` (the pole never stands steeper than this), `FLOOR_GAP`.
 - `CleaningController` calls `HeldToolView.Sweep(side)` for every press on a dirt spot.
 
 ## The flashlight hand
@@ -222,6 +228,16 @@ Made in `art/hands`. Mesh and texture numbers are in the table at the end.
 - **New item:** model from `art/bag` into `HandProps.ItemBag` with `Group` = the item id, standing on `Stand`. Name, short name and text come from `ItemConfig.COPY.Items` (shared with the lobby: change both places).
 - `BagLid` and `BagTray` are SurfaceGuis in the paper look. `BagUI` has the click area, X and sounds.
 - Weight: up to about 15,000 triangles with hands and 5 items, two textures of 1024, only in the world while you see it.
+
+## The shift report
+
+- It is the service order board with its own page. `HandProps.ShiftReport` has no pencil and no pencil hand, only the stamp.
+- **When it shows:** `ShiftController` calls `ReportController.Update(shift, log)`. The board is up while the night is ended, nothing else covers the HUD (`HudCover.IsCovered("ShiftReport")`) and the camera is normal. So the pause menu, the case folder or a camera shot take it down, and it comes back after.
+- While it is up, prompts and touch controls are off and it is a full cover (scares wait). It puts everything back when the next night starts.
+- Keys work after 1.6 seconds (`KEY_DELAY`), so a held E doesn't skip the report.
+- **Stamp:** texts in `COPY.Report.Stamps`, colour from the verdict. Only `StampRubber` and `StampBand` have the attribute `Ink`. The block stays dark: painted green it looked like a toy.
+- **Layout:** `LOOSE` up to 4 customers (`ROWS_LOOSE`), `TIGHT` above that. The notes take the first size of `NOTE_SIZES` that fits, else they scroll. Keep new note texts short, they are handwriting.
+- **Test it without a night:** set the State attributes `ShiftLog` and `Shift` (`Ended = true`) on the server. Every finding needs `Short`, `Text` and `Kind`, every entry `Fault`, `Arrived` and `Closed`, else the case folder gives an error.
 
 ## Where the talk box goes
 

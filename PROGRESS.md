@@ -2,6 +2,20 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-28 (Aizu + Claude): shift report as real paper, shorter arms on the broom (saved Gameplay v1197, not published)
+
+Asked by Aizu: "Yes, build it" (the report at the end of the night on the clipboard) and "fix the hand when hold a broom, its really long and look weird and scary". Scripts and the old flat report before this work: `ServerStorage.ScriptBackups.2026-12-28_BeforePaperReport`.
+
+- **Broom and oil kit:** the hands stay close to the body when you look down, so you only see a short piece of sleeve. The broom slants to the side with the brush on the floor. Position only, same gloves.
+- **Shift report:** the flat screen is gone. The clipboard comes up in the left hand, the page is filled in with a pen, then the hand stamps CLEARED, LOST or FAILED on it. C = case files, E = next night, also by mouse, tap and controller. Up / Down or the mouse wheel scrolls long notes.
+  - Anomalies have a red circle around the name, right calls a green tick, wrong calls a red cross.
+  - 5 or more customers: tighter rows, total beside its label, notes run on in one line. More than 6: the rows scroll. "more below" shows when there are more notes.
+  - The night ends while you watch the cameras: cameras and laptop close by themselves, then the paper comes up.
+- No new uploads. New: `ShopClient.ReportPaper`, `ShopClient.ReportController`, `StarterGui.ShiftReportPaper`, `HandProps.ShiftReport`. Changed: `ShiftController`, `CaseFileController`, `HudCover`, `HandPropView`, `HeldToolView`, `ShopClientConfig`, `ShiftShared`, `ToolShared`. Details: [HAND_PROPS_HANDOFF.md](HAND_PROPS_HANDOFF.md), "The shift report".
+
+**Tested in Play (solo, Studio):** a real night end (closed with `ShiftDebug`, once while watching the cameras), E and a tap both start the next night, C and tap open the case folder and it comes back, mouse hover, click and wheel, pause menu on top, reports with 0, 3 and 8 customers (test data), stamps CLEARED, LOST and FAILED with an ending, BACK TO LOBBY text, a dark spot, Galaxy A06 simulator. Broom looking ahead and down, bucket. No game errors in the console.
+**Not tested:** a full night played by hand to the report, really going back to the lobby, the endless report, a controller, what happens with two players, a real phone.
+
 ## 2026-12-28 (Aizu + Claude): new gloves in the game, hands on the broom and the bucket (saved Gameplay v1191, not published)
 
 Aizu gave the OK for the 4 new gloves. They are uploaded (group 225192202) and in the game. Scripts and old gloves before this work: `ServerStorage.ScriptBackups.2026-12-28_BeforeNewGloves`.

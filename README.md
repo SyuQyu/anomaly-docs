@@ -122,7 +122,7 @@ Read in this order:
     Saved v984, not published.
 45. [TIRE_FEET_HANDOFF.md](TIRE_FEET_HANDOFF.md): the clue where the customer walks up, crouches and crawls to you while you change a tire (don't stare), the empty boots that look like it, and the low tire camera.
     Saved v1008, not published.
-46. [HAND_PROPS_HANDOFF.md](HAND_PROPS_HANDOFF.md): the service order as a real clipboard in gloved hands, with a pencil that writes and a real stamp, the metal toolbox on Q, the case files as a cardboard folder, the scanner, the job card with the repair steps, and the item bag on T.
+46. [HAND_PROPS_HANDOFF.md](HAND_PROPS_HANDOFF.md): the service order as a real clipboard in gloved hands, with a pencil that writes and a real stamp, the metal toolbox on Q, the case files as a cardboard folder, the scanner, the job card with the repair steps, the item bag on T, and the shift report as paper with a stamp.
     Saved v1076, not published. The glove models are in [art/hands](art/hands), the tools and the box in [art/tools](art/tools), the folder in [art/folder](art/folder).
 47. [CAR_CLUES_HANDOFF.md](CAR_CLUES_HANDOFF.md): four clues on the car and the papers (writing on the glass, seat belts on the scanner, a crew name as signature,
     plates in the trunk) and their harmless look-alikes. Saved v997, not published.

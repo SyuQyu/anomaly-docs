@@ -73,7 +73,7 @@ Every new screen, panel, label or button copies the look that is already in the 
 - **Gameplay UI, terminal look (v928):** an old security monitor. Details, phone rules and tools: [TERMINAL_UI_HANDOFF.md](TERMINAL_UI_HANDOFF.md).
   - **Boxes (owner decision 2026-12-27, v1138):** dark grey plates with small round corners (5 px), a thin light edge, a dark lip under them and faint grain. Roboto Mono only, no wave pattern.
     Build the panel as before, then run `BoxSkin.Dress(root)` on it. Details: [TERMINAL_UI_HANDOFF.md](TERMINAL_UI_HANDOFF.md), "The boxes".
-  - **Things you use are real objects in the hand, not flat panels:** service order, toolbox, case folder, scanner, job card with the repair steps, item bag (key T). Details: [HAND_PROPS_HANDOFF.md](HAND_PROPS_HANDOFF.md).
+  - **Things you use are real objects in the hand, not flat panels:** service order, toolbox, case folder, scanner, job card with the repair steps, item bag (key T), shift report. Details: [HAND_PROPS_HANDOFF.md](HAND_PROPS_HANDOFF.md).
   - **Only the proximity prompt is different (owner decision 2026-12-27, v1130):** a key in a round ring with one short text, no box. It only shows the
     ActionText, so put everything the player needs there. Details: [TERMINAL_UI_HANDOFF.md](TERMINAL_UI_HANDOFF.md), "The prompt is different".
   - Colours and fonts come from `ReplicatedStorage.Shop.UITheme` and `ShopClientConfig`; use those instead of typing colours. Keys are written
@@ -83,7 +83,7 @@ Every new screen, panel, label or button copies the look that is already in the 
   - `PaintUI` and `PaintUIConfig` differ between the two places now. Don't copy them over each other. Scripts still only set `.Text` and
     `.BackgroundColor3` on a button.
   - HUD text that floats over the world needs white or yellow text with `TextStrokeTransparency` 0.15.
-  - Phone fit: `ShopClientConfig.PANEL_FLOOR` and `REPORT_FIT` let panels shrink enough for the Galaxy A06.
+  - Phone fit: `ShopClientConfig.PANEL_FLOOR` lets panels shrink enough for the Galaxy A06.
     An `AutomaticSize` text box stops growing at the screen height: measure long texts with `TextService:GetTextBoundsAsync`.
     The HUD never goes below `HUD_MIN_SCALE` 0.76, so HUD text needs a design size of 16 or more (about 12 px there).
 - **Old look, fonts:** only two. Special Elite is for things you *look at*; Josefin Sans is for things you *read*.

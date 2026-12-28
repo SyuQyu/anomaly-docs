@@ -46,6 +46,7 @@ keeps the look above. Don't use the ring for other UI unless the owner asks.
 - New panel: add its path to `WATCH`. `Rise` = how many pixels it slides, `In` / `Out` = own times, `Pad` = a `UIPadding` to move when a layout holds the panel.
 - In 0.2 s, out 0.15 s. Closing never delays the game: a copy of the panel fades out while the real one is already hidden.
 - Off when the player uses Reduce Motion (Roblox setting or ours).
+- The shift report is not in `WATCH` any more: since v1197 it is paper in the hand ([HAND_PROPS_HANDOFF.md](HAND_PROPS_HANDOFF.md)).
 - The answer buttons in the dialogue come in one after the other (`STAGGER`).
 
 ## Where things are

@@ -46,6 +46,9 @@ Workshop.Stock  = repair reserve (unchanged: Tire, Battery, Radiator, used by re
 - Three stock places: **backroom** (supplier orders land here, capacity 40 / 90 by rack level), **display** (shelf
   slots, `Qty`; shoppers only buy from here), **repair reserve** (`Workshop.Stock`). Retail never touches the repair
   reserve; moving backroom tires/batteries to the repair rack is an explicit button.
+- **The other way round it does (since v1246):** when the repair reserve is empty, a repair takes a tire or battery from the
+  backroom, then from a shelf (never one a shopper is holding). Ask `EconomyService.Usable(part)` for "is there a part?",
+  not `StockOf`.
 - Reservation: taking an item off a shelf reserves it (it disappears from the shelf, another shopper can't take it);
   cancel/walk-out/refusal releases it; only `Settle` after a successful payment removes it from `Qty` and pays the bank.
   `Settle` is idempotent (no double payment).

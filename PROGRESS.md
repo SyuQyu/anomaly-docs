@@ -2,6 +2,18 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-29 (Aizu + Claude): repairs can use the tires on the shop shelf and in the backroom (saved Gameplay v1246, not published)
+
+A player reported: "We were told to change the tires, and we still have some in stock on the rack, but we can't use them. They even told us to order online instead." That was true. A repair only looked at the parts rack stock (`Workshop.Stock`), which you never see. The tires a player sees stand on the Tire Display, and every shop starts with one.
+
+- **Now:** a repair takes a part from the parts rack first, then the backroom, then a shop shelf. "No part" only shows when there is none in any of the three. A tire a shopper is holding is never taken.
+- `EconomyService.Usable(part)` is the number to ask for; `StockOf` is still the parts rack alone. `EconomyService.TakePart(part)` returns `true, "Backroom"` or `true, "Shelf"` when it was not from the rack. `ProductInventoryService` supplies the extra stock through `EconomyService.SetSpare`.
+- All checks use it: tire change, mechanic, objective text, "Can't fix it" on the service order, battery, paint, radiator. Only products with a `RepairPart` (tire, battery) can come from a shelf; radiators and polish are not sold in the shop.
+- **Texts:** "Used a tire from the shop shelf. Now check its pressure.", "NO TIRES LEFT", and the laptop's PARTS tab shows "IN SHOP STOCK: n" beside "ON RACK: n".
+- Backup: `ServerStorage.ScriptBackups.2026-12-29_BeforeSharedParts`.
+- **Tested in Studio (one player):** a real tire job with an empty rack and 2 tires on the shelf (one was used, the shelf showed one less), no tires at all (still refuses, "Can't fix it" shows), backroom before shelf, a tire held by a shopper, the hired mechanic, the laptop. No errors.
+- **Not tested:** two players, a real phone.
+
 ## 2026-12-29 (Aizu + Claude): plates no longer run into "Your call" on the shift report (saved Gameplay v1244, not published)
 
 Aizu sent a screenshot of the shift report: the end of each plate was covered by "Held" / "Released". The plate column was 136 px wide, a plate like `TM 5890 NM` needs up to 178.

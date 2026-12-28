@@ -2,6 +2,14 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-29 (Aizu + Claude): plates no longer run into "Your call" on the shift report (saved Gameplay v1244, not published)
+
+Aizu sent a screenshot of the shift report: the end of each plate was covered by "Held" / "Released". The plate column was 136 px wide, a plate like `TM 5890 NM` needs up to 178.
+
+- `StarterGui.ShiftReportPaper.Paper`, in both `Columns` and `RowTemplate`: Plate 616 (180 wide), Your call 804 (124), Pay 940 (102). Text sizes are the same. No script changed. Backup: `ServerStorage.ScriptBackups.2026-12-28_BeforeReportColumns`.
+- **The row is full now.** A longer plate, car name or call text needs a smaller text size.
+- **Tested in Studio** with made-up nights of 4 and 6 cars and the longest names, plates and amounts, on PC and the Galaxy A06 simulator. Not tested: a real phone.
+
 ## 2026-12-28 (Aizu + Claude): puddles that mirror the garage, boards you scroll with the mouse, tow truck driver (saved Gameplay v1243, Lobby v666, not published)
 
 Aizu asked for three things: better rain puddles with a planar reflection, bigger leaderboards you use directly without a prompt, and a driver in the tow truck. Backups: `ServerStorage.ScriptBackups.2026-12-28_BeforePuddlesAndTowDriver` (gameplay) and `2026-12-28_BeforeInteractiveBoards` (lobby).

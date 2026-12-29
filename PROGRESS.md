@@ -2,6 +2,18 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-29 (Aizu + Claude): free UGC antlers rebuilt with a real metal texture (saved Lobby v705, not published)
+
+- **What:** the owner's plain grey `Workspace.ExhaustAntlers` was rebuilt in Blender with the same design and size: clean clamps, screws, spark plugs and key, new texture (rusty steel, burnt blue/gold tips).
+- **Where:** `Workspace.ExhaustAntlers_fixed.ExhaustAntlers` (Lobby), next to the old one. The old one is unchanged.
+- **Setup:** Hat, one mesh with 3,976 triangles (limit 4,000), `SurfaceAppearance` and an empty `TextureID` (Roblox refuses both together). The import turned the model 180 degrees, so `HatAttachment` and `ThumbnailCameraValue` are turned too.
+- **Assets (group):** model 88165761237848, mesh 131616685906163, color 96659445856913, normal 109091512068301, roughness 75757326492449, metalness 96763988201656.
+- **Tested:** Roblox's `ValidateUGCAccessoryAsync` passes with no issues; worn on the owner's avatar and a plain avatar in Edit mode, same place as the old one.
+- **Not tested:** in Play, and the real Marketplace upload (the owner does that).
+- **Before publishing the Lobby:** remove both loose antlers from `Workspace` (`ExhaustAntlers` and `ExhaustAntlers_fixed`), or players can pick them up. Ask Aizu first.
+- **Open:** `Workspace.UgcCorner.Floating.Antlers` still shows the older model. The Claim tab stays on "Soon" until the item is approved.
+- The Blender source stays on Aizu's PC only, so the UGC can't be copied from this public repo.
+
 ## 2026-12-29 (Aizu + Claude): 3D pictures for the passes too (saved Lobby v700 + Gameplay v1280, not published)
 
 - All 8 cards in the PASSES tab show a 3D picture instead of a white logo: class cards (All Classes), coins (2X Coins), XP badge (2X XP), bag (+1 Item Slot), heart with plaster (Second Wind), garage (Workshop Tycoon), owl on a moon (Night Owl), black car with crown (VIP Car).

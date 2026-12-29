@@ -2,6 +2,18 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-29 (Aizu + Claude): horror portal to Car Repair Shop in the ANMU lobby (saved ANMU lobby v521, not published)
+
+This one is in the **ANMU** public lobby (place 86779099589017), not in a Car Repair place. Players walk into it, or hold E, and go to our lobby 111351856377896.
+
+- `Workspace.CarRepairPortal`: a rusty chained tire that burst out of the road, with a glass globe that holds a small 3D repair shop and a dark figure. Looks right from every side. Walk in from the front or the back.
+- `Wheel` = the Blender meshes, `Gate` = invisible collision, lamps, fog, prompt and trigger, `Prize` = the chained antlers. Signs: "Our New Game / Walk in to play" and "FREE UGC / Earn it in Car Repair Shop".
+- Server: `ServerScriptService.CarRepairPortalService` (3 tries, no double jump, ignores players in a party room, logs one analytics event). Client: `StarterPlayerScripts.CarRepairPortalClient` (lamp flicker, broken ring, hands and antlers pull, only within 90 studs). Tunables: `ReplicatedStorage.CarPortalConfig`.
+- Group assets: model 120947777776881; images 95204340354128 (shop), 124163243275637 (room), 111902691976157 (vortex). Blender scripts: [art/portal](art/portal).
+- Shop, room and vortex glow because their own picture is also the `EmissiveMaskContent`. The masks from the GLB import arrived broken.
+- Tested in Studio: front walk-in, back walk-in and holding E all reach the teleport call; 60 fps with and without the portal; phone size.
+- **Not tested:** the real jump. Studio can't travel between two games. Car Repair Shop must be public and ANMU published first. Also not tested: a real phone.
+
 ## 2026-12-29 (Aizu + Claude): big DONATE board with the top 3 donors' avatars (saved Lobby v683, not published)
 
 Aizu moved `DonateBoard` to the garage corner by the work lights and asked for the leaderboard size plus three lifelike donor avatars.

@@ -2,6 +2,17 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-29 (Aizu + Claude): 3D pictures for the passes too (saved Lobby v700 + Gameplay v1280, not published)
+
+- All 8 cards in the PASSES tab show a 3D picture instead of a white logo: class cards (All Classes), coins (2X Coins), XP badge (2X XP), bag (+1 Item Slot), heart with plaster (Second Wind), garage (Workshop Tycoon), owl on a moon (Night Owl), black car with crown (VIP Car).
+- Owner said yes to the upload: 8 images under group 225192202. The 7 pass IDs are in `PassConfig.PASSES[*].Icon`, a shared file, identical in both places. All Classes uses `SupplyLookConfig.PASS_ICON`, which is also the fallback for a pass without an icon.
+- `PassTemplate`: picture 110 px (was 88) with the same `Hover` as the items. `SupplyCounter` calls `PanelKit.Hover` for pass cards.
+- `SupplyCounter.loadPictures`: loads all shop and pass pictures once, in the background, when a player first walks up to the counter. Without it the lower passes stayed empty for up to a few seconds the first time.
+- Source: `art/item-pictures/passes_labels.py`, `passes.py` (Blender), `passes.sh` (all 8 at once), then `finish.py`.
+- The icons of the passes on the Roblox website are not changed.
+- Backups: `ScriptBackups` (both places) and `TemplateBackups` (Lobby), "2026-12-29_BeforePassPictures".
+- **Tested:** all 8 cards on PC, hover and mouse leave, small phone (A06), console clean on the phone run. **Not tested:** buying a pass, a real phone, a slow connection (the pictures were already in Studio's cache when the background loading was tested).
+
 ## 2026-12-29 (Aizu + Claude): 3D item pictures in the supply shop (saved Lobby v699, not published)
 
 - The 12 items in the shop and inventory now show a picture of the real 3D model (the same models as in the bag) instead of a white logo. Passes keep their logos.

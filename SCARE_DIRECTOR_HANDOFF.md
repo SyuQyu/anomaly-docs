@@ -44,10 +44,19 @@ It always says no during the tutorial and when no shift is running.
   figure.
 - Endless mode counts four customers as one night.
 
-**Endings:** Lunge 30, Nothing 35, Late 20, Stand 15 (weights). Lunge only while the loud one is left.
+**Endings:** Lunge 30, Nothing 35, Late 20, Passer 15 (weights). Lunge only while the loud one is left.
 - `Nothing`: silence for 2 s, then the shop comes back.
 - `Late`: a dusty handprint on a wall you are looking at, or a lamp that sputters.
-- `Stand`: the lights blink and the visitor stands 10 to 16 studs ahead. It goes when you look at it.
+- `Passer` (replaced `Stand` on 2026-12-29, see below): the visitor walks across, 13 to 22 studs ahead.
+
+**No pop-ups (owner, 2026-12-29).** `Stand` made a figure appear out of nothing, fade out, and play `HorrorSounds.Cut`, which sounds like a
+toy gun. It is gone, and no script uses `Cut` any more. Don't bring it back. A figure must come from somewhere and leave to somewhere.
+- `ShopClient.PasserController` (numbers in `ScareConfig.PASSER`): it looks for a place you can't see (behind a wall or a car), walks from there
+  through your view and leaves behind another wall. Lamps near it go out and come back. It turns its head to you halfway. Come within 9 studs
+  and it runs away. When there is no hidden route, the ending is `Nothing`.
+- The main strike (`HorrorController`, `HorrorShared.LUNGE`): the screen goes dark for 0.45 s with a low sound, then the face is there. The figure
+  waits under the floor before that, so it never shows too early. The camera aims at the face mark (attributes on the template), and the HUD is
+  hidden with `HudCover.Set("Scare", ...)`.
 
 ## Figures only with an anomaly customer (owner decision 2026-12-23)
 
@@ -90,8 +99,8 @@ Everything weird belongs to the anomaly. A player who sees something ghostly nex
 | **Rat, bin** | Throwing a bag in a bin. 50% every time (owner decision 2026-12-24), with a much louder bang. | The bin rattles, goes silent, and a rat leaps at your face, drops and runs away. |
 | **Rat, bag** | Picking up a bag after you met the rat. 25%. | Two rats shoot out from under it. |
 | **One step too many** (quiet) | You stop walking while alone. | One step behind you. Later two, then three, and closer. |
-| **Three blinks** (medium) | Alone, looking down a long space. | Dark 0.4 s: it stands far away. Dark: halfway. Dark: gone. Then one of the endings. |
-| **Closer every time** (medium) | The fourth look at the `UnknownFigure / CloserEachTime` camera. | The monitor switches to the office and turns to you: it stands behind your chair. Close the laptop and it leans over it for a second. |
+| **Three blinks** (medium) | Alone, looking down a long space. | Lights sputter, then go out: it stands far away. Out again: heavy steps in the dark, and it is halfway. Out a third time: it runs past you and is gone, or it runs at you and strikes (`HorrorShared.KINDS.Rush`). It only moves while the lights are out. |
+| **Closer every time** (medium) | The fourth look at the `UnknownFigure / CloserEachTime` camera. | The monitor switches to the office and turns to you: it stands behind your chair. Close the laptop: silence, then breath right behind you. If the night's strike is still left (`ScareDirector.Strike`), it hits. If not, heavy steps walk away and something knocks. |
 | **Don't stare** (loud, v1022) | Looking too long at the customer who crawls to you at the tire. Always. | The customer jumps at your face. Never the visitor. It does not ask first, it only tells the director (`Claim`). Details: [TIRE_FEET_HANDOFF.md](TIRE_FEET_HANDOFF.md). |
 | **Generator chase** (medium, v966) | Holding "Repair generator" the first time after it broke. 30%. | It roars far away, then runs at you with heavy steps. It grabs you or you shove it away. Always `Lurker`, not the visitor. Only the generator calls it (`AnomalyConfig.DIRECTOR.ON_CALL`). |
 
@@ -171,6 +180,7 @@ screen, never so close that the camera cuts into it. Each figure in `AnomalyCctv
 | `ShopSystem.ScareService` | Rat, footsteps, blinks (server side), test hook. |
 | `ShopSystem.DoorRamService` | When the ram may start, door and generator timing. |
 | `ShopClient.ScareController` | Endings, footsteps, blinks, closer, rat (client side). |
+| `ShopClient.PasserController` | The figure that walks by (`Run`) or runs off (`Leave`). |
 | `ShopClient.DoorRamController` | The whole ram sequence. |
 | `ShopClient.LensController` | The camera stare. |
 | `ShopClient.RunnerController` | The figure that runs at the player (ending two of the camera stare). |
@@ -179,7 +189,7 @@ screen, never so close that the camera cuts into it. Each figure in `AnomalyCctv
 | `CCTVController` | New: `Track` / `Release` (camera follows a point), `Lock`, `Cut`, `Alert`, `SwitchTo`, `View`. |
 
 Instances: remote `Shop.Remotes.Scare`, sounds `Shop.ScareSounds`, models `Shop.ScareRat` (runs), `Shop.ScareRatFace` (leaps) and
-`Shop.ScareHandprint`.
+`Shop.ScareHandprint` and `Shop.ScareLamp` (light in front of a face).
 
 **Sound of the door ram** (`ScareConfig.RAM.MIX`)
 - Everything plays on its own SoundGroup, `SoundService.Slam` (equalizer, hall reverb, limiter). `DoorRamController` turns those
@@ -221,7 +231,11 @@ d:Invoke("Ram")
 d:Invoke("Steps")
 d:Invoke("Blinks")
 d:Invoke("Rat", nil, "Bin", position, object)
-d:Invoke("Ending", nil, "Face", "Stand")
+d:Invoke("Ending", nil, "Face", "Passer")
+d:Invoke("Go", nil, "Nothing")
+d:Invoke("Go", nil, "Lunge")
+d:Invoke("Closer")
+d:Invoke("Visitor")
 d:Invoke("Can", nil, "Medium")
 d:Invoke("Book")
 d:Invoke("Plan", nil, "Lunge")
@@ -229,7 +243,8 @@ game.ServerStorage.AnomalyDebug:Invoke("CctvStare", "Killer_08")
 game.ServerStorage.AnomalyDebug:Invoke("CctvChase", "Killer_08")
 ```
 
-`Ram`, `Steps`, `Blinks` and `Rat` skip the budget. For the ram, first open the cameras on the laptop and close the back door.
+`Go` plays the three blinks at once with the ending you give. `Blinks` only arms it: it still asks the budget, so at the start of a night nothing happens.
+`Ram`, `Steps`, `Go` and `Rat` skip the budget. For the ram, first open the cameras on the laptop and close the back door.
 `CctvStare` puts the figure on the camera you are watching (cashier camera if none) and always plays the loud ending. The admin
 panel button "Scare: Cctv Stare" does the same.
 `CctvChase` is the same with the run at the end ("Scare: Cctv Chase"); `CctvStare` never runs.
@@ -252,6 +267,9 @@ the game as soon as another window is in front. The Studio log shows it as `mute
 - The run ending: killer, ghost, floating head, door open and closed, player walking into the garage, dying during the run.
 - The face at the screen: pictures with all 21 figures.
 
+- 2026-12-29: Passer (a route in 19 of 28 spots of the shop), coming close (it runs and is gone in about 1 s), blinks with both endings, laptop
+  closing quiet and loud, the strike with all 21 figures, the run. The strike is 3 to 5 dB louder than the steps before it.
+
 ## Not tested
 
 - **Only the door ram was heard by the owner** (the first version: "good", but too quiet). The other scares were only checked for
@@ -261,5 +279,5 @@ the game as soon as another window is in front. The Studio log shows it as `mute
 - The Roblox maturity questionnaire: the owner should answer it again before publishing, since the scares are stronger now.
 
 Backups: `ServerStorage.ScriptBackups.2026-12-23_BeforeScarePackage1` , `2026-12-23_BeforeLouderRam`,
-`2026-12-23_BeforePowerCut`, `2026-12-23_BeforeLensStare`, `2026-12-23_BeforeLensChase`, `2026-12-23_BeforeChaseFast` and
-`2026-12-26_BeforeNormalCalm`.
+`2026-12-23_BeforePowerCut`, `2026-12-23_BeforeLensStare`, `2026-12-23_BeforeLensChase`, `2026-12-23_BeforeChaseFast` `2026-12-26_BeforeNormalCalm` and
+`2026-12-29_BeforePasser`.

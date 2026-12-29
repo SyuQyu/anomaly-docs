@@ -2,6 +2,18 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-29 (Aizu + Claude): the cheap pop-up scare is gone (saved Gameplay v1260, not published)
+
+Aizu: "suddenly monster/scary creature just pop up then fade out and its have a sound like toy gun which is so bad". That was the ending `Stand`, and "three blinks" and the laptop closing used the same sound (`HorrorSounds.Cut`). No script uses that sound any more.
+
+- **Instead:** a figure walks out from behind a wall or a car, crosses in front of you while the lamps near it die, looks at you, and leaves behind another wall. Walk up to it and it runs away.
+- **Three blinks:** it only moves while the lights are out, and you hear its steps in the dark. It ends with it running past you, or with a strike.
+- **Closing the laptop** after the camera behind your chair: you hear it behind you. No figure pops up.
+- **The big strike:** the screen goes dark for half a second first, the whole face fits on the screen for all 21 figures, and the HUD is hidden.
+- How it works, numbers and test hooks: [SCARE_DIRECTOR_HANDOFF.md](SCARE_DIRECTOR_HANDOFF.md). Backup: `ServerStorage.ScriptBackups.2026-12-29_BeforePasser`.
+- **Tested in Studio (one player):** all of the above, no errors. **Not tested:** two players, a real phone.
+- **Car doors:** the fix is ready but not in the game yet, it waits for Aizu's OK to upload the repaired meshes. `ServerStorage.DoorFix_Aizu_Temp` belongs to it, please leave it.
+
 ## 2026-12-29 (Aizu + Claude): studio logo intro when a player joins (saved Lobby v673, not published)
 
 - **What the player sees:** black screen, two lights draw the Jothem Studio logo, it locks in with a glow and a low boom, "JOTHEM STUDIO" slides together, a shine passes, then it fades into the lobby. About 5.5 seconds. Click, tap, A, Space

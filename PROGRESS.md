@@ -2,6 +2,16 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-29 (Aizu + Claude): car doors open as one whole door (saved Gameplay v1263, not published)
+
+Aizu: "there is bug the car door". When a door opened, part of it stayed on the car (on Riverside the whole inside of the door), bits of the seat and body swung out with it, and the door was hollow. The car models were cut in the wrong places when they were imported.
+
+- **Fixed cars:** Kiri, Riverside, Murphy, Fairheaven, Urban, Estate, Negotiator (only hollow), in both the normal and the `Physics` template. 87 repaired meshes were uploaded to the Jothem Studio group.
+- **Hinges:** the front doors of Murphy, Urban, Estate and Saloon turned around the wrong point. Moved.
+- Roadster and Milano were fine. No script changed.
+- **Tested in Studio Play:** all four doors of all 16 templates open 70 degrees with every part and close exactly; a real shopper drove an Estate in, got out, got in and left; Kiri in bay 1, open and closed. No errors. **Not tested:** two players, a real phone, a full night.
+- Backup: `ServerStorage.TemplateBackups.2026-12-29_BeforeDoorFix`. Details for new cars: [PHYSICS_VEHICLE_HANDOFF.md](PHYSICS_VEHICLE_HANDOFF.md), "Doors".
+
 ## 2026-12-29 (Aizu + Claude): the cheap pop-up scare is gone (saved Gameplay v1260, not published)
 
 Aizu: "suddenly monster/scary creature just pop up then fade out and its have a sound like toy gun which is so bad". That was the ending `Stand`, and "three blinks" and the laptop closing used the same sound (`HorrorSounds.Cut`). No script uses that sound any more.
@@ -12,7 +22,6 @@ Aizu: "suddenly monster/scary creature just pop up then fade out and its have a 
 - **The big strike:** the screen goes dark for half a second first, the whole face fits on the screen for all 21 figures, and the HUD is hidden.
 - How it works, numbers and test hooks: [SCARE_DIRECTOR_HANDOFF.md](SCARE_DIRECTOR_HANDOFF.md). Backup: `ServerStorage.ScriptBackups.2026-12-29_BeforePasser`.
 - **Tested in Studio (one player):** all of the above, no errors. **Not tested:** two players, a real phone.
-- **Car doors:** the fix is ready but not in the game yet, it waits for Aizu's OK to upload the repaired meshes. `ServerStorage.DoorFix_Aizu_Temp` belongs to it, please leave it.
 
 ## 2026-12-29 (Aizu + Claude): studio logo intro when a player joins (saved Lobby v673, not published)
 

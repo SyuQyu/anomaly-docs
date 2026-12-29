@@ -154,6 +154,23 @@ Replaces the older route and speed notes below where they differ.
 - **Keep free:** x -122.5 to -113.9, z 52 to 57 (boxes and standing room), and x -84 to -79, z 74 to 84 next to the cone. The left side of the parked truck has no walking path, so he gets out on the road side.
 - **If something goes wrong** (no path, courier gone), the boxes that are left are placed inside directly. An order is never lost.
 
+## Doors (2026-12-29, Aizu + Claude, Gameplay v1263)
+
+The Sketchfab cars were cut wrongly at import: door triangles were left in the `Body_*` meshes and body or seat triangles ended up in the doors.
+Seven cars have new meshes (`<Car>` and `<Car>Physics` share them). Kiri and Riverside have four new parts, `Door_*_Underbody` (the inside of the door).
+
+Check this for every new car, with all doors open 70 degrees:
+- Nothing of the door stays in the doorway, and nothing of the seat, pillar or floor swings with the door.
+- The door has closed edges. A single outer sheet looks hollow from behind.
+- The front hinge sits at the front edge of the door, just inside the paint. Model space, x is mirrored for the right side: Murphy (-4.2, z -4.38),
+  Urban (-3.82, z -4.24), Estate (-3.93, z -4.04), Saloon (-4.04, z -4.48).
+
+When you replace a mesh on a template:
+- Put the model in Workspace, destroy the part's `CarWeld`, use `ApplyMesh`, then set `Size` **and** `CFrame` (the centre moves), then make a new
+  `CarWeld` from `Hinge` (doors) or `Root` (body) to the part.
+- When you move a hinge: set the hinge `CFrame` and `HingeMotor.C0`, redo every `CarWeld` in that door, and keep the world position of `PanelPrompt`.
+- Do the same on the `Physics` twin (`Massless = true`, `CollisionGroup = "CustomerCars"`).
+
 ## Parking height, freeze and top supports (2026-12-03, Aizu + Claude)
 
 - **Bay height.** Templates have their pivot at tyre contact, but `CustomerVehicleStop` and `Bay1-3CarSpot` are at Y 0.2

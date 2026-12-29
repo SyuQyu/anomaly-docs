@@ -2,6 +2,8 @@
 
 Added 2026-12-09 (Syu + Claude). Lobby + Gameplay, saved Gameplay v600 + Lobby v310, not published.
 
+**Updated 2026-12-29:** every pass now has 3 perks and a free item every day, and Bigger Stacks / Fast Hands are retired (their effects are part of +1 Item Slot and Workshop Tycoon). The current list is in PROGRESS.md, 2026-12-29 "every pass has 3 perks"; the table below shows the original effects.
+
 ## The passes (universe 10777476810)
 
 | Key | Pass | Id | Price | Effect |

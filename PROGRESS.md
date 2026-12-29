@@ -2,6 +2,33 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-29 (Aizu + Claude): cheaper supplies, every pass has 3 perks (saved Gameplay v1270 + Lobby v691, not published)
+
+Asked by Aizu: the items and passes feel too basic, especially for Robux, and the prices should fit what a shift pays.
+
+- **What a night pays:** about 230 to 250 coins (100 for the shift, about 38 for anomalies, about 80 for coins on the floor if all are found, 25 for the night event). The $ on the shift report is workshop cash, not coins. So items were too expensive: one single-use item cost up to more than a whole night.
+- **New item prices (old):** Tire Patch 50 (150), Chip 40 (120), Jump Pack 50 (150), Salt 60 (200), Energy Drink 30 (80), Flare 30 (100), Pocket Watch 60 (250), CCTV Film 40 (180), Lucky Charm 80 (300).
+- **Stronger items:** Energy Drink 40% faster for 45 s (was 30%, 20 s), Flare 2 minutes (was 1), Lucky Charm now adds 50% to every coin earned after using it (before only to the 100 shift reward, so it cost 300 and gave 50).
+- **Item prizes follow the lower prices:** gacha items come 3 at a time, daily reward Energy Drink and Flare x3. Gacha and class prices are not changed.
+
+| Pass | Perks now |
+| --- | --- |
+| 2x Coins | all shift coins doubled (night event too), daily reward coins doubled, free Lucky Charm every day |
+| 2x XP | level and class XP doubled, whole crew +20% XP, free Diagnostic Chip every day |
+| +1 Item Slot | one more slot, supplies 20% cheaper and 40 of each, free Jump Pack every day |
+| Second Wind | first wrong hold forgiven, drinks and flares last twice as long, free Salt Pouch every day |
+| Workshop Tycoon | +50% customer pay when hosting, holds 25% faster, free Tire Patch every day |
+| Night Owl | sports car, chat tag, free Energy Drink and Flare every day |
+| VIP Car | 6 seats, whole crew +20% coins, free Pocket Watch every day |
+
+- **Where:** `PlayerData.PassConfig`, `ItemConfig`, `GachaConfig` (identical in both places), `PlayerDataService` (`AddCoins` now also returns the amount really paid, `coinScale`, `crewBonus`), Gameplay `ItemService`, `CoinPickupService`, `NightEventKit`, `ShiftService`, `ShiftShared`, `ClassController`; Lobby `DailyRewards.PassSupplyServer` (new, saves the day per pass in `data.PassGifts`), remote `PassSupplies`, `DailyRewardServer`, `DailyScreen`, `SupplyCounter`, `SupplyScreen`, `SupplyLookConfig`, `CounterScreen.Panel.PassTemplate` + `PassList`.
+- **Crew bonuses don't stack:** two VIP owners still give +20%.
+- **Also fixed:** the coin messages showed the amount before the bonus, so a 2x Coins owner still read "+10".
+- **Backups:** `ScriptBackups["2026-12-29_BeforeShopPasses"]` (both places), `TemplateBackups["2026-12-29_BeforePassCards"]` (Lobby).
+- **Tested in Studio:** coins with and without passes (anomaly 25, 60 with 2x + VIP, 90 with the charm; shift 360), one gift per pass per day, buying an item, 20% discount, drink lasts twice as long with Second Wind, daily reward doubled, pass cards on PC and Galaxy A06. Test profile put back.
+- **Not tested:** a real Robux purchase, two players (crew bonuses), the 25% faster holds by hand, a new gacha pull, a real phone.
+- **Not changed, needs the owner's yes:** Robux prices, and the pass texts and icons on the Roblox site (they still describe the old perks). A lost night still pays the full 100 coins.
+
 ## 2026-12-29 (Aizu + Claude): free UGC claim is locked until Roblox approves the item (saved Lobby v688, not published)
 
 Asked by Aizu: the antlers are still in Roblox review, so nobody who finished all tasks should be able to press claim and lose it.

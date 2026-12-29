@@ -2,13 +2,21 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-29 (Aizu + Claude): gacha chances again, Epic 8%, Legendary 2.5% (saved Gameplay v1278 + Lobby v697, not published)
+
+- Owner decision: Epic 8% (was 13%), Legendary 2.5% (was 4%). Rare stays 30%, Common takes the rest: 59.5% (was 53%). `GachaConfig.RATES`, identical in both places. Legendary is still guaranteed within 40 pulls.
+- An exclusive class is now 14.1% per pull (was 17.1%): Night Owl and Envy 4.6% each, Medium and Gluttony 1.8% each, Inspector, Regular and Wrath 0.4% each.
+- **Texts on Roblox corrected (owner's yes):** the descriptions of "Role Gacha x1" (3735713171) and "x10" (3735713219) show these odds now. Change them again whenever `RATES` changes. Until both places are published, the live game still uses its older chances.
+- **Tested:** 400,000 rolls (59.5 / 29.9 / 8.1 / 2.5), longest wait for a Legendary 40 pulls, odds screen and prize cards show the new numbers, console clean.
+- **Not tested:** a real pull in the game.
+
 ## 2026-12-29 (Aizu + Claude): All Classes bundle is on sale (saved Gameplay v1277 + Lobby v696, not published)
 
 - Owner said yes to R$799. Developer product **3755040005** "All Classes", set as `ClassConfig.BUNDLE.Product` in both places. The card is now the first one in the PASSES tab. Players see it after the owner publishes both places.
 - **Prices in Studio are about 20% lower than the real ones** for Aizu's account (this product shows 640, 2x Coins 240 instead of 299). Read the real price in the Open Cloud list or the Creator Dashboard. Real class prices: Mechanic 49, Diagnostic 79, Security 79, Clerk 99 (306 together), one pull 39, ten pulls 349.
 - **Tested:** the receipt code of both places with a pretend player (all 11 classes, +300 XP only for owned classes, same receipt twice gives nothing extra, player offline waits), the card, OWNED when a player has every class, the odds screen (53 / 30 / 13 / 4). Console clean.
 - **Not tested:** a real purchase, and pressing the buy button.
-- **Open, needs the owner's yes:** the texts of the products "Role Gacha x1" and "x10" on Roblox say Rare 70%, Epic 25%, Legendary 5%. The game uses Common 53%, Rare 30%, Epic 13%, Legendary 4%.
+- **Done later the same day (see above):** the texts of the products "Role Gacha x1" and "x10" on Roblox said Rare 70%, Epic 25%, Legendary 5%. The game used Common 53%, Rare 30%, Epic 13%, Legendary 4%.
 
 ## 2026-12-29 (Aizu + Claude): real models and icons for the three new items (saved Gameplay v1276 + Lobby v695, not published)
 

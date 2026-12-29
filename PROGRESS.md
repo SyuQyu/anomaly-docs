@@ -2,6 +2,17 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-29 (Aizu + Claude): 5 extra minutes when playing alone (saved Gameplay v1268, not published)
+
+Asked by Aizu: 20 minutes is tight for one player, so solo gets 25.
+
+- **Rule:** one player in the server when a story night starts = 5 extra minutes, on every night of every difficulty (Easy 1 = 25, Hard 5 = 31). Notice: "Working alone tonight: 5 extra minutes." (`StorySolo`). Endless has no clock, so nothing there.
+- **Crew drops to one player during the night:** that player gets the 5 minutes too, once per night. A friend who joins later does not take them away.
+- **Where:** `StoryConfig.SOLO_MINUTES`, `ShiftService` (`giveSoloTime`, field `Solo`), `ShiftShared`. Backup: `ServerStorage.ScriptBackups["2026-12-29_BeforeSoloMinutes"]`.
+- **Tested in Studio:** solo night 1 and 2 start at 25:00 with the notice. Rules with made-up players: two players = 20, one of two leaves = 25, one of three leaves = 20, leaving after closing or after the report = nothing.
+- On night 1 the "Notice to night staff" paper covers the message; the clock still shows 25:00.
+- **Not tested:** two real players, a full night by hand.
+
 ## 2026-12-29 (Aizu + Claude): more cars until closing, nights 10 minutes shorter (saved Gameplay v1267, not published)
 
 Asked by Aizu: more cars when the goal isn't full, and 20 minutes instead of 30.

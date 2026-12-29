@@ -35,3 +35,16 @@ me=bpy.data.meshes.new("PortalVortex"); b.to_mesh(me); me.materials.append(tex("
 with bpy.data.libraries.load(os.path.join(HERE,"h","portal.blend")) as (a,b): b.objects=["Bulbs"]
 o=bpy.data.objects["Bulbs"]; bpy.context.scene.collection.objects.link(o); o.name="PortalBulbs"
 bpy.ops.wm.save_as_mainfile(filepath=os.path.join(HERE,"h","game_inner.blend")); print("DONE inner")
+bpy.data.objects.remove(bpy.data.objects["PortalGlass"]); bpy.data.objects.remove(bpy.data.objects["PortalShop"]); bpy.data.objects.remove(bpy.data.objects["PortalRoom"]); bpy.data.objects.remove(bpy.data.objects["PortalVortex"])
+b=bmesh.new(); uv=b.loops.layers.uv.new("UVMap"); NR,NS=12,48; r=3.8
+for side in (-1,1):
+    G=[]
+    for i in range(NR+1):
+        t=pi/2*i/NR; G.append([b.verts.new((r*math.sin(t)*math.cos(2*pi*k/NS),side*r*math.cos(t),r*math.sin(t)*math.sin(2*pi*k/NS))) for k in range(NS)] if i else [b.verts.new((0,side*r,0))])
+    for i in range(NR):
+        for k in range(NS):
+            j=(k+1)%NS; f=b.faces.new((G[0][0],G[1][k],G[1][j]) if i==0 else (G[i][k],G[i+1][k],G[i+1][j],G[i][j])); f.smooth=True; f.normal_update()
+            if f.normal.dot(f.calc_center_median())<0: f.normal_flip()
+            for l in f.loops: q=l.vert.co; l[uv].uv=(.5-side*q.x/(2*r*1.02),.5+q.z/(2*r*1.02))
+me=bpy.data.meshes.new("PortalGlobe"); b.to_mesh(me); me.materials.append(tex("M_globe","globe.png")); o=bpy.data.objects.new("PortalGlobe",me); bpy.context.scene.collection.objects.link(o); o.location=(0,0,CZ)
+bpy.ops.wm.save_as_mainfile(filepath=os.path.join(HERE,"h","game_inner.blend")); print("DONE globe")

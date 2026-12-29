@@ -2,6 +2,15 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-29 (Aizu + Claude): ANMU portal shows the game picture, name is now "Car Repair Anomaly" (ANMU lobby, saved, not published)
+
+- The tire letters, the E prompt and the "FREE UGC / Earn it in ..." sign say **Car Repair Anomaly**.
+- The small 3D shop is gone. `Wheel.Globe` is a ball with Aizu's mechanic picture, readable from the front and the back. It replaces `Glass`, `Shop`, `Room` and `Vortex` of the entry below.
+- The broken ring now turns along the rim, so it never crosses the picture. `RING_TILT` and `VORTEX_SPIN` are gone from `CarPortalConfig`.
+- Assets: model 120947777776881 version 2, picture 130438878940687, plain white glow mask 80035762729070. The globe is set to metal + rough so the street lantern doesn't put glare on the picture.
+- Old wheel: `ServerStorage.TemplateBackups["2026-12-29_BeforePictureGlobe_CarRepairPortal"]`. Scripts: `art/portal` (`pic.py`, `rename.py`, `inner.py`, `glb2.py`).
+- Tested in Studio: front walk-in reaches the teleport call, prompt text, phone size. The real jump is still untested.
+
 ## 2026-12-29 (Aizu + Claude): horror portal to Car Repair Shop in the ANMU lobby (saved ANMU lobby v521, not published)
 
 This one is in the **ANMU** public lobby (place 86779099589017), not in a Car Repair place. Players walk into it, or hold E, and go to our lobby 111351856377896.

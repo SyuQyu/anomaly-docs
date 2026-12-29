@@ -2,6 +2,16 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-29 (Aizu + Claude): 3D item pictures in the supply shop (saved Lobby v699, not published)
+
+- The 12 items in the shop and inventory now show a picture of the real 3D model (the same models as in the bag) instead of a white logo. Passes keep their logos.
+- Pictures, not live 3D: a picture costs a phone no more than the old logo. Uploaded as images under group 225192202, IDs in `SupplyLookConfig.ICONS`. Used by the counter shop, its inventory and `SupplyScreen` (car panel).
+- Source: `art/item-pictures/` (`render.py` in Blender with `set=items` and `set=extras`, then `finish.py` for the 256 px file with the white edge). A new item needs a picture made the same way.
+- Card templates: icon 98 px (was 70), a little to the left of the badge, with a `Hover` UIScale. Loadout slots: icon 44 px (was 34).
+- `PanelKit.Hover(button, icon, motion, look)`: with a mouse the picture grows and tilts a little (`LOOK.Hover`, `HoverTilt`, `HoverInfo`). Off on touch and with Reduce Motion. A tilted picture is still cut off correctly at the edge of the list.
+- Backups: `ScriptBackups` and `TemplateBackups`, "2026-12-29_BeforeItemPictures".
+- **Tested:** shop (all rows), inventory with items, supply screen layout (opened by hand), hover and mouse leave, small phone (A06) with a tap, passes tab, console clean. **Not tested:** buying an item, a real phone.
+
 ## 2026-12-29 (Aizu + Claude): final gacha chances, set per class (saved Gameplay v1279 + Lobby v698, not published)
 
 - Owner decision, this replaces the entry below: Night Owl and Envy **8%** each, Medium and Gluttony **5%** each, Inspector, Regular and Wrath **1%** each. Together 29% per pull (it was about 26% before today).

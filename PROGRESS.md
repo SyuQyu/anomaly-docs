@@ -2,6 +2,14 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-29 (Aizu + Claude): final gacha chances, set per class (saved Gameplay v1279 + Lobby v698, not published)
+
+- Owner decision, this replaces the entry below: Night Owl and Envy **8%** each, Medium and Gluttony **5%** each, Inspector, Regular and Wrath **1%** each. Together 29% per pull (it was about 26% before today).
+- To make room: Common 54%, Rare 30%, Epic 12%, Legendary 4%. Legendary still guaranteed within 40 pulls.
+- In `GachaConfig.POOL` the weights of Rare, Epic and Legendary are now the real percent: they add up to 30, 12 and 4. Keep it like that when you add a prize. Common still uses simple shares.
+- The texts of "Role Gacha x1" and "x10" on Roblox show the same odds.
+- **Tested:** 400,000 rolls match, class cards and odds screen show 8 / 8 / 5 / 5 / 1 / 1 / 1, console clean. **Not tested:** a real pull.
+
 ## 2026-12-29 (Aizu + Claude): gacha chances again, Epic 8%, Legendary 2.5% (saved Gameplay v1278 + Lobby v697, not published)
 
 - Owner decision: Epic 8% (was 13%), Legendary 2.5% (was 4%). Rare stays 30%, Common takes the rest: 59.5% (was 53%). `GachaConfig.RATES`, identical in both places. Legendary is still guaranteed within 40 pulls.

@@ -2,6 +2,14 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-29 (Aizu + Claude): the CREW list scrolls to the last player (saved Lobby, not published)
+
+- Bug: `StarterGui.PlayerListUI.Panel.Body.List` had a `UISizeConstraint` (max 330). It also capped the automatic canvas, so everyone after about the sixth player was unreachable.
+  The constraint is gone (`PlayerListClient.fitList` already limits the box by `MaxRows`), scrolling is vertical only and the bar is 5 px.
+- **Rule: no `UISizeConstraint` inside a `ScrollingFrame` with `AutomaticCanvasSize`.** No other list in either place has one.
+- Tested in Studio Play with 60 rows (59 fake): mouse wheel on PC, finger drag on the Galaxy A06 simulator, tap still opens the profile. Not tested on a real phone.
+- Backup: `TemplateBackups["2026-12-29_BeforeCrewScroll_PlayerListUI"]`.
+
 ## 2026-12-29 (Aizu + Claude): every overhead tag has a second line with the class name (saved Lobby, not published)
 
 - `LobbyClient.OverheadTags`: under the name every player now shows their class (SLOTH, LUST, MECHANIC...) in the class colour, or NO CLASS in grey.

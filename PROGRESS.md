@@ -2,6 +2,16 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-29 (Aizu + Claude): tall leaderboards in the lobby (saved Lobby v676, not published)
+
+Aizu placed a sample part (14.1 wide, 18.9 tall) and asked for all leaderboards in that size.
+
+- `Workspace.Leaderboards`: all five boards are 14.1 x 18.9 in one row along the fence (Nights, Anomalies, Perfect, Cars, Playtime). `BoardGui` canvas is 960 x 1287 and the list is taller: 12 players at once instead of 5. No script changed.
+- The boards start 2.2 studs up, so the snow doesn't cover the "You" row.
+- `EndingBoard` and `DonateBoard` keep their size. They stand above each other beside the gacha. One candy cane moved to the left end of the row.
+- Backup, with the sample part: `ServerStorage.TemplateBackups.2026-12-29_BeforeTallBoards`.
+- **Tested in Studio Play:** 50 made-up players, mouse wheel, ALL TIME button, finger swipe on the Galaxy A06 simulator. No errors. **Not tested:** a real phone, the donate buttons in their new place.
+
 ## 2026-12-29 (Aizu + Claude): car doors open as one whole door (saved Gameplay v1263, not published)
 
 Aizu: "there is bug the car door". When a door opened, part of it stayed on the car (on Riverside the whole inside of the door), bits of the seat and body swung out with it, and the door was hollow. The car models were cut in the wrong places when they were imported.

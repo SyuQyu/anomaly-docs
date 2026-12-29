@@ -2,6 +2,16 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-29 (Aizu + Claude): free UGC claim is locked until Roblox approves the item (saved Lobby v688, not published)
+
+Asked by Aizu: the antlers are still in Roblox review, so nobody who finished all tasks should be able to press claim and lose it.
+
+- **Nobody could lose it:** there is no claim in the code yet. The game only saves which missions are done (`Ugc.Goals`, with `Complete` when all are done). Nothing is saved as "claimed".
+- **Changed:** for a finished player the Claim tab said "Ready". It now stays grey with "Soon", and the line below says "All missions done and saved! Claiming opens once Roblox approves the antlers." Tapping it only shows that line.
+- **Where:** `ReplicatedStorage.FreeUgc.UgcConfig` (`COPY.Soon`, `COPY.InfoComplete`), `LobbyClient.UgcScreen` (`render`). Backup: `ServerStorage.ScriptBackups["2026-12-29_BeforeUgcClaimLock"]`.
+- **When the item is approved, the real claim still has to be built.** Rules for it: the server checks `Ugc.Goals.Complete`, opens the Roblox item window, and marks "claimed" only after Roblox confirms that the player owns the item. Window closed, sold out or an error = not claimed, try again.
+- **Tested in Studio (finished state set on the client only):** PC and Galaxy A06, tapping Claim changes nothing. **Not tested:** a real account that finished everything.
+
 ## 2026-12-29 (Aizu + Claude): 5 extra minutes when playing alone (saved Gameplay v1268, not published)
 
 Asked by Aizu: 20 minutes is tight for one player, so solo gets 25.

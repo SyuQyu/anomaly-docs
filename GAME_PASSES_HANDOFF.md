@@ -4,7 +4,7 @@ Added 2026-12-09 (Syu + Claude). Lobby + Gameplay, saved Gameplay v600 + Lobby v
 
 **Updated 2026-12-29:** every pass now has 3 perks and a free item every day, and Bigger Stacks / Fast Hands are retired (their effects are part of +1 Item Slot and Workshop Tycoon). The current list is in PROGRESS.md, 2026-12-29 "every pass has 3 perks"; the table below shows the original effects.
 
-**Class bundle (2026-12-29):** the first card in the PASSES tab, a developer product, not a pass. Hidden while `ClassConfig.BUNDLE.Product` is 0. To turn it on: make the product (owner's yes first), put the ID in `ClassConfig` in **both** places. The purchase is handled by `PlayerDataService.processReceipt`, what it gives is `ClassConfig.GrantBundle`.
+**Class bundle (2026-12-29):** the first card in the PASSES tab. It is developer product 3755040005 "All Classes", R$799, not a pass. The ID is `ClassConfig.BUNDLE.Product` (same in both places, 0 hides the card). The purchase is handled by `PlayerDataService.processReceipt`, what it gives is `ClassConfig.GrantBundle`.
 
 ## The passes (universe 10777476810)
 

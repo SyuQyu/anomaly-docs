@@ -2,6 +2,13 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-29 (Aizu + Claude): Lobby display antlers show the new UGC look (saved Lobby v706, not published)
+
+- **Changed:** `Workspace.UgcCorner.Floating.Antlers` has the new antler mesh and texture (same assets as the entry below, 2.5x size). The chain attachments stayed in the same world spots, no script changed.
+- **Backup:** `ServerStorage.TemplateBackups["2026-12-29_Antlers_BeforeNewModel"]`.
+- **Tested in Play:** they float, and all 6 chains stay on their anchors and point at the antlers.
+- **Not changed:** the prize picture in the FREE UGC window (`StarterGui.UgcScreen...Prize.Show.View.Item`) is still the old dark model with the name "Mystery antlers". Waiting for the owner's choice.
+
 ## 2026-12-29 (Aizu + Claude): free UGC antlers rebuilt with a real metal texture (saved Lobby v705, not published)
 
 - **What:** the owner's plain grey `Workspace.ExhaustAntlers` was rebuilt in Blender with the same design and size: clean clamps, screws, spark plugs and key, new texture (rusty steel, burnt blue/gold tips).
@@ -11,7 +18,7 @@ Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLI
 - **Tested:** Roblox's `ValidateUGCAccessoryAsync` passes with no issues; worn on the owner's avatar and a plain avatar in Edit mode, same place as the old one.
 - **Not tested:** in Play, and the real Marketplace upload (the owner does that).
 - **Before publishing the Lobby:** remove both loose antlers from `Workspace` (`ExhaustAntlers` and `ExhaustAntlers_fixed`), or players can pick them up. Ask Aizu first.
-- **Open:** `Workspace.UgcCorner.Floating.Antlers` still shows the older model. The Claim tab stays on "Soon" until the item is approved.
+- **Open:** the Claim tab stays on "Soon" until the item is approved.
 - The Blender source stays on Aizu's PC only, so the UGC can't be copied from this public repo.
 
 ## 2026-12-29 (Aizu + Claude): 3D pictures for the passes too (saved Lobby v700 + Gameplay v1280, not published)

@@ -2,6 +2,14 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-29 (Aizu + Claude): real models and icons for the three new items (saved Gameplay v1276 + Lobby v695, not published)
+
+- Owner said yes to the upload. Model 84578889436506 and icons 88907230630282 (fuse), 139210665370591 (wedge), 125879889803290 (camera), all in group 225192202.
+- The stand-ins are gone: `HandProps.ItemBag` and `ServerStorage.ItemAssets.DoorWedge` use the Blender meshes. The old shapes are in `TemplateBackups["2026-12-29_BeforeItemMeshes"]`. Icons are set in the Lobby `SupplyLookConfig.ICONS`.
+- **Tested in Studio:** open bag with the three items, wedge placed at the back door by using the item, wedge breaking and going away, photo of a normal customer with the weaker flash and smaller size, the three icons in the shop. Both consoles clean.
+- **Not tested:** the new bag models on the Galaxy A06, a real phone, buying the new items.
+- **Still open:** the "All Classes" product (hidden until the owner says yes to name and price).
+
 ## 2026-12-29 (Aizu + Claude): Spare Fuse, Door Wedge, Instant Camera, rarer exclusive classes, class bundle ready (saved Gameplay v1275 + Lobby v694, not published)
 
 Asked by Aizu: three new items, a bundle with every class, exclusive classes a bit rarer in the gacha, the shop panel a bit more to the left, and the item models made in Blender.

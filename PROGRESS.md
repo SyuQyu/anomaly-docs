@@ -2,6 +2,23 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-29 (Aizu + Claude): vote at the end of the night, 2 more customers every night (saved Gameplay v1266, not published)
+
+Asked by Aizu: night 1 was "done" at 3 of 3 served, but it went on and nobody knew why.
+
+- **Why it went on:** paid shoppers count for SERVED too, so the goal could be full while planned cars were still coming.
+- **Vote:** as soon as the goal is full and no car is being worked on, everyone gets END THE NIGHT [Y] / KEEP GOING [N] for 25 seconds. The closing clock and the next car wait. More than half decides at once. A tie, or no votes at all, ends the night.
+- **Keep going:** cars keep coming until closing time, also past the planned number. Pay and strikes work as before, so the night can still be lost. An END THE NIGHT [V] button (L3 on a controller) stays top right and calls the vote again, 20 seconds after the last one. With a car in the shop that car is finished first (HUD: LAST CAR). A tie or no votes means keep going here.
+- **HUD:** SERVED 3/5 turns into GOAL DONE 5/5, then +1, +2. New notice when the goal is reached.
+- **+2 customers and +2 quota** on every Easy / Medium / Hard night, and +10 minutes so the time per car stays about the same. Endless has no goal, so nothing changed there.
+- **Anomalies:** the planned ones stay within the first cars (`Core` = customers - 2), so nobody ends the night before meeting them just because of the 2 new cars. The 2 new cars are each an anomaly 25% of the time, extra cars after the vote 35%. The night event also stays within `Core`.
+- **Where:** rules, times and text `ReplicatedStorage.Shop.NightVoteShared`; server `ShopSystem.NightVoteService` + `ShiftService` (`askCrew`, `vote`, `holdClock`); client `ShopClient.NightVoteController`, `ShopClientConfig.NIGHT_VOTE`; UI `StarterGui.NightVoteUI` and `MainHUD.TopRight.EndNight`; remote `Remotes.NightVote`; numbers `StoryConfig`.
+- The wait for a clean shop now stops at closing time too.
+- Backup: `ServerStorage.ScriptBackups["2026-12-29_BeforeNightVote"]`.
+- **Tested in Studio (solo, served count set by script):** vote after the last planned car, end by key, keep going by key and by tap, extra car after the vote, calling the vote again with a car waiting, no answer, closing by the clock, report NIGHT CLEARED, next night, night event holds the clock, PC and Galaxy A06 size. Vote rules with 3 made-up players: majority, change of mind, one leaves, time runs out.
+- **Not tested:** two real players, a controller, a real phone, a full night played by hand with 5 customers (is 30 minutes enough?).
+- **Open question:** if all planned cars are done and the goal is NOT full, the night still ends at once as lost, even with time left.
+
 ## 2026-12-29 (Aizu + Claude): ANMU portal shows the game picture, name is now "Car Repair Anomaly" (ANMU lobby, saved, not published)
 
 - The tire letters, the E prompt and the "FREE UGC / Earn it in ..." sign say **Car Repair Anomaly**.

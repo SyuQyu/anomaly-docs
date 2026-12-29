@@ -33,11 +33,15 @@ Customers / quota / strikes allowed / anomaly cars (min-max) / minutes open
 
 | Night | Easy | Medium | Hard |
 | --- | --- | --- | --- |
-| 1 | 3 / 3 / 3 / 1 / 20 | 3 / 3 / 3 / 1 / 20 | 4 / 4 / 2 / 1-2 / 20 |
-| 2 | 3 / 3 / 3 / 1 / 20 | 4 / 3 / 2 / 1-2 / 22 | 4 / 4 / 2 / 2 / 22 |
-| 3 | 4 / 3 / 2 / 1-2 / 22 | 4 / 4 / 2 / 1-2 / 22 | 5 / 5 / 2 / 2 / 24 |
-| 4 | | 5 / 4 / 2 / 2 / 25 | 5 / 5 / 1 / 2-3 / 25 |
-| 5 | | | 6 / 5 / 1 / 2-3 / 26 |
+| 1 | 5 / 5 / 2 / 1 / 30 | 5 / 5 / 2 / 1 / 30 | 6 / 6 / 1 / 1-2 / 30 |
+| 2 | 5 / 5 / 2 / 1 / 30 | 6 / 5 / 2 / 1-2 / 32 | 6 / 6 / 1 / 2 / 32 |
+| 3 | 6 / 5 / 1 / 1-2 / 32 | 6 / 6 / 1 / 1-2 / 32 | 7 / 7 / 1 / 2 / 34 |
+| 4 | | 7 / 6 / 1 / 2 / 35 | 7 / 7 / 1 / 2-3 / 35 |
+| 5 | | | 8 / 7 / 1 / 2-3 / 36 |
+
+Updated 2026-12-29 (+2 customers, +2 quota, +10 minutes). The anomaly count is for the first `Core` cars (customers - 2);
+the last 2 cars are each an anomaly 25% of the time. When the quota is full the crew votes: end the night or keep going
+until closing (`NightVoteShared`, `NightVoteService`).
 
 "Strikes" is the limit: reaching it loses the night. Fault weights per difficulty are in `Faults`
 (Hard leans on radiators).

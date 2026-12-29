@@ -2,6 +2,26 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-29 (Aizu + Claude): Spare Fuse, Door Wedge, Instant Camera, rarer exclusive classes, class bundle ready (saved Gameplay v1275 + Lobby v694, not published)
+
+Asked by Aizu: three new items, a bundle with every class, exclusive classes a bit rarer in the gacha, the shop panel a bit more to the left, and the item models made in Blender.
+
+| Item | Price | What it does |
+| --- | --- | --- |
+| Spare Fuse | 50 | Power out? The lights come back at once. Not used up while the power is on |
+| Door Wedge | 50 | Put it at the back door or the office door. It holds one attack, then it breaks. One per door |
+| Instant Camera | 70 | Photo of a customer within 16 studs. If the customer is wrong, 75% chance the photo shows one real sign. The answer per customer is fixed, a second photo says the same |
+
+- **Gacha:** Common 53 / Rare 30 / Epic 13 / Legendary 4 (was 50 / 30 / 15 / 5). An exclusive class is now 17.1% per pull (was about 26%): Night Owl and Envy 4.6% each, Medium and Gluttony 2.9% each, Inspector, Regular and Wrath 0.7% each. The new items are gacha prizes too, 3 at a time.
+- **Class bundle ("All Classes"), built but hidden:** gives all 11 classes, and +300 XP for each class the player already owns. `ClassConfig.BUNDLE.Product = 0` keeps the card hidden. It needs a real developer product, made only after the owner's yes; then set the ID in **both** places.
+- **Shop panel:** `StarterGui.CounterScreen.Panel` attributes `Shift` 0.05 (PC) and `SmallShift` 0.012 (screens lower than `SmallHeight` 500), so it does not cover the keeper's face.
+- **Wedge in the scares:** the door ram and the monster that runs from the camera both stop at a wedged door. No open door, no power cut, no jumpscare; the monster bangs, the lights flicker, it is gone.
+- **Where:** both places `ItemConfig`, `GachaConfig`, `ClassConfig` (identical), `PlayerDataService` (bundle branch, patched separately). Gameplay: `ShopSystem.DoorWedgeConfig` and `DoorWedgeService` (new), `ItemService`, `GeneratorService.Fuse`, `DoorRamService`, `AnomalyDirector`, `ShiftShared`, `ScareConfig.RUNNER.HELD_*`, `ShopClient.InstantPhotoConfig` and `InstantPhotoController` (new), `DoorRamController`, `RunnerController`, `StarterGui.InstantPhotoUI`, `HandProps.PhotoFlash`. Lobby: `SupplyCounter`, `SupplyLookConfig`.
+- **Models:** made in Blender (`art/bag/extras.sh`, about 25 s, result `art/bag/out/ItemExtras.glb`), icons in `art/supply-icons`. **Not uploaded yet:** the game still shows stand-ins made of parts and borrowed icons until the owner says yes.
+- **Backups:** `ScriptBackups["2026-12-29_BeforeNewItems"]` (both places), `TemplateBackups["2026-12-29_BeforeNewItems_ItemBag"]` (Gameplay).
+- **Tested in Studio:** fuse with power on and off; wedge away from a door, on both doors, twice on one door; door ram with and without a wedge; camera chase with a wedge; photo with nobody near, of a normal customer and of a wrong one, also on the Galaxy A06; all 22 signs have a sentence for the photo; the bag with the three items; shop and passes on PC and Galaxy A06; bundle card with a temporary product ID (set back to 0) and what the bundle gives.
+- **Not tested:** buying the new items, a real gacha pull with the new chances, a real Robux purchase, two players, a real phone. After the last photo test the flash was made weaker (2.8) and the photo smaller (height 0.6); those two numbers were not looked at again.
+
 ## 2026-12-29 (Aizu + Claude): cheaper supplies, every pass has 3 perks (saved Gameplay v1270 + Lobby v691, not published)
 
 Asked by Aizu: the items and passes feel too basic, especially for Robux, and the prices should fit what a shift pays.

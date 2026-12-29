@@ -232,6 +232,9 @@ Made in `art/hands`. Mesh and texture numbers are in the table at the end.
 - `BagLid` and `BagTray` are SurfaceGuis in the paper look. `BagUI` has the click area, X and sounds.
 - Weight: up to about 15,000 triangles with hands and 5 items, two textures of 1024, only in the world while you see it.
 
+- **Spare Fuse, Door Wedge, Instant Camera (2026-12-29):** the shapes in `HandProps.ItemBag` and `ServerStorage.ItemAssets.DoorWedge` are stand-ins made of parts. The real models are in `art/bag/out/ItemExtras.glb` (sizes and centres in `out/extras.json`), one texture for all three.
+  They have the same direction as the other bag items. For the wedge at the door use the same mesh about 3.9 times bigger: thin end (-X) under the door, rope end toward the player. Ask the owner before the upload.
+
 ## The shift report
 
 - It is the service order board with its own page. `HandProps.ShiftReport` has no pencil and no pencil hand, only the stamp.

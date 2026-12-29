@@ -32,6 +32,8 @@ shared memory, kept in sync with https://github.com/SyuQyu/anomaly-docs. Read [R
   - Anything that pays money, uses stock, spawns per-car effects or rolls anomalies must skip cars with the
     attribute `Training`.
   - Details: [FIRST_NIGHT_TUTORIAL_HANDOFF.md](FIRST_NIGHT_TUTORIAL_HANDOFF.md).
+- **Admin visitors (since 2026-12-29):** an admin can enter a running match. In Gameplay, count, pay or ask the crew with `ServerScriptService.Matchmaking.CrewList.Players()`, not
+  `Players:GetPlayers()`. Details: [ADMIN_PANEL_HANDOFF.md](ADMIN_PANEL_HANDOFF.md).
 - The Gameplay place is first person (`ShopClient.FirstPersonCameraController`).
   - For a close-up, set `CameraType = Scriptable` and restore what you saved.
   - For a third-person mode, call `FirstPersonCameraController.Hold(key, on)`.

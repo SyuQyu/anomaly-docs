@@ -2,6 +2,19 @@
 
 Built 2026-12-09 (Syu + Claude). Both places have the same shape. Saved as Gameplay v598 and Lobby v307, not published.
 
+## Since 2026-12-29: new Lobby panel and match visits
+
+- **Lobby panel:** `StarterGui.AdminScreen` + `LobbyClient.AdminScreen` (a side screen like Settings). Tabs, wording, colours and buttons are in the Lobby's `AdminConfig` (`TABS`, `SECTIONS`
+  with a `Tab`, `COPY`, `LOOK`). `AdminUI` holds only the ADMIN button. `AdminClient` no longer exists in the Lobby. Parts of this file that describe the old look
+  (`<` `>`, one long list) are only true for Gameplay.
+- **MATCHES tab:** lists running matches from every server. ENTER takes the admin in as a visitor.
+  - `MatchSessionService` (Gameplay) publishes its match through `MatchStore.SetLive`: on join, on leave and every 60 s. It expires after 150 s.
+  - `Admin.MatchVisitService` (Lobby) reads the list (5 s cache), checks that the match is still running and teleports with `visit = true`. The access code never goes to a client.
+  - `admitVisitor` (Gameplay) lets the player in only if they come from the Lobby, the match is the one running there and `AdminAccess.IsAdmin` says yes on that server.
+  - The visitor gets `AdminVisitor = true`. Everything that counts, pays or votes uses `Matchmaking.CrewList.Players()`, which leaves visitors out. Do the same in new code.
+  - The visitor is a normal visible player: they can walk, help and be scared. They leave with Return to Lobby, or are sent back 3 s after the last crew member left.
+- `Admin.AdminAccess` (who is an admin) is identical in both places.
+
 ## Who can open it
 
 - Members of group 225192202 (Jothem Studio) with rank **253 or higher**: Admin, Co-Owner, Head Admin, Lead

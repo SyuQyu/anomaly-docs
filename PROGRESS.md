@@ -2,6 +2,23 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-29 (Aizu + Claude): new Lobby admin panel, admins can enter a running match (saved Lobby v711 + Gameplay v1284, not published)
+
+- **Publish both places, Gameplay first.** An old Gameplay server kicks a visiting admin with RJ05 and does not list its match.
+- **Lobby panel** (`StarterGui.AdminScreen`, `LobbyClient.AdminScreen`): rebuilt in the "new panel" look with tabs MATCHES, GIVE, ITEMS, CLASSES, MESSAGE. The player is picked
+  from a list instead of `<` `>`. `AdminClient` is gone; `StarterGui.AdminUI` only holds the ADMIN button. The Gameplay panel is unchanged.
+- **Matches:** every Gameplay server writes its match to the MemoryStore sorted map `ANOM_LiveMatches_v1` (host, crew names, mode, night). The Lobby lists them, with a search, and ENTER
+  teleports the admin in (`ServerScriptService.Admin.MatchVisitService`).
+- **Visitors in Gameplay:** the server checks the admin itself (`Admin.AdminAccess`). A visitor has the player attribute `AdminVisitor` and does not count as crew:
+  no vote, coins, records, badges, UGC progress, tutorial or solo time. New rule: **count the crew with `Matchmaking.CrewList.Players()`**, not `Players:GetPlayers()`.
+- When the last crew member leaves, the visitor is sent back to the Lobby after 3 s, so an Endless run never plays on without its crew.
+- Fixed on the way: the Gameplay crew list never showed banners and the ADMIN tag (`CrewController.dress` was called in the wrong place). Not seen on screen yet, it needs two players.
+- `MatchConfig`, `MatchStore` and the new `AdminAccess` are identical in both places (hashes compared).
+- **Tested in Studio:** the panel with fake matches on PC and Galaxy A06 (list, search, ENTER, coins +1 and -1, announcement to this server, F2); the join script with stand-in players
+  (10 cases: crew, admin, non-admin, wrong match, wrong server, not from the Lobby, empty server, records, crew leaving); a normal solo night still starts.
+- **Not tested:** entering a real running match (needs two accounts live), and a non-admin account on the live game.
+- Backups: `ScriptBackups["2026-12-29_BeforeAdminPanel"]` and `TemplateBackups["2026-12-29_BeforeAdminPanel_AdminUI"]` (Lobby), `ScriptBackups["2026-12-29_BeforeAdminVisit"]` (Gameplay).
+
 ## 2026-12-29 (Aizu + Claude): Lobby display antlers show the new UGC look (saved Lobby v706, not published)
 
 - **Changed:** `Workspace.UgcCorner.Floating.Antlers` has the new antler mesh and texture (same assets as the entry below, 2.5x size). The chain attachments stayed in the same world spots, no script changed.

@@ -36,6 +36,7 @@ Universe 10777476810. Studio ids change every session: call `list_roblox_studios
 4. Countdown starts when the host gets in: 60 s (`COUNTDOWN_SECONDS`), 5 s on START; it keeps running if the
    host leaves and others stay → one group teleport to a reserved Gameplay server.
 5. Gameplay admits only players on that match's roster; everyone else is kicked with an `ANOM-RJxx` code.
+   Exception (2026-12-29): an admin who pressed ENTER in the Lobby admin panel comes in as a visitor. Details: [ADMIN_PANEL_HANDOFF.md](ADMIN_PANEL_HANDOFF.md).
 6. A player who drops gets a **REJOIN** offer in the lobby for 10 min while the match server is alive.
    **Leave Shift** in the pause menu returns to the lobby and gives up the rejoin.
 

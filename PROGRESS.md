@@ -2,6 +2,19 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-29 (Aizu + Claude): big DONATE board with the top 3 donors' avatars (saved Lobby v683, not published)
+
+Aizu moved `DonateBoard` to the garage corner by the work lights and asked for the leaderboard size plus three lifelike donor avatars.
+
+- `Workspace.DonateBoard.Board`: 14.1 x 18.9 on the wall, canvas 960 x 1287, bigger rows and buttons. One traffic cone moved aside.
+- `DonateBoard.Stage`: three podiums (`Spot1` gold, `Spot2` silver, `Spot3` bronze) with name and amount on the front, one small spotlight without shadows. An empty place says "This could be you".
+- `ServerScriptService.Donations.DonorStage` builds the avatars from the donors' own Roblox looks. `DonationService` calls it after each list refresh. It only rebuilds a place when the donor changes, and retries after 30 s if Roblox doesn't answer.
+- `StarterPlayerScripts.DonorStageClient` plays the motion on each phone or PC: every donor has an own long idle (relaxed, cold hands, folded arms), a random gesture every 7 to 14 s (wave, salute, bow, cheer), looks at the local player within 22 studs and greets within 16 studs.
+- Tunables: `ReplicatedStorage.DonorStage.Config`. Animations: `ReplicatedStorage.DonorStage.Animations` (7, uploaded to the group). Made with Studio's animation generator, then retimed, smoothed and corrected (arms, bow depth, loop seams).
+- `CRS_Donor_Wave` and `CRS_Donor_WaveLong` in the group inventory are unused earlier tries. The one in use is `CRS_Donor_WaveSlow`.
+- Tested in Studio with pretend donors: fast swaps, two donors, no donors, 60 fps, all seven buttons react to the mouse, phone view, console clean. Not tested: a real donation, a real phone, several players.
+- Backups: `ServerStorage.TemplateBackups` and `ServerStorage.ScriptBackups`, both `2026-12-29_BeforeDonorStage`.
+
 ## 2026-12-29 (Aizu + Claude): tall leaderboards in the lobby (saved Lobby v676, not published)
 
 Aizu placed a sample part (14.1 wide, 18.9 tall) and asked for all leaderboards in that size.

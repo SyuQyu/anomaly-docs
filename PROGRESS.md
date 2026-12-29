@@ -2,6 +2,18 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-29 (Aizu + Claude): more cars until closing, nights 10 minutes shorter (saved Gameplay v1267, not published)
+
+Asked by Aizu: more cars when the goal isn't full, and 20 minutes instead of 30.
+
+- **More cars:** when all planned cars are done and the goal is not full, the night no longer ends at once. Cars keep coming until closing time (each one 35% anomaly, same as after the vote). Notice, once per night: "1 of 5 served. More cars will come until closing time." (`StoryMoreCars`). As soon as the goal is full, the vote opens.
+- **Lost nights:** the night is lost if the goal is still not full at closing. If an anomaly already got out, the night is lost anyway, so no extra cars come after the planned ones.
+- **Time:** every Easy / Medium / Hard night is 10 minutes shorter: nights 1 are 20 minutes, the longest (Hard 5) is 26. These are the times from before the +2 customers.
+- **Watch this:** the scripted solo night of 2026-12-28 needed about 20 minutes for 3 cars + 2 shoppers = 5 served. So goal 5 in 20 minutes is tight solo, and Hard (6 or 7) is tighter. If players lose on time: raise `OpenMinutes` or lower `Quota` in `StoryConfig`.
+- **Where:** `ShiftService` (`moreCars`, `customersLeft`, `run`), `StoryConfig`, `ShiftShared`. Backup: `ServerStorage.ScriptBackups["2026-12-29_BeforeMoreCars20Min"]`.
+- **Tested in Studio (solo, planned cars cut to 1, cars refused at the door):** extra car arrives, notice, vote when the goal fills up, closing with 1/5 = LOST (quota), anomaly got out = no extra cars, clock 20:00 / 20:00 / 22:00 on Easy. No errors.
+- **Not tested:** a full night by hand in 20 minutes, two players, a real phone.
+
 ## 2026-12-29 (Aizu + Claude): vote at the end of the night, 2 more customers every night (saved Gameplay v1266, not published)
 
 Asked by Aizu: night 1 was "done" at 3 of 3 served, but it went on and nobody knew why.
@@ -17,7 +29,7 @@ Asked by Aizu: night 1 was "done" at 3 of 3 served, but it went on and nobody kn
 - Backup: `ServerStorage.ScriptBackups["2026-12-29_BeforeNightVote"]`.
 - **Tested in Studio (solo, served count set by script):** vote after the last planned car, end by key, keep going by key and by tap, extra car after the vote, calling the vote again with a car waiting, no answer, closing by the clock, report NIGHT CLEARED, next night, night event holds the clock, PC and Galaxy A06 size. Vote rules with 3 made-up players: majority, change of mind, one leaves, time runs out.
 - **Not tested:** two real players, a controller, a real phone, a full night played by hand with 5 customers (is 30 minutes enough?).
-- **Open question:** if all planned cars are done and the goal is NOT full, the night still ends at once as lost, even with time left.
+- **Open question (answered, see the entry above):** if all planned cars are done and the goal is NOT full, the night still ends at once as lost, even with time left.
 
 ## 2026-12-29 (Aizu + Claude): ANMU portal shows the game picture, name is now "Car Repair Anomaly" (ANMU lobby, saved, not published)
 

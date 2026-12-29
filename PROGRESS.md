@@ -2,6 +2,14 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-29 (Aizu + Claude): every overhead tag has a second line with the class name (saved Lobby, not published)
+
+- `LobbyClient.OverheadTags`: under the name every player now shows their class (SLOTH, LUST, MECHANIC...) in the class colour, or NO CLASS in grey.
+  Team ranks (DEVELOPER, STAFF...) and the NIGHT OWL pass keep their gold line instead. All players see the same tag.
+- Colours: `ReplicatedStorage.UIAssets.OverheadConfig.SUB_INK`. Names come from `ClassConfig.COPY`.
+- Tested in Studio Play with one player and all 11 classes, no class, a team rank and the pass. Not tested with a second real player.
+- Backup: `ScriptBackups["2026-12-29_BeforeOverheadClassLine"]`.
+
 ## 2026-12-29 (Aizu + Claude): new Lobby admin panel, admins can enter a running match (saved Lobby v711 + Gameplay v1284, not published)
 
 - **Publish both places, Gameplay first.** An old Gameplay server kicks a visiting admin with RJ05 and does not list its match.

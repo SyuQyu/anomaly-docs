@@ -2,6 +2,25 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-30 (Aizu + Claude): lever timing changed, new models in, feedback goes to Discord (saved Gameplay v1298, not published)
+
+- **Lockdown, new order (owner's description):** Quarantine -> red light, "PULL THE RED LEVER" -> somebody pulls it -> siren and **15 s countdown** -> office window and office door shut by themselves -> **10 s** shut, the anomaly
+  haunts -> both **open again** by themselves -> the tow truck takes the car. Nobody has to open anything any more.
+  - Nobody pulls within 25 s: the countdown starts by itself, so one player can't hold up the crew.
+  - Everybody already inside with window and door shut by hand: the lever is skipped.
+  - Only the office window and office door shut. The bay shutters and `BackDoor` stay as they are.
+  - Numbers: `LockdownConfig.CALL_SECONDS`, `COUNTDOWN_SECONDS`, `HOLD_SECONDS`. State attribute `Lockdown`: `Call` / `Alarm` / `Hold` / `Tow`. `LockdownLever`: `Arm`, `Throw`, `Seal`, `Reset`.
+- **Models:** the Blender lever and feedback box are uploaded (one model, four static meshes, asset 137817837654322, our group) and in the place. The old ones are in `TemplateBackups`.
+- **Feedback:** the box opens our own form (`StarterGui.FeedbackGui.Panel`, `ShopClient.FeedbackController`) instead of Roblox's window. The server (`ShopSystem.FeedbackService`) filters the text and sends it to the team's Discord.
+  - Limits: 3 to 300 letters, one message per player per 60 s. Texts and limits: `Shop.FeedbackShared`. Look of the Discord message: `ShopSystem.FeedbackConfig`.
+  - Bad words: `TextService:FilterStringAsync`. If the filter fails, or only `#` is left, nothing is sent. The chat already used `TextChatService`, which filters by itself.
+  - **The webhook link is a secret.** It is only in the server module `ShopSystem.FeedbackWebhook`. Never copy it into this repo, a client script or a log.
+  - **Needs "Allow HTTP requests" for the game (Experience Settings, Security). It is off, so nothing is sent yet.** The form then says "It could not be sent. Try again later."
+- **Tested in Studio, one player:** lever pulled (shut after 15.0 s, open after 10.0 s), nobody pulls while standing outside, normal customer held by mistake, one real quarantine with the tow truck (43 s).
+  Form on PC (real typing, game keys stay quiet) and on the Galaxy A06 simulator, cooldown, empty, too long and broken texts, content of the Discord message. No script errors.
+- **Not tested:** a real message in Discord, the word filter (it does nothing in Studio), two or more players, a real phone and its keyboard.
+- Backups: `ScriptBackups` and `TemplateBackups` `["2026-12-30_BeforeLeverModelAndFeedbackForm"]`.
+
 ## 2026-12-30 (Aizu + Claude): UGC missions count properly (Gameplay v1295 + Lobby v720, published by the owner on 30 Dec)
 
 Fixes the reports from the investigation below. Backups: `ScriptBackups["2026-12-30_BeforeUgcProgressFix"]` in both places.
@@ -40,7 +59,9 @@ Checked the live saves (read only, 923 players, 102 of them with 3 or more night
 - **Can look like a bug:** lobby and endless time do not count; missions only update in the lobby and stay hidden until both steps are done.
 - **Decided:** lost games count, see the entry above. Still open: giving lost progress back.
 
-## 2026-12-30 (Aizu + Claude): quarantine lockdown with one red lever (saved Gameplay v1294, not published)
+## 2026-12-30 (Aizu + Claude): quarantine lockdown with one red lever (saved Gameplay v1294)
+
+**Timing, models and phases changed later the same day, see the top entry.**
 
 Answers the player suggestion "the game waits for the player who stays outside, and the ghost does nothing until then".
 
@@ -50,7 +71,7 @@ Answers the player suggestion "the game waits for the player who stays outside, 
 - Closing the window and door by hand still works (nothing has to be pulled) once everybody is inside.
 - **Where:** `ShopSystem.LockdownService` (rewritten), new `ShopSystem.LockdownLever`, `ShopSystem.LockdownConfig` (all times: `ALARM_SECONDS`, `CHASE_*`, `DOOR_RECLOSE`, `LEVER`), `ShopClient.LockdownBeacon` (light), `ShopClient.ObjectiveState` (countdown), texts in `Shop.ShiftShared`, `StarerScene.RouteTo` exported, model `Workspace.ShopSetup.Office.LockdownLever`. The state attribute `Lockdown` is now `Alarm` / `Hold` / `Tow` (no more `Gather`), and `LockdownEnds` holds the end of the countdown.
 - `Office.RulesSheet` moved 0.68 stud to the right to make room (old X in its attribute `OldX`).
-- **Models:** the lever in the game is still a simple one made of Parts. New Blender models for the lever and the feedback box are in `art/lockdown/` (`out/sheet.jpg`, `out/LockdownProps.glb`). Not uploaded, waiting for the owner's yes. When they are swapped in, keep the names `Handle`, `Beacon`, `Spinner`, `Box.PromptPoint.LeverPrompt` and `FeedbackBox.Body.PromptPoint.FeedbackPrompt`.
+- **Models:** the lever in the game is still a simple one made of Parts. New Blender models for the lever and the feedback box are in `art/lockdown/` (`out/sheet.jpg`, `out/LockdownProps.glb`). Uploaded and swapped in later the same day. Keep the names `Handle`, `Beacon`, `Spinner`, `Box.PromptPoint.LeverPrompt` and `FeedbackBox.Body.PromptPoint.FeedbackPrompt`.
 - **Tested in Studio, one player:** lever pulled, nobody pulls (shuts at 18 s), player outside (chased, came back in, door shut behind), normal customer, everything already shut, door opened from inside, and one real quarantine from the customer's arrival to the tow truck. No script errors.
 - **Not tested:** two or more players, a real phone, the figure's full catch during a lockdown (`Take` said no each time, so only the near miss was seen).
 - Backup: `ScriptBackups["2026-12-30_BeforeLockdownLever"]`. New siren sound: ASSET_SECURITY_REPORT.md.
@@ -60,7 +81,7 @@ Answers the player suggestion "the game waits for the player who stays outside, 
 - **Cars are about a third faster.** Arrive 10 s (was about 15), into the bay 16-21 s (was 24-30), drive off 13-14 s (was 20-22). Parts shoppers and the tow truck are faster too.
   Numbers: `ShiftConfig` (`ARRIVE_SPEED`, `BAY_SPEED`, `REVERSE_SPEED`, `DEPART_SPEED`, `GEAR_PAUSE`), `PhysicsVehicleConfig.PATH` and `DRIVER`, `RetailCustomerConfig`, `TowConfig`.
 - **Router** `ShopSetup.Router` is now on the office wall beside the laptop. The camera message says "RESET THE ROUTER BY THE LAPTOP" (`NightShared.FEED.HackedDetail`).
-- **Feedback box** `ShopSetup.Front.FeedbackBox`, outside between the office door and the service window. "Give feedback" opens Roblox's own feedback window
+- **Feedback box** (own form and Discord since the top entry) `ShopSetup.Front.FeedbackBox`, outside between the office door and the service window. "Give feedback" opens Roblox's own feedback window
   (`SocialService:PromptFeedbackSubmissionAsync`, client `FeedbackController`, `Shop.FeedbackShared`). Answers: Creator Dashboard, Audience > Feedback. Roblox allows one per player per day, and never the owner.
   `StarterGui.FeedbackGui` only frees the mouse while the window is open.
 - **Staring figure**, new random event `Starer` (`AnomalyCatalog`, scene in `ShopSystem.StarerScene`, client `StarerController`, numbers `ScareConfig.STARER`):

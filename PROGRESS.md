@@ -2,6 +2,20 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-30 (Aizu + Claude): the free UGC can be claimed, with live stock (saved Lobby v716, not published)
+
+- Roblox approved the item: **Rusty Exhaust Antlers**, asset `100304132787088`, free, 50 pieces, 1 per player, only sold inside our game (server prompt only).
+- **Claim:** FREE UGC window, stage 3 "Claim". `FreeUgcServer` checks steps and missions (`Ugc.Goals.Complete`), then `ServerScriptService.FreeUgc.UgcPrize` opens the Roblox window.
+- **Nothing is saved as "claimed".** The game asks Roblox `PlayerOwnsAssetAsync` after the window and on every join. Only a yes gives `FreeUgcOwned = true`. Window closed, error or sold out = missions stay done, try again.
+- **Stock:** `UgcPrize` reads `Remaining` and `TotalQuantity` every 60 s and after a claim, into attributes on `ReplicatedStorage.FreeUgc` (`StockLeft`, `StockTotal`, `StockOpen`).
+  Every TextLabel with the tag `UgcStockSign` shows `50/50 LEFT`, later `ALL CLAIMED`. Wording: `UgcConfig.COPY.SignLeft` / `SignGone`. A restock on the Creator Dashboard is picked up by itself.
+- The window also shows how many are left. A player who finished everything and has not claimed gets the window on join. The prize picture and name are the real ones.
+- The three loose antlers in `Workspace` (touching one put it on for free) are now in `ServerStorage.UgcUploadSources`.
+- **Tested in Studio:** real stock read, sign, refusal without missions, Roblox window opens and closing it reports "not taken", screens on PC and Galaxy A06 (finished state faked on the client),
+  and `UgcPrize` with stand-in players (14 cases, for example item arrives late, last piece taken by someone else, player leaves, Roblox down, double press).
+- **Not tested: a real claim by a real player.** The owner account can't do it, Roblox gave the creator a copy when the item was made. Use another account after publishing.
+- Backups: `ScriptBackups["2026-12-30_BeforeUgcClaim"]`, `TemplateBackups["2026-12-30_BeforeUgcClaim_PrizeItem"]`.
+
 ## 2026-12-29 (Aizu + Claude): the CREW list scrolls to the last player (saved Lobby, not published)
 
 - Bug: `StarterGui.PlayerListUI.Panel.Body.List` had a `UISizeConstraint` (max 330). It also capped the automatic canvas, so everyone after about the sixth player was unreachable.

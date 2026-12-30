@@ -2,6 +2,29 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-30 (Aizu + Claude): in a crew every car has more than one job (saved Gameplay v1320, not published)
+
+- **Why:** the owner played with 4 players and only one had work. A car had one fault, and one person fixes one fault.
+- **New rule:** 1 player = 1 job per car (as before), 2 players = 2 jobs, 3 or 4 players = 3 jobs. At most one per place on the car: **Tire** (flat tire), **Engine** (battery or radiator), **Paint** (scratches). Everybody can work at the same time.
+  - The crew is counted when the car is made (`CrewList.Players()`, no visitors). Training cars always keep one job.
+  - A second job needs its part in stock. Only a flat tire may come without one: then it needs air only.
+  - The customer talks about the first fault only. The crew has to find the others.
+  - Pay: first job in full, each extra job 60 percent (`JobConfig.EXTRA_PAY`). The car can go when every job is fixed and checked.
+- **Each player sees their own job in OBJECTIVE:** player 1 tire, player 2 engine, player 3 paint, then whatever is free. A job somebody works on is skipped. Nothing free: clean, restock, serve a shopper, or WATCH THE SHOP. Nobody is locked out: on these cars all repair prompts stay usable.
+- **Service order:** one line per found job (TO DO, CHECK, ticked) and "2 more to find". Others get "Your crew found: dead battery."
+- **Mechanic (staff):** takes one free tire or battery job, then the next. Players do the rest meanwhile.
+- **Where:** `ReplicatedStorage.Shop.JobShared` (names), `ShopSystem.JobService` (`Plan`, `Found`, `Fixed`, `Checked`, `Pay`), `ShopSystem.JobConfig` (numbers, `FORCE_CREW` for tests, must be `nil`).
+  - Car attribute `Jobs` = "FlatTire,Scratched,DeadBattery" only when there is more than one. Then the car also has `TireFound`, `TireFixed`, `TireChecked`, `TireWorker` (same for `Engine`, `Paint`).
+  - **Do not write `Diagnosed`, `Repaired`, `Verified` yourself.** Call `JobService`. On these cars they mean: first job found, ALL fixed, ALL checked. Ask for one job with `JobShared.Is(car, slot, state)`.
+  - New repair: give its fault a slot in `JobShared.SLOT_OF`, a weight in `JobConfig.EXTRAS`, and its game in `RepairService.GAME_SLOTS`.
+- **Also fixed:** the 10 car models without physics (used for flat tires) had no `RadiatorMount`, so a radiator job on them would have been press-and-hold only. The spot is copied from the physics models. A radiator fitted into a car you then hold should now be refunded too (code only, not played).
+- **Tested in Play (one real player, crew size forced to 3 and 4):**
+  - Three jobs found in mixed order. Paint polish open while the battery job was finished from the server. Tire pumped by hand. Checks, order paper on PC and on the small phone size.
+  - Release: $306 (120 + 60 % of 250 + 36 tip). Quarantine: lever, truck, report, polish refunded.
+  - Mechanic on the tire while the other jobs were open. Radiator sold out. Objectives of player 1, 2 and 3. Job counts for 1 to 4 players (250 made-up cars each). One solo car stayed as before.
+- **Not tested:** two or more real players on one car (a 3-window Studio test needs more memory than this PC had free), a real phone, the whole radiator repair on a flat-tire car, the tutorial car, a full night with a crew (three jobs may take too long: change `PER_CREW`).
+- Backup: `ScriptBackups["2026-12-30_BeforeCrewJobs"]`.
+
 ## 2026-12-30 (Aizu + Claude): the staring human is the customer now, inside the garage (saved Gameplay v1311, not published)
 
 - **New customer clue A24 `StaringCustomer`.** It replaces the random event `Starer` (the person far outside), which is gone from `AnomalyCatalog`. The person at the road was too far away.

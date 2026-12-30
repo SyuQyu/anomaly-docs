@@ -2,6 +2,28 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-30 (Aizu + Claude): player suggestions: faster cars, router in the office, feedback box, staring figure (saved Gameplay v1289, not published)
+
+- **Cars are about a third faster.** Arrive 10 s (was about 15), into the bay 16-21 s (was 24-30), drive off 13-14 s (was 20-22). Parts shoppers and the tow truck are faster too.
+  Numbers: `ShiftConfig` (`ARRIVE_SPEED`, `BAY_SPEED`, `REVERSE_SPEED`, `DEPART_SPEED`, `GEAR_PAUSE`), `PhysicsVehicleConfig.PATH` and `DRIVER`, `RetailCustomerConfig`, `TowConfig`.
+- **Router** `ShopSetup.Router` is now on the office wall beside the laptop. The camera message says "RESET THE ROUTER BY THE LAPTOP" (`NightShared.FEED.HackedDetail`).
+- **Feedback box** `ShopSetup.Front.FeedbackBox`, outside between the office door and the service window. "Give feedback" opens Roblox's own feedback window
+  (`SocialService:PromptFeedbackSubmissionAsync`, client `FeedbackController`, `Shop.FeedbackShared`). Answers: Creator Dashboard, Audience > Feedback. Roblox allows one per player per day, and never the owner.
+  `StarterGui.FeedbackGui` only frees the mouse while the window is open.
+- **Staring figure**, new random event `Starer` (`AnomalyCatalog`, scene in `ShopSystem.StarerScene`, client `StarerController`, numbers `ScareConfig.STARER`):
+  - Tonight's visitor stands far away and stares. Look for 1.2 s: heartbeat. Look away: it calms down. Look for 4 s, or walk within 15 studs: silence, then it runs at you at full speed.
+  - If `ScareDirector` allows a loud scare it ends in the face jumpscare. If not, it reaches you, bang, short dark, gone. If you are in the office with the door shut it pounds on the door instead.
+  - It never appears or disappears in view: it is placed only where nobody is looking, and after 90 s it leaves when nobody is looking.
+  - Only while an anomaly customer is there (`AnomalyPresent`, `NotWithNormal`). It is not a quarantine clue. Spots: `Markers.Starer`. Night 1 has it rarely (first-night limits).
+  - `RunnerController` got `route.Miss` (runs up and is gone, no camera lock). Test: `ServerStorage.AnomalyDebug:Invoke("Starer", "Stare" | "Miss" | "Strike")` while looking away from the spots.
+- **Tested in Studio Play (one player):** all 10 cars arrive, park and leave without drifting; a car at full speed stops 15 studs before a person; shopper parks and leaves; tow truck takes a car from both bays;
+  router event from start to reset; feedback box sign and prompt; staring figure: look away, miss, jumpscare, closed door, ignored.
+- **Not tested:** the real Roblox feedback window (it does not open in Studio), the staring figure coming by itself in a normal night, two or more players, a real phone.
+- Backups: `ScriptBackups["2026-12-30_BeforeFasterCarsRouterFeedback"]` (also the old Router), `ScriptBackups["2026-12-30_BeforeStaringFigure"]`.
+
+**Open question, quarantine lockdown (nothing changed yet):** a player waited 3-5 minutes because somebody stayed outside. `LockdownService.gather` waits up to 75 s for everybody inside + shutter down + door shut, and the anomaly does nothing until then.
+Proposal: one red lockdown lever in the office that shuts window and door together, a short countdown that seals by itself, and the anomaly acts from the first second. Waiting for the owner's answer.
+
 ## 2026-12-30 (Aizu + Claude): small "YOU GOT IT!" animation after claiming the free UGC (saved Lobby, not published)
 
 - `StarterGui.UgcScreen.Content.Panel.Reward` + `LobbyClient.UgcReward`: the panel goes dark, the antlers spin in with a gold glow and confetti, the title stamps in, then a "Nice!" button closes it.

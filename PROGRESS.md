@@ -19,7 +19,7 @@ Fixes the reports from the investigation below. Backups: `ScriptBackups["2026-12
 - **Lost games given back (30 Dec, owner's yes):** 24 players got their missing games (34 in total), one of them also the playtime mission. Sent with `ProfileStore:MessageAsync` as the existing `Ugc` message (`List = "Games"`, `Id = "back-1230-1"` to `"back-1230-3"`), so no save was overwritten and sending twice changes nothing. All 24 checked right after: the messages are in their saves and are used the next time the save loads or auto-saves. 2 of the 26 on the list had finished alone.
 - **Found later:** 9 more players with one lost game each, also given back (owner's yes), same message. Names are not in this repo.
 - **Seen working live:** two online players received their games and their missions ticked to complete.
-- **Stock:** 5 of 50 antlers left at that moment, 2 left a bit later, and 8 of the 24 now have every mission done or nearly done.
+- **Stock:** nearly gone (2 of 50 left), so the owner restocked on 30 Dec: 100 in total, 51 left right after. No code change needed: sign and mission window show the new numbers by themselves (checked in Play). Restock = change the quantity on the item's configure page; Roblox takes a fee per extra piece.
 - **Reading many saves:** Studio in Edit got stuck after a few hundred reads. A temporary server script in Play read 187 saves in 16 s.
 
 ## 2026-12-30 (Aizu + Claude): investigation, UGC mission progress that "does not count" (fixed in the entry above)

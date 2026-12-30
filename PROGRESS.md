@@ -2,6 +2,21 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-30 (Aizu + Claude): quarantine lockdown with one red lever (saved Gameplay v1294, not published)
+
+Answers the player suggestion "the game waits for the player who stays outside, and the ghost does nothing until then".
+
+- **How it works now:** Quarantine -> siren and turning red light. The red lever between the window and the office door shuts both together. After 18 s they shut by themselves. The anomaly walks up, knocks and talks from the first second.
+- **Somebody outside when it shuts:** chased once, then they can still open the office door (it shuts again after 2.5 s). The objective says `GET BACK TO THE OFFICE`. A full catch only happens if `ScareDirector.Take("Loud")` allows it. Otherwise the figure runs up, bang, short dark.
+- **Somebody inside opens the door:** still the face scare. **Normal customer held by mistake:** knocks, complains, walks away, no ghost.
+- Closing the window and door by hand still works (nothing has to be pulled) once everybody is inside.
+- **Where:** `ShopSystem.LockdownService` (rewritten), new `ShopSystem.LockdownLever`, `ShopSystem.LockdownConfig` (all times: `ALARM_SECONDS`, `CHASE_*`, `DOOR_RECLOSE`, `LEVER`), `ShopClient.LockdownBeacon` (light), `ShopClient.ObjectiveState` (countdown), texts in `Shop.ShiftShared`, `StarerScene.RouteTo` exported, model `Workspace.ShopSetup.Office.LockdownLever`. The state attribute `Lockdown` is now `Alarm` / `Hold` / `Tow` (no more `Gather`), and `LockdownEnds` holds the end of the countdown.
+- `Office.RulesSheet` moved 0.68 stud to the right to make room (old X in its attribute `OldX`).
+- **Models:** the lever in the game is still a simple one made of Parts. New Blender models for the lever and the feedback box are in `art/lockdown/` (`out/sheet.jpg`, `out/LockdownProps.glb`). Not uploaded, waiting for the owner's yes. When they are swapped in, keep the names `Handle`, `Beacon`, `Spinner`, `Box.PromptPoint.LeverPrompt` and `FeedbackBox.Body.PromptPoint.FeedbackPrompt`.
+- **Tested in Studio, one player:** lever pulled, nobody pulls (shuts at 18 s), player outside (chased, came back in, door shut behind), normal customer, everything already shut, door opened from inside, and one real quarantine from the customer's arrival to the tow truck. No script errors.
+- **Not tested:** two or more players, a real phone, the figure's full catch during a lockdown (`Take` said no each time, so only the near miss was seen).
+- Backup: `ScriptBackups["2026-12-30_BeforeLockdownLever"]`. New siren sound: ASSET_SECURITY_REPORT.md.
+
 ## 2026-12-30 (Aizu + Claude): player suggestions: faster cars, router in the office, feedback box, staring figure (saved Gameplay v1289, not published)
 
 - **Cars are about a third faster.** Arrive 10 s (was about 15), into the bay 16-21 s (was 24-30), drive off 13-14 s (was 20-22). Parts shoppers and the tow truck are faster too.
@@ -21,8 +36,7 @@ Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLI
 - **Not tested:** the real Roblox feedback window (it does not open in Studio), the staring figure coming by itself in a normal night, two or more players, a real phone.
 - Backups: `ScriptBackups["2026-12-30_BeforeFasterCarsRouterFeedback"]` (also the old Router), `ScriptBackups["2026-12-30_BeforeStaringFigure"]`.
 
-**Open question, quarantine lockdown (nothing changed yet):** a player waited 3-5 minutes because somebody stayed outside. `LockdownService.gather` waits up to 75 s for everybody inside + shutter down + door shut, and the anomaly does nothing until then.
-Proposal: one red lockdown lever in the office that shuts window and door together, a short countdown that seals by itself, and the anomaly acts from the first second. Waiting for the owner's answer.
+**Quarantine lockdown:** done, see the entry above.
 
 ## 2026-12-30 (Aizu + Claude): small "YOU GOT IT!" animation after claiming the free UGC (saved Lobby, not published)
 

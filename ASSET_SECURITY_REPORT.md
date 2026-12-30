@@ -172,6 +172,15 @@ Audio cannot contain scripts.
 - It is used as `ServerStorage.CustomerTemplates.DriverHorn` (Volume 0.8, roll-off 12–140), cloned by
   `CustomerService.honk`.
 
+## Lockdown siren audio (2026-12-30, Aizu + Claude)
+
+| Asset | ID / URL | Creator | Descendants | Scripts by class | Script paths | Dependencies | Limits | Decision |
+|---|---|---|---|---|---|---|---|---|
+| Air Raid Siren Old Fashioned 1 (SFX), 29.6 s | [9113073742](https://create.roblox.com/store/asset/9113073742) | ProSoundEffects | 0 (one Sound) | 0 / 0 / 0 | none | SoundId rbxassetid://9113073742 only | the ID was set on our own Sound, nothing was inserted, so not through `AssetReview` | **STATIC ASSET** |
+
+- It loads (`IsLoaded` true, TimeLength 29.57 s) and plays in Studio. The first second is almost silent, so it starts at 1 s (attribute `From`).
+- Used as `Workspace.ShopSetup.Office.LockdownLever.Box.Siren` (Volume 0.9, roll-off 24-420).
+
 ## Scratch decal (2026-12-14, Pandu + Claude)
 
 | Asset | ID / URL | Creator | Descendants | Scripts by class | Script paths | Dependencies | Limits | Decision |

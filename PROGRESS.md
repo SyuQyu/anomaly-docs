@@ -2,6 +2,27 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-30 (Aizu + Claude): the staring figure is a human now, and a monster can sit at the wheel (saved Gameplay v1306, not published)
+
+- **Staring figure (`Starer`) is a person, not a monster.** Four figures in the new folder `Shop.AnomalyCctv.People` (`Character_Male_36`, `Character_Male_37`, `Character_37_Female`, `Character_44_Female`).
+  - `StarerScene` never picks the current customer's look or the last person. The rules did not change: stare about 4 s and it runs at you.
+  - Each figure has its own `Idle` and `Run`, plus the `Jumpscare` clip of `Killer_09` (men) or `WhiteLady` (women). No new uploads.
+  - The scare close-up uses the attributes `FaceTall` 2.1 and `FaceLight` 0.45. Closer than that the face texture turns blurry.
+  - `HorrorController.figureOf(name)` looks in `Monsters` first, then `People`. Light and idle speed: `ScareConfig.STARER.LAMP`, `IDLE_RATE`.
+- **New customer clue A23 `MonsterDriver`:** the car pulls in with a monster at the wheel, cabin light on, and its head follows you.
+  - The driver always stays in the car. Say no ("I'm not available right now", or shut the service window) and it drives away: it counts for tonight.
+  - Say yes: the light flickers out, the body turns into a normal person while nobody looks at the car (at the latest when the door opens), and that person must be quarantined as usual.
+  - Look-alike: about 1 in 3 normal drivers also arrive with the cabin light on. Never on training cars.
+  - `ShopSystem.MonsterDriverService`, numbers and the list of monsters in `MonsterDriverConfig`. Only monsters that fit a car seat are in `FIGURES`. If tonight's visitor is in the list, it is the driver.
+  - Shared pieces: `CustomerLooks.Wear`, `CarSitterService.CabinLamp`, attribute `Watches` (reach in studs) read by `DriverPoseController`.
+  - Blackboard line in `BlackboardShared.SIGNS`. Admin panel: "Next customer: monster at the wheel".
+- **Tested in Play (one player, PC):**
+  - Real arrivals: refused (car left, SERVED 1/5) and accepted (light off, normal body on the way to the bay, stepped out).
+  - Ten monsters sat in test cars; `Killer_09` (looks human) and `Kuntilanak` (face hidden) were taken off the list.
+  - Three of the four people ran and did the close-up; the new framing was checked on `Character_44_Female` and `Character_Male_36`. Light look-alike: 70 of 200 made-up normal drivers.
+- **Not tested:** two or more players, a real phone, shutting the window on a monster driver, staring at the car the whole way to the bay, quarantining that customer to the end, all monsters in all car models.
+- Backup: `ScriptBackups["2026-12-30_BeforeHumanStarerAndMonsterDriver"]`.
+
 ## 2026-12-30 (Aizu + Claude): five player reports fixed: stuck cars, horn, repeated lines, CCTV, phone help (saved Gameplay v1302, not published)
 
 - **Cars stuck on the lift:** the lift's arms and posts blocked the wheels when a car reversed out. All parts of `ServerStorage.LiftTemplate` are now in the collision group **`CarLift`**, which does not touch cars.

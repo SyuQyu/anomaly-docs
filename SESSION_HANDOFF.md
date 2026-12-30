@@ -141,6 +141,7 @@ One anomalous customer per shift; 60% one anomaly, 40% two; rarity Common 60 / U
 | A4 | WrongBody | Uncommon | No idle/walk animation (glides), head follows nearest player ≤ 45 studs | Watch them |
 | A22 | BadRecord | Uncommon | Dispatch says the car is stolen or its owner is dead | Check the plate, call Dispatch: [PLATE_CHECK_HANDOFF.md](PLATE_CHECK_HANDOFF.md) |
 | A23 | MonsterDriver | Uncommon | A monster sits at the wheel when the car pulls in | Look at the driver before you say yes. Turn the car away (`MonsterDriverService`, PROGRESS.md 2026-12-30) |
+| A24 | StaringCustomer | Uncommon | The customer stands in the garage and stares at you the whole time | Don't stare back for long, or they run at you. Quarantine (`StaringCustomerService`, PROGRESS.md 2026-12-30) |
 | A5 | ShopReacts | Uncommon | While seated: wall clock runs backwards, radio switches to static | Waiting room or CCTV CAM 03 |
 
 A3 and A4 conflict. A4 is a stand-in: the real "mirrored walk / statue" clips (Mixamo, in Blender) aren't exported

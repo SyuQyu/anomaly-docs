@@ -2,9 +2,28 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-30 (Aizu + Claude): the staring human is the customer now, inside the garage (saved Gameplay v1311, not published)
+
+- **New customer clue A24 `StaringCustomer`.** It replaces the random event `Starer` (the person far outside), which is gone from `AnomalyCatalog`. The person at the road was too far away.
+  - After the customer sits down, they get up after 2-5 s, stand about 12 studs from the nearest player and never look away. Head and body follow. No phone, no yawning, slow breathing.
+  - Walk away, and they come closer while nobody looks at them (`FOLLOW_AT`, `LOST_SECONDS`). Go into the office and they stand where they can see you.
+  - Look back 1.2 s: heartbeat. 4 s: that same customer runs at you, loud close-up with their own face. After it they stand in front of you, then walk back to their place. It can happen again after `CALM` (90 s).
+  - It does not count while you are in a repair. Calling them with the bell needs no look at them.
+  - The order goes on as usual and they must be **quarantined**.
+  - Look-alike: normal customers also come to stand by their car and face you, but they use their phone, look around and sit down again (`CustomerWaitService.watch`, already there).
+- **Where:** `ShopSystem.StaringCustomerService`; `CustomerWaitService.run` hands the wait over when `customer.Stares`. `StarerScene` only keeps `Clear`, `Looking` and `RouteTo` (`LockdownService` uses `RouteTo`). Numbers: `ScareConfig.STARER`.
+  - Places to stand: `Markers.StareSpots` (8 inside the garage). `Markers.Starer` stays: the lockdown ghosts start there.
+  - `ServerStorage.AnomalyTemplates.StareFigures`: one scare figure for each of the 26 customer looks (`Idle`, `Run`, `Jumpscare`). Only the one in use is copied to `Shop.AnomalyCctv.People`. **A new customer look needs a figure here**, or that customer only stares and never runs.
+  - New figure attribute `RunLight` (read by `RunnerController`): light share during the run. Men 0.28, women 0.5; `FaceLight` 0.2 / 0.4. Brighter bleaches the faces.
+  - Blackboard line in `BlackboardShared.SIGNS`. Admin panel: "Next customer: stares at you in the garage".
+- **Tested in Play (one player, PC):** the whole case to the end (accept, stare, run, call, "Not yet", stare again, quarantine, lever: SERVED 1/5, no strike). Two real runs filmed. Following the player to three places and to the office.
+  Never looking = no scare. Close-ups of 8 of the 26 looks.
+- **Not tested:** two or more players (what the others see when it runs at one player), a real phone, calling the customer in the middle of a run, the run against a closed office door, releasing this customer.
+- Backup: `ScriptBackups["2026-12-30_BeforeStaringCustomer"]`.
+
 ## 2026-12-30 (Aizu + Claude): the staring figure is a human now, and a monster can sit at the wheel (saved Gameplay v1306, not published)
 
-- **Staring figure (`Starer`) is a person, not a monster.** Four figures in the new folder `Shop.AnomalyCctv.People` (`Character_Male_36`, `Character_Male_37`, `Character_37_Female`, `Character_44_Female`).
+- (Replaced the same day by clue A24, see above.) **Staring figure (`Starer`) is a person, not a monster.** Four figures in the new folder `Shop.AnomalyCctv.People` (`Character_Male_36`, `Character_Male_37`, `Character_37_Female`, `Character_44_Female`).
   - `StarerScene` never picks the current customer's look or the last person. The rules did not change: stare about 4 s and it runs at you.
   - Each figure has its own `Idle` and `Run`, plus the `Jumpscare` clip of `Killer_09` (men) or `WhiteLady` (women). No new uploads.
   - The scare close-up uses the attributes `FaceTall` 2.1 and `FaceLight` 0.45. Closer than that the face texture turns blurry.

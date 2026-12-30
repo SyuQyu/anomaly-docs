@@ -17,6 +17,7 @@ Fixes the reports from the investigation below. Backups: `ScriptBackups["2026-12
 - **Not tested:** two real players, a real phone, the live game.
 - **Publish:** Gameplay first, then the Lobby right after. The old Lobby drops `Ugc.Minutes`. Old servers keep the old rules until they close.
 - **Open:** give lost progress back to players (changes live saves, needs the owner's yes).
+- **List made (read only):** 26 players miss at least one game, 10 of them would reach 3 of 3. The list has player names, so the owner has it and it is not in this repo. Read the saves again right before giving anything back: it is from 30 Dec about 07:00 UTC, and 2 or 3 players with very few counted minutes may be missing. Lots of save reads from Studio get throttled for a long time: keep scans small.
 
 ## 2026-12-30 (Aizu + Claude): investigation, UGC mission progress that "does not count" (fixed in the entry above)
 

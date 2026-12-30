@@ -2,7 +2,7 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
-## 2026-12-30 (Aizu + Claude): UGC missions count properly (saved Gameplay v1295 + Lobby v720, not published)
+## 2026-12-30 (Aizu + Claude): UGC missions count properly (Gameplay v1295 + Lobby v720, published by the owner on 30 Dec)
 
 Fixes the reports from the investigation below. Backups: `ScriptBackups["2026-12-30_BeforeUgcProgressFix"]` in both places.
 
@@ -15,6 +15,7 @@ Fixes the reports from the investigation below. Backups: `ScriptBackups["2026-12
 - **Lobby texts:** "Win or lose, play until the end" and "One per game, for the whole crew".
 - **Tested:** stand-ins with the real code (one spot 59 of 59 min, was 9; AFK 3 of 59; after an admin command; crew of 3 sharing a piece; rejoiner gets nothing). In Play, alone: turning only, minutes after an admin command, 3 lost nights = 1 game, piece pickup, paper line, Lobby mission value 108/120, text fit on PC.
 - **Not tested:** two real players, a real phone, the live game.
+- **Live check (30 Dec 08:12 to 08:17 UTC, read only):** the new save field `Ugc.Minutes` is in the save of every online Gameplay player found (11 of 11) and of the Lobby player, so both new versions are running. Given-back games: 6 of 33 arrived, 27 waiting for the player's next join. **Not seen yet:** a lost game counted in the live game, nobody had finished one since the restart.
 - **Publish:** Gameplay first, then the Lobby right after. The old Lobby drops `Ugc.Minutes`. Old servers keep the old rules until they close.
 - **Lost games given back (30 Dec, owner's yes):** 24 players got their missing games (34 in total), one of them also the playtime mission. Sent with `ProfileStore:MessageAsync` as the existing `Ugc` message (`List = "Games"`, `Id = "back-1230-1"` to `"back-1230-3"`), so no save was overwritten and sending twice changes nothing. All 24 checked right after: the messages are in their saves and are used the next time the save loads or auto-saves. 2 of the 26 on the list had finished alone.
 - **Found later:** 9 more players with one lost game each, also given back (owner's yes), same message. Names are not in this repo.

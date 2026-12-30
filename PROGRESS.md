@@ -2,6 +2,17 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-30 (Aizu + Claude): investigation, UGC mission progress that "does not count" (nothing changed in the game yet)
+
+Checked the live saves (read only, 923 players, 102 of them with 3 or more nights) and replayed the credit code with stand-in players.
+
+- **1. Lost games give nothing.** `UgcGoalService.GameEnded` only counts a game when the verdict is Won. A crew that plays all nights but fails 3 of them gets 0. In the live saves 38 of the 102 players lost a game, and 17 of those have 0 of 3. One player finished three full games (9 nights) and has 0. The mission title only says "Finish 3 games".
+- **2. One admin command switches off credit for the whole server.** `LeaderboardConfig.TAINT_ADMIN` (Item, Perk, Bank, Skip, Clock, Anomaly, NextGuest, Grant ...) sets `tainted` in `LeaderboardService` until the server closes. Playtime and Games then stop for everybody there, without any message. Built for the leaderboards, but `Earned` is also used by the UGC missions. The live saves show this pattern once (3 nights and a win saved, playtime and games frozen), on an account that is on the admin list, so it was probably their own command. Whether normal players in the same server were hit is not proven: Roblox throttled the old save versions before all could be read.
+- **3. Missing the start of the last night.** `present` is only filled in `NightStarted`, so a player who disconnects before the last night and rejoins during it gets no game. Seen in the replay, not proven in live data.
+- **Checked and fine:** saving between places, antler pieces, guests (Ubi has no badge but is not in the game yet), coins, share step.
+- **Can look like a bug:** playtime stops after 3 minutes without moving; lobby and endless time do not count; one antler piece per game at most; missions only update in the lobby and stay hidden until both steps are done.
+- **Open:** the owner decides if lost games should count, and if the players who already lost progress get it back.
+
 ## 2026-12-30 (Aizu + Claude): quarantine lockdown with one red lever (saved Gameplay v1294, not published)
 
 Answers the player suggestion "the game waits for the player who stays outside, and the ghost does nothing until then".

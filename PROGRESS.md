@@ -16,8 +16,10 @@ Fixes the reports from the investigation below. Backups: `ScriptBackups["2026-12
 - **Tested:** stand-ins with the real code (one spot 59 of 59 min, was 9; AFK 3 of 59; after an admin command; crew of 3 sharing a piece; rejoiner gets nothing). In Play, alone: turning only, minutes after an admin command, 3 lost nights = 1 game, piece pickup, paper line, Lobby mission value 108/120, text fit on PC.
 - **Not tested:** two real players, a real phone, the live game.
 - **Publish:** Gameplay first, then the Lobby right after. The old Lobby drops `Ugc.Minutes`. Old servers keep the old rules until they close.
-- **Open:** give lost progress back to players (changes live saves, needs the owner's yes).
-- **List made (read only):** 26 players miss at least one game, 10 of them would reach 3 of 3. The list has player names, so the owner has it and it is not in this repo. Read the saves again right before giving anything back: it is from 30 Dec about 07:00 UTC, and 2 or 3 players with very few counted minutes may be missing. Lots of save reads from Studio get throttled for a long time: keep scans small.
+- **Lost games given back (30 Dec, owner's yes):** 24 players got their missing games (34 in total), one of them also the playtime mission. Sent with `ProfileStore:MessageAsync` as the existing `Ugc` message (`List = "Games"`, `Id = "back-1230-1"` to `"back-1230-3"`), so no save was overwritten and sending twice changes nothing. All 24 checked right after: the messages are in their saves and are used the next time the save loads or auto-saves. 2 of the 26 on the list had finished alone.
+- **Found later:** 9 more players with one lost game each, not given yet, the owner decides. Names are not in this repo.
+- **Stock:** 5 of 50 antlers left at that moment, and 8 of the 24 now have every mission done or nearly done.
+- **Reading many saves:** Studio in Edit got stuck after a few hundred reads. A temporary server script in Play read 187 saves in 16 s.
 
 ## 2026-12-30 (Aizu + Claude): investigation, UGC mission progress that "does not count" (fixed in the entry above)
 

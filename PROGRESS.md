@@ -2,6 +2,14 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-30 (Aizu + Claude): small "YOU GOT IT!" animation after claiming the free UGC (saved Lobby, not published)
+
+- `StarterGui.UgcScreen.Content.Panel.Reward` + `LobbyClient.UgcReward`: the panel goes dark, the antlers spin in with a gold glow and confetti, the title stamps in, then a "Nice!" button closes it.
+- It plays only after the player pressed Claim **and** Roblox confirmed that they own the item (`FreeUgcOwned`). If they closed the FREE UGC window while waiting, it opens again to show it.
+- Timing, colours, number of confetti pieces and sounds: `UgcConfig.REWARD`. Only sounds that were already in `SoundService.UISounds`. With Reduce Motion on, the result shows at once without movement.
+- Tested in Studio with a faked server answer: PC, Galaxy A06, Reduce Motion, window closed early. Not tested with a real claim.
+- Backups: `ScriptBackups["2026-12-30_BeforeUgcReward"]`, `TemplateBackups["2026-12-30_BeforeUgcReward_UgcScreen"]`.
+
 ## 2026-12-30 (Aizu + Claude): the free UGC can be claimed, with live stock (saved Lobby v716, not published)
 
 - Roblox approved the item: **Rusty Exhaust Antlers**, asset `100304132787088`, free, 50 pieces, 1 per player, only sold inside our game (server prompt only).

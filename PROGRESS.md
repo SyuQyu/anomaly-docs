@@ -15,10 +15,10 @@ Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLI
   - Limits: 3 to 300 letters, one message per player per 60 s. Texts and limits: `Shop.FeedbackShared`. Look of the Discord message: `ShopSystem.FeedbackConfig`.
   - Bad words: `TextService:FilterStringAsync`. If the filter fails, or only `#` is left, nothing is sent. The chat already used `TextChatService`, which filters by itself.
   - **The webhook link is a secret.** It is only in the server module `ShopSystem.FeedbackWebhook`. Never copy it into this repo, a client script or a log.
-  - **Needs "Allow HTTP requests" for the game (Experience Settings, Security). It is off, so nothing is sent yet.** The form then says "It could not be sent. Try again later."
+  - **Needs "Allow HTTP requests" in the Gameplay place (Experience Settings, Security).** The owner turned it on (30 Dec). Lobby and Gameplay showed different values, so check it in each place. When it is off, the form says "It could not be sent. Try again later."
 - **Tested in Studio, one player:** lever pulled (shut after 15.0 s, open after 10.0 s), nobody pulls while standing outside, normal customer held by mistake, one real quarantine with the tow truck (43 s).
-  Form on PC (real typing, game keys stay quiet) and on the Galaxy A06 simulator, cooldown, empty, too long and broken texts, content of the Discord message. No script errors.
-- **Not tested:** a real message in Discord, the word filter (it does nothing in Studio), two or more players, a real phone and its keyboard.
+  Form on PC (real typing, game keys stay quiet) and on the Galaxy A06 simulator, cooldown, empty, too long and broken texts, content of the Discord message. One real test message sent from Studio through the form: Discord accepted it. No script errors.
+- **Not tested:** the word filter (it does nothing in Studio), two or more players, a real phone and its keyboard.
 - Backups: `ScriptBackups` and `TemplateBackups` `["2026-12-30_BeforeLeverModelAndFeedbackForm"]`.
 
 ## 2026-12-30 (Aizu + Claude): UGC missions count properly (Gameplay v1295 + Lobby v720, published by the owner on 30 Dec)

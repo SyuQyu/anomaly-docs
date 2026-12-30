@@ -2,7 +2,23 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
-## 2026-12-30 (Aizu + Claude): investigation, UGC mission progress that "does not count" (nothing changed in the game yet)
+## 2026-12-30 (Aizu + Claude): UGC missions count properly (saved Gameplay v1295 + Lobby v720, not published)
+
+Fixes the reports from the investigation below. Backups: `ScriptBackups["2026-12-30_BeforeUgcProgressFix"]` in both places.
+
+- **Playtime:** `LeaderboardService` checks every 10 s (was 60 s). Moving 1 stud, turning 10 degrees or using a prompt counts as playing. After 3 minutes without any of these the minutes stop. Left-over seconds carry over to the next night. Numbers: `LeaderboardConfig.PLAYTIME_*` (same file in both places). The playtime leaderboard uses the same count.
+- **Antler piece:** the player who presses E gives it to the whole crew (`UgcGoalService.give`). Everybody gets their own next piece. Still one per game.
+- **Finished games:** win or lose, both count (owner decision). A last night skipped by an admin still does not count.
+- **Admin commands** still switch the leaderboards off for that server, but not the UGC missions. Minutes after a command go to the new save field `Ugc.Minutes`; the mission shows `Playtime + Ugc.Minutes`.
+- **Rejoining (owner decision: keep):** a player who is not there when the last night starts gets no game, even if they come back.
+- **Progress line:** first note on the shift report: "Free UGC so far: 108 of 120 minutes, 1 of 3 games, 0 of 3 antler pieces." Player attribute `UgcProgress`, needs in `UgcPieceConfig.GOALS`. If you change a `Need` in the Lobby's `UgcConfig.MISSIONS`, change it there too.
+- **Lobby texts:** "Win or lose, play until the end" and "One per game, for the whole crew".
+- **Tested:** stand-ins with the real code (one spot 59 of 59 min, was 9; AFK 3 of 59; after an admin command; crew of 3 sharing a piece; rejoiner gets nothing). In Play, alone: turning only, minutes after an admin command, 3 lost nights = 1 game, piece pickup, paper line, Lobby mission value 108/120, text fit on PC.
+- **Not tested:** two real players, a real phone, the live game.
+- **Publish:** Gameplay first, then the Lobby right after. The old Lobby drops `Ugc.Minutes`. Old servers keep the old rules until they close.
+- **Open:** give lost progress back to players (changes live saves, needs the owner's yes).
+
+## 2026-12-30 (Aizu + Claude): investigation, UGC mission progress that "does not count" (fixed in the entry above)
 
 Checked the live saves (read only, 923 players, 102 of them with 3 or more nights) and replayed the credit code with stand-in players.
 
@@ -17,7 +33,7 @@ Checked the live saves (read only, 923 players, 102 of them with 3 or more night
 - **6. No progress is shown during a match**, only in the lobby, so all of this looks like "it did not count".
 - **Checked and fine:** saving between places, guests (Ubi has no badge but is not in the game yet), coins, share step.
 - **Can look like a bug:** lobby and endless time do not count; missions only update in the lobby and stay hidden until both steps are done.
-- **Open:** the owner decides if lost games should count, and if the players who already lost progress get it back.
+- **Decided:** lost games count, see the entry above. Still open: giving lost progress back.
 
 ## 2026-12-30 (Aizu + Claude): quarantine lockdown with one red lever (saved Gameplay v1294, not published)
 

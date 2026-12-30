@@ -2,6 +2,22 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-30 (Aizu + Claude): the owner's bug list after playing (saved Gameplay v1326, not published)
+
+- **Anomalies can be released too.** An anomaly with a locked till ("Manifest") used to block RELEASED when all jobs were done. Now the stamp works and says "till locked - no pay": the car leaves, 0 money, 1 strike, own notice (`ReleasedNoPay`). Quarantine is still the right answer.
+- **Towed car: the owner asks first.** The tow truck arrives with the car on the hook, the owner climbs out and walks to the talk point. Yes = the truck backs the car into the bay. No = owner, truck and car leave.
+  - `TowService`, `TowConfig`, `VehicleService.Carry`, `CustomerService.Arrive`. The way in is picked from several curves (`BAY_RADII`, `BAY_TURNS`); a curve where the TRUCK would touch a wall loses (`CLEAR_*`).
+- **Paint polish: no door in the way.** While somebody polishes, the doors of that car close and stay shut (car attribute `Polishing`), then work again.
+- **Battery charger** no longer floats through the closed hood. It goes when the engine job is fixed or the car leaves.
+- **Feedback "Sending..." forever:** the player gets the answer right after the word filter. Sending to Discord runs in a queue on the server with retries (`FeedbackConfig`: `TRIES`, `BACKOFF`, `QUEUE_MAX`), one last try when the server closes. A server crash can still lose a message.
+- **The hired Mechanic (laptop STAFF tab) is gone.** Who already bought it gets $300 back once (`TycoonConfig.MECHANIC_REFUND`). The player CLASS Mechanic is something else and stays.
+- **Laptop PARTS cards:** bigger text; shorter status line ("SELLS $12 - BACKROOM 3 - SHELVES 2") so it fits on phones.
+- **Puddles, measured on the owner's PC:** 1 reflection = no difference that can be measured, 4 = about 2 ms more graphics work, still 60 fps. Phones only ever get 1. New: they switch off one by one below 40 fps on PC and below 27 fps on phones (`WeatherShared.MIRROR.SLOW_FRAME`).
+- **Tested in Play:** tow with yes and no; 2 cars into the bays without touching a wall; release of a locked-till anomaly and a normal customer; doors and polish; charger; one real feedback message plus made-up refusals; laptop on PC and Galaxy A06 size; old save with a mechanic (refund only once); puddles 4 to 0 at about 26 fps. All scripts pass the syntax check.
+- **Not tested:** a real phone, two or more real players.
+- **New models made in Blender, NOT in the game yet (waiting for the owner's OK to upload):** office phone, shop shelves (3 sizes, sign bolted to the posts), bay load scale. Source: `art/shopprops/` (`shelf.py`, `scale.py`, `phone.py`, then `bake.py`, `shot.py`).
+- Backups: `ScriptBackups["2026-12-30_BeforeBugList"]`, `TemplateBackups["2026-12-30_BeforeBugList"]`.
+
 ## 2026-12-30 (Aizu + Claude): in a crew every car has more than one job (saved Gameplay v1320, not published)
 
 - **Why:** the owner played with 4 players and only one had work. A car had one fault, and one person fixes one fault.

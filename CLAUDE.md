@@ -51,6 +51,8 @@ shared memory, kept in sync with https://github.com/SyuQyu/anomaly-docs. Read [R
   [TIRE_FEET_HANDOFF.md](TIRE_FEET_HANDOFF.md).
 - **Crew jobs (since v1320):** with 2 players a car has 2 jobs, with 3-4 players 3 (tire, engine, paint). Never write `Diagnosed`, `Repaired` or `Verified` on a car yourself: call `JobService.Found / Fixed / Checked`,
   and ask for one job with `JobShared.Is`. A new repair needs a slot in `JobShared.SLOT_OF`. Details: PROGRESS.md, 2026-12-30.
+- **Towed cars (since v1326):** the owner asks first, the car stays on the hook until the crew says yes. Release must stay possible for every finished car, also for anomalies (locked till = no pay).
+  The hired Mechanic is removed: don't bring back staff type `Mechanic` (the player class stays). Details: PROGRESS.md, 2026-12-30.
 - **Flat tires (since v1120):** a flat tire is soft (pump air, no part) or damaged (change the wheel). Anything that needs the wheel to come off must make it damaged first.
   Details: [TIRE_PUMP_HANDOFF.md](TIRE_PUMP_HANDOFF.md).
 - **Dispatch never lies (since v1137):** the office phone and the radio must say the same about a car. A radio line that names a car asks `PlateCheckService.OnAir` for the plate. Both plates of a car always show

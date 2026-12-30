@@ -94,7 +94,8 @@ Replaces the older route and speed notes below where they differ.
   - a customer NPC walking;
   - multiplayer;
   - a person approaching from the side mid-turn. The box only looks along the car's current heading.
-- **Not added:** a horn while waiting.
+- **Horn (since 2026-12-30):** a player in the way gets three honks, then the car drives on and throws them aside (`CarHornService`, `Shop.CarHitConfig`). NPCs only make it wait.
+- **Lift parts (since 2026-12-30):** everything on the lift stays in the collision group `CarLift`, or cars get stuck when they reverse out.
 
 ## Bay 1 blocked by a traffic cone (2026-12-15, Pandu + Claude)
 

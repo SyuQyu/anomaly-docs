@@ -2,6 +2,29 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-30 (Aizu + Claude): five player reports fixed: stuck cars, horn, repeated lines, CCTV, phone help (saved Gameplay v1302, not published)
+
+- **Cars stuck on the lift:** the lift's arms and posts blocked the wheels when a car reversed out. All parts of `ServerStorage.LiftTemplate` are now in the collision group **`CarLift`**, which does not touch cars.
+  - A car that makes less than 0.75 stud progress in 5 s (nobody in the way) switches to the rail: `PhysicsVehicleConfig.DRIVER.IDLE_TIME`, `IDLE_DISTANCE`. A rail car ignores the `Lifts` folder when it looks for the floor.
+  - `RepairService.StopCar` also lowers a jacked car and removes the jack, so a released or quarantined car can always leave.
+- **Horn, then hit:** a player who blocks a driving car hears three honks, 1.5 s apart. Still there: the car drives on and throws the player away. No damage, they get up after about 2 s.
+  - `ShopSystem.CarHornService`, `ShopClient.CarHitController`, numbers in `Shop.CarHitConfig`, remote `CarHit`, sound `CustomerTemplates.CarHitSound` (audio already in the game). NPCs are never hit: the car waits for them, without a horn.
+- **Repeated lines:** a customer never gets one of the last two personalities (`CustomerConfig.ROLE_MEMORY`), and every line list plays its least recently used line first. The recorded `Waiting` lines are used as second greetings.
+  A strange customer who repeats a line is still a clue on purpose.
+- **CCTV on the floor:** the aim is shared, and it stayed where the last player or a scare left it. Now a camera goes back to its normal view 6 s after nobody watches it, and turns back after following a figure. You can't tilt lower than
+  44 degrees down. Cam 01, 02 and 05 look a bit higher (`HomePitch` on the markers in `Markers.CCTV`). Numbers in `CctvShared`.
+- **Phone help for repairs:** one line at the top of the screen says what to do with the finger, per step ("DRAG the red clamp onto the + post"). Touch only.
+  - `ShopClient.RepairCoach`, plate `StarterGui.ProcedureUI.Coach`, texts in `ProcedureShared.COACH`. A new repair calls `RepairCoach.Show(key)` each step; `RepairController` hides it at the end.
+  - The wrong-tool message on touch says "Tap TOOLS to pick it" instead of a key.
+  - Touch / gamepad / mouse now comes from `InputHint.Kind()` (`UserInputService.PreferredInput`) in the repairs, CCTV, case folder, pause menu and tutorial. Don't use `GetLastInputType` for this.
+- **Tested in Play (one player):**
+  - Seven cars in and out, one at a time, bays 1 and 2: all arrived, leaving took 13-14 s (before: up to 67 s). An eighth got into bay 2; its way out was not read.
+  - Blocking a car as a player on physics and on the rail, stepping away in time, an NPC in the way. A jacked car comes down.
+  - 14 made-up customers in a row. Cam 05, 02 and 01, the tilt and the way back.
+  - Galaxy A06 simulator: help for battery charging, polishing (tin and cloth lines), the radiator up to pouring, and the wrong-tool message. The wheel's own help line shows too.
+- **Not tested:** a real phone, two or more players, a released car coming off the raised lift, the camera turning back after a scare, the help while taking the charger off, the tire pump on a phone.
+- Backups: `ScriptBackups` and `TemplateBackups`, `2026-12-30_BeforePlayerReportFixes`.
+
 ## 2026-12-30 (Aizu + Claude): lever timing changed, new models in, feedback goes to Discord (saved Gameplay v1298, not published)
 
 - **Lockdown, new order (owner's description):** Quarantine -> red light, "PULL THE RED LEVER" -> somebody pulls it -> siren and **15 s countdown** -> office window and office door shut by themselves -> **10 s** shut, the anomaly

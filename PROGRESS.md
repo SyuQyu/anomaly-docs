@@ -2,6 +2,17 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-30 (Aizu + Claude): new phone, shop shelves and load scale (saved Gameplay v1329, not published)
+
+- **Our own Blender models**, group model 79169106015612. Source: `art/shopprops/` (`shelf.py`, `scale.py`, `phone.py`, then `bake.py`, `export.py`). The import comes 10 times too big; the front is -Z.
+- **Shelves** (`Shop.DecorTemplates`, all 11 with a `Header`): one mesh `Rack` replaces `Frame` + `Boards`. The sign board is part of the mesh, bolted to the posts. `Header` is now an invisible part that only carries the text, 0.06 in front of the board (closer than that, the text vanished from far away).
+  - `Base`, the slots, prompts and prices of the shelves are unchanged. `Rack` is as wide as `Base`, so shelves can stand side by side. Collision is a simple box.
+- **Load scale** (`ShopSetup.BayScales.Bay1Scale` / `Bay2Scale`): the part is now the invisible screen with the same `Readout`; the housing is its child `Unit`. The canvas is fixed at 800 x 393.
+- **Office phone** (`ShopSetup.Office.Phone`): same names (`Base`, `Handset`, `Lamp`), new `Rest` / `Off` attributes. Two cords, `CordRest` and `CordOff`: `PhoneController` shows the one that fits.
+- **Tested in Play:** phone resting, ringing, lifted, lamp blinking; the 5 shelves of the shop with goods, price tags and restock prompts; walking paths to every shelf; a player taking goods from a shelf for a shopper; scale with a full number. No errors.
+- **Not tested:** a real phone, the new level 2 and 3 shelves in Play (only looked at in Edit), a real incoming call.
+- Backup: `TemplateBackups["2026-12-30_BeforeShopProps"]`, script `ScriptBackups["2026-12-30_BeforeShopProps"]`.
+
 ## 2026-12-30 (Aizu + Claude): the owner's bug list after playing (saved Gameplay v1326, not published)
 
 - **Anomalies can be released too.** An anomaly with a locked till ("Manifest") used to block RELEASED when all jobs were done. Now the stamp works and says "till locked - no pay": the car leaves, 0 money, 1 strike, own notice (`ReleasedNoPay`). Quarantine is still the right answer.
@@ -15,7 +26,7 @@ Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLI
 - **Puddles, measured on the owner's PC:** 1 reflection = no difference that can be measured, 4 = about 2 ms more graphics work, still 60 fps. Phones only ever get 1. New: they switch off one by one below 40 fps on PC and below 27 fps on phones (`WeatherShared.MIRROR.SLOW_FRAME`).
 - **Tested in Play:** tow with yes and no; 2 cars into the bays without touching a wall; release of a locked-till anomaly and a normal customer; doors and polish; charger; one real feedback message plus made-up refusals; laptop on PC and Galaxy A06 size; old save with a mechanic (refund only once); puddles 4 to 0 at about 26 fps. All scripts pass the syntax check.
 - **Not tested:** a real phone, two or more real players.
-- **New models made in Blender, NOT in the game yet (waiting for the owner's OK to upload):** office phone, shop shelves (3 sizes, sign bolted to the posts), bay load scale. Source: `art/shopprops/` (`shelf.py`, `scale.py`, `phone.py`, then `bake.py`, `shot.py`).
+- **New models made in Blender (put in the game later the same day, see above):** office phone, shop shelves (3 sizes, sign bolted to the posts), bay load scale. Source: `art/shopprops/` (`shelf.py`, `scale.py`, `phone.py`, then `bake.py`, `shot.py`).
 - Backups: `ScriptBackups["2026-12-30_BeforeBugList"]`, `TemplateBackups["2026-12-30_BeforeBugList"]`.
 
 ## 2026-12-30 (Aizu + Claude): in a crew every car has more than one job (saved Gameplay v1320, not published)

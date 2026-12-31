@@ -2,6 +2,42 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2027-01-01 (Aizu + Claude): "The Last Goodbye", a rare cutscene (saved Gameplay v1366, not published)
+
+A second Earth hangs in the sky, the crew walks to the bay and waves, the crew over there (the same avatars) waves back, the two Earths touch and break. 37 seconds, everybody together.
+
+- **When:** rolled at the start of a story night, from night 2. 3% on a normal night, 8% on the last night of a run. Never in Endless or the tutorial.
+- **Warning:** a small Earth in the sky from the start of that night. It gets bigger after each customer.
+- **Plays** after a won night, after radio, weather and scares have stopped, just before the shift report. Lost night: the Earth fades away and nothing plays. The last-night radio speech now comes after the scene (`farewell` in `ShiftService.run`).
+- **Reward:** 100 coins each. **Skip:** SPACE, B or the SKIP button; the scene stops when the whole crew has voted.
+- **Admin panel:** "The Last Goodbye": *Tonight* (forces it for this night) and *Now* (plays it at once).
+
+Where:
+
+- Numbers, shots, words, sound times: `ReplicatedStorage.Shop.LastGoodbyeConfig`.
+- Server: `ShopSystem.LastGoodbyeService` (`Begin`, `Grow`, `Finish`, `Force`, `Play`). Hooks in `ShiftService`.
+- Client: `ShopClient.LastGoodbyeController` (garage shots, sky, words, sound) and `LastGoodbyeSpace` (the planets, 2600 studs up).
+- Models: `Shop.LastGoodbyeAssets`. Camera and actor spots: `Workspace.ShopSetup.Markers.LastGoodbye`. Screen: `StarterGui.LastGoodbyeGui`.
+- Source of the Earth: [art/last-goodbye](art/last-goodbye) (Blender + textures). Uploaded under the group: model 136097873579318, images 110567154546419, 126367560047534, 84798758996451, 87616630280321, 75635916455315, 84721251563210, 107020083177581.
+
+Good to know:
+
+- Fog also colours BillboardGuis. The sky Earth therefore stands at a fixed distance from the camera (`SKY.DEPTH` between FogStart and FogEnd) and is made brighter by the same amount. Trees nearer than that hide it.
+- Textures only load once they are drawn. During the garage shots a tiny Earth is hidden behind the top black bar (`Warm`), otherwise the planets are white for a moment.
+- A new screen that can be open at the end of a night: add its name to `COVER` in the config, so it hides during the scene.
+
+Audio (Roblox store, all by APMOfficial, public, load in Studio):
+
+| Use | ID | Name |
+|---|---|---|
+| Song, used now | 1839216254 | A Part Of You (Franck Sarkissian) |
+| Other choice | 1843528889 | Long Long Night (Nightingale Vocal Series) |
+| Other choice | 1839216152 | Never Say Goodbye (Franck Sarkissian) |
+
+Tested in Studio with 1 player: won night, then scene, then report; lost night, Earth fades, no scene; admin button and "already playing"; skip by key and by tap on the Galaxy A06 simulator; view, lights, fog and HUD come back; 60 fps on this PC, no script errors.
+
+**Not tested:** 2 or more players (waving together, skip votes), R6 avatars, a real phone, the random roll over many nights.
+
 ## 2026-12-31 (Aizu + Claude): 10 new customer anomalies for the Double Shift update (saved Gameplay v1357, not published)
 
 Owner rule: you must be able to see the clue within a few seconds, without a tool. Most of these customers look normal, go wrong for a few seconds, then look normal again.

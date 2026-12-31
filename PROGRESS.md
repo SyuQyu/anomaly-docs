@@ -2,7 +2,7 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
-## 2027-01-01 (Aizu + Claude): "The Last Goodbye", a rare cutscene (saved Gameplay v1366, not published)
+## 2027-01-01 (Aizu + Claude): "The Last Goodbye", a rare cutscene (saved Gameplay v1368, not published)
 
 A second Earth hangs in the sky, the crew walks to the bay and waves, the crew over there (the same avatars) waves back, the two Earths touch and break. 37 seconds, everybody together.
 
@@ -24,6 +24,7 @@ Good to know:
 
 - Fog also colours BillboardGuis. The sky Earth therefore stands at a fixed distance from the camera (`SKY.DEPTH` between FogStart and FogEnd) and is made brighter by the same amount. Trees nearer than that hide it.
 - Textures only load once they are drawn. During the garage shots a tiny Earth is hidden behind the top black bar (`Warm`), otherwise the planets are white for a moment.
+- Same for the 36 broken pieces: they ride hidden inside the whole Earth from the start of the space shot, and the whole Earth stays under them for 0.9 s after the touch (`INSET`, `SHELL`, `SHELL_SECONDS`). Without that, two yellow balls flash at the crash (seen in the video, fixed in v1368).
 - A new screen that can be open at the end of a night: add its name to `COVER` in the config, so it hides during the scene.
 
 Audio (Roblox store, all by APMOfficial, public, load in Studio):

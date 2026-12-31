@@ -2,6 +2,33 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-31 (Aizu + Claude): 10 new customer anomalies for the Double Shift update (saved Gameplay v1357, not published)
+
+Owner rule: you must be able to see the clue within a few seconds, without a tool. Most of these customers look normal, go wrong for a few seconds, then look normal again.
+
+| Code | Id | What you see | Harmless version |
+|---|---|---|---|
+| A25 | SpiderWalk | walks on hands and feet, belly up | kneels to look under the car |
+| A26 | WallClimber | climbs the office wall, hangs head down above the window | rats banging on the roof |
+| A27 | BrokenNeck | long neck, head drops onto the shoulder (also at the window) | stretches a stiff neck |
+| A28 | LongArms | arms grow down to the floor (also at the window) | lets tired arms hang |
+| A29 | FullCar | the same person in every seat, all turn to you together | a family, different people |
+| A30 | TheDouble | walks in a second time, both move at the same moment | a real twin who moves on their own |
+| A31 | TheGrower | one step taller each time you look away (5 steps) | a tall customer who stays the same |
+| A32 | Floater | feet hang 2 studs above the floor (also at the window) | stands on the box `ShopSetup.StepBox` |
+| A33 | BackwardsWalker | walks back first, also to the window | takes a few steps back to look at the car |
+| A34 | TheShaker | head shakes too fast to see (also at the window) | shakes the head for "no" |
+
+- **How it works:** no uploaded animation. `ShopSystem.BodyClueService` decides when (numbers in `BodyClueConfig`) and sets the tag `BodyClue` plus the attributes `BodyAct` / `BodyLevel`. Each client bends the bones in `ShopClient.BodyClueController` (numbers in `Shop.BodyClueShared`). People in the car: tag `CarPassenger`, `ShopClient.PassengerPose`.
+- **Rules for other code:** call `BodyClueService.Settle(customer)` before you move a customer who may be in the middle of an act (it waits until the body is normal again). A car with people in it has the attribute `Passengers`; the ghost passenger and the parked-car sitter skip it. The second person of TheDouble is a model called `Visitor` in `Workspace.Customers`.
+- **Harmless versions** only happen with normal car customers (never Training or guests): 50% if one of the ten is on tonight's board, else 15%.
+- **Chance:** all ten are Common. Each is on the board in about 18% of nights; together they are about 44% of the board lines.
+- **Test:** admin panel "Next customer: ..." has a button for each. For a harmless version set `BodyClueConfig.TEST_HABIT` (for example `"Family"`), then back to nil.
+
+Tested in Play (solo, PC). Real customer flow: SpiderWalk and FullCar as forced customers from arrival on; BrokenNeck, LongArms, TheDouble, TheGrower, WallClimber and BackwardsWalker switched on for a waiting customer; the window call, the counter clue, quarantine and the lever. Harmless: Crate, StepBack, Twin and Family with a real customer. Looked at only as poses on stand-in characters: Floater, TheShaker, Kneel, Stiff, Tired, No. All 23 car templates checked for seats, passengers leave with the car. Galaxy A06 simulator: clue board readable. Cost about 0.08 ms per acting customer per frame on this PC. No errors.
+Not tested: two or more real players, a real phone, the sounds by ear (climbing noise, rats), Reduce Motion.
+Backup: `ServerStorage.ScriptBackups["2026-12-31_BeforeBodyClues"]`.
+
 ## 2026-12-31 (Aizu + Claude): PSX night look, slower and darker locked-out anomaly (saved Gameplay v1350, not published)
 
 Owner feedback on v1346: the anomaly looked "fantasy", not scary, and not smooth. The whole night should feel more PSX.

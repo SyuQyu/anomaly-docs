@@ -49,6 +49,7 @@ shared memory, kept in sync with https://github.com/SyuQyu/anomaly-docs. Read [R
   Examples: [PHONE_CALL_HANDOFF.md](PHONE_CALL_HANDOFF.md), [CAR_SITTER_HANDOFF.md](CAR_SITTER_HANDOFF.md),
   [WRONG_CAMERA_HANDOFF.md](WRONG_CAMERA_HANDOFF.md),
   [TIRE_FEET_HANDOFF.md](TIRE_FEET_HANDOFF.md).
+- **Body clues (since v1357):** ten customer anomalies bend the body for a few seconds (`BodyClueService`). Before you move or send away a customer, call `BodyClueService.Settle(customer)`. Cars with people in them have the attribute `Passengers`: don't put anything else on the seats. A new clue must be visible within a few seconds without a tool (owner rule). Details: PROGRESS.md, 2026-12-31.
 - **Crew jobs (since v1320):** with 2 players a car has 2 jobs, with 3-4 players 3 (tire, engine, paint). Never write `Diagnosed`, `Repaired` or `Verified` on a car yourself: call `JobService.Found / Fixed / Checked`,
   and ask for one job with `JobShared.Is`. A new repair needs a slot in `JobShared.SLOT_OF`. Details: PROGRESS.md, 2026-12-30.
 - **Towed cars (since v1326):** the owner asks first, the car stays on the hook until the crew says yes. Release must stay possible for every finished car, also for anomalies (locked till = no pay).

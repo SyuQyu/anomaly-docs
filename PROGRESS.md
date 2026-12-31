@@ -2,6 +2,14 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-31 (Aizu + Claude): players keep their own avatar in a match (saved Gameplay v1331, not published)
+
+Players asked for their normal avatar. `StarterPlayer.StarterCharacter` gave everybody the same plain body: no clothes, hair or items, although the design was always each player's own avatar (FIRST_PERSON_CAMERA_HANDOFF.md).
+
+- **Moved, not deleted:** `StarterCharacter` is now in `ServerStorage.TemplateBackups["2026-12-31_BeforeOwnAvatar"]`. No script changed. **Pandu:** if it was there on purpose, please tell Aizu.
+- **Tested in Play (solo, PC):** an R15 avatar with 10 accessories, first-person view (own body hidden), flashlight, broom with both hands. No errors.
+- **Not tested:** very tall, very small or R6 avatars, 4 full avatars on a phone, the car repairs, and other players seeing each other's tools.
+
 ## 2026-12-30 (Aizu + Claude): new phone, shop shelves and load scale (saved Gameplay v1329, not published)
 
 - **Our own Blender models**, group model 79169106015612. Source: `art/shopprops/` (`shelf.py`, `scale.py`, `phone.py`, then `bake.py`, `export.py`). The import comes 10 times too big; the front is -Z.

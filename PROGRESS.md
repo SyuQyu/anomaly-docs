@@ -2,6 +2,20 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-31 (Aizu + Claude): PSX night look, slower and darker locked-out anomaly (saved Gameplay v1350, not published)
+
+Owner feedback on v1346: the anomaly looked "fantasy", not scary, and not smooth. The whole night should feel more PSX.
+
+- **Night look.** `Lighting` has **no `Atmosphere` any more**: it stops the classic fog from working, so please don't add one back. The fog is now `FogStart` 16, `FogEnd` 155, grey-green `FogColor`. Ambient is a bit higher so the garage stays readable; saturation is lower.
+- **`Workspace.FogSky`** (5 big parts in the fog colour, 300 studs from the shop) is the sky. Trees become dark shapes and the moon is gone. It must stay near: at 700 studs, low-graphics phones did not draw it and the sky went black. If you change `FogColor`, give these parts the same colour.
+- Garage tubes are a sickly green-white, street lamps a dirty orange.
+- **Fog event** is thicker than before (`NightEventShared.FOG.IN_END` 78) so it still stands out. **Red sky nights** turn the fog red (`FogSky` attribute `RedFog`) and remove `FogSky` so the red sky shows.
+- **Lockdown grade.** `Lighting.LockdownGrade` fades in while the lever alarm or the lockdown is on (`LockdownMoodController`; values are attributes on the effect).
+- **Anomaly.** No bounce, every pose slower, shorter neck and arms, soft twitches, smooth head turning (`PossessedConfig.LOOK_RATE`), small sunken eyes, dim light from below. The shutter hands stay under the edge (`GRIP_HIGH`, `GRIP_DROP`).
+
+Tested in Studio: three staged anomaly runs filmed (man and woman), last run with 0 clipping frames and no errors; fog event in and out without jumps; red sky; rain; Galaxy A06 simulator. 60 fps on this PC in both sizes. CCTV checked from the camera positions with the CCTV grade, not through the bought monitor. Not tested: a real phone, multiplayer.
+Backups: `2026-12-31_BeforePsxNight` in `ServerStorage.TemplateBackups` (old lighting values, sky, effects) and `ServerStorage.ScriptBackups`. The Lobby place is unchanged.
+
 ## 2026-12-31 (Aizu + Claude): the locked-out anomaly turns into something wrong (saved Gameplay v1346, not published)
 
 Before, a quarantined anomaly stood still in front of the office and said random words. Now, once the lever is pulled:

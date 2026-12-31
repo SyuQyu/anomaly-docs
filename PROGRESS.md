@@ -2,6 +2,26 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-31 (Aizu + Claude): faster nights, customers in a hurry, a different rule each night (saved Gameplay v1339, not published)
+
+Players said the game is slow and repeats itself. Three changes:
+
+- **Less waiting.**
+  - The next customer waits at most 10 s for a dirty shop (`ShiftConfig.CLEAN_HOLD_MAX`, was 180). A dirty shop now halves the tip instead (`NightTwistConfig.DIRTY_TIP`, story only).
+  - The next car is made while the old one is still driving off, as soon as it has passed the first departure point (`sendOff` in `ShiftService`; training cars wait for the whole drive).
+  - Quarantine: when everybody is in the office the doors shut after 5 s, not 15 (`LockdownConfig.ALL_INSIDE_SECONDS`). The tow truck starts when the doors shut. The all-clear comes when the car has left the lot.
+  - Measured solo: payment to next customer about 38 s; quarantine stamp to all-clear 46 s, next car 14 s later.
+- **Customers in a hurry** (`HurryService`, numbers in `NightTwistConfig.HURRY`). About 1 in 3 cars, normal and anomaly alike, so it is **not a clue**. Never the first customer of the night, never in the tutorial. The timer starts in the bay and stops when all jobs are checked, so the crew can take its time for the decision.
+  - In time: +50% on the repair pay and 15 coins for everybody. Late: -20%, no strike. HUD line `MainHUD.TopRight.Hurry`, two notes on the shift report.
+- **Tonight's rule** (`NightTwistService`, `NightTwistConfig`, texts in `NightTwistShared` and `ShiftShared.COPY.Notices.Twist...`). Story only; Easy from night 2, Medium and Hard from night 1; no repeat within a run. Shown as a message, next to the night number and on the rules sheet.
+  - Half the lights (+25% pay), Double pay (+1 anomaly), Rush hour (everybody in a hurry, bonus 75%), No scanner (no engine jobs, +25%), Storm (rain and two power cuts, +25%), Clean shop (clean = tip x3, dirty = no tip), Big jobs (+1 job per car, +4 minutes, only for 1 or 2 players).
+  - "No scanner" leaves out the clues that need it: `LowMileage`, `SeatBelts`, `OilLeak`. **A new clue that needs the scanner must be added to `SkipClues`.** Lamps that go dark have the tag `TwistLamp`.
+- **For tests:** set the attribute `Force` on `NightTwistService` (Studio only), for example "Storm", and remove it afterwards.
+- **Tested in Play (solo):** pay in time, late and with 2 jobs; dirty shop; a full quarantine; all 7 rules started and each did what it says; picking rules 400 runs per difficulty without a repeat; tutorial up to the car in the bay; Endless start; HUD on PC and Galaxy A06 size.
+- **Bug found and fixed on the way:** `%` in a notice text must be written `%%`, or the notice does not show.
+- **Not tested:** two or more real players (closing the doors early needs everybody inside), a real phone, whether the times feel fair.
+- Backups: `ScriptBackups["2026-12-31_BeforeFasterNights"]`, `TemplateBackups["2026-12-31_BeforeFasterNights"]`.
+
 ## 2026-12-31 (Aizu + Claude): players keep their own avatar in a match (saved Gameplay v1331, not published)
 
 Players asked for their normal avatar. `StarterPlayer.StarterCharacter` gave everybody the same plain body: no clothes, hair or items, although the design was always each player's own avatar (FIRST_PERSON_CAMERA_HANDOFF.md).

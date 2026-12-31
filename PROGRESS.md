@@ -2,6 +2,20 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2026-12-31 (Aizu + Claude): the locked-out anomaly turns into something wrong (saved Gameplay v1346, not published)
+
+Before, a quarantined anomaly stood still in front of the office and said random words. Now, once the lever is pulled:
+
+- **It changes** (`ShopClient.PossessedController`, numbers in `ReplicatedStorage.Shop.PossessedConfig`): the head snaps sideways and the eyes go black. Then random poses without a repeat: head tilted too far, neck stretched, one arm reaching in, a lunge over the counter. It looks at every player's own camera. At least 2 poses, also when the doors shut early.
+- **It holds the shutter** about 3 s (`ShopFrontService.Gap`: logically shut, held open by some studs), says "DO NOT CLOSE IT." or similar, then the shutter slams. Up to 2 times it lifts the shut shutter a little and looks in.
+- **Threats instead of random words**: `LockdownConfig.THREATS`, `GRIP_LINES`, `OPENED_LINE`. Text only, no voice.
+- **Removed:** the acts where it vanished or stood behind a player in the office (no pop-ups rule), and the random word lists.
+- An innocent customer still only complains, in a normal pose. Before the lever is pulled an anomaly also only knocks.
+- **How it works:** no uploaded animation. The server sets the tag `PossessedCustomer` and the attribute `PossessedAct`; each client bends the bones. Eyes sit on the attributes `EyeLeft` / `EyeRight` of the 31 templates in `ServerStorage.NpcCharacters`. **A new customer template needs these two attributes**, or it has no black eyes. Hands and head stay behind the shutter until it is open far enough (`GATE_FROM`). The camera shake is off with Reduce Motion. Sounds are copies of sounds already in the game.
+- **Tested in Play (solo, PC):** one real anomaly customer from arrival to the tow truck; stand-in customers for: innocent, player opens the window, player left outside; video check that nothing goes through the wall or the counter. No errors.
+- **Not tested:** two or more real players, a real phone.
+- Backup: `ScriptBackups["2026-12-31_BeforePossessed"]` (without the one-line addition in `CustomerService`: `Face` in the lockdown kit).
+
 ## 2026-12-31 (Aizu + Claude): faster nights, customers in a hurry, a different rule each night (saved Gameplay v1339, not published)
 
 Players said the game is slow and repeats itself. Three changes:

@@ -2,6 +2,17 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2027-01-01 (Aizu + Claude): update log in the lobby, first entry "Look Twice" (saved Lobby v734, not published)
+
+- **Button UPDATES** in the top row (`TopbarHud.UpdatesButton`), red dot until the player has opened the newest entry. Screen `StarterGui.UpdateScreen` (new panel look), code `LobbyClient.UpdateScreen`.
+- **Opens by itself once per update**, after the daily reward and the free UGC window are closed. Not for brand new players (level 1, 0 XP), and only when nothing else is open. Switch: `UpdateLogConfig.POPUP.Enabled`.
+- **Next update:** put a new entry at the TOP of `ReplicatedStorage.UpdateLogConfig.UPDATES` with `Version` one higher. Old entries stay below it. Tags: `New`, `Better`, `Fixed`. `Picture` can hold an image id for the banner (empty now = red banner).
+- **What is saved:** the number of the last entry a player opened, as setting `UpdateSeen` in the Lobby `PlayerDataConfig`. The Gameplay place leaves unknown settings alone, so it needs no change.
+- "Look Twice" lists what changed since the last publish (Gameplay v1295, Lobby v720). "Double Shift" stays the name for the update with two cars at once, which is not built yet.
+- **Tested in Play (one player):** opens by itself about 3 s after the daily reward is closed, does not open again on the next join, dot goes away, wheel scrolling, close, open again from the button, Galaxy A06 simulator (texts fit, smallest about 12 px). No script errors.
+- **Not tested:** a real phone, the free UGC window before it, coming back from a real match.
+- Backup: `ScriptBackups["2027-01-01_BeforeUpdateLog"]`.
+
 ## 2027-01-01 (Aizu + Claude): The Last Goodbye is now ending 6, and there is a moon (saved Gameplay v1373, Lobby v733, not published)
 
 Owner: make the scene a new ending. The normal sky has a moon; by luck a second Earth comes from far away and gets closer, and a player has to look at it. This replaces the 3% / 8% random scene in the entry below.

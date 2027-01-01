@@ -2,6 +2,21 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2027-01-01 (Aizu + Claude): The Last Goodbye is now ending 6, and there is a moon (saved Gameplay v1372, Lobby v732, not published)
+
+Owner: make the scene a new ending. The normal sky has a moon; by luck a second Earth comes from far away and gets closer, and a player has to look at it. This replaces the 3% / 8% random scene in the entry below.
+
+- **Moon:** every night, `LastGoodbyeAssets.SkyMoon` (Roblox's own `rbxasset://sky/moon.jpg`), placed by `LastGoodbyeController`. Numbers in `LastGoodbyeConfig.MOON`. It fades in thick fog. The rain puddles use the same direction (`MOON.DIRECTION`).
+- **Luck:** 25% on the last story night only (`CHANCE`). The Earth starts as a small dot (4 degrees) beside the moon and grows with each served customer.
+- **Looking:** outside or through an open door, 5 seconds (`LOOK`). The client checks the view (trees and the invisible `Wall-T` don't count as blocking) and sends `LastGoodbyeSeen`. One player is enough for the crew. Notice: "Someone up there is looking back at you."
+- **Ending:** last night won and looked = `LastGoodbye` (before Off Air if both happen). `LastGoodbyeService.Seal` is called when the verdict is made, `Finish` plays the scene later. Nobody looked, or the night is lost: normal ending, no scene.
+- **Lobby:** sixth row on the endings board (rows 90 -> 75 high) and a tenth card in `AchievementConfig`. **No badge yet:** the board says every ending gives one, so either make the badge (`ENDING_BADGES` in Gameplay and `Badge` in the lobby list) or change that line. The card has no `Badge`, so keep it last in the list until then.
+- **Admin:** "Tonight" makes the Earth come on any night. Look at it, then win. On a night that is not the last one you get the scene, not the ending.
+
+Tested in Play (solo): luck 0/400, 0/400, 93/400 for nights 1, 2, 3; looking away and standing behind a wall don't count; looking counts after about 5 s; scene, report "Ending 6 of 6" with the stamp on PC and Galaxy A06; not looking = Clean Books; lost night = no scene; endings board and Awards card.
+Not tested: 2+ players, a real phone, a full last night played by hand, thick fog, red sky.
+Backups: `ScriptBackups["2027-01-01_BeforeGoodbyeEnding"]` in both places, `TemplateBackups["2027-01-01_EndingBoardRow"]` in the lobby.
+
 ## 2027-01-01 (Aizu + Claude): "The Last Goodbye", a rare cutscene (saved Gameplay v1368, not published)
 
 A second Earth hangs in the sky, the crew walks to the bay and waves, the crew over there (the same avatars) waves back, the two Earths touch and break. 37 seconds, everybody together.

@@ -23,6 +23,7 @@ The same list is also in every player's profile (click a name in the crew list):
 | It Got Out | 2637051806582681 | `Endings` has `ItGotOut`, or the badge |
 | Taken | 1071268284996922 | `Endings` has `Taken`, or the badge |
 | Off Air | 2731273205118255 | `Endings` has `OffAir`, or the badge |
+| The Last Goodbye | none yet | `Endings` has `LastGoodbye` |
 
 ## Where (lobby place)
 

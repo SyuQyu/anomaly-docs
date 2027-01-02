@@ -2,6 +2,22 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2027-01-02 (Aizu + Claude): tidier phone screen (saved Gameplay v1383, not published)
+
+Owner: the HUD is messy on phones.
+
+- **One top line** (`MainHUD.Wallet`, beside the Roblox buttons): PLAYERS, MENU, cash, coins. `Buttons`, `Cash` and `Coins` MOVED there from `MainHUD.TopRight`; use the new path. Same on computers, where the two buttons stay hidden.
+- Left and right boxes now start at the same height.
+- **ADM button** sits in the same top line, right after the Roblox buttons (`GuiService.TopbarInset`). This replaces the spot named in the entry below.
+- **Radio and talk text** keeps a gap to the TOOLS button (`DIALOGUE_PHONE.Gap`).
+- **Yellow guide arrow** stays clear of the boxes (`GUIDE.EDGE_KEEP_OFF`). It was also drawn too far left on phones with a notch; fixed.
+- "HANDS" is hidden on touch while nothing is held.
+- The special night banner is lower in height on phones and has no "TONIGHT", so the radio text does not cover it. Sizes are attributes on `MainHUD.Banner`.
+- **Tested in Play (one player):** Galaxy A06 and iPhone 17 Pro simulators, computer size, PLAYERS and MENU tapped on the A06. Hurry timer, goal done and large money were set by hand.
+- **Not tested:** a real phone, a long talk with answer buttons, training on a phone.
+- Known: in the pause menu on phones the title "MENU" sits under the Roblox buttons.
+- Backups: `ScriptBackups` and `TemplateBackups["2027-01-02_BeforePhoneTidy"]`.
+
 ## 2027-01-02 (Aizu + Claude): bigger night info and a "RUSH HOUR" banner (saved Gameplay v1380, not published)
 
 Owner: the night info was too small to notice, and special nights should be shown in the middle in big text.

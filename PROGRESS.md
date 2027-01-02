@@ -2,6 +2,16 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
+## 2027-01-02 (Aizu + Claude): hide / show arrow on touch, pause menu title fixed (saved Gameplay v1384, not published)
+
+- **Arrow button** (`MainHUD.Wallet.Buttons.FoldButton`, code `ShopClient.HudFoldController`): touch devices only, left of PLAYERS. Hides the night box, the objective and the score board; a second tap shows them again. The hurry timer, END THE NIGHT, money and the guide arrow stay visible.
+- Not saved: a player who joins again starts with everything shown. Switching to a keyboard or gamepad shows the boxes again.
+- `ShiftController.render` sets the visibility of these three. A new box that should hide too goes there. Words: `ShopClientConfig.HUD_FOLD`.
+- **Pause menu** (`PauseMenu`) now uses `CoreUISafeInsets`, so the title is below the Roblox buttons. `Dim` is larger than the screen on purpose. The touch Controls list has a line about the arrow.
+- **Tested in Play (one player):** Galaxy A06 and an iPad simulator, computer size. Hide, show, menu, Controls page.
+- **Not tested:** a real phone or tablet, a gamepad.
+- Backups: `ScriptBackups` and `TemplateBackups["2027-01-02_BeforeHudFold"]`.
+
 ## 2027-01-02 (Aizu + Claude): tidier phone screen (saved Gameplay v1383, not published)
 
 Owner: the HUD is messy on phones.
@@ -15,7 +25,6 @@ Owner: the HUD is messy on phones.
 - The special night banner is lower in height on phones and has no "TONIGHT", so the radio text does not cover it. Sizes are attributes on `MainHUD.Banner`.
 - **Tested in Play (one player):** Galaxy A06 and iPhone 17 Pro simulators, computer size, PLAYERS and MENU tapped on the A06. Hurry timer, goal done and large money were set by hand.
 - **Not tested:** a real phone, a long talk with answer buttons, training on a phone.
-- Known: in the pause menu on phones the title "MENU" sits under the Roblox buttons.
 - Backups: `ScriptBackups` and `TemplateBackups["2027-01-02_BeforePhoneTidy"]`.
 
 ## 2027-01-02 (Aizu + Claude): bigger night info and a "RUSH HOUR" banner (saved Gameplay v1380, not published)

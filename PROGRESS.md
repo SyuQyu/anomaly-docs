@@ -2,18 +2,19 @@
 
 Place 111351856377896. Newest first. Plan: [VERTICAL_SLICE_PLAN.md](VERTICAL_SLICE_PLAN.md).
 
-## 2027-01-02 (Aizu + Claude): bigger night info and a "RUSH HOUR" banner (saved Gameplay v1378, not published)
+## 2027-01-02 (Aizu + Claude): bigger night info and a "RUSH HOUR" banner (saved Gameplay v1380, not published)
 
 Owner: the night info was too small to notice, and special nights should be shown in the middle in big text.
 
 - **Banner in the middle** (`MainHUD.Banner`, code `ShopClient.NightBannerController`): "TONIGHT / RUSH HOUR / what it means" for 5.5 s. All 7 special nights use it. It replaces the small top message and waits until the HUD is visible, for example until the rules sheet is closed. Texts: `NightTwistShared.TWISTS[..].Banner`. Timing: `ShopClientConfig.NIGHT_BANNER`.
 - **Right board** (`MainHUD.TopRight.Board`) replaces the one-line `Job` label: SERVED, STRIKES, TIME LEFT as separate numbers. Goal done = green, last strike or last minute = red. Words: `ShopClientConfig.NIGHT_HUD`.
 - **IN A HURRY** is now a plate with a large timer and a bar. `HurryService` also sends `Seconds` for the bar.
-- **Left side:** the special night has its own yellow tag next to the clock (below the clock on phones).
+- **Left box** (`MainHUD.TopLeft.Head.ShiftBox`, same look as the right board): difficulty + NIGHT 2/4, CLOCK, and the special night in yellow below a thin line. Endless and training use the same box. Words: `ShopClientConfig.NIGHT_HUD`.
+- The ADM button (admins only) moved down to the middle of the left edge so it does not cover this box. It still covers two lines of the training checklist on a computer.
 - On narrow screens the objective text wraps, so it no longer runs under the boxes.
 - **Tested in Play (one player):** computer size and Galaxy A06 simulator, banner after the rules sheet, goal done, strikes, last seconds, done in time, endless. Hurry states and numbers were set by hand.
 - **Not tested:** a real hurried customer from start to end, a real phone, several players.
-- Backups: `ScriptBackups` and `TemplateBackups["2027-01-02_BeforeNightHud"]`.
+- Backups: `ScriptBackups` and `TemplateBackups["2027-01-02_BeforeNightHud"]`, and `"2027-01-02_BeforeNightBox"` for the left box.
 
 ## 2027-01-01 (Aizu + Claude): update log in the lobby, first entry "Look Twice" (saved Lobby v734, not published)
 
